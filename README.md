@@ -25,12 +25,14 @@
 Skill 内含：主规范 `SKILL.md`、16 篇细则文档（`references/00–15`）、三层 token 与 23 个阵营皮肤、`.ak-*` 组件库、48 枚线性图标、动效套件、8 个成品模板页、50 页示例页、58 张背景图素材库，以及 3 个可执行的校验脚本。
 
 > 本 Skill 使用 [Trae](https://www.trae.ai/) 制作（AI 辅助设计与开发）。
+>
+> 视觉规范与配色依据：对《明日方舟》各阵营「特别映像」PV 与实机 UI 抽帧取色，并结合 23 篇阵营美术设计语言分析整理而成。
 
 ### 特性
 
 - **行业 → 阵营路由**：医疗/生物科技 → 莱茵生命，仓储物流/后台终端 → 罗德岛，快递/电商 → 企鹅物流，科技/金融 → 哥伦比亚，安保/军工 → 黑钢国际，重工/制造 → 维多利亚……共 23 个阵营，附行业画像、术语表与证据标注规范。
 - **先确认后动工**：第 0 步行业路由 → 9 项激活提问（页面类型 / 风格强度 / 核心内容 / 视口 / 主操作 / 品牌禁区 / 状态与数据 / 交付物 / 背景图）→「设计约定确认表」→ 用户确认后才开始制作。
-- **阵营美术路线**：按 23 个阵营的实机 UI 实测 / PV 帧配色定义皮肤 token（底色、纸色、墨色、强调色、展示字体），配合 80/12/5 配色、直角几何、中英双层排版与高信息密度；23 篇阵营美术设计语言全文档案随仓库提供（`references/15-faction-art-notes.md`）。
+- **阵营美术路线**：依据《明日方舟》各阵营「特别映像」PV 抽帧与实机 UI 实测配色定义皮肤 token（底色、纸色、墨色、强调色、展示字体），配合 80/12/5 配色、直角几何、中英双层排版与高信息密度；23 篇阵营美术设计语言全文档案随仓库提供（`references/15-faction-art-notes.md`）。
 - **完整设计资产**：三层 token（`assets/tokens.css`）+ 23 阵营皮肤（`assets/factions.css`）+ `.ak-*` 组件库 + 48 枚 SVG 图标 + `window.AKMotion` 动效套件。
 - **8 个成品模板**：控制台 / 叙事官网 / 博物馆 / 档案馆 / 产品落地页 / 企业档案，单文件可运行，含原创示意图。
 - **背景图三选一**：不要背景图（默认）/ 使用已有素材库 / 生成新图，内置 10 个阵营 58 张 16:9 原创 AI 场景图。
@@ -174,12 +176,14 @@ An AI-agent UI design & development skill that recreates the **Arknights** facti
 The skill ships a main spec (`SKILL.md`), 16 reference documents (`references/00–15`), three-layer tokens with 23 faction skins, an `.ak-*` component library, 48 line icons, a motion kit, 8 production-ready templates, 50 demo pages, a 58-image background library, and 3 runnable audit scripts.
 
 > Built with [Trae](https://www.trae.ai/) (AI-assisted design and development).
+>
+> Visual basis: color sampling from Arknights faction "Special Video" (特别映像) PV frames and in-game UI screenshots, combined with 23 faction art-direction essays.
 
 ### Highlights
 
 - **Industry → faction routing**: healthcare/biotech → Rhine Lab, logistics/back-office → Rhodes Island, delivery/e-commerce → Penguin Logistics, tech/finance → Columbia, security/defense → Blacksteel, heavy industry → Victoria, and more — 23 factions with industry profiles, glossaries and evidence labels.
 - **Confirm before building**: Step 0 industry routing → 9 intake questions (page type / style strength / core content / viewport / primary action / brand constraints / states & data / deliverables / background) → a "design agreement confirmation table" → build only after the user confirms.
-- **Faction art direction**: 23 faction skins derived from measured in-game UI / PV frame palettes (base, paper, ink, accent, display type), paired with an 80/12/5 color ratio, square geometry, bilingual typography and high information density; a full-text archive of 23 faction art-direction essays ships in `references/15-faction-art-notes.md`.
+- **Faction art direction**: 23 faction skins derived from color sampling of Arknights "Special Video" (特别映像) PV frames and in-game UI screenshots (base, paper, ink, accent, display type), paired with an 80/12/5 color ratio, square geometry, bilingual typography and high information density; a full-text archive of 23 faction art-direction essays ships in `references/15-faction-art-notes.md`.
 - **Complete design assets**: three-layer tokens (`assets/tokens.css`) + 23 faction skins (`assets/factions.css`) + `.ak-*` component library + 48 SVG icons + `window.AKMotion` motion kit.
 - **8 finished templates**: console / narrative homepage / museum / archive / product landing page / corporate dossier — all single-file runnable with original illustrations.
 - **Backgrounds, three options**: none (default) / pick from the built-in library / generate a new one. The library contains 58 original 16:9 AI scene images across 10 factions.
