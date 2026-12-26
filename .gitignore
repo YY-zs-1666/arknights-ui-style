@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# 游戏官方素材（本地私有参考，不随仓库发布）
+assets/refs/
+
+# 本地自行放置的音频（版权音频不入库，模板会回退到内置环境音）
+*.mp3
+*.m4a
+*.wav
+*.ogg

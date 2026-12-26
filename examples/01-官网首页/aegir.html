@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/阿戈尔/aegir-01-deepsea-station.webp">
+<title>阿戈尔深海研究院 · 向深处，读取海</title>
+<meta name="description" content="阿戈尔深海研究院官网首页：载人深潜、声呐测绘、海洋生态监测与深海馆导览，含航次流程、监测站位检索与预约。演示页面，非官方设定。">
+<style>
+/* ============================================================
+   阿戈尔 · 深海研究院 · 官网首页（showcase-home · 浅色）
+   海雾白 + 深青 + 旧金；无衬线展示字；单文件无外链
+   阵营 token 块复制自 assets/factions.css [data-ak-faction="aegir"]
+   配色证据：PV 帧实测（非实机 UI）；动效时长：推断值
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;
+  --ak-orange-500:#F79A00;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;
+}
+/* ---------- Layer 2 阵营皮肤：阿戈尔（factions.css 同源块） ---------- */
+[data-ak-faction="aegir"]{
+  --ak-bg-page:#E8EEEC;--ak-bg-page-dark:#0B1414;
+  --ak-bg-panel:#F5F9F7;--ak-bg-panel-dark:#142020;
+  --ak-bg-glass:rgba(11,20,20,.8);
+  --ak-text-primary:#14201F;--ak-text-secondary:#5F7372;
+  --ak-text-inverse:#EDF4F2;--ak-text-inverse-muted:#AEC2BE;
+  --ak-border-hairline:rgba(20,32,31,.16);--ak-border-inverse:rgba(237,244,242,.2);
+  --ak-accent:#2E7F84;--ak-accent-strong:#1F6065;--ak-accent-deep:#16484C;--ak-accent-soft:rgba(60,113,127,.16);
+  --ak-accent-contrast:#FFFFFF;
+}
+/* ---------- 页面语义（声明在阵营节点上，var() 在声明元素处完成替换） ---------- */
+body[data-ak-faction="aegir"]{
+  --bg:var(--ak-bg-page);--panel:var(--ak-bg-panel);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);--ink-3:var(--ak-gray-500);
+  --inv:var(--ak-text-inverse);--inv-2:var(--ak-text-inverse-muted);
+  --acc:var(--ak-accent);--acc-strong:var(--ak-accent-strong);--acc-deep:var(--ak-accent-deep);--acc-soft:var(--ak-accent-soft);--acc-contrast:var(--ak-accent-contrast);
+  --brass:var(--ak-gold-600);--brass-hi:var(--ak-gold-500);--brass-deep:var(--ak-gold-700);--brass-ink:var(--ak-gold-700);
+  --ok:var(--ak-green-600);--danger:var(--ak-red-600);--warn:var(--ak-orange-500);
+  --line:var(--ak-border-hairline);--line-soft:rgba(20,32,31,.09);--line-strong:rgba(20,32,31,.3);
+  --nav-h:64px;--pad:clamp(16px,3vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 70% 46% at 84% -6%,rgba(46,127,132,.1),transparent 62%),
+    linear-gradient(90deg,rgba(20,32,31,.03) 1px,transparent 1px),
+    linear-gradient(rgba(20,32,31,.026) 1px,transparent 1px);
+  background-size:auto,72px 72px,72px 72px;
+  font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+em{font-style:normal}
+svg{display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+::selection{background:var(--brass-hi);color:var(--ak-ink-1000)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.micro{font-family:var(--ak-font-condensed);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.wrap{width:min(1280px,calc(100% - clamp(32px,6vw,96px)));margin:0 auto}
+.ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-strong);font-weight:700}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:1px solid transparent;border-radius:0;font-size:14px;font-weight:700;letter-spacing:.02em;cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--acc);color:var(--acc-contrast)}
+.btn--primary:hover{background:var(--acc-strong)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--inv)}
+.btn--sm{min-height:36px;padding:0 16px;font-size:13px}
+.btn[disabled]{background:var(--ak-gray-300);color:var(--ak-gray-500);border-color:transparent;cursor:not-allowed}
+.iconbtn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--ink);cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap)}
+.iconbtn:hover{border-color:var(--acc);background:var(--acc-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn svg{width:20px;height:20px}
+
+/* ---------- 滚动进度发丝线 ---------- */
+.scroll-prog{position:fixed;top:0;left:0;right:0;z-index:70;height:2px;background:var(--brass-hi);transform:scaleX(0);transform-origin:left;pointer-events:none;will-change:transform}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:24px;padding:0 var(--pad);
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar.is-scrolled{box-shadow:0 2px 0 rgba(20,32,31,.08)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:var(--acc);color:var(--acc-contrast);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 2px 0 rgba(11,11,13,.18)}
+.brand-mark svg{width:24px;height:24px}
+.brand-name{font-family:var(--ak-font-display);font-size:18px;font-weight:800;white-space:nowrap;line-height:1.1;letter-spacing:.02em}
+.brand-sub{display:block;margin-top:3px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 14px;font-size:14px;font-weight:600;color:var(--ink-2);transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.top-actions{display:flex;align-items:center;gap:8px}
+@media (max-width:1020px){.nav{display:none}}
+@media (max-width:640px){.brand-sub{display:none}.topbar{gap:12px}}
+
+/* ---------- 区块骨架 ---------- */
+.section{position:relative;padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line);background:var(--bg)}
+.section--alt{background:var(--ak-bg-panel)}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:end;margin-bottom:clamp(24px,4vw,48px)}
+.sec-no{font-family:var(--ak-font-mono);font-size:clamp(40px,5vw,64px);font-weight:700;line-height:.9;color:var(--acc);letter-spacing:-.02em}
+.sec-title{font-family:var(--ak-font-display);font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.12;letter-spacing:-.01em;margin-top:8px;text-wrap:balance}
+.sec-title em{color:var(--acc-strong)}
+.sec-desc{max-width:44ch;font-size:14px;color:var(--ink-2);line-height:1.7}
+.sec-aside{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em;text-align:right;white-space:nowrap}
+@media (max-width:860px){.sec-head{grid-template-columns:auto 1fr}.sec-desc{grid-column:1/-1}.sec-aside{display:none}}
+
+/* ---------- 页脚（深色反衬区） ---------- */
+.footer{position:relative;background-color:var(--ak-bg-page-dark);color:var(--inv);padding:clamp(40px,5vw,64px) 0 28px;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(237,244,242,.05) 1px,transparent 1px),linear-gradient(rgba(237,244,242,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.footer .wrap{position:relative}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.footer h3{font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--inv-2);font-weight:700;margin-bottom:14px}
+.footer p,.footer li{font-size:13px;color:var(--inv-2);line-height:1.8}
+.footer li b{color:var(--inv);font-weight:600}
+.footer-brand{font-family:var(--ak-font-display);font-size:22px;font-weight:800;letter-spacing:.02em;line-height:1.2}
+.footer-brand span{display:block;margin-top:6px;font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.18em;color:var(--inv-2);font-weight:600}
+.footer-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);padding-top:18px;border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--inv-2)}
+.footer-note{margin-top:14px;font-size:11px;color:var(--inv-2);line-height:1.7;max-width:96ch}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---------- 弹窗 ---------- */
+.scrim{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,20,20,.62)}
+.dlg{position:relative;width:min(640px,100%);max-height:min(88vh,820px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--ink);box-shadow:6px 6px 0 rgba(20,32,31,.28),0 32px 90px rgba(11,11,13,.25)}
+.scrim.is-opening{animation:fadeIn 200ms linear both}
+.scrim.is-opening .dlg{animation:dlgPower var(--ak-dur-dialog-in) var(--ak-ease-mech) both}
+.scrim.is-closing{animation:fadeOut 160ms linear both}
+.scrim.is-closing .dlg{animation:dlgShut var(--ak-dur-dialog-out) var(--ak-ease-mech) both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes dlgPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes dlgShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 16px;border-bottom:1px solid var(--line);background:var(--ak-bg-panel)}
+.dlg-kicker{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.12em;color:var(--acc-strong)}
+.dlg-title{font-family:var(--ak-font-display);font-size:24px;font-weight:800;line-height:1.2;margin-top:6px}
+.dlg-body{padding:20px 24px 24px}
+.dlg-close{width:40px;height:40px;flex:none;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.dlg-close:hover{border-color:var(--acc);background:var(--acc-soft)}
+.dlg-close svg{width:18px;height:18px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.kv dt{color:var(--ink-2)}
+.kv dd{font-family:var(--ak-font-mono);font-size:12px;text-align:right}
+.dlg-lead{margin-top:16px;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.dlg-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+@media (max-width:560px){.kv{grid-template-columns:1fr}}
+
+/* ---------- 入场 / 滚动揭示 / 提示 ---------- */
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity var(--ak-dur-slow) var(--ak-ease-out),transform var(--ak-dur-slow) var(--ak-ease-out)}
+.js .reveal.is-in{opacity:1;transform:none}
+body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes introIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:28px;z-index:190;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ink);color:var(--inv);font-weight:600;font-size:13px;letter-spacing:.04em;box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
+.toast::before{content:"";width:6px;height:6px;background:var(--brass-hi);flex:none}
+.toast.is-show{visibility:visible;animation:wipeIn 280ms var(--ak-ease-mech)}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .boot{display:none!important}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  body.is-ready .intro{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+/* ============ 加载动画：声呐脉冲 · 深度下潜 · 水线上升（阿戈尔独立变体） ============ */
+.boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;padding:clamp(16px,2vw,32px) var(--pad);color:var(--ink);overflow:visible;background-color:var(--bg);
+  background-image:radial-gradient(ellipse 62% 52% at 50% 44%,rgba(46,127,132,.12),transparent 66%),linear-gradient(90deg,rgba(20,32,31,.045) 1px,transparent 1px),linear-gradient(rgba(20,32,31,.04) 1px,transparent 1px);
+  background-size:auto,48px 48px,48px 48px}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.6vw,12px);letter-spacing:.16em;color:var(--ink-3);border-bottom:1px solid var(--line-soft);padding-bottom:10px;text-transform:uppercase}
+.boot-top b{color:var(--acc-strong);font-weight:600}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,84px);padding:clamp(8px,1.5vh,18px) 0}
+.boot-sonar{flex:none;width:clamp(200px,27vw,340px);max-height:58vh}
+.boot-sonar svg{width:100%;height:auto;overflow:visible}
+.boot-ring{fill:none;stroke:var(--acc);stroke-width:1.6;transform-box:view-box;transform-origin:50% 50%;animation:sonarPulse 2.4s var(--ak-ease-out) infinite;opacity:0}
+.boot-ring.r2{animation-delay:.8s}.boot-ring.r3{animation-delay:1.6s}
+@keyframes sonarPulse{0%{transform:scale(.34);opacity:.85}100%{transform:scale(1);opacity:0}}
+.boot-sweep{transform-box:view-box;transform-origin:50% 50%;animation:sweepSpin 3.6s linear infinite}
+@keyframes sweepSpin{to{transform:rotate(360deg)}}
+.boot-bub{animation:bubRise 2.4s linear infinite}
+.boot-bub.b2{animation-delay:.7s}.boot-bub.b3{animation-delay:1.4s}
+@keyframes bubRise{0%{transform:translateY(0);opacity:0}18%{opacity:.85}100%{transform:translateY(-128px);opacity:0}}
+.boot-sub{transition:transform 120ms linear}
+.boot-copy{min-width:0;max-width:clamp(300px,42vw,580px)}
+.boot-kicker{font-family:var(--ak-font-mono);font-size:clamp(10px,.66vw,13px);letter-spacing:.18em;color:var(--acc-strong)}
+.boot-title{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,3.8vw,56px);line-height:1.1;margin-top:6px;letter-spacing:.04em;white-space:nowrap}
+.boot-title em{color:var(--acc-strong)}
+.boot-en{font-family:var(--ak-font-condensed);font-size:clamp(10px,.8vw,13px);letter-spacing:.24em;color:var(--ink-2);margin-top:8px}
+.boot-readout{display:flex;align-items:baseline;gap:10px;margin-top:clamp(14px,2.4vh,28px);padding-bottom:clamp(8px,1.4vh,14px);border-bottom:1px solid var(--line-soft)}
+.boot-readout b{font-family:var(--ak-font-display);font-size:clamp(40px,5vw,72px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.boot-readout span{font-family:var(--ak-font-mono);font-size:clamp(11px,.8vw,14px);color:var(--ink-2);letter-spacing:.08em}
+.boot-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(8px,1.4vh,14px);font-size:13px;color:var(--ink-2)}
+.boot-meta b{font-family:var(--ak-font-mono);font-weight:600;color:var(--acc-strong);font-size:15px}
+.boot-bar{height:3px;margin-top:8px;background:rgba(20,32,31,.14);overflow:hidden}
+.boot-bar i{display:block;height:100%;background:var(--brass-hi);transform:scaleX(0);transform-origin:left}
+.boot-note{margin-top:12px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
+.boot-skip{position:absolute;bottom:clamp(20px,3vh,36px);right:var(--pad);z-index:2;min-height:36px;padding:0 16px;background:transparent;border:1px solid var(--line);color:var(--ink-2);font-size:12px;letter-spacing:.08em}
+.boot-skip:hover{border-color:var(--acc);color:var(--acc-strong)}
+.boot-wave{position:absolute;left:0;right:0;top:100%;height:84px;background:var(--acc);opacity:.92;pointer-events:none;
+  clip-path:polygon(0 38%,4% 22%,8% 42%,12% 18%,16% 44%,20% 24%,24% 46%,28% 20%,32% 42%,36% 26%,40% 48%,44% 22%,48% 44%,52% 18%,56% 46%,60% 24%,64% 42%,68% 20%,72% 46%,76% 26%,80% 44%,84% 18%,88% 42%,92% 24%,96% 46%,100% 30%,100% 100%,0 100%)}
+.boot.is-exit{animation:bootFlood 540ms var(--ak-ease-mech) forwards}
+@keyframes bootFlood{to{transform:translateY(-100%)}}
+@media (max-width:860px){.boot-main{flex-direction:column;gap:14px}.boot-sonar{width:min(46vw,220px)}.boot-readout b{font-size:clamp(32px,9vw,48px)}}
+
+/* ============ 背景层：阿戈尔深海观测站（hero 首屏环境图，z-index:0，不拦截交互） ============ */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(100deg,rgba(232,238,236,.975) 0%,rgba(232,238,236,.95) 44%,rgba(232,238,236,.64) 74%,rgba(232,238,236,.38) 100%)}
+main,footer.footer{position:relative;z-index:1}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+
+/* ============ Hero ============ */
+.hero{position:relative;padding-top:calc(var(--nav-h) + clamp(40px,6vw,72px));padding-bottom:clamp(40px,6vw,72px);min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 52% at 78% 40%,rgba(46,127,132,.13),transparent 62%),radial-gradient(ellipse 42% 40% at 10% 88%,rgba(141,115,34,.1),transparent 60%);pointer-events:none}
+.hero-tide{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(80px,10vw,160px);color:var(--acc-strong);opacity:.08;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-family:var(--ak-font-display);font-size:clamp(44px,6.4vw,80px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-top:18px;text-wrap:balance}
+.hero h1 em{position:relative;color:var(--acc-strong);white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.12em;background:var(--brass-hi);opacity:.55}
+.hero-lead{max-width:54ch;margin-top:22px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line-strong)}
+.hero-stat{padding:14px 16px 0 0;border-right:1px solid var(--line)}
+.hero-stat:last-child{border-right:0}
+.hero-stat b{display:flex;align-items:baseline;gap:4px;font-family:var(--ak-font-display);font-size:clamp(26px,2.8vw,36px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hero-stat b i{font-family:var(--ak-font-mono);font-size:11px;font-style:normal;font-weight:500;color:var(--ink-2);letter-spacing:.06em}
+.hero-stat > span{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.hero-visual{position:relative}
+.hero-visual > svg{width:100%;height:auto}
+.hv-plate{fill:color-mix(in srgb,var(--panel) 74%,transparent);stroke:var(--line-strong);stroke-width:1}
+.hv-ping{transform-box:view-box;transform-origin:322px 316px;animation:hvPing 3.4s var(--ak-ease-out) infinite;opacity:0}
+.hv-ping.p2{animation-delay:1.7s}
+@keyframes hvPing{0%{transform:scale(.3);opacity:.6}100%{transform:scale(1);opacity:0}}
+.hero-vertical{position:absolute;right:-6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.34em;color:var(--ink-2);text-transform:uppercase;padding:8px 4px;background:rgba(232,238,236,.82)}
+.hero-caption{display:block;width:max-content;max-width:100%;margin:10px auto 0;padding:3px 8px;text-align:center;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;color:var(--ink-2);background:rgba(232,238,236,.86)}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:520px;margin:0 auto}.hero-vertical{display:none}}
+@media (max-width:620px){.hero-stats{grid-template-columns:1fr 1fr}.hero-stat:nth-child(2){border-right:0}.hero-stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:14px}}
+
+/* ============ 01 核心业务 ============ */
+.prog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.prog-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px 20px 20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);transition:transform var(--ak-dur-base) var(--ak-ease-snap),border-color var(--ak-dur-base) var(--ak-ease-snap)}
+.prog-card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.prog-top{display:flex;align-items:center;justify-content:space-between}
+.prog-disc{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--bg);border:2px solid var(--acc);color:var(--acc-strong)}
+.prog-disc svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+.prog-no{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em}
+.prog-card h3{font-family:var(--ak-font-display);font-size:20px;font-weight:800;line-height:1.2}
+.prog-card .micro{display:block;margin-top:2px}
+.prog-card p{font-size:13px;line-height:1.7;color:var(--ink-2);flex:1}
+.prog-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-2)}
+.prog-meta b{font-size:16px;color:var(--acc-strong);font-weight:700}
+@media (max-width:1080px){.prog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.prog-grid{grid-template-columns:1fr}}
+
+/* ============ 02 航次流程（页签 + 下潜剖面） ============ */
+.proto{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tabs{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+.tab{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:16px 14px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.tab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.tab:hover{background:var(--acc-soft);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--panel);color:var(--ink)}
+.tab[aria-selected="true"]::before{transform:scaleY(1)}
+.tab-no{font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+.tab[aria-selected="true"] .tab-no{color:var(--acc-strong)}
+.tab-name{font-family:var(--ak-font-display);font-size:17px;font-weight:700;line-height:1.2}
+.tab-name span{display:block;margin-top:2px}
+.tab-dur{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.proto-panel{position:relative;background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);padding:clamp(16px,2.2vw,28px)}
+.proto-panel.is-swap{animation:swapIn 240ms var(--ak-ease-out)}
+@keyframes swapIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.proto-fig{position:relative;background:var(--bg);border:1px solid var(--line);padding:8px}
+.proto-fig svg{width:100%;height:auto}
+.proto-fig .pz{transition:opacity 240ms var(--ak-ease-out),stroke 240ms var(--ak-ease-out)}
+.proto-fig .pz-mark{transition:opacity 240ms var(--ak-ease-out)}
+.proto-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:16px;margin-top:16px}
+.proto-body h3{font-family:var(--ak-font-display);font-size:22px;font-weight:800;line-height:1.2}
+.proto-body p{margin-top:8px;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.proto-specs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.proto-specs div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+.proto-specs dt{color:var(--ink-2)}
+.proto-specs dd{font-family:var(--ak-font-mono);font-size:12px;text-align:right}
+@media (max-width:900px){.proto{grid-template-columns:1fr}.proto-body{grid-template-columns:1fr}}
+
+/* ============ 03 监测站位（筛选 + 搜索 + 列表 + 弹窗） ============ */
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;background:transparent;border:1px solid var(--line);border-radius:0;font-size:13px;font-weight:600;color:var(--ink-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-contrast)}
+.search{position:relative;margin-left:auto;min-width:min(260px,100%);flex:0 1 300px}
+.search input{width:100%;height:36px;padding:0 36px 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:0;font-size:13px}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{border-color:var(--acc);outline:none;box-shadow:inset 0 0 0 1px var(--acc)}
+.search svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-3);fill:none;stroke-width:2;pointer-events:none}
+.result-bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.result-bar b{font-family:var(--ak-font-mono);color:var(--ink);font-weight:700}
+.st-list{display:flex;flex-direction:column}
+.st-row{display:grid;grid-template-columns:112px minmax(0,1.5fr) 100px 96px 112px 90px;align-items:center;gap:12px;width:100%;padding:13px 8px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line-soft);color:var(--ink);font-size:13px;position:relative;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.st-row::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform 200ms var(--ak-ease-snap)}
+.st-row:hover{background:var(--acc-soft)}
+.st-row:hover::before{transform:none}
+.st-row.is-come{animation:rowCome 320ms var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * 38ms)}
+@keyframes rowCome{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.st-id{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong);letter-spacing:.04em}
+.st-name b{display:block;font-weight:700;font-size:14px}
+.st-name span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.st-depth,.st-date{font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:var(--ak-radius-pill);font-size:11px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill--ok{background:rgba(63,143,92,.14);color:var(--ak-green-700)}
+.pill--work{background:rgba(141,115,34,.16);color:var(--ak-gold-700)}
+.pill--off{background:rgba(123,129,138,.18);color:var(--ak-gray-600)}
+.st-go{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.st-row:hover .st-go{color:var(--acc-strong)}
+.empty{padding:36px 20px;text-align:center;border:1px dashed var(--line-strong);background:var(--panel)}
+.empty b{display:block;font-family:var(--ak-font-display);font-size:18px;font-weight:800}
+.empty p{margin:6px auto 0;max-width:44ch;font-size:13px;color:var(--ink-2)}
+.empty .btn{margin-top:14px}
+@media (max-width:900px){.st-row{grid-template-columns:96px minmax(0,1fr) 90px 96px}.st-depth,.st-date{display:none}}
+@media (max-width:600px){.st-row{grid-template-columns:88px minmax(0,1fr) 96px}.st-go{display:none}.search{margin-left:0;flex:1 1 100%}}
+
+/* ============ 04 航次排期 ============ */
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sched-card{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);box-shadow:var(--ak-shadow-hard)}
+.sched-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sched-code{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong);letter-spacing:.06em}
+.sched-card h3{font-family:var(--ak-font-display);font-size:19px;font-weight:800;line-height:1.25}
+.sched-card h3 span{display:block;margin-top:3px}
+.sched-card p{font-size:13px;line-height:1.7;color:var(--ink-2)}
+.sched-kv{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:auto;border-top:1px solid var(--line)}
+.sched-kv div{padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+.sched-kv dt{font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.sched-kv dd{font-family:var(--ak-font-mono);font-size:12px;margin-top:2px}
+.sched-card .btn{align-self:flex-start;margin-top:6px}
+@media (max-width:900px){.sched{grid-template-columns:1fr}}
+
+/* ============ 05 预约表单 ============ */
+.book{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px);align-items:start}
+.form{background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);padding:clamp(18px,2.4vw,28px)}
+.seg{display:inline-flex;border:1px solid var(--line);background:var(--bg);padding:2px}
+.seg button{min-height:36px;padding:0 16px;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--ink-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--acc-contrast)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field--full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+.field label i{font-style:normal;color:var(--danger);margin-left:3px}
+.field input,.field select,.field textarea{width:100%;min-height:40px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:0;font-size:14px;color:var(--ink)}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc);outline:none;box-shadow:inset 0 0 0 1px var(--acc)}
+.field.is-error input,.field.is-error select,.field.is-error textarea{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.field-err{min-height:16px;font-size:11px;color:var(--danger);line-height:1.4}
+.form-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.form-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+.receipt{margin-top:18px;padding:18px;border:1px solid var(--ok);background:rgba(63,143,92,.08)}
+.receipt-head{display:flex;align-items:center;gap:8px;font-family:var(--ak-font-display);font-size:18px;font-weight:800}
+.receipt-head::before{content:"";width:8px;height:8px;background:var(--ok)}
+.receipt p{margin-top:6px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.receipt .kv{margin-top:12px}
+.book-side{display:flex;flex-direction:column;gap:16px}
+.side-card{padding:20px;background:var(--panel);border:1px solid var(--line)}
+.side-card h3{font-family:var(--ak-font-display);font-size:18px;font-weight:800}
+.side-card p{margin-top:8px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.side-list{margin-top:12px;border-top:1px solid var(--line)}
+.side-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.side-list b{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong);font-weight:600}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+@media (max-width:560px){.f-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="ak-ui js" data-ak-faction="aegir">
+<!-- ============ 背景层：阿戈尔深海观测站（hero 首屏环境图，装饰性，不拦截交互） ============ -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/阿戈尔/aegir-01-deepsea-station.webp" alt="">
+  <div class="ak-bg__mask"></div>
+</div>
+<noscript><style>.boot{display:none!important}.js .reveal{opacity:1;transform:none}</style></noscript>
+<!-- ============ 加载遮罩：声呐脉冲 · 深度下潜 · 水线上升 ============ -->
+<div class="boot" id="boot" role="status" aria-label="声呐阵列初始化中">
+  <button class="boot-skip" id="bootSkip" type="button">跳过载入</button>
+  <div class="boot-top" aria-hidden="true">
+    <span>AEGIR INSTITUTE OF DEEP-SEA SCIENCE</span>
+    <span>SONAR ARRAY / <b>TRENCH-03</b> / 3,150 M</span>
+    <span>BOOT SEQUENCE 01</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-sonar" aria-hidden="true">
+      <svg viewBox="0 0 360 360">
+        <circle cx="180" cy="180" r="166" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+        <circle cx="180" cy="180" r="140" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 7"/>
+        <circle class="boot-ring" cx="180" cy="180" r="150"/>
+        <circle class="boot-ring r2" cx="180" cy="180" r="150"/>
+        <circle class="boot-ring r3" cx="180" cy="180" r="150"/>
+        <g class="boot-sweep"><path d="M180 180 L180 36 A144 144 0 0 1 286 88 Z" fill="var(--acc)" opacity=".18"/><path d="M180 180 L180 36" stroke="var(--acc-strong)" stroke-width="1.6"/></g>
+        <g fill="none" stroke="var(--ink-2)" stroke-width="1" opacity=".6"><path d="M46 84V300"/><path d="M46 84h8M46 138h6M46 192h8M46 246h6M46 300h8"/></g>
+        <g fill="var(--ink-3)" style="font-family:var(--ak-font-mono);font-size:9px" text-anchor="end"><text x="40" y="87">0</text><text x="40" y="195">1500</text><text x="40" y="303">3000</text></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".4"><path d="M180 14V30M180 330V346M14 180H30M330 180H346"/></g>
+        <path d="M64 300 C110 288 140 300 168 280 S228 266 262 278 S320 296 344 276" fill="none" stroke="var(--brass)" stroke-width="1.2" opacity=".7"/>
+        <g class="boot-sub" id="bootSub">
+          <rect x="-15" y="-10" width="30" height="20" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="4.6" fill="var(--brass-hi)" stroke="var(--ink)" stroke-width="1.2"/>
+          <path d="M15 0h12M-15 0h-12" stroke="var(--ink)" stroke-width="1.6"/>
+          <path d="M-7 -16 L0 -10 L7 -16" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M-22 6 l-6 5M-22 -6 l-6 -5" stroke="var(--ink)" stroke-width="1.2"/>
+        </g>
+        <g class="boot-bub"><circle cx="204" cy="250" r="3" fill="none" stroke="var(--acc)" stroke-width="1.2"/></g>
+        <g class="boot-bub b2"><circle cx="222" cy="268" r="4" fill="none" stroke="var(--acc)" stroke-width="1.2"/></g>
+        <g class="boot-bub b3"><circle cx="238" cy="236" r="2.4" fill="none" stroke="var(--acc)" stroke-width="1.2"/></g>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <div class="boot-kicker">AEGIR INSTITUTE OF DEEP-SEA SCIENCE</div>
+      <div class="boot-title">阿戈尔<em>深海研究院</em></div>
+      <div class="boot-en">DIVE LOG 01 · TRENCH-03 · 3,150 M</div>
+      <div class="boot-readout"><b id="bootDepth">0</b><span>/ 3,150 米 作业深度</span></div>
+      <div class="boot-meta"><span id="bootPhase">校准声呐阵列</span><b id="bootPct">0%</b></div>
+      <div class="boot-bar" id="bootBarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="载入进度"><i id="bootBar"></i></div>
+      <div class="boot-note" aria-hidden="true">点击任意处或按 Esc 跳过</div>
+    </div>
+  </div>
+  <div class="boot-wave" aria-hidden="true"></div>
+</div>
+
+<!-- ============ 图标符号 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8M4.6 4.6a10.4 10.4 0 0 0 0 14.8M19.4 4.6a10.4 10.4 0 0 1 0 14.8"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="ico-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="ico-sub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="8" width="12" height="8"/><circle cx="10" cy="12" r="2"/><path d="M17 12h4M19 8v8M5 12H2M8 8V5h6v3"/></symbol>
+    <symbol id="ico-sonar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18h18M6 18V9M12 18V5M18 18v-7"/><path d="M4 6c2-2 4-2 6 0M14 4c2 2 4 2 6 0"/></symbol>
+    <symbol id="ico-kelp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V4M12 17c-4 0-5-3-5-6M12 13c4 0 5-3 5-6M12 9c-3 0-4-2-4-4M9 21h6"/></symbol>
+    <symbol id="ico-arch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 20V9a7 7 0 0 1 14 0v11M9 20v-6M15 20v-6M9 11h6M12 6v2"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="阿戈尔深海研究院 首页">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-mark"/></svg></span>
+    <span class="brand-name">阿戈尔深海研究院<span class="brand-sub micro">AEGIR INSTITUTE OF DEEP-SEA SCIENCE</span></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#top">总览</a>
+    <a href="#programmes">核心业务</a>
+    <a href="#protocol">航次流程</a>
+    <a href="#stations">监测站位</a>
+    <a href="#book">预约参观</a>
+  </nav>
+  <div class="top-actions">
+    <button class="iconbtn" id="replayBoot" type="button" aria-label="重播载入动画" title="重播载入动画"><svg aria-hidden="true"><use href="#ico-replay"/></svg></button>
+    <a class="btn btn--primary btn--sm" href="#book">预约参观</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ Hero ============ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <svg class="hero-tide" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C120 84 240 84 360 120 S600 156 720 120 S960 84 1080 120 S1320 156 1440 120 V180 H0 Z" fill="currentColor"/>
+    <path d="M0 144 C140 116 280 116 420 144 S700 172 840 144 S1120 116 1260 144 S1400 160 1440 144 V180 H0 Z" fill="currentColor" opacity=".6"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow intro" style="--i:0">AEGIR INSTITUTE OF DEEP-SEA SCIENCE · 深海研究总览</div>
+      <h1 id="heroTitle" class="intro" style="--i:1">向深处，<br><em>读取海</em>的记录</h1>
+      <p class="hero-lead intro" style="--i:2">阿戈尔深海研究院以载人深潜、声呐测绘、海洋生态监测与公众海洋教育为主业，运营「潮汐线」科考船队与滨海深海馆，为科研机构、涉海企业与公众提供航次搭载、样本检测与导览服务。</p>
+      <div class="hero-cta intro" style="--i:3">
+        <a class="btn btn--primary" href="#stations">检索监测站位</a>
+        <a class="btn btn--ghost" href="#protocol">查看航次流程</a>
+      </div>
+      <div class="hero-stats intro" style="--i:4" role="list" aria-label="研究院关键读数">
+        <div class="hero-stat" role="listitem"><b><span data-count="1284">1,284</span><i>次</i></b><span>累计载人下潜</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="3150">3,150</span><i>米</i></b><span>最大作业深度</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="86">86</span><i>个</i></b><span>长期监测站位</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="42.6" data-dec="1">42.6</span><i>万人次</i></b><span>深海馆年接待</span></div>
+      </div>
+    </div>
+    <div class="hero-visual intro" style="--i:2">
+      <svg viewBox="0 0 560 560" role="img" aria-label="潮汐海沟声呐扫描与载人潜水器线描主视觉">
+        <defs><clipPath id="hvClip"><circle cx="280" cy="280" r="200"/></clipPath></defs>
+        <circle class="hv-plate" cx="280" cy="280" r="236"/>
+        <circle cx="280" cy="280" r="212" fill="none" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="2 8" opacity=".85"/>
+        <g clip-path="url(#hvClip)">
+          <g stroke="var(--ink)" stroke-width="1" opacity=".12"><path d="M80 120H480M80 170H480M80 220H480M80 270H480M80 320H480M80 370H480M80 420H480"/><path d="M120 80V480M170 80V480M220 80V480M270 80V480M320 80V480M370 80V480M420 80V480"/></g>
+          <!-- 深度标尺 -->
+          <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".55"><path d="M100 96V464"/><path d="M100 96h10M100 188h7M100 280h10M100 372h7M100 464h10"/></g>
+          <g fill="var(--ink-2)" style="font-family:var(--ak-font-mono);font-size:9px"><text x="116" y="99">0 m</text><text x="116" y="283">2,000</text><text x="116" y="467">3,150</text></g>
+          <!-- 声呐波纹 -->
+          <g fill="none" stroke="var(--acc)" stroke-width="1.2" opacity=".5"><circle cx="322" cy="316" r="58" stroke-dasharray="3 5"/><circle cx="322" cy="316" r="108" stroke-dasharray="3 6"/><circle cx="322" cy="316" r="158" stroke-dasharray="3 7"/></g>
+          <circle class="hv-ping" cx="322" cy="316" r="158" fill="none" stroke="var(--acc-strong)" stroke-width="1.6"/>
+          <circle class="hv-ping p2" cx="322" cy="316" r="158" fill="none" stroke="var(--acc-strong)" stroke-width="1.6"/>
+          <!-- 海床剖面 -->
+          <path d="M84 458 C140 434 176 446 210 420 S268 402 306 418 S378 442 414 418 S462 396 492 408" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".75"/>
+          <path d="M84 472 C144 450 180 462 214 438 S272 420 310 436 S382 458 418 436 S466 416 494 426" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".35"/>
+          <!-- 海藻 -->
+          <g fill="none" stroke="var(--brass)" stroke-width="1.4" opacity=".8">
+            <path d="M132 454 C126 430 140 420 132 398 C126 380 138 370 134 352"/>
+            <path d="M148 456 C156 436 142 424 150 406 C156 392 148 380 152 366"/>
+            <path d="M120 458 C114 440 122 430 116 416"/>
+          </g>
+          <!-- 鱼群 -->
+          <g fill="none" stroke="var(--ink-2)" stroke-width="1.2" opacity=".7"><path d="M410 236 l14 -6 -4 6 4 6 Z M432 248 l12 -5 -3 5 3 5 Z M418 262 l10 -4 -3 4 3 4 Z"/></g>
+          <!-- 载人潜水器 -->
+          <g>
+            <path d="M282 316 L292 284 H352 L362 316 L352 348 H292 Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="miter"/>
+            <circle cx="322" cy="316" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>
+            <circle cx="322" cy="316" r="6" fill="var(--brass-hi)" stroke="var(--ink)" stroke-width="1.2"/>
+            <path d="M282 316 H258 M362 316 H386" stroke="var(--ink)" stroke-width="1.8"/>
+            <path d="M296 284 V266 H348 V284" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <path d="M308 266 V252 M336 266 V252" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M292 348 l-8 12 M352 348 l8 12" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M322 284 V262" stroke="var(--acc-strong)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="322" cy="258" r="3" fill="var(--acc)"/>
+            <path d="M386 316 L410 302 L410 330 Z" fill="var(--acc)" opacity=".18"/>
+          </g>
+          <!-- 气泡 -->
+          <g fill="none" stroke="var(--acc)" stroke-width="1.2" opacity=".7"><circle cx="344" cy="246" r="4"/><circle cx="356" cy="222" r="2.6"/><circle cx="336" cy="204" r="3.2"/><circle cx="352" cy="184" r="2"/></g>
+          <text x="322" y="390" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em" fill="var(--acc-strong)">DIVE-114 / 2,480 M</text>
+        </g>
+        <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".45"><path d="M52 280H88M472 280H508M280 52V88M280 472V508"/><path d="M64 64L86 86M496 64L474 86M64 496L86 474M496 496L474 474"/></g>
+        <rect x="356" y="58" width="56" height="44" fill="none" stroke="var(--brass)" stroke-width="1.4"/>
+        <text x="384" y="86" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.1em" fill="var(--brass-deep)">FIG.01</text>
+        <text x="86" y="86" style="font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.2em" fill="var(--ink-2)">TRENCH-03</text>
+      </svg>
+      <span class="hero-vertical" aria-hidden="true">TRENCH-03 · SONAR SURVEY</span>
+      <span class="hero-caption">主视觉：潮汐海沟声呐扫描与载人潜水器线描（原创 SVG 重绘）</span>
+    </div>
+  </div>
+</section>
+<!-- ============ 01 核心业务 ============ -->
+<section class="section section--alt" id="programmes" aria-labelledby="progTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">01</div>
+      <div>
+        <div class="eyebrow">CORE PROGRAMMES</div>
+        <h2 class="sec-title" id="progTitle">四项主业，<em>从海面到海床</em></h2>
+      </div>
+      <p class="sec-desc">载人深潜、声呐测绘、生态监测与公众导览共享同一套航次与数据体系；采样记录与影像在返航后 72 小时内完成入库。</p>
+    </div>
+    <div class="prog-grid">
+      <article class="prog-card reveal">
+        <div class="prog-top"><span class="prog-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-sub"/></svg></span><span class="prog-no">P-01</span></div>
+        <div><h3>载人深潜</h3><span class="micro">DEEP SUBMERSIBLE</span></div>
+        <p>「潮汐线」科考船队配 3 艘载人潜水器，可在 3,150 米作业层完成取样、标志物布放与高清影像记录。</p>
+        <div class="prog-meta"><span>最大作业深度</span><b>3,150 m</b></div>
+      </article>
+      <article class="prog-card reveal">
+        <div class="prog-top"><span class="prog-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-sonar"/></svg></span><span class="prog-no">P-02</span></div>
+        <div><h3>声呐测绘</h3><span class="micro">SONAR SURVEY</span></div>
+        <p>多波束测深与侧扫声呐覆盖陆坡与海沟，单航次可完成 1,200 平方公里海床地形拼图。</p>
+        <div class="prog-meta"><span>地形分辨率</span><b>0.5 m</b></div>
+      </article>
+      <article class="prog-card reveal">
+        <div class="prog-top"><span class="prog-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-kelp"/></svg></span><span class="prog-no">P-03</span></div>
+        <div><h3>海洋生态监测</h3><span class="micro">ECOLOGICAL MONITORING</span></div>
+        <p>沿潮汐海沟与外陆架布设长期监测站位，按季度采集水温、盐度、叶绿素与底栖生物样本。</p>
+        <div class="prog-meta"><span>长期监测站位</span><b>86 个</b></div>
+      </article>
+      <article class="prog-card reveal">
+        <div class="prog-top"><span class="prog-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-arch"/></svg></span><span class="prog-no">P-04</span></div>
+        <div><h3>深海馆导览</h3><span class="micro">AQUARIUM TOUR</span></div>
+        <p>滨海深海馆设深渊厅、冷泉厅、潜水器实舱与潮间带四个展区，工作日上午面向学校团体开放导览。</p>
+        <div class="prog-meta"><span>年接待观众</span><b>42.6 万</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 航次流程 ============ -->
+<section class="section" id="protocol" aria-labelledby="protoTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">02</div>
+      <div>
+        <div class="eyebrow">EXPEDITION PROTOCOL</div>
+        <h2 class="sec-title" id="protoTitle">一次下潜的<em>四个阶段</em></h2>
+      </div>
+      <p class="sec-desc">以 DIVE-114 航次为例：从甲板校准到岸基入库共 72 小时，每个阶段都有固定的检查项与交付物。</p>
+    </div>
+    <div class="proto reveal">
+      <div class="tabs" role="tablist" aria-label="航次流程阶段" aria-orientation="vertical">
+        <button class="tab" id="tab-0" role="tab" aria-selected="true" aria-controls="pane-0" data-tab="0" type="button">
+          <span class="tab-no">01</span>
+          <span class="tab-name">航前校准<span class="micro">PRE-DIVE CALIBRATION</span></span>
+          <span class="tab-dur">6–10 h</span>
+        </button>
+        <button class="tab" id="tab-1" role="tab" aria-selected="false" aria-controls="pane-1" data-tab="1" type="button" tabindex="-1">
+          <span class="tab-no">02</span>
+          <span class="tab-name">下潜作业<span class="micro">DESCENT &amp; SURVEY</span></span>
+          <span class="tab-dur">4–6 h</span>
+        </button>
+        <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="pane-2" data-tab="2" type="button" tabindex="-1">
+          <span class="tab-no">03</span>
+          <span class="tab-name">样本上浮<span class="micro">ASCENT &amp; SAMPLING</span></span>
+          <span class="tab-dur">2–3 h</span>
+        </button>
+        <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="pane-3" data-tab="3" type="button" tabindex="-1">
+          <span class="tab-no">04</span>
+          <span class="tab-name">岸基分析<span class="micro">SHORE ANALYSIS</span></span>
+          <span class="tab-dur">72 h</span>
+        </button>
+      </div>
+      <div class="proto-panel" id="protoPanel">
+        <div class="proto-fig">
+          <svg viewBox="0 0 560 260" role="img" aria-label="DIVE-114 航次下潜剖面图：深度随时间变化曲线">
+            <rect x="0" y="0" width="560" height="260" fill="var(--panel)"/>
+            <g stroke="var(--ink)" stroke-width="1" opacity=".12"><path d="M48 28H528M48 94H528M48 159H528M48 224H528"/><path d="M48 28V224M168 28V224M288 28V224M408 28V224M528 28V224"/></g>
+            <path d="M48 28H528" stroke="var(--ink)" stroke-width="1.4" opacity=".5"/>
+            <g fill="var(--ink-3)" style="font-family:var(--ak-font-mono);font-size:9px"><text x="42" y="31" text-anchor="end">0</text><text x="42" y="97" text-anchor="end">1000</text><text x="42" y="162" text-anchor="end">2000</text><text x="42" y="227" text-anchor="end">3000</text></g>
+            <g fill="var(--ink-3)" style="font-family:var(--ak-font-mono);font-size:9px" text-anchor="middle"><text x="48" y="246">00:00</text><text x="168" y="246">03:00</text><text x="288" y="246">06:00</text><text x="408" y="246">09:00</text><text x="528" y="246">12:00</text></g>
+            <text x="48" y="14" style="font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.16em" fill="var(--ink-2)">DEPTH / M</text>
+            <text x="528" y="14" text-anchor="end" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--acc-strong)">DIVE-114 · 2,480 M</text>
+            <path d="M56 28 C92 28 100 122 142 178 S204 206 238 196 S276 152 300 112 S332 96 356 124 S392 190 430 196 S486 122 510 28" fill="none" stroke="var(--acc-strong)" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M56 28 C92 28 100 122 142 178 S204 206 238 196 S276 152 300 112 S332 96 356 124 S392 190 430 196 S486 122 510 28 L510 224 L56 224 Z" fill="var(--acc)" opacity=".07"/>
+            <g class="pm is-on" data-p="0" transform="translate(56 28)"><circle r="14" fill="none" stroke="var(--acc)" stroke-width="1" opacity=".6"/><circle class="pm-dot" r="6.5"/><text x="0" y="-22" text-anchor="start" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink)">01 校准</text></g>
+            <g class="pm" data-p="1" transform="translate(238 196)"><circle r="14" fill="none" stroke="var(--acc)" stroke-width="1" opacity=".6"/><circle class="pm-dot" r="6.5"/><text x="0" y="28" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink)">02 作业</text></g>
+            <g class="pm" data-p="2" transform="translate(300 112)"><circle r="14" fill="none" stroke="var(--acc)" stroke-width="1" opacity=".6"/><circle class="pm-dot" r="6.5"/><text x="18" y="-12" text-anchor="start" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink)">03 上浮</text></g>
+            <g class="pm" data-p="3" transform="translate(510 28)"><circle r="14" fill="none" stroke="var(--acc)" stroke-width="1" opacity=".6"/><circle class="pm-dot" r="6.5"/><text x="0" y="-22" text-anchor="end" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink)">04 分析</text></g>
+          </svg>
+        </div>
+        <div class="proto-pane" id="pane-0" role="tabpanel" aria-labelledby="tab-0">
+          <div class="proto-body">
+            <div><h3>航前校准</h3><p>在母船甲板完成潜水器耐压壳检查、氧气与二氧化碳吸收剂装填、声呐阵列与惯导校准，并向岸基指挥中心上传本次下潜计划与应急上浮方案。</p></div>
+            <dl class="proto-specs"><div><dt>检查项</dt><dd>128 项</dd></div><div><dt>气密测试</dt><dd>2 轮</dd></div><div><dt>海况上限</dt><dd>4 级</dd></div><div><dt>下潜人员</dt><dd>3 人</dd></div></dl>
+          </div>
+        </div>
+        <div class="proto-pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+          <div class="proto-body">
+            <div><h3>下潜作业</h3><p>按预定剖面下潜至 2,480 米作业层，机械手完成沉积物取样与标志物布放，声呐同步采集海床地形，高清影像全程记录并打上时间码。</p></div>
+            <dl class="proto-specs"><div><dt>作业深度</dt><dd>2,480 m</dd></div><div><dt>取样管数</dt><dd>12 管</dd></div><div><dt>影像规格</dt><dd>4K 60fps</dd></div><div><dt>通信方式</dt><dd>水声链路</dd></div></dl>
+          </div>
+        </div>
+        <div class="proto-pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <div class="proto-body">
+            <div><h3>样本上浮</h3><p>按减压方案分段上浮，在 1,200 米层完成一次 20 分钟悬停观测；取样篮密闭回收，样本转运箱温度全程维持在 4 ℃。</p></div>
+            <dl class="proto-specs"><div><dt>上浮速率</dt><dd>18 m/min</dd></div><div><dt>悬停层</dt><dd>1,200 m</dd></div><div><dt>样本温度</dt><dd>4 ℃</dd></div><div><dt>回收箱</dt><dd>6 只</dd></div></dl>
+          </div>
+        </div>
+        <div class="proto-pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <div class="proto-body">
+            <div><h3>岸基分析</h3><p>样本进入低温实验室完成分样、测序与沉积物粒度分析；数据在返航后 72 小时内录入监测数据库，向搭载单位开放原始数据与处理报告。</p></div>
+            <dl class="proto-specs"><div><dt>入库时限</dt><dd>72 h</dd></div><div><dt>检测项目</dt><dd>24 项</dd></div><div><dt>数据格式</dt><dd>NetCDF</dd></div><div><dt>开放范围</dt><dd>搭载单位</dd></div></dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 03 监测站位 ============ -->
+<section class="section section--alt" id="stations" aria-labelledby="stTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">03</div>
+      <div>
+        <div class="eyebrow">STATION NETWORK</div>
+        <h2 class="sec-title" id="stTitle">86 个站位，<em>按海区分布</em></h2>
+      </div>
+      <p class="sec-desc">长期监测站位按海区划分，每季度完成一轮采样并回传水温、盐度与溶解氧数据；点击任意站位可查看最近一次采样记录。</p>
+    </div>
+    <div class="filters reveal">
+      <div class="chips" id="stChips" role="group" aria-label="按海区筛选站位">
+        <button class="chip" type="button" data-area="all" aria-pressed="true">全部海区</button>
+        <button class="chip" type="button" data-area="trench" aria-pressed="false">潮汐海沟</button>
+        <button class="chip" type="button" data-area="shelf" aria-pressed="false">北湾陆架</button>
+        <button class="chip" type="button" data-area="basin" aria-pressed="false">外海盆地</button>
+      </div>
+      <label class="search"><span class="sr-only">搜索站位编号或名称</span><input id="stQuery" type="search" placeholder="搜索编号或名称" autocomplete="off"><svg aria-hidden="true"><use href="#ico-search"/></svg></label>
+    </div>
+    <div class="result-bar"><span id="stCount" aria-live="polite">显示 8 / 8 个站位</span><span class="mono">最近采样 2026-12-16 · 季度任务 Q4</span></div>
+    <div class="st-list" id="stList" role="list" aria-label="监测站位列表"></div>
+    <div class="empty" id="stEmpty" hidden>
+      <b>没有符合条件的站位</b>
+      <p>当前筛选条件下没有监测站位记录。请更换海区或清空关键词后重试。</p>
+      <button class="btn btn--ghost btn--sm" id="stClear" type="button">清空筛选</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 航次排期 ============ -->
+<section class="section" id="schedule" aria-labelledby="schedTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">04</div>
+      <div>
+        <div class="eyebrow">EXPEDITION SCHEDULE</div>
+        <h2 class="sec-title" id="schedTitle">近期航次与<em>开放日</em></h2>
+      </div>
+      <p class="sec-desc">2027 年第一季度航次排期已开放搭载申请；搭载单位需在出发前 21 天提交设备清单与人员资质。</p>
+    </div>
+    <div class="sched">
+      <article class="sched-card reveal">
+        <div class="sched-top"><span class="sched-code">EXP-2027-01</span><span class="pill pill--ok">报名中</span></div>
+        <h3>「潮汐线」冬季航次<span class="micro">TRENCH-03 · WINTER LEG</span></h3>
+        <p>潮汐海沟 2,400–3,150 米作业层，计划下潜 6 次，含冷泉区取样与热液喷口观测。</p>
+        <dl class="sched-kv">
+          <div><dt>窗口期</dt><dd>2027-01-12 / 01-26</dd></div>
+          <div><dt>搭载名额</dt><dd>剩余 2 / 6 席</dd></div>
+          <div><dt>母船</dt><dd>潮汐线号</dd></div>
+          <div><dt>作业海区</dt><dd>潮汐海沟</dd></div>
+        </dl>
+        <button class="btn btn--ghost btn--sm" type="button" data-book-kind="dive" data-exp="EXP-2027-01">预约搭载</button>
+      </article>
+      <article class="sched-card reveal">
+        <div class="sched-top"><span class="sched-code">EXP-2027-02</span><span class="pill pill--ok">报名中</span></div>
+        <h3>北湾陆架生态复查<span class="micro">NORTH BAY SHELF SURVEY</span></h3>
+        <p>沿 42–120 米陆架断面复测海草床与河口沉积物，面向高校与监测机构开放随船名额。</p>
+        <dl class="sched-kv">
+          <div><dt>窗口期</dt><dd>2027-02-08 / 02-15</dd></div>
+          <div><dt>搭载名额</dt><dd>剩余 3 / 4 席</dd></div>
+          <div><dt>母船</dt><dd>潮汐线号</dd></div>
+          <div><dt>作业海区</dt><dd>北湾陆架</dd></div>
+        </dl>
+        <button class="btn btn--ghost btn--sm" type="button" data-book-kind="dive" data-exp="EXP-2027-02">预约搭载</button>
+      </article>
+      <article class="sched-card reveal">
+        <div class="sched-top"><span class="sched-code">AQU-2027-03</span><span class="pill pill--work">开放预约</span></div>
+        <h3>深海馆夜场开放日<span class="micro">AQUARIUM NIGHT SESSION</span></h3>
+        <p>每月最后一个周六 18:30–21:00 开放夜场，深渊厅讲解与潜水器实舱参观各两场。</p>
+        <dl class="sched-kv">
+          <div><dt>开放日期</dt><dd>2027-01-23</dd></div>
+          <div><dt>预约名额</dt><dd>剩余 64 / 200 人</dd></div>
+          <div><dt>场馆</dt><dd>滨海深海馆</dd></div>
+          <div><dt>场次</dt><dd>18:30 / 19:30</dd></div>
+        </dl>
+        <button class="btn btn--ghost btn--sm" type="button" data-book-kind="visit" data-exp="AQU-2027-03">预约参观</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 预约 ============ -->
+<section class="section section--alt" id="book" aria-labelledby="bookTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">05</div>
+      <div>
+        <div class="eyebrow">VISIT &amp; BOOKING</div>
+        <h2 class="sec-title" id="bookTitle">预约参观或<em>航次搭载</em></h2>
+      </div>
+      <p class="sec-desc">深海馆参观建议提前 3 天预约；航次搭载需提交机构信息并在 5 个工作日内完成资质复核。</p>
+    </div>
+    <div class="book">
+      <form class="form reveal" id="bookForm" novalidate>
+        <div class="seg" role="group" aria-label="预约类型">
+          <button type="button" data-kind="visit" aria-pressed="true">深海馆参观</button>
+          <button type="button" data-kind="dive" aria-pressed="false">航次搭载</button>
+        </div>
+        <div class="f-grid">
+          <div class="field">
+            <label for="bName">姓名<i>*</i></label>
+            <input id="bName" name="name" type="text" placeholder="联系人姓名" autocomplete="name">
+            <span class="field-err" id="eName"></span>
+          </div>
+          <div class="field">
+            <label for="bOrg">机构 / 单位</label>
+            <input id="bOrg" name="org" type="text" placeholder="选填，搭载申请建议填写">
+            <span class="field-err" id="eOrg"></span>
+          </div>
+          <div class="field">
+            <label for="bPhone">联系手机<i>*</i></label>
+            <input id="bPhone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号">
+            <span class="field-err" id="ePhone"></span>
+          </div>
+          <div class="field">
+            <label for="bDate">到访日期<i>*</i></label>
+            <input id="bDate" name="date" type="date" min="2026-12-24">
+            <span class="field-err" id="eDate"></span>
+          </div>
+          <div class="field">
+            <label for="bSlot">时段<i>*</i></label>
+            <select id="bSlot" name="slot">
+              <option value="">请选择时段</option>
+              <option value="am">上午 09:00–12:00</option>
+              <option value="pm">下午 13:30–17:00</option>
+              <option value="night">夜场 18:30–21:00（仅周六）</option>
+            </select>
+            <span class="field-err" id="eSlot"></span>
+          </div>
+          <div class="field">
+            <label for="bCount">人数<i>*</i></label>
+            <input id="bCount" name="count" type="number" min="1" max="200" value="2">
+            <span class="field-err" id="eCount"></span>
+          </div>
+          <div class="field field--full">
+            <label for="bNote">需求说明</label>
+            <textarea id="bNote" name="note" placeholder="如团体导览、无障碍通道、随船设备清单等"></textarea>
+            <span class="field-err" id="eNote"></span>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn--primary" id="bookSubmit" type="submit">提交预约</button>
+          <span class="form-hint">提交后将生成预约编号，工作人员在 2 个工作日内电话确认。</span>
+        </div>
+        <div class="receipt" id="bookReceipt" hidden>
+          <div class="receipt-head">预约已提交</div>
+          <p id="rcLead">请保存预约编号，到馆或登船时出示。</p>
+          <dl class="kv" id="rcKv"></dl>
+          <div class="dlg-foot"><button class="btn btn--ghost btn--sm" id="rcAgain" type="button">再约一次</button></div>
+        </div>
+      </form>
+      <aside class="book-side reveal" aria-label="开放与联系信息">
+        <div class="side-card">
+          <h3>开放时间</h3>
+          <ul class="side-list">
+            <li><span>深海馆（周二至周日）</span><b>09:00–17:00</b></li>
+            <li><span>夜场（每月最后一个周六）</span><b>18:30–21:00</b></li>
+            <li><span>航次搭载申请截止</span><b>出发前 21 天</b></li>
+            <li><span>样本检测报告出具</span><b>5 个工作日</b></li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>团体与搭载须知</h3>
+          <p>20 人以上团体请选择「深海馆参观」并在需求说明中注明学校或机构名称；航次搭载需同时提交设备清单与随船人员健康证明。</p>
+          <ul class="side-list">
+            <li><span>团体导览预约</span><b>提前 7 天</b></li>
+            <li><span>搭载资质复核</span><b>5 个工作日</b></li>
+            <li><span>咨询电话</span><b>0412-5580-017</b></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">阿戈尔深海研究院<span>AEGIR INSTITUTE OF DEEP-SEA SCIENCE</span></div>
+        <p style="margin-top:14px">海洋科研 · 深海探测 · 生态监测 · 海洋馆导览</p>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>地址：阿戈尔 滨海新区 潮汐路 1 号</li>
+          <li>电话：0412-5580-017</li>
+          <li>邮箱：dive@aegir-institute.example</li>
+        </ul>
+      </div>
+      <div>
+        <h3>航次与场馆</h3>
+        <ul>
+          <li><b>「潮汐线」科考船队</b> 潮汐海沟 / 北湾陆架</li>
+          <li><b>滨海深海馆</b> 周二至周日 09:00–17:00</li>
+          <li><b>样本检测中心</b> 低温实验室 6 间</li>
+        </ul>
+      </div>
+      <div>
+        <h3>许可与编号</h3>
+        <ul>
+          <li>机构备案：AEG-INST-2026-017</li>
+          <li>海事调查许可：HY-2026-0412</li>
+          <li>数据开放登记：AEG-DATA-031</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar"><span>AEGIR INSTITUTE OF DEEP-SEA SCIENCE · DEMO SITE</span><span>2026-12 / REV.04</span></div>
+    <p class="footer-note">证据标注：配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值。本页为演示页面，机构名称、航次与数据均为演示内容，非官方设定。背景图：aegir-01-deepsea-station.png（阿戈尔素材库 · 深海观测站），用于首屏环境层。</p>
+  </div>
+</footer>
+
+<!-- ============ 站位详情弹窗 ============ -->
+<div class="scrim" id="stScrim" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="stDlgTitle">
+    <div class="dlg-head">
+      <div><div class="dlg-kicker" id="stDlgCode">AG-000</div><div class="dlg-title" id="stDlgTitle">站位名称</div></div>
+      <button class="dlg-close" id="stDlgClose" type="button" aria-label="关闭站位详情"><svg aria-hidden="true"><use href="#ico-close"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <dl class="kv" id="stDlgKv"></dl>
+      <p class="dlg-lead" id="stDlgLead"></p>
+      <div class="dlg-foot">
+        <button class="btn btn--primary btn--sm" id="stDlgBook" type="button">预约该海区航次</button>
+        <button class="btn btn--ghost btn--sm" id="stDlgOk" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function reduced(){ return mq.matches; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(n, dec){
+    var s = dec ? Number(n).toFixed(dec) : Math.round(n).toString();
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  /* ---------- 数字滚动（仅真实读数） ---------- */
+  function countUp(el){
+    if (el._done) return;
+    el._done = true;
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var finalText = el.textContent;
+    if (reduced() || isNaN(target)) { el.textContent = finalText; return; }
+    var t0 = 0, dur = 900;
+    function step(now){
+      if (!t0) t0 = now;
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(target * e, dec);
+      if (t < 1) requestAnimationFrame(step); else el.textContent = finalText;
+    }
+    requestAnimationFrame(step);
+  }
+  function countAll(scope){ $$('[data-count]', scope || document).forEach(countUp); }
+
+  /* ---------- 提示条 ---------- */
+  var toastEl = $('#toast'), toastTimer = 0;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.remove('is-show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- 加载动画：声呐脉冲 · 深度下潜 · 水线上升 ---------- */
+  var boot = $('#boot'), bootBar = $('#bootBar'), bootPct = $('#bootPct'), bootPhase = $('#bootPhase');
+  var bootDepth = $('#bootDepth'), bootSub = $('#bootSub');
+  var PHASES = [[0, '校准声呐阵列'], [0.3, '建立水声链路'], [0.58, '下潜至作业层'], [0.84, '回传声呐图像']];
+  var BOOT_MS = 1500, bootRaf = 0, bootStart = 0, bootDone = false, bootTimer = 0;
+  function paintBoot(p){
+    p = Math.max(0, Math.min(1, p));
+    bootBar.style.transform = 'scaleX(' + p + ')';
+    var pct = Math.round(p * 100);
+    bootPct.textContent = pct + '%';
+    $('#bootBarTrack').setAttribute('aria-valuenow', String(pct));
+    bootDepth.textContent = fmt(p * 3150, 0);
+    for (var i = 0; i < PHASES.length; i++) { if (p >= PHASES[i][0]) bootPhase.textContent = PHASES[i][1]; }
+    bootSub.style.transform = 'translate(180px,' + (60 + p * 196).toFixed(1) + 'px)';
+  }
+  function bootFrame(now){
+    if (bootDone) return;
+    var t = Math.min(1, (now - bootStart) / BOOT_MS);
+    paintBoot(1 - Math.pow(1 - t, 1.5));
+    if (t < 1) bootRaf = requestAnimationFrame(bootFrame); else finishBoot(false);
+  }
+  function finishBoot(skip){
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    if (skip) paintBoot(1);
+    boot.classList.add('is-exit');
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function(){
+      boot.hidden = true;
+      boot.classList.remove('is-exit');
+      document.body.classList.add('is-ready');
+      countAll($('.hero-stats'));
+    }, reduced() ? 0 : 540);
+  }
+  function startBoot(){
+    if (reduced()) { boot.hidden = true; bootDone = true; document.body.classList.add('is-ready'); countAll($('.hero-stats')); return; }
+    clearTimeout(bootTimer); cancelAnimationFrame(bootRaf);
+    bootDone = false; boot.hidden = false; boot.classList.remove('is-exit');
+    document.body.classList.remove('is-ready');
+    paintBoot(0);
+    bootStart = performance.now();
+    bootRaf = requestAnimationFrame(bootFrame);
+  }
+  $('#bootSkip').addEventListener('click', function(e){ e.stopPropagation(); finishBoot(true); });
+  boot.addEventListener('click', function(){ finishBoot(true); });
+  document.addEventListener('keydown', function(e){ if (!boot.hidden && !bootDone) { e.preventDefault(); finishBoot(true); } });
+  $('#replayBoot').addEventListener('click', startBoot);
+  if (reduced() || location.search.indexOf('skipintro') > -1) {
+    boot.hidden = true; bootDone = true; document.body.classList.add('is-ready'); countAll($('.hero-stats'));
+  } else { startBoot(); }
+
+  /* ---------- 滚动揭示 ---------- */
+  var revealEls = $$('.reveal');
+  if (reduced() || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var revealIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        revealIo.unobserve(en.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ revealIo.observe(el); });
+  }
+
+  /* ---------- 滚动进度 + 顶栏 + 导航当前项 ---------- */
+  var scrollProg = $('#scrollProg'), topbar = $('#topbar');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    scrollProg.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    topbar.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var navLinks = $$('.nav a'), secMap = {};
+  navLinks.forEach(function(a){ secMap[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){ a.removeAttribute('aria-current'); });
+        var link = secMap[en.target.id];
+        if (link) link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', 'programmes', 'protocol', 'stations', 'book'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) navIo.observe(el);
+    });
+  }
+
+  /* ---------- 02 航次流程页签 ---------- */
+  var tabs = $$('.tab'), panes = $$('.proto-pane'), marks = $$('.pm'), protoPanel = $('#protoPanel');
+  function selectTab(i, focus){
+    tabs.forEach(function(t, k){
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panes.forEach(function(p, k){ p.hidden = k !== i; });
+    marks.forEach(function(m){ m.classList.toggle('is-on', Number(m.getAttribute('data-p')) === i); });
+    if (focus) tabs[i].focus();
+    if (!reduced()) {
+      protoPanel.classList.remove('is-swap');
+      void protoPanel.offsetWidth;
+      protoPanel.classList.add('is-swap');
+    }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectTab(i, false); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+  /* ---------- 03 监测站位数据（演示数据） ---------- */
+  var AREA = { trench: '潮汐海沟', shelf: '北湾陆架', basin: '外海盆地' };
+  var STATUS = { ok: { label: '在线', cls: 'ok' }, work: { label: '维护中', cls: 'work' }, off: { label: '离线', cls: 'off' } };
+  var ST = [
+    { id: 'AG-017', name: '深渊观测锚点', area: 'trench', depth: 2980, date: '2026-12-12', status: 'ok', method: '沉积物捕获器 + 温盐深仪', temp: '2.4 ℃', sal: '34.6 PSU', o2: '3.1 mg/L', note: '位于海沟东壁 2,980 米平台，每季度回收捕获器并读取锚系剖面数据，为深渊碳通量研究提供连续记录。' },
+    { id: 'AG-021', name: '冷泉渗漏区', area: 'trench', depth: 2410, date: '2026-12-10', status: 'ok', method: '甲烷传感器 + 底栖采样', temp: '4.1 ℃', sal: '34.5 PSU', o2: '2.6 mg/L', note: '冷泉渗漏活跃区，布设 3 支甲烷传感器与 2 个底栖生物样方，重点监测渗漏强度与化能合成群落变化。' },
+    { id: 'AG-019', name: '热液喷口', area: 'trench', depth: 2650, date: '2026-12-12', status: 'work', method: '高温探头 + 高清摄像', temp: '18.6 ℃', sal: '34.9 PSU', o2: '1.9 mg/L', note: '热液喷口周边温度梯度明显，高温探头正在更换耐压外壳，预计 2027 年 1 月恢复连续回传。' },
+    { id: 'AG-008', name: '河口断面', area: 'shelf', depth: 86, date: '2026-12-14', status: 'ok', method: '多参数水质仪 + 采水器', temp: '11.2 ℃', sal: '28.4 PSU', o2: '7.8 mg/L', note: '河口冲淡水影响显著，按 0、5、10、20 米分层采样，数据用于陆架营养盐通量估算。' },
+    { id: 'AG-012', name: '海草床样带', area: 'shelf', depth: 42, date: '2026-12-14', status: 'work', method: '样方框 + 水下摄像', temp: '12.8 ℃', sal: '31.2 PSU', o2: '8.1 mg/L', note: '海草床样带共设 6 个固定样方，本季度正在补装水下摄像支架，采样延后至 12 月下旬完成。' },
+    { id: 'AG-003', name: '潮间带观测桩', area: 'shelf', depth: 12, date: '2026-12-16', status: 'ok', method: '潮位计 + 人工样方', temp: '10.6 ℃', sal: '30.8 PSU', o2: '8.4 mg/L', note: '潮间带长期观测桩，逐日记录潮位与表层水温，每月大潮期间由驻站人员完成一次人工样方调查。' },
+    { id: 'AG-026', name: '沉积物捕获器', area: 'basin', depth: 3120, date: '2026-12-08', status: 'ok', method: '时间序列捕获器', temp: '2.1 ℃', sal: '34.7 PSU', o2: '3.4 mg/L', note: '外海盆地最深站位，捕获器按 14 天间隔旋转采样，记录深海颗粒有机碳沉降通量的季节变化。' },
+    { id: 'AG-031', name: '水声监听阵列', area: 'basin', depth: 1860, date: '2026-12-08', status: 'off', method: '被动声学阵列', temp: '3.2 ℃', sal: '34.6 PSU', o2: '3.6 mg/L', note: '被动声学阵列用于鲸类与船舶噪声监测，当前因海缆检修暂时离线，数据回传预计 12 月 28 日恢复。' }
+  ];
+  var stList = $('#stList'), stEmpty = $('#stEmpty'), stCount = $('#stCount'), stQuery = $('#stQuery');
+  var stState = { area: 'all', q: '' };
+  function renderSt(){
+    var q = stState.q.trim().toLowerCase();
+    var list = ST.filter(function(s){
+      if (stState.area !== 'all' && s.area !== stState.area) return false;
+      if (q && (s.id + ' ' + s.name + ' ' + AREA[s.area]).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    stCount.textContent = '显示 ' + list.length + ' / ' + ST.length + ' 个站位';
+    stEmpty.hidden = list.length > 0;
+    stList.hidden = list.length === 0;
+    stList.innerHTML = list.map(function(s, i){
+      var st = STATUS[s.status];
+      return '<button class="st-row' + (reduced() ? '' : ' is-come') + '" type="button" style="--i:' + i + '" data-id="' + s.id + '" aria-label="' + esc(s.id + ' ' + s.name + '，' + AREA[s.area] + '，水深 ' + fmt(s.depth, 0) + ' 米，' + st.label + '，查看采样记录') + '">' +
+        '<span class="st-id">' + s.id + '</span>' +
+        '<span class="st-name"><b>' + esc(s.name) + '</b><span>' + AREA[s.area] + ' · ' + esc(s.method) + '</span></span>' +
+        '<span class="st-depth">' + fmt(s.depth, 0) + ' m</span>' +
+        '<span class="st-date">' + s.date + '</span>' +
+        '<span><span class="pill pill--' + st.cls + '">' + st.label + '</span></span>' +
+        '<span class="st-go">采样记录 ›</span>' +
+      '</button>';
+    }).join('');
+  }
+  $$('#stChips .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      stState.area = c.getAttribute('data-area');
+      $$('#stChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      renderSt();
+    });
+  });
+  stQuery.addEventListener('input', function(){ stState.q = stQuery.value; renderSt(); });
+  $('#stClear').addEventListener('click', function(){
+    stState.area = 'all'; stState.q = ''; stQuery.value = '';
+    $$('#stChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-area') === 'all' ? 'true' : 'false'); });
+    renderSt();
+  });
+
+  /* ---------- 站位详情弹窗 ---------- */
+  var stScrim = $('#stScrim'), stDlgKv = $('#stDlgKv'), stDlgCode = $('#stDlgCode'), stDlgTitle = $('#stDlgTitle'), stDlgLead = $('#stDlgLead');
+  var lastFocus = null, dlgTimer = 0;
+  function openSt(id){
+    var s = ST.filter(function(x){ return x.id === id; })[0];
+    if (!s) return;
+    var st = STATUS[s.status];
+    stDlgCode.textContent = s.id + ' / ' + AREA[s.area];
+    stDlgTitle.textContent = s.name;
+    stDlgKv.innerHTML =
+      '<div><dt>站位编号</dt><dd>' + s.id + '</dd></div>' +
+      '<div><dt>所属海区</dt><dd>' + AREA[s.area] + '</dd></div>' +
+      '<div><dt>站位水深</dt><dd>' + fmt(s.depth, 0) + ' m</dd></div>' +
+      '<div><dt>最近采样</dt><dd>' + s.date + '</dd></div>' +
+      '<div><dt>运行状态</dt><dd>' + st.label + '</dd></div>' +
+      '<div><dt>采样方式</dt><dd>' + esc(s.method) + '</dd></div>' +
+      '<div><dt>水温</dt><dd>' + s.temp + '</dd></div>' +
+      '<div><dt>盐度</dt><dd>' + s.sal + '</dd></div>' +
+      '<div><dt>溶解氧</dt><dd>' + s.o2 + '</dd></div>' +
+      '<div><dt>任务批次</dt><dd>Q4-2026</dd></div>';
+    stDlgLead.textContent = s.note;
+    lastFocus = document.activeElement;
+    clearTimeout(dlgTimer);
+    stScrim.hidden = false;
+    stScrim.classList.remove('is-closing');
+    stScrim.classList.add('is-opening');
+    $('#stDlgClose').focus();
+  }
+  function closeSt(){
+    if (stScrim.hidden) return;
+    stScrim.classList.remove('is-opening');
+    stScrim.classList.add('is-closing');
+    clearTimeout(dlgTimer);
+    dlgTimer = setTimeout(function(){
+      stScrim.hidden = true;
+      stScrim.classList.remove('is-closing');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }, reduced() ? 0 : 180);
+  }
+  stList.addEventListener('click', function(e){
+    var row = e.target.closest ? e.target.closest('.st-row') : null;
+    if (row) openSt(row.getAttribute('data-id'));
+  });
+  $('#stDlgClose').addEventListener('click', closeSt);
+  $('#stDlgOk').addEventListener('click', closeSt);
+  stScrim.addEventListener('click', function(e){ if (e.target === stScrim) closeSt(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !stScrim.hidden) closeSt(); });
+
+  /* ---------- 05 预约表单 ---------- */
+  var bookForm = $('#bookForm'), bookKind = 'visit';
+  var kindBtns = $$('.seg button', bookForm);
+  var bCount = $('#bCount'), bNote = $('#bNote'), bookReceipt = $('#bookReceipt');
+  function setKind(k){
+    bookKind = k;
+    kindBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-kind') === k ? 'true' : 'false'); });
+    if (k === 'dive') {
+      bCount.max = '2';
+      bNote.placeholder = '请注明随船设备清单、人员资质与拟搭载航次';
+    } else {
+      bCount.max = '200';
+      bNote.placeholder = '如团体导览、无障碍通道、夜场场次等';
+    }
+  }
+  kindBtns.forEach(function(b){ b.addEventListener('click', function(){ setKind(b.getAttribute('data-kind')); }); });
+  function goBook(kind, note){
+    setKind(kind);
+    if (note) bNote.value = note;
+    var book = $('#book');
+    if (book && book.scrollIntoView) book.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function(){ $('#bName').focus({ preventScroll: true }); }, reduced() ? 60 : 620);
+  }
+  $$('[data-book-kind]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var exp = b.getAttribute('data-exp') || '';
+      goBook(b.getAttribute('data-book-kind'), '意向航次 / 场次：' + exp);
+    });
+  });
+  $('#stDlgBook').addEventListener('click', function(){
+    var area = (stDlgCode.textContent.split('/')[1] || '').trim();
+    closeSt();
+    goBook('dive', '关注海区：' + area);
+  });
+  function setErr(id, errId, msg){
+    var f = document.getElementById(id);
+    var wrap = f.closest('.field');
+    wrap.classList.toggle('is-error', !!msg);
+    f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById(errId).textContent = msg || '';
+    return !msg;
+  }
+  function validate(){
+    var ok = true;
+    var name = $('#bName').value.trim();
+    if (name.length < 2) { ok = setErr('bName', 'eName', '请填写联系人姓名（至少 2 个字）') && ok; } else setErr('bName', 'eName', '');
+    var phone = $('#bPhone').value.trim();
+    if (!/^1\d{10}$/.test(phone)) { ok = setErr('bPhone', 'ePhone', '请填写 11 位手机号') && ok; } else setErr('bPhone', 'ePhone', '');
+    var date = $('#bDate').value;
+    if (!date) { ok = setErr('bDate', 'eDate', '请选择到访日期') && ok; } else setErr('bDate', 'eDate', '');
+    var slot = $('#bSlot').value;
+    if (!slot) { ok = setErr('bSlot', 'eSlot', '请选择时段') && ok; } else setErr('bSlot', 'eSlot', '');
+    var cnt = parseInt(bCount.value, 10);
+    var max = bookKind === 'dive' ? 2 : 200;
+    if (isNaN(cnt) || cnt < 1 || cnt > max) {
+      ok = setErr('bCount', 'eCount', '人数需在 1–' + max + ' 之间' + (bookKind === 'dive' ? '（本航次剩余 2 席）' : '')) && ok;
+    } else setErr('bCount', 'eCount', '');
+    return ok;
+  }
+  bookForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validate()) {
+      var firstErr = $('.field.is-error input, .field.is-error select', bookForm);
+      if (firstErr) firstErr.focus();
+      toast('表单有 ' + $$('.field.is-error', bookForm).length + ' 处待补正');
+      return;
+    }
+    var d = $('#bDate').value.replace(/-/g, '').slice(2);
+    var cnt = parseInt(bCount.value, 10);
+    var no = 'AEG-BK-' + d + '-' + (cnt < 10 ? '0' + cnt : cnt);
+    var slotSel = $('#bSlot');
+    var slotText = slotSel.options[slotSel.selectedIndex].text;
+    var typeText = bookKind === 'dive' ? '航次搭载' : '深海馆参观';
+    $('#rcKv').innerHTML =
+      '<div><dt>预约编号</dt><dd>' + no + '</dd></div>' +
+      '<div><dt>预约类型</dt><dd>' + typeText + '</dd></div>' +
+      '<div><dt>联系人</dt><dd>' + esc($('#bName').value.trim()) + '</dd></div>' +
+      '<div><dt>联系手机</dt><dd>' + esc($('#bPhone').value.trim()) + '</dd></div>' +
+      '<div><dt>到访日期</dt><dd>' + $('#bDate').value + '</dd></div>' +
+      '<div><dt>时段</dt><dd>' + slotText + '</dd></div>' +
+      '<div><dt>人数</dt><dd>' + cnt + ' 人</dd></div>' +
+      '<div><dt>受理状态</dt><dd>待电话确认</dd></div>';
+    $('#rcLead').textContent = bookKind === 'dive'
+      ? '搭载申请已受理，资质复核结果将在 5 个工作日内电话通知。'
+      : '参观预约已受理，到馆时请出示预约编号。';
+    bookReceipt.hidden = false;
+    $('#bookSubmit').disabled = true;
+    $('#bookSubmit').textContent = '已提交';
+    toast('预约 ' + no + ' 已提交');
+    bookReceipt.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  $('#rcAgain').addEventListener('click', function(){
+    bookForm.reset();
+    setKind(bookKind);
+    bookReceipt.hidden = true;
+    $('#bookSubmit').disabled = false;
+    $('#bookSubmit').textContent = '提交预约';
+    $$('.field', bookForm).forEach(function(f){ f.classList.remove('is-error'); });
+    $$('.field-err', bookForm).forEach(function(el){ el.textContent = ''; });
+    $('#bName').focus();
+  });
+
+  setKind('visit');
+  renderSt();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/莱塔尼亚/leithanien-02-concert-hall.webp">
+<title>晨钟 G-88 · 音乐厅管风琴 | 金弦工坊 · 莱塔尼亚</title>
+<meta name="description" content="金弦工坊 · 莱塔尼亚：晨钟 G-88 音乐厅管风琴——96 音栓、5 层键盘、6,412 根音管、90 mm 水柱风压与 2.4 s 厅堂混响，三级风箱与可切换历史调律。">
+<style>
+/* ============================================================
+   金弦工坊 · 晨钟 G-88 音乐厅管风琴 · 产品落地页
+   阵营：莱塔尼亚 leithanien（暖纸白 + 香槟金 + 深红，PV 帧实测）
+   强度：system ｜ 页面类型：展示 · 落地页 showcase-landing
+   无 WebGL / 无 3D；产品视觉为手写 SVG，图标为 24 网格线框 SVG
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;
+  --ak-green-500:#4EAC72;--ak-orange-500:#F79A00;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-topbar-h:48px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-serif);
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1);--ak-ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-mark:280ms;--ak-dur-mark-edge:300ms;--ak-dur-press:100ms;
+  --ak-dur-mark-read:420ms;--ak-dur-mark-read-delay:420ms;--ak-dur-reveal:500ms;--ak-dur-scramble:600ms;
+  --ak-dur-toast-in:280ms;--ak-dur-toast-out:160ms;--ak-dur-toast-hold:2000ms;
+  --ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;--ak-dur-notice:280ms;
+  --ak-dur-row:320ms;--ak-dur-row-step:38ms;
+}
+[data-ak-faction="leithanien"]{
+  --ak-bg-page:#EEE8DB;--ak-bg-page-dark:#12100E;
+  --ak-bg-panel:#F7F2E7;--ak-bg-panel-dark:#1B1815;
+  --ak-bg-glass:rgba(18,16,14,.8);
+  --ak-text-primary:#1E1A16;--ak-text-secondary:#6F665B;
+  --ak-text-inverse:#F1EBDD;--ak-text-inverse-muted:#C1B7A5;
+  --ak-border-hairline:rgba(30,26,22,.16);--ak-border-inverse:rgba(241,235,221,.2);
+  --ak-accent:#B38C52;--ak-accent-strong:#8A6A35;--ak-accent-deep:#685026;
+  --ak-accent-soft:rgba(201,170,108,.18);--ak-accent-contrast:#14110E;
+  --ak-font-display:var(--ak-font-serif);
+}
+body[data-ak-faction="leithanien"]{
+  --bg:var(--ak-bg-page);--paper:var(--ak-bg-panel);--paper-hi:var(--ak-paper-0);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);
+  --accent:var(--ak-accent);--accent-strong:var(--ak-accent-strong);--accent-deep:var(--ak-accent-deep);--accent-soft:var(--ak-accent-soft);
+  --accent-contrast:var(--ak-accent-contrast);
+  --gold:var(--ak-gold-500);--gold-hi:var(--ak-gold-400);
+  --red:var(--ak-red-600);--red-deep:var(--ak-red-700);
+  --dark:var(--ak-bg-page-dark);--dark-2:var(--ak-bg-panel-dark);
+  --inv:var(--ak-text-inverse);--inv-2:var(--ak-text-inverse-muted);
+  --line:var(--ak-border-hairline);--line-2:rgba(30,26,22,.34);
+  --line-inv:var(--ak-border-inverse);--line-inv-2:rgba(241,235,221,.34);
+  --ok:var(--ak-green-500);--warn:var(--ak-red-500);
+  --pad:clamp(18px,4.6vw,88px);--nav-h:clamp(52px,4.4vw,74px);
+  --ease:var(--ak-ease-out);--mech:var(--ak-ease-mech);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--ak-font-sans);font-size:clamp(13px,.82vw,17px);line-height:1.72;letter-spacing:.02em;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-contrast)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex:none}
+.wrap{width:100%;padding-left:var(--pad);padding-right:var(--pad)}
+.mono{font-family:var(--ak-font-mono);letter-spacing:.12em}
+em{font-style:normal;color:var(--accent-strong)}
+
+/* ================= 背景图层（B 模式 · 已有背景图：音乐厅内景，仅首屏 hero 透出） ================= */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--ak-bg-page)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,232,219,.97) 0%,rgba(238,232,219,.96) 48%,rgba(238,232,219,.82) 66%,rgba(238,232,219,.4) 100%)}
+main{position:relative;z-index:1}
+
+/* ================= 加载动画：音管列阵 · 音符落定 · 向上收束 ================= */
+.boot{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1vw,20px);padding:clamp(18px,2vw,42px) var(--pad);background-color:var(--bg);background-image:linear-gradient(90deg, rgba(30,26,22,.05) 1px, transparent 1px),linear-gradient(rgba(30,26,22,.04) 1px, transparent 1px);background-size:clamp(44px,3.2vw,76px) clamp(44px,3.2vw,76px);color:var(--ink);overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path 520ms var(--mech),opacity 260ms linear 180ms}
+.boot.is-done{clip-path:inset(0 0 100% 0);opacity:.9}
+.boot.is-gone{display:none}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,14px);letter-spacing:.16em;color:var(--ink-2);border-bottom:1px solid var(--line-2);padding-bottom:clamp(8px,.6vw,12px);text-transform:uppercase}
+.boot-top b{color:var(--accent-strong);letter-spacing:.1em}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,96px);padding:clamp(8px,1vw,18px) 0}
+.boot-visual{flex:none;width:clamp(200px,23vw,400px);max-height:68vh}
+.boot-visual svg{width:100%;height:auto;display:block;overflow:visible}
+.boot-pipeg .pipe{fill:none;stroke:var(--ink);stroke-width:1.6;transition:fill 200ms linear,stroke 200ms linear}
+.boot-pipeg.is-on .pipe{fill:var(--accent);stroke:var(--accent-strong)}
+.boot-pipeg .mouth{fill:var(--ink);transition:fill 200ms linear}
+.boot-pipeg.is-on .mouth{fill:var(--paper)}
+.boot-note{opacity:0;transform:translateY(-14px);transition:opacity 240ms linear,transform 320ms var(--ease)}
+.boot-note.is-on{opacity:1;transform:none}
+.boot-staff line{stroke:var(--ink);stroke-width:1;opacity:.22}
+.boot-wave{fill:none;stroke:var(--accent);stroke-width:2;opacity:.35;stroke-dasharray:6 6}
+.boot-copy{min-width:0;max-width:clamp(300px,42vw,700px)}
+.boot-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,16px);letter-spacing:.18em;color:var(--accent-strong);text-transform:uppercase}
+.boot-kicker::before{content:"";width:9px;height:9px;background:var(--red);flex:none}
+.boot-title{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(40px,5.2vw,116px);line-height:1.04;letter-spacing:.03em;margin-top:clamp(4px,.5vw,10px);white-space:nowrap}
+.boot-title span{color:var(--accent-strong)}
+.boot-sub{margin-top:clamp(6px,.5vw,12px);font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,14px);letter-spacing:.16em;color:var(--ink-2)}
+.boot-phase{margin-top:clamp(14px,1.4vw,28px);font-family:var(--ak-font-mono);font-size:clamp(11px,.68vw,17px);letter-spacing:.14em;color:var(--ink)}
+.boot-phase b{color:var(--accent-strong);font-weight:600}
+.boot-count{margin-top:clamp(8px,.8vw,16px);display:flex;align-items:baseline;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,16px);letter-spacing:.14em;color:var(--ink-2)}
+.boot-count b{font-family:var(--ak-font-serif);font-size:clamp(26px,2.2vw,48px);color:var(--accent-strong);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.boot-count em{font-style:normal;font-family:var(--ak-font-serif);font-size:clamp(15px,1.1vw,24px);color:var(--red);letter-spacing:.06em}
+.boot-rule{margin-top:clamp(6px,.6vw,14px);display:flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,13px);letter-spacing:.12em;color:var(--ink-2)}
+.boot-rule b{font-weight:700;font-size:clamp(12px,.9vw,19px);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.boot-rule i{flex:1;height:4px;background:var(--line-2);position:relative}
+.boot-rule i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,var(--accent-strong),var(--red));transform-origin:left;transform:scaleX(var(--ep,0));transition:transform 120ms linear}
+.boot-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,13px);letter-spacing:.12em;color:var(--ink-2);border-top:1px solid var(--line-2);padding-top:clamp(8px,.6vw,12px)}
+.boot-pct{margin-left:auto;font-weight:700;font-size:clamp(20px,1.7vw,40px);color:var(--accent-strong);font-variant-numeric:tabular-nums}
+
+/* ================= 顶栏 ================= */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:clamp(10px,1.6vw,28px);padding:0 var(--pad);background:rgba(238,232,219,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:background-color 220ms linear,border-color 220ms linear}
+.top.is-scrolled{background:rgba(247,242,231,.96);border-bottom-color:var(--line-2)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-seal{width:clamp(30px,2.1vw,42px);height:clamp(30px,2.1vw,42px);display:block}
+.brand-tx{display:flex;flex-direction:column;line-height:1.15}
+.brand-tx b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(14px,.92vw,21px);letter-spacing:.08em;white-space:nowrap}
+.brand-tx span{font-family:var(--ak-font-mono);font-size:clamp(6px,.36vw,10px);letter-spacing:.18em;color:var(--ink-2);white-space:nowrap}
+.top-nav{margin-left:clamp(10px,2vw,44px);display:flex;align-items:center;gap:clamp(10px,1.5vw,30px)}
+.top-nav a{position:relative;font-size:clamp(11px,.66vw,15px);font-weight:600;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;padding:12px 0;transition:color 160ms linear}
+.top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--accent-strong);transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease)}
+.top-nav a:hover,.top-nav a.is-active{color:var(--ink)}
+.top-nav a:hover::after,.top-nav a.is-active::after{transform:scaleX(1)}
+.top-cta{margin-left:auto;display:flex;align-items:center;gap:clamp(6px,.6vw,12px)}
+.top-cta .btn{min-height:44px}
+.top-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent-strong);transform:scaleX(0);transform-origin:left;opacity:.9}
+
+/* ================= 按钮 / 标签 ================= */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:clamp(38px,2.5vw,52px);min-height:44px;padding:0 clamp(16px,1.5vw,30px);border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:clamp(11px,.68vw,15px);font-weight:700;letter-spacing:.08em;white-space:nowrap;transition:background-color 180ms var(--ease),color 180ms var(--ease),border-color 180ms var(--ease),transform 100ms var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.btn--accent{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-contrast)}
+.btn--accent:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:var(--accent-contrast)}
+.btn--ghost{border-color:var(--line-2);color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn--inv{border-color:var(--line-inv-2);color:var(--inv)}
+.btn--inv:hover{background:var(--inv);border-color:var(--inv);color:var(--dark)}
+.btn--sm{height:clamp(32px,2vw,40px);min-height:44px;padding:0 clamp(10px,.9vw,18px);font-size:clamp(10px,.58vw,13px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid var(--line-2);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+
+/* ================= 首屏 ================= */
+.hero{position:relative;min-height:100vh;padding-top:calc(var(--nav-h) + clamp(18px,3.4vh,48px));padding-bottom:clamp(28px,4vh,56px);display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(14px,2.2vw,44px);align-items:center;overflow:hidden;scroll-margin-top:var(--nav-h)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 78% 42%, rgba(179,140,82,.2), transparent 48%),linear-gradient(90deg, rgba(30,26,22,.05) 1px, transparent 1px),linear-gradient(rgba(30,26,22,.03) 1px, transparent 1px);background-size:auto,clamp(52px,4vw,92px) clamp(52px,4vw,92px),clamp(52px,4vw,92px) clamp(52px,4vw,92px);mask-image:linear-gradient(to bottom, transparent, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 82%, transparent)}
+.hero-ghost{position:absolute;right:clamp(2px,2.2vw,46px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(120px,17vw,340px);line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(30,26,22,.12);pointer-events:none;user-select:none}
+.hero-copy{position:relative;z-index:2;padding-left:var(--pad);min-width:0}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,14px);letter-spacing:.18em;color:var(--accent-strong);text-transform:uppercase}
+.hero-kicker::before{content:"";width:clamp(18px,2.2vw,40px);height:2px;background:var(--accent-strong)}
+.hero h1{margin-top:clamp(10px,1.2vw,22px);font-family:var(--ak-font-display);font-weight:800;line-height:1.08;letter-spacing:.03em;font-size:clamp(40px,5.6vw,112px)}
+.hero h1 .h1-en{display:block;font-family:var(--ak-font-mono);font-weight:700;font-size:clamp(12px,1vw,21px);letter-spacing:.28em;color:var(--accent-deep);margin-top:clamp(8px,.8vw,14px)}
+.hero h1 .h1-sub{display:block;font-size:clamp(20px,2.2vw,46px);margin-top:clamp(6px,.6vw,12px);letter-spacing:.08em}
+.hero h1 .ak-mk--tight::before{top:.3em;bottom:.18em;left:-.06em;right:-.06em}
+.hero-lead{margin-top:clamp(12px,1.4vw,26px);max-width:38em;color:var(--ink);font-size:clamp(13px,.86vw,18px);line-height:1.85}
+.hero-lead b{font-weight:700;box-shadow:inset 0 -.42em 0 var(--accent-soft)}
+.hero-cta{margin-top:clamp(16px,1.8vw,32px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,.8vw,14px)}
+.hero-stats{margin-top:clamp(20px,2.2vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
+.hero-stats>div{padding:clamp(10px,1vw,18px) clamp(8px,.8vw,16px);border-left:1px solid var(--line)}
+.hero-stats>div:first-child{border-left:0;padding-left:0}
+.hero-stats b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,2vw,40px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-stats b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.5em;color:var(--accent-strong);margin-left:2px}
+.hero-stats>div>span{display:block;margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
+.telemetry{margin-top:clamp(12px,1.2vw,22px);border:1px solid var(--line-2);background:var(--paper);display:flex;flex-wrap:wrap;align-items:stretch}
+.telemetry-head{display:flex;align-items:center;gap:8px;padding:clamp(8px,.7vw,12px) clamp(10px,.9vw,16px);border-right:1px solid var(--line);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
+.telemetry-head b{color:var(--ink);font-weight:700}
+.telemetry-state{display:inline-flex;align-items:center;gap:5px;margin-left:4px;color:var(--accent-strong);font-weight:700}
+.telemetry-state::before{content:"";width:6px;height:6px;background:var(--ok);flex:none}
+.telemetry-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.telemetry-grid>div{padding:clamp(8px,.7vw,12px) clamp(8px,.8vw,14px);border-left:1px solid var(--line)}
+.telemetry-grid>div:first-child{border-left:0}
+.telemetry-grid b{display:block;font-family:var(--ak-font-mono);font-weight:700;font-size:clamp(13px,.95vw,20px);line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.telemetry-grid span{display:block;margin-top:2px;font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,10px);letter-spacing:.1em;color:var(--ink-2);white-space:nowrap}
+.hero-stage{position:relative;z-index:2;align-self:stretch;min-height:clamp(360px,64vh,740px);margin-right:var(--pad);display:grid;place-items:center}
+.hero-svg{width:100%;height:100%;max-height:clamp(360px,68vh,700px);display:block;overflow:visible}
+.hero-svg .wave{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.5;stroke-dasharray:5 5;transform-box:fill-box;transform-origin:center;animation:ltWave 4.2s linear infinite}
+.hero-svg .wave:nth-of-type(2){animation-delay:1.4s}
+.hero-svg .wave:nth-of-type(3){animation-delay:2.8s}
+@keyframes ltWave{0%{opacity:.55;transform:scale(.94)}100%{opacity:0;transform:scale(1.1)}}
+.stage-corner{position:absolute;width:clamp(18px,1.6vw,30px);height:clamp(18px,1.6vw,30px);border:0 solid var(--accent-strong);pointer-events:none}
+.stage-corner--tl{left:0;top:0;border-left-width:2px;border-top-width:2px}
+.stage-corner--tr{right:0;top:0;border-right-width:2px;border-top-width:2px}
+.stage-corner--bl{left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}
+.stage-corner--br{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+.stage-code{position:absolute;left:clamp(10px,.9vw,18px);top:clamp(10px,.9vw,18px);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.16em;color:var(--ink);pointer-events:none}
+.stage-hint{position:absolute;left:50%;bottom:clamp(8px,.8vw,16px);transform:translateX(-50%);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.14em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.stage-tag{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;background:rgba(247,242,231,.92);border:1px solid var(--accent-strong);font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,12px);letter-spacing:.1em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.stage-tag::before{content:"";width:6px;height:6px;background:var(--accent-strong);flex:none}
+.stage-tag--a{left:2%;top:14%}
+.stage-tag--b{right:0;top:40%}
+.stage-tag--c{left:4%;bottom:12%}
+.stage-stamp{position:absolute;right:clamp(6px,.6vw,14px);bottom:clamp(28px,3vw,52px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 7px;border:2px solid var(--red);color:var(--red);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(10px,.72vw,16px);line-height:1.15;letter-spacing:.1em;writing-mode:vertical-rl;background:rgba(247,242,231,.92);pointer-events:none}
+
+/* ================= 通用分区 ================= */
+.sec{position:relative;padding:clamp(56px,7.4vw,128px) 0;scroll-margin-top:var(--nav-h);background-color:var(--bg)}
+.sec-head{margin-bottom:clamp(24px,3vw,56px)}
+.sec-head .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,14px);letter-spacing:.18em;color:var(--accent-strong);text-transform:uppercase}
+.sec-head .kicker::before{content:"";width:8px;height:8px;background:var(--accent-strong);flex:none}
+.sec-head h2{margin-top:clamp(8px,.8vw,14px);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,3.4vw,66px);line-height:1.14;letter-spacing:.02em}
+.sec-head p.lead{margin-top:clamp(8px,.8vw,16px);max-width:44em;color:var(--ink-2);font-size:clamp(13px,.82vw,17px)}
+.sec--dark{background-color:var(--dark);background-image:radial-gradient(ellipse 70% 60% at 84% 18%, rgba(179,140,82,.26), transparent 60%),linear-gradient(90deg, rgba(241,235,221,.04) 1px, transparent 1px),linear-gradient(rgba(241,235,221,.03) 1px, transparent 1px);background-size:auto,clamp(52px,4vw,92px) clamp(52px,4vw,92px),clamp(52px,4vw,92px) clamp(52px,4vw,92px);color:var(--inv)}
+.sec--dark .sec-head h2{color:var(--inv)}
+.sec--dark .sec-head .kicker{color:var(--gold-hi)}
+.sec--dark .sec-head .kicker::before{background:var(--red)}
+.sec--dark .sec-head p.lead{color:var(--inv-2)}
+.sec--dark em{color:var(--gold-hi)}
+.rule-gold{display:flex;align-items:center;gap:8px;height:10px;margin-bottom:clamp(14px,1.4vw,26px)}
+.rule-gold::before{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--accent-strong),transparent)}
+.rule-gold i{width:8px;height:8px;background:var(--red);flex:none}
+.rule-gold::after{content:"";width:clamp(28px,3vw,64px);height:4px;background:repeating-linear-gradient(90deg,var(--accent-strong) 0 4px,transparent 4px 8px);flex:none}
+
+/* ================= 三大特性 ================= */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.feat{position:relative;padding:clamp(18px,2vw,36px);border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);min-width:0;transition:background-color 220ms linear}
+.feat:hover{background:rgba(179,140,82,.1)}
+.feat-no{position:absolute;right:clamp(12px,1.2vw,22px);top:clamp(10px,1vw,18px);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(34px,3.4vw,64px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(216,180,67,.5)}
+.feat-ico{width:clamp(46px,3.8vw,74px);height:clamp(46px,3.8vw,74px);display:grid;place-items:center;border:1px solid var(--gold-hi);color:var(--gold-hi);margin-bottom:clamp(12px,1.2vw,22px)}
+.feat-ico svg{width:70%;height:70%}
+.feat h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.7vw,32px);letter-spacing:.04em}
+.feat .feat-en{margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,12px);letter-spacing:.16em;color:var(--gold-hi)}
+.feat p{margin-top:clamp(8px,.8vw,14px);color:var(--inv-2);font-size:clamp(12px,.8vw,16px);line-height:1.85}
+.feat-kv{margin-top:clamp(10px,1vw,18px);display:flex;flex-wrap:wrap;gap:6px}
+.feat-kv span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid var(--line-inv);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--inv-2)}
+
+/* ================= 结构分层 ================= */
+.struct-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(18px,2.4vw,52px);align-items:stretch}
+.struct-view{position:relative;aspect-ratio:4/3;align-self:start;border:1px solid var(--line-2);background:radial-gradient(ellipse 78% 78% at 50% 50%, var(--paper-hi), var(--paper) 74%);overflow:hidden}
+.struct-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.struct-svg .lay{transition:opacity 260ms linear}
+.struct-svg .lay.is-dim{opacity:.2}
+.struct-svg .lay-line{transition:stroke 220ms linear}
+.struct-svg .lay.is-hi .lay-line{stroke:var(--accent-strong)}
+.layer-spot{position:absolute;border:2px solid var(--accent-strong);background:rgba(179,140,82,.08);box-shadow:0 0 0 9999px rgba(238,232,219,.64);transition:top 260ms var(--ease),left 260ms var(--ease),width 260ms var(--ease),height 260ms var(--ease),opacity 220ms linear;pointer-events:none;opacity:0}
+.layer-spot.is-on{opacity:1}
+.layer-spot::before,.layer-spot::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--accent-deep)}
+.layer-spot::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.layer-spot::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.struct-ctl{position:absolute;left:clamp(10px,.9vw,18px);right:clamp(10px,.9vw,18px);bottom:clamp(10px,.9vw,18px);display:flex;align-items:center;gap:12px;pointer-events:none}
+.struct-ctl>*{pointer-events:auto}
+.struct-ctl .stage-hint{position:static;transform:none;margin-left:auto}
+.struct-panel{display:flex;flex-direction:column;min-width:0}
+.layer-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.layer-tab{display:flex;align-items:center;gap:10px;min-height:56px;padding:clamp(8px,.8vw,14px) clamp(10px,.9vw,16px);border:1px solid var(--line-2);background:transparent;text-align:left;transition:background-color 180ms linear,border-color 180ms linear,color 180ms linear,transform 400ms var(--mech)}
+.layer-tab small{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--ink);color:var(--paper);font-family:var(--ak-font-mono);font-weight:700;font-size:11px;transition:background-color 180ms linear,color 180ms linear}
+.layer-tab b{display:block;font-family:var(--ak-font-display);font-size:clamp(13px,.86vw,18px);letter-spacing:.04em;line-height:1.3}
+.layer-tab span{display:block;font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,11px);letter-spacing:.12em;color:var(--ink-2);line-height:1.4}
+.layer-tab:hover{border-color:var(--ink)}
+.layer-tab.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.layer-tab.is-active small{background:var(--accent);color:var(--accent-contrast)}
+.layer-tab.is-active span{color:var(--inv-2)}
+.layer-tab:last-child:nth-child(odd){grid-column:1/-1}
+.layer-detail{margin-top:clamp(14px,1.4vw,24px);padding:clamp(16px,1.6vw,30px);border:1px solid var(--line-2);background:var(--paper);flex:1;display:flex;flex-direction:column;min-height:clamp(280px,32vw,420px)}
+.layer-detail .ld-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.14em;color:var(--accent-strong)}
+.layer-detail h3{margin-top:10px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,1.9vw,34px);letter-spacing:.03em}
+.layer-detail p{margin-top:10px;color:var(--ink-2);font-size:clamp(12px,.82vw,16px);line-height:1.85}
+.layer-detail .ld-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.layer-detail .ld-metrics{margin-top:auto;padding-top:clamp(12px,1.2vw,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.layer-detail .ld-metrics>div{padding:clamp(8px,.8vw,14px) 10px;border-left:1px solid var(--line)}
+.layer-detail .ld-metrics>div:first-child{border-left:0;padding-left:0}
+.layer-detail .ld-metrics b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(16px,1.5vw,28px);line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.layer-detail .ld-metrics span{display:block;margin-top:2px;font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,11px);letter-spacing:.1em;color:var(--ink-2)}
+
+/* ================= 型号配置 ================= */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,26px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(18px,1.8vw,34px);border:1px solid var(--line-2);background:var(--paper);transition:border-color 200ms linear,transform 240ms var(--ease),box-shadow 240ms var(--ease)}
+.plan:hover{transform:translateY(-4px);box-shadow:0 14px 0 -10px rgba(30,26,22,.16)}
+.plan.is-selected{border-color:var(--accent-strong);background:var(--paper-hi);box-shadow:0 0 0 2px var(--accent-strong),0 16px 0 -10px rgba(179,140,82,.4)}
+.plan-flag{position:absolute;right:-1px;top:-1px;z-index:2;padding:5px 12px;background:var(--red);color:var(--inv);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em}
+.plan-media{position:relative;margin:calc(clamp(18px,1.8vw,34px) * -1) calc(clamp(18px,1.8vw,34px) * -1) clamp(12px,1.2vw,20px);aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 80% 80% at 50% 50%, var(--paper-hi), var(--paper) 76%);display:grid;place-items:center}
+.plan-media svg{width:88%;height:88%;display:block}
+.plan-code{font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,13px);letter-spacing:.16em;color:var(--accent-deep)}
+.plan h3{margin-top:8px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,2vw,38px);letter-spacing:.03em;line-height:1.16}
+.plan h3 small{display:block;font-family:var(--ak-font-mono);font-weight:500;font-size:clamp(9px,.54vw,12px);letter-spacing:.16em;color:var(--ink-2);margin-top:4px}
+.plan-desc{margin-top:clamp(8px,.8vw,14px);color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.8;min-height:3.6em}
+.plan-price{margin-top:clamp(10px,1vw,18px);padding:clamp(10px,.9vw,16px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan-price b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,2vw,36px);color:var(--accent-strong);font-variant-numeric:tabular-nums}
+.plan-price span{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.1em;color:var(--ink-2);margin-left:6px}
+.plan-list{margin-top:clamp(10px,1vw,18px);display:grid;gap:8px;flex:1}
+.plan-list li{display:flex;align-items:flex-start;gap:8px;font-size:clamp(12px,.78vw,15px);line-height:1.55}
+.plan-list li svg{flex:none;margin-top:.32em;color:var(--accent-strong)}
+.plan-cta{margin-top:clamp(14px,1.4vw,24px);width:100%}
+.plan-note{margin-top:clamp(14px,1.4vw,22px);font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.08em;color:var(--ink-2)}
+
+/* ================= 应用场景 ================= */
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.scene{position:relative;padding:clamp(16px,1.7vw,30px);border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);min-width:0;transition:background-color 200ms linear}
+.scene:hover{background:rgba(179,140,82,.1)}
+.scene-no{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.16em;color:var(--gold-hi)}
+.scene h3{margin-top:10px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.5vw,28px);letter-spacing:.04em}
+.scene p{margin-top:8px;color:var(--inv-2);font-size:clamp(12px,.78vw,15px);line-height:1.8;min-height:5.4em}
+.scene-meta{margin-top:clamp(10px,1vw,18px);padding-top:10px;border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.scene-meta b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.6vw,30px);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.scene-meta b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.5em;color:var(--inv-2);margin-left:2px}
+.scene-meta span{font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,11px);letter-spacing:.1em;color:var(--inv-2);white-space:nowrap}
+.scene-line{margin-top:6px;height:3px;background:rgba(241,235,221,.14);position:relative;overflow:hidden}
+.scene-line i{position:absolute;left:0;top:0;bottom:0;width:var(--w,40%);background:linear-gradient(90deg,var(--accent),var(--gold-hi))}
+
+/* ================= 规格参数 ================= */
+.spec-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,2.6vw,56px);align-items:start}
+.spec-aside .spec-stamp{margin-top:clamp(14px,1.4vw,24px);display:inline-flex;flex-direction:column;gap:6px;padding:clamp(12px,1.1vw,20px);border:1px solid var(--accent-strong);background:var(--paper)}
+.spec-aside .spec-stamp b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(16px,1.3vw,24px);letter-spacing:.06em}
+.spec-aside .spec-stamp span{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.14em;color:var(--ink-2)}
+.spec-aside p{margin-top:14px;color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.85;max-width:26em}
+.kit-title{margin-top:clamp(16px,1.6vw,26px);font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,12px);letter-spacing:.16em;color:var(--accent-strong)}
+.kit-list{margin-top:6px}
+.kit-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:clamp(12px,.78vw,15px)}
+.kit-list li span{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.08em;color:var(--ink-2);white-space:nowrap}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table caption{text-align:left;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.16em;color:var(--accent-strong);padding-bottom:10px}
+.spec-table th,.spec-table td{text-align:left;padding:clamp(8px,.78vw,14px) clamp(8px,.8vw,16px);border-bottom:1px solid var(--line);vertical-align:baseline}
+.spec-table th{width:34%;font-weight:600;color:var(--ink-2);font-size:clamp(12px,.78vw,15px);white-space:nowrap}
+.spec-table td{font-family:var(--ak-font-mono);font-size:clamp(12px,.78vw,15px);color:var(--ink);letter-spacing:.02em}
+.spec-table tr:hover td,.spec-table tr:hover th{background:rgba(179,140,82,.08)}
+.spec-table td b{font-family:var(--ak-font-display);font-weight:800;color:var(--accent-strong)}
+
+/* ================= FAQ ================= */
+.faq{display:grid;gap:0;border-top:1px solid var(--line-2)}
+.faq-item{border-bottom:1px solid var(--line-2)}
+.faq-q{width:100%;min-height:56px;display:flex;align-items:center;gap:clamp(10px,1vw,18px);padding:clamp(13px,1.2vw,22px) 0;background:transparent;border:0;text-align:left;font-family:var(--ak-font-display);font-weight:700;font-size:clamp(14px,1.06vw,21px);letter-spacing:.03em;color:var(--ink)}
+.faq-q .faq-idx{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.12em;color:var(--red);width:2.4em}
+.faq-q .faq-sign{margin-left:auto;flex:none;width:clamp(20px,1.5vw,28px);height:clamp(20px,1.5vw,28px);display:grid;place-items:center;border:1px solid var(--line-2);position:relative}
+.faq-q .faq-sign::before,.faq-q .faq-sign::after{content:"";position:absolute;background:var(--ink);transition:transform 240ms var(--ease)}
+.faq-q .faq-sign::before{width:10px;height:1.5px}
+.faq-q .faq-sign::after{width:1.5px;height:10px}
+.faq-item.is-open .faq-sign{background:var(--accent-strong);border-color:var(--accent-strong)}
+.faq-item.is-open .faq-sign::before,.faq-item.is-open .faq-sign::after{background:var(--accent-contrast)}
+.faq-item.is-open .faq-sign::after{transform:scaleY(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--ease)}
+.faq-item.is-open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 0 clamp(14px,1.4vw,24px) calc(2.4em + clamp(10px,1vw,18px));color:var(--ink-2);font-size:clamp(12px,.82vw,16px);line-height:1.9;max-width:52em}
+
+/* ================= 预约勘测 ================= */
+.brief-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3vw,64px);align-items:start}
+.brief-info .brief-points{margin-top:clamp(16px,1.6vw,28px);display:grid;gap:0;border-top:1px solid var(--line-inv)}
+.brief-points li{display:flex;align-items:baseline;gap:14px;padding:clamp(10px,.9vw,16px) 0;border-bottom:1px solid var(--line-inv);color:var(--inv-2);font-size:clamp(12px,.82vw,16px)}
+.brief-points li b{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.14em;color:var(--gold-hi)}
+.brief-actions{margin-top:clamp(16px,1.6vw,28px);display:flex;flex-wrap:wrap;gap:10px}
+.form-card{background:var(--paper);color:var(--ink);border:1px solid var(--accent-strong);padding:clamp(18px,2vw,38px);position:relative}
+.form-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--accent-strong) 0 16px,var(--red) 16px 32px)}
+.form-card h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.5vw,28px);letter-spacing:.04em;margin-bottom:clamp(10px,1vw,18px)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:clamp(10px,1vw,16px);min-width:0}
+.field label{font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,12px);letter-spacing:.12em;color:var(--ink-2)}
+.field label b{color:var(--red);margin-left:2px}
+.field input,.field select,.field textarea{width:100%;height:clamp(40px,2.5vw,48px);min-height:44px;padding:0 12px;border:1px solid var(--line-2);background:var(--paper-hi);font-size:clamp(12px,.8vw,15px);color:var(--ink);appearance:none}
+.field textarea{height:auto;min-height:clamp(80px,6vw,110px);padding:10px 12px;resize:vertical;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent-strong);box-shadow:0 0 0 2px var(--accent-soft)}
+.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:var(--warn);background:rgba(179,55,46,.06)}
+.field .err{display:none;font-size:clamp(10px,.62vw,13px);color:var(--warn);font-family:var(--ak-font-mono);letter-spacing:.02em}
+.field.is-invalid .err{display:block}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.form-foot small{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.08em;color:var(--ink-2)}
+.form-done{padding:clamp(8px,1vw,18px) 0}
+.form-done .done-seal{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:var(--red);color:var(--inv);font-family:var(--ak-font-display);font-weight:800;font-size:26px;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px var(--paper)}
+.form-done h4{margin-top:14px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.4vw,26px)}
+.form-done p{margin-top:8px;color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.8}
+.form-done .done-code{display:inline-block;margin-top:12px;padding:6px 10px;border:1px dashed var(--red);font-family:var(--ak-font-mono);font-size:clamp(11px,.72vw,14px);letter-spacing:.12em;color:var(--red-deep)}
+.form-done .btn{margin-top:16px}
+
+/* ================= 页脚 ================= */
+.foot{position:relative;z-index:1;background:var(--dark);color:var(--inv-2);padding:clamp(28px,3vw,52px) 0 clamp(18px,1.8vw,30px);border-top:4px solid var(--accent-strong)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,1.6vw,28px)}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(15px,1.05vw,22px);letter-spacing:.08em;color:var(--inv)}
+.foot-brand span{display:block;font-family:var(--ak-font-mono);font-size:clamp(7px,.4vw,10px);letter-spacing:.16em}
+.foot-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,24px);font-size:clamp(11px,.66vw,14px)}
+.foot-nav a:hover{color:var(--gold-hi)}
+.foot-bot{margin-top:clamp(18px,1.8vw,30px);padding-top:clamp(12px,1vw,18px);border-top:1px solid var(--line-inv);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.08em}
+
+/* ================= 对话框 ================= */
+.dlg{width:min(92vw,560px);padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;gap:12px}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dlg-kicker{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,11px);letter-spacing:.16em;color:var(--accent-strong)}
+.dlg h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,1.7vw,28px);letter-spacing:.03em;margin-top:4px}
+.dlg-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-2);background:transparent;color:var(--ink);transition:background-color 150ms linear,color 150ms linear}
+.dlg-close:hover{background:var(--ink);color:var(--paper)}
+.dlg-body p{font-size:clamp(12px,.82vw,15px);line-height:1.85;color:var(--ink-2)}
+.dlg-body ul{margin-top:10px;border-top:1px solid var(--line);display:grid}
+.dlg-body li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:clamp(12px,.78vw,14px);line-height:1.6}
+.dlg-body li b{flex:none;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--accent-strong);padding-top:3px}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px}
+
+/* ================= 入场揭示 / 取景 ================= */
+[data-reveal]{opacity:0;transform:translateY(10px);transition:opacity 420ms var(--ease),transform 420ms var(--ease);transition-delay:calc(var(--d,0) * 70ms)}
+[data-reveal].is-in{opacity:1;transform:none}
+body.is-static [data-reveal]{opacity:1;transform:none;transition:none}
+body.is-static .boot{display:none}
+body.is-solo main>section:not(.is-solo){display:none!important}
+body.is-solo .foot{display:none!important}
+
+/* ================= 可复用动效套件（assets/motion.css 内联） ================= */
+.ak-mk-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:.7em 1.4em;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-weight:700;letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer;--mk:var(--accent-strong);--mk-fg:var(--accent-contrast);transition:color 120ms var(--mech),border-color 180ms var(--mech),box-shadow 180ms var(--mech),transform 100ms var(--mech)}
+.ak-mk-btn::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:-12%;right:-24%;background:linear-gradient(90deg,var(--mk) calc(100% - 22px),color-mix(in srgb,var(--mk) 38%,transparent) 100%);transform:translateX(-118%) skewX(-14deg);transform-origin:left center;transition:transform var(--ak-dur-mark,280ms) var(--mech);pointer-events:none;will-change:transform}
+.ak-mk-btn::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(var(--mk-fg),var(--mk-fg)) left / 3px 100% no-repeat;opacity:0;pointer-events:none}
+.ak-mk-btn:is(:hover,:focus-visible){color:var(--mk-fg);transition:color 120ms var(--mech) 80ms,border-color 180ms var(--mech),box-shadow 180ms var(--mech),transform var(--ak-dur-press,100ms) var(--mech)}
+.ak-mk-btn:is(:hover,:focus-visible)::before{transform:translateX(0) skewX(-14deg);transition:transform var(--ak-dur-mark,280ms) var(--mech)}
+.ak-mk-btn:hover:not([disabled])::after{animation:akEdge var(--ak-dur-mark-edge,300ms) var(--mech)}
+.ak-mk-btn:active:not([disabled]){transform:translateY(1px) scale(.985)}
+.ak-mk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ak-mk-btn[disabled]::before{display:none}
+.ak-mk-btn--primary{--mk:var(--paper-hi);--mk-fg:var(--ink);background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-contrast)}
+.ak-mk-btn--primary:is(:hover,:focus-visible){color:var(--ink)}
+.ak-mk-btn.is-done::before{animation:akDone 600ms var(--mech)}
+@keyframes akEdge{0%{transform:none;opacity:1}90%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes akDone{0%{transform:translateX(-118%) skewX(-14deg)}45%,60%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(118%) skewX(-14deg)}}
+.ak-mk{position:relative;z-index:0;color:var(--ink);font-style:normal}
+.ak-mk::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.12em;bottom:.08em;background:linear-gradient(90deg,var(--mk,var(--accent)) 0%,var(--mk,var(--accent)) calc(100% - 16px),color-mix(in srgb,var(--mk,var(--accent)) 58%,transparent) 100%);transform:skewX(-9deg) scaleX(1);transform-origin:left center;pointer-events:none;will-change:transform}
+.ak-mk--tight::before{top:.34em;bottom:.2em;left:-.1em;right:-.08em}
+.ak-mk.is-reading::before{animation:akMarkRead var(--ak-dur-mark-read,420ms) var(--mech) var(--ak-dur-mark-read-delay,420ms) both}
+@keyframes akMarkRead{from{transform:skewX(-9deg) scaleX(0)}to{transform:skewX(-9deg) scaleX(1)}}
+.ak-scramble{display:inline-block;min-width:var(--sc-ch,2ch);font-variant-numeric:tabular-nums;transition:color 200ms var(--mech)}
+.ak-scramble.is-scramble{color:var(--accent-strong)}
+.ak-reveal-in{animation:akCircleIn var(--rv-d,500ms) var(--mech) both;will-change:clip-path}
+@keyframes akCircleIn{from{clip-path:circle(0px at var(--rv-x,50%) var(--rv-y,50%))}to{clip-path:circle(var(--rv-r,150%) at var(--rv-x,50%) var(--rv-y,50%))}}
+.ak-toast{position:fixed;left:50%;bottom:28px;z-index:140;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ink);color:var(--paper);font-size:clamp(12px,.78vw,15px);font-weight:600;letter-spacing:.03em;border-left:3px solid var(--accent);box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
+.ak-toast.is-show{visibility:visible;animation:akWipeIn var(--ak-dur-toast-in,280ms) var(--mech)}
+.ak-toast.is-closing{animation:akWipeOut var(--ak-dur-toast-out,160ms) var(--mech) both}
+@keyframes akWipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes akWipeOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+.ak-dialog-scrim{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,16,14,.8)}
+.ak-dialog{position:relative;background:var(--paper-hi);color:var(--ink);border:1px solid var(--ink);box-shadow:6px 6px 0 var(--ink),0 32px 90px rgba(11,11,13,.35)}
+.ak-dialog-scrim.is-opening{animation:akFadeIn 200ms linear both}
+.ak-dialog-scrim.is-opening .ak-dialog{animation:akPower var(--ak-dur-dialog-in,280ms) var(--mech) both}
+.ak-dialog-scrim.is-closing{animation:akFadeOut 160ms linear both}
+.ak-dialog-scrim.is-closing .ak-dialog{animation:akShut var(--ak-dur-dialog-out,180ms) var(--mech) both}
+@keyframes akFadeIn{from{opacity:0}}
+@keyframes akFadeOut{to{opacity:0}}
+@keyframes akPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes akShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.ak-notice{display:flex;align-items:baseline;gap:6px;margin:0 0 12px;padding:4px 8px;border:1px solid var(--ink);background:var(--paper-hi);color:var(--ink);font-size:.86em;line-height:1.5}
+.ak-notice::before{content:"注意";flex:none;padding:0 .5em;background:var(--warn);color:var(--paper-hi);font-size:.78em;font-weight:700;line-height:1.6}
+.ak-notice:not([hidden]){animation:akWipeIn var(--ak-dur-notice,280ms) var(--mech) both}
+.ak-rows{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.ak-rows>*{position:relative;padding:10px 0;border-bottom:1px solid var(--line)}
+.ak-rows>*::before{content:"";position:absolute;left:-9px;top:5px;bottom:5px;width:3px;background:var(--accent-strong);transform:scaleY(0);transform-origin:top;transition:transform 200ms var(--ak-ease-snap)}
+.ak-rows>*>*{transition:transform 250ms var(--ak-ease-snap)}
+.ak-rows>*:hover::before{transform:none}
+.ak-rows>*:hover>*{transform:translateX(6px)}
+.ak-rows.is-stagger>*{animation:akCome var(--ak-dur-row,320ms) var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step,38ms))}
+@keyframes akCome{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 -2% 0 0)}}
+
+/* ================= 响应式 ================= */
+@media (max-width:1100px){
+  .top-nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--nav-h) + 28px)}
+  .hero-copy{padding-left:var(--pad);padding-right:var(--pad)}
+  .hero-stage{min-height:clamp(320px,56vw,560px);margin:0 var(--pad)}
+  .hero-ghost{display:none}
+  .feats{grid-template-columns:1fr}
+  .struct-grid{grid-template-columns:1fr}
+  .struct-view{max-width:640px;width:100%}
+  .plans{grid-template-columns:1fr}
+  .scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec-grid{grid-template-columns:1fr}
+  .brief-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats>div:nth-child(3){border-left:0;padding-left:0}
+  .hero-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .telemetry{flex-direction:column}
+  .telemetry-head{border-right:0;border-bottom:1px solid var(--line)}
+  .telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .telemetry-grid>div:nth-child(3){border-left:0}
+  .telemetry-grid>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stage-tag{display:none}
+  .scenes{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .layer-tabs{grid-template-columns:1fr}
+  .layer-tab:last-child:nth-child(odd){grid-column:auto}
+  .layer-detail .ld-metrics{grid-template-columns:1fr}
+  .layer-detail .ld-metrics>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .layer-detail .ld-metrics>div:first-child{border-top:0}
+  .boot-main{flex-direction:column;justify-content:center;gap:14px}
+  .boot-visual{width:clamp(150px,38vw,220px)}
+  .boot-copy{max-width:100%}
+  .boot-title{font-size:clamp(34px,9vw,56px)}
+  .foot-nav{margin-left:0}
+  .struct-ctl .stage-hint{display:none}
+  .replay-tx{display:none}
+}
+@media (max-width:520px){
+  .brand-tx span{display:none}
+  .top-cta{gap:6px}
+}
+/* ================= 背景图窄屏兜底 ================= */
+@media (max-width:720px){
+  .ak-bg__img{display:none}
+  .ak-bg__mask{background:var(--ak-bg-page)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .boot{display:none}
+  .ak-mk.is-reading::before{animation:none;transform:skewX(-9deg) scaleX(1)}
+  .ak-reveal-in{animation:none;clip-path:none}
+  .ak-toast.is-show,.ak-toast.is-closing,.ak-dialog-scrim.is-opening,.ak-dialog-scrim.is-closing,.ak-dialog-scrim.is-opening .ak-dialog,.ak-dialog-scrim.is-closing .ak-dialog{animation:none}
+}
+</style>
+</head>
+<body data-ak-faction="leithanien">
+<!-- 背景图层：音乐厅内景（B 模式已有背景图，仅首屏 hero 透出，正文区块为实底） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/莱塔尼亚/leithanien-02-concert-hall.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="lt-seal" viewBox="0 0 48 48">
+      <path d="M8 41 V20 C8 12 17 8 24 4 C31 8 40 12 40 20 V41" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M15 41 V25 M21 41 V17 M27 41 V17 M33 41 V25" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M9 41 H39" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M24 30 L27 34 L24 38 L21 34 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="lt-i-check" viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="lt-i-arrow" viewBox="0 0 24 24"><path d="M4 12 H20 M13 5 L20 12 L13 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="lt-i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10 H20.5 M8 3 V6.5 M16 3 V6.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="lt-i-replay" viewBox="0 0 24 24"><path d="M4 12 A8 8 0 1 0 6.6 6.2 M4 4 V8.6 H8.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="lt-i-doc" viewBox="0 0 24 24"><path d="M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19 M9 13 H16 M9 17 H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+    <symbol id="lt-i-layers" viewBox="0 0 24 24"><path d="M12 3 L21 8 L12 13 L3 8 Z M3 12 L12 17 L21 12 M3 16 L12 21 L21 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/></symbol>
+    <symbol id="lt-i-pipe" viewBox="0 0 24 24"><path d="M5 21 V9 A2 2 0 0 1 9 9 V21 M10 21 V5 A2 2 0 0 1 14 5 V21 M15 21 V10 A2 2 0 0 1 19 10 V21 M2.5 21 H21.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/></symbol>
+    <symbol id="lt-i-wind" viewBox="0 0 24 24"><path d="M3 8 H14 C17 8 17 4 14 4 M3 12 H20 C23 12 23 17 19 17 M3 16 H11 C14 16 14 20 11 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="lt-i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 6 V18 M12 6 V18 M16 6 V18 M5 6 V10 M10 6 V10 M14 6 V10 M18 6 V10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="lt-i-close" viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="晨钟 G-88 音管列阵加载动画">
+  <div class="boot-top">
+    <span><b>金弦工坊 · 莱塔尼亚</b> // GOLDEN STRING ORGAN WORKS</span>
+    <span>晨钟 G-88 · 音管列阵与调律序列</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-visual" aria-hidden="true">
+      <svg viewBox="0 0 440 440">
+        <g stroke="#1E1A16" stroke-width="1" opacity=".1">
+          <path d="M0 110 H440 M0 220 H440 M0 330 H440 M110 0 V440 M220 0 V440 M330 0 V440"/>
+        </g>
+        <g class="boot-staff">
+          <line x1="36" y1="96" x2="404" y2="96"/><line x1="36" y1="112" x2="404" y2="112"/>
+          <line x1="36" y1="128" x2="404" y2="128"/><line x1="36" y1="144" x2="404" y2="144"/>
+          <line x1="36" y1="160" x2="404" y2="160"/>
+        </g>
+        <path class="boot-wave" d="M36 196 C86 176 126 216 176 196 C226 176 266 216 316 196 C356 180 380 208 404 196"/>
+        <g class="boot-note" data-note="0"><ellipse cx="106" cy="152" rx="9.5" ry="7" transform="rotate(-20 106 152)" fill="#8A6A35"/><path d="M114 150 V112" stroke="#8A6A35" stroke-width="2.4"/></g>
+        <g class="boot-note" data-note="1"><ellipse cx="164" cy="136" rx="9.5" ry="7" transform="rotate(-20 164 136)" fill="#1E1A16"/><path d="M172 134 V96" stroke="#1E1A16" stroke-width="2.4"/></g>
+        <g class="boot-note" data-note="2"><ellipse cx="222" cy="120" rx="9.5" ry="7" transform="rotate(-20 222 120)" fill="#8A6A35"/><path d="M230 118 V80" stroke="#8A6A35" stroke-width="2.4"/></g>
+        <g class="boot-note" data-note="3"><ellipse cx="280" cy="136" rx="9.5" ry="7" transform="rotate(-20 280 136)" fill="#1E1A16"/><path d="M288 134 V96" stroke="#1E1A16" stroke-width="2.4"/></g>
+        <g class="boot-note" data-note="4"><ellipse cx="338" cy="152" rx="9.5" ry="7" transform="rotate(-20 338 152)" fill="#8A6A35"/><path d="M346 150 V112" stroke="#8A6A35" stroke-width="2.4"/></g>
+        <g class="boot-pipeg" data-pipe="0"><path class="pipe" d="M79 352 V247 A15 15 0 0 1 109 247 V352 Z"/><rect class="mouth" x="79" y="256" width="30" height="9"/></g>
+        <g class="boot-pipeg" data-pipe="1"><path class="pipe" d="M121 352 V197 A15 15 0 0 1 151 197 V352 Z"/><rect class="mouth" x="121" y="206" width="30" height="9"/></g>
+        <g class="boot-pipeg" data-pipe="2"><path class="pipe" d="M163 352 V147 A15 15 0 0 1 193 147 V352 Z"/><rect class="mouth" x="163" y="156" width="30" height="9"/></g>
+        <g class="boot-pipeg" data-pipe="3"><path class="pipe" d="M205 352 V107 A15 15 0 0 1 235 107 V352 Z"/><rect class="mouth" x="205" y="116" width="30" height="9"/></g>
+        <g class="boot-pipeg" data-pipe="4"><path class="pipe" d="M247 352 V77 A15 15 0 0 1 277 77 V352 Z"/><rect class="mouth" x="247" y="86" width="30" height="9"/></g>
+        <g class="boot-pipeg" data-pipe="5"><path class="pipe" d="M289 352 V137 A15 15 0 0 1 319 137 V352 Z"/><rect class="mouth" x="289" y="146" width="30" height="9"/></g>
+        <g class="boot-pipeg" data-pipe="6"><path class="pipe" d="M331 352 V237 A15 15 0 0 1 361 237 V352 Z"/><rect class="mouth" x="331" y="246" width="30" height="9"/></g>
+        <rect x="64" y="352" width="312" height="16" fill="#1E1A16"/>
+        <path d="M96 384 H344" stroke="#B38C52" stroke-width="2"/>
+        <path d="M96 384 V394 M158 384 V394 M220 384 V394 M282 384 V394 M344 384 V394" stroke="#B38C52" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <div class="boot-kicker">金弦工坊 · 莱塔尼亚</div>
+      <div class="boot-title">晨钟 <span>G-88</span></div>
+      <div class="boot-sub">音乐厅管风琴 · 音管列阵与调律序列</div>
+      <div class="boot-phase"><b id="bootPhase">校准风压基准</b></div>
+      <div class="boot-count"><b id="bootCount">00/07</b><span>音管列阵就位 · 当前音名</span><em id="bootNote">C</em></div>
+      <div class="boot-rule">调律基准 A4 <b id="bootPitch">415.3</b> Hz<i id="bootTrack" role="progressbar" aria-label="音管列阵加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></i><span>目标 442.0 Hz</span></div>
+    </div>
+  </div>
+  <div class="boot-foot">
+    <span>点击任意处 / 按任意键 可立即完成加载</span>
+    <button class="btn btn--ghost btn--sm" type="button" id="btnBootSkip">跳过开场</button>
+    <span class="boot-pct" id="bootPct" aria-hidden="true">00%</span>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+
+<header class="top" id="top">
+  <a class="brand" href="#top-hero" aria-label="金弦工坊 · 莱塔尼亚 首页">
+    <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="2" y="2" width="44" height="44" fill="#1E1A16"/>
+      <rect x="6.5" y="6.5" width="35" height="35" fill="none" stroke="#B38C52" stroke-width="2"/>
+      <use href="#lt-seal" x="9" y="9" width="30" height="30" color="#F1EBDD"/>
+    </svg>
+    <span class="brand-tx"><b>金弦工坊 · 莱塔尼亚</b><span>GOLDEN STRING ORGAN WORKS</span></span>
+  </a>
+  <nav class="top-nav" id="topNav" aria-label="页面导航">
+    <a href="#features">核心特性</a>
+    <a href="#structure">结构分层</a>
+    <a href="#configs">型号配置</a>
+    <a href="#scenes">应用场景</a>
+    <a href="#specs">规格参数</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <div class="top-cta">
+    <button class="btn btn--ghost btn--sm" type="button" id="btnReplay" aria-label="重播加载动画"><svg class="ico" aria-hidden="true"><use href="#lt-i-replay"/></svg><span class="replay-tx">重播加载</span></button>
+    <a class="btn btn--accent btn--sm" href="#trial"><svg class="ico" aria-hidden="true"><use href="#lt-i-cal"/></svg>预约试奏</a>
+  </div>
+  <span class="top-progress" id="topProgress" aria-hidden="true"></span>
+</header>
+
+<main>
+  <section class="hero" id="top-hero" aria-label="晨钟 G-88 产品首屏">
+    <span class="hero-ghost" aria-hidden="true">晨钟</span>
+    <div class="hero-copy">
+      <span class="hero-kicker" data-reveal>金弦工坊 · 音乐厅管风琴制造 / GOLDEN STRING ORGAN WORKS</span>
+      <h1 data-reveal style="--d:1">晨钟 G-88<span class="h1-sub">音乐厅<em class="ak-mk ak-mk--tight">管风琴</em></span><span class="h1-en">MORNING BELL G-88 · CONCERT HALL ORGAN</span></h1>
+      <p class="hero-lead" data-reveal style="--d:2">让一整座厅堂成为共鸣箱。晨钟 G-88 以 <b>96 音栓</b>、<b>5 层键盘</b>与 <b>6,412 根</b>锡铅合金音管构成外露立面，三级风箱维持 <b>90 mm 水柱</b>风压，在 1,200 座音乐厅中给出 2.4 s 混响。</p>
+      <div class="hero-cta" data-reveal style="--d:3">
+        <a class="ak-mk-btn ak-mk-btn--primary" href="#trial"><svg class="ico" aria-hidden="true"><use href="#lt-i-cal"/></svg>预约试奏</a>
+        <a class="btn btn--ghost" href="#structure"><svg class="ico" aria-hidden="true"><use href="#lt-i-layers"/></svg>查看结构分层</a>
+      </div>
+      <div class="hero-stats" data-reveal style="--d:4" aria-label="产品关键读数（演示数据）">
+        <div><b><span class="ak-scramble" data-final="96">96</span><i>音栓</i></b><span>音栓总数</span></div>
+        <div><b><span class="ak-scramble" data-final="5">5</span><i>层</i></b><span>键盘层数</span></div>
+        <div><b><span class="ak-scramble" data-final="6412">6412</span><i>根</i></b><span>音管总数</span></div>
+        <div><b><span class="ak-scramble" data-final="2.4">2.4</span><i>s</i></b><span>厅堂混响</span></div>
+      </div>
+      <div class="telemetry" data-reveal style="--d:5" aria-label="管风琴运行状态（演示数据）">
+        <div class="telemetry-head"><b>琴台 G-88</b> · 运行状态<span class="telemetry-state">就绪</span></div>
+        <div class="telemetry-grid">
+          <div><b>90 mm</b><span>风压</span></div>
+          <div><b>442.0 Hz</b><span>调律基准</span></div>
+          <div><b>2.4 s</b><span>厅堂混响</span></div>
+          <div><b>96 / 96</b><span>音栓在线</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stage" data-reveal style="--d:2">
+      <svg class="hero-svg" viewBox="0 0 520 540" role="img" aria-label="晨钟 G-88 音乐厅管风琴立面示意图：哥特式塔楼拱内九组音管列阵、顶部金色饰件、下方演奏台与两侧声波符号">
+        <defs>
+          <linearGradient id="ltPipe" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8A6A35"/>
+            <stop offset=".5" stop-color="#D8B443"/>
+            <stop offset="1" stop-color="#8A6A35"/>
+          </linearGradient>
+        </defs>
+        <g class="waves">
+          <path class="wave" d="M30 170 C40 190 20 210 30 230 C40 250 20 270 30 290"/>
+          <path class="wave" d="M46 170 C56 190 36 210 46 230 C56 250 36 270 46 290"/>
+          <path class="wave" d="M490 170 C480 190 500 210 490 230 C480 250 500 270 490 290"/>
+        </g>
+        <path d="M70 500 V210 C70 130 160 88 260 44 C360 88 450 130 450 210 V500" fill="none" stroke="#1E1A16" stroke-width="3"/>
+        <path d="M98 500 V220 C98 150 178 110 260 68 C342 110 422 150 422 220 V500" fill="none" stroke="#8A6A35" stroke-width="1.6"/>
+        <path d="M260 44 V26 M248 34 H272" fill="none" stroke="#8A6A35" stroke-width="2.4"/>
+        <circle cx="260" cy="22" r="6" fill="#B38C52"/>
+        <rect x="46" y="300" width="22" height="200" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2.4"/>
+        <path d="M46 300 L57 278 L68 300" fill="#8A6A35" stroke="#1E1A16" stroke-width="2"/>
+        <rect x="452" y="300" width="22" height="200" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2.4"/>
+        <path d="M452 300 L463 278 L474 300" fill="#8A6A35" stroke="#1E1A16" stroke-width="2"/>
+        <g stroke="#1E1A16" stroke-width="2">
+          <path d="M111 500 V323 A13 13 0 0 1 137 323 V500 Z" fill="#F7F2E7"/>
+          <path d="M145 500 V263 A13 13 0 0 1 171 263 V500 Z" fill="#F7F2E7"/>
+          <path d="M179 500 V203 A13 13 0 0 1 205 203 V500 Z" fill="#F7F2E7"/>
+          <path d="M213 500 V143 A13 13 0 0 1 239 143 V500 Z" fill="#F7F2E7"/>
+          <path d="M247 500 V83 A13 13 0 0 1 273 83 V500 Z" fill="url(#ltPipe)"/>
+          <path d="M281 500 V143 A13 13 0 0 1 307 143 V500 Z" fill="#F7F2E7"/>
+          <path d="M315 500 V203 A13 13 0 0 1 341 203 V500 Z" fill="#F7F2E7"/>
+          <path d="M349 500 V263 A13 13 0 0 1 375 263 V500 Z" fill="#F7F2E7"/>
+          <path d="M383 500 V323 A13 13 0 0 1 409 323 V500 Z" fill="#F7F2E7"/>
+        </g>
+        <g fill="#1E1A16">
+          <rect x="111" y="332" width="26" height="8"/><rect x="145" y="272" width="26" height="8"/><rect x="179" y="212" width="26" height="8"/><rect x="213" y="152" width="26" height="8"/><rect x="247" y="92" width="26" height="8"/><rect x="281" y="152" width="26" height="8"/><rect x="315" y="212" width="26" height="8"/><rect x="349" y="272" width="26" height="8"/><rect x="383" y="332" width="26" height="8"/>
+        </g>
+        <rect x="64" y="500" width="392" height="24" fill="#1E1A16"/>
+        <path d="M150 524 H370 V540 H150 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2.4"/>
+        <path d="M166 524 V540 M182 524 V540 M198 524 V540 M214 524 V540 M230 524 V540 M246 524 V540 M262 524 V540 M278 524 V540 M294 524 V540 M310 524 V540 M326 524 V540 M342 524 V540 M358 524 V540" stroke="#1E1A16" stroke-width="1.4"/>
+        <path d="M186 524 V533 M202 524 V533 M234 524 V533 M250 524 V533 M282 524 V533 M298 524 V533 M330 524 V533 M346 524 V533" stroke="#8A6A35" stroke-width="3"/>
+        <path d="M104 512 H144 M376 512 H416" stroke="#D8B443" stroke-width="2"/>
+      </svg>
+      <span class="stage-corner stage-corner--tl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--tr" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--bl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--br" aria-hidden="true"></span>
+      <span class="stage-code">G-88 / FACADE VIEW</span>
+      <span class="stage-tag stage-tag--a">音管列阵 · 6,412 根</span>
+      <span class="stage-tag stage-tag--b">音栓控制台 · 96 音栓</span>
+      <span class="stage-tag stage-tag--c">演奏台 · 5 层键盘</span>
+      <span class="stage-stamp">金弦</span>
+      <span class="stage-hint">结构示意 · 演示数据</span>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="features" aria-label="核心特性">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">01 / CORE FEATURES</span>
+        <h2>三组音栓，<em>一座厅堂</em></h2>
+        <p class="lead">音管列阵、风箱气路与音栓控制台共用一套风压与调律基准。它不是把音箱藏进木塔，而是一件按厅堂体量现场配器的乐器。</p>
+      </header>
+      <div class="feats">
+        <article class="feat" data-reveal>
+          <span class="feat-no" aria-hidden="true">壹</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lt-i-pipe"/></svg></div>
+          <h3>音管列阵</h3>
+          <span class="feat-en">PIPE ARRAYS</span>
+          <p>6,412 根锡铅合金音管按 8′、4′、2⅔′、2′、1⅗′、1⅓′、1′ 七组音高排列，含 32′ 木质低音管 12 根；立面音管按塔楼分区，外露排布、逐根可调。</p>
+          <div class="feat-kv"><span>6,412 根音管</span><span>七组音高</span><span>32′ 低音列</span><span>逐根可调</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:1">
+          <span class="feat-no" aria-hidden="true">贰</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lt-i-wind"/></svg></div>
+          <h3>三级风箱</h3>
+          <span class="feat-en">THREE-STAGE WINDCHEST</span>
+          <p>三级风箱与 7.5 kW 变频鼓风机把风压稳定在 90 mm 水柱，波动不超过 ±0.5 mm；3,200 m³/h 风量支撑 96 音栓全开时的和声，不塌音、不啸叫。</p>
+          <div class="feat-kv"><span>90 mm 水柱</span><span>±0.5 mm 波动</span><span>3,200 m³/h</span><span>7.5 kW 变频</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:2">
+          <span class="feat-no" aria-hidden="true">叁</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lt-i-keys"/></svg></div>
+          <h3>音栓与控制台</h3>
+          <span class="feat-en">STOPS &amp; CONSOLE</span>
+          <p>96 音栓分 6 组，配 4 层手键盘（61 键）与 1 层脚键盘（32 键）；1,000 组音栓记忆与 4 组预设库，平均律、中庸全音律与基恩伯格 III 可整琴切换。</p>
+          <div class="feat-kv"><span>96 音栓</span><span>5 层键盘</span><span>1,000 组记忆</span><span>三种调律</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="structure" aria-label="结构分层交互">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">02 / INSTRUMENT ARCHITECTURE</span>
+        <h2>五层分解，<em class="ak-mk">一座琴塔</em></h2>
+        <p class="lead">点击任一结构页签，示意图会高亮对应模块并给出说明与参数；「五层总览」恢复完整分解图。</p>
+      </header>
+      <div class="struct-grid">
+        <div class="struct-view" id="structView" data-reveal>
+          <svg class="struct-svg" viewBox="0 0 480 360" role="img" aria-label="晨钟 G-88 五层分解示意图：音管列阵、风箱与气路、音栓控制台、演奏台与共鸣塔楼自上而下分离">
+            <g stroke="#1E1A16" stroke-width="1" opacity=".1">
+              <path d="M60 40 H420 M60 120 H420 M60 200 H420 M60 280 H420 M120 20 V340 M240 20 V340 M360 20 V340"/>
+            </g>
+            <path d="M240 24 V340" stroke="#B38C52" stroke-width="1" stroke-dasharray="4 6" opacity=".7"/>
+            <g font-family="Consolas, monospace" font-size="11" fill="#6F665B" letter-spacing="1">
+              <text x="86" y="62">L1</text><text x="86" y="140">L2</text><text x="86" y="212">L3</text><text x="86" y="282">L4</text><text x="86" y="336">L5</text>
+            </g>
+            <g class="lay" data-lay="0">
+              <path class="lay-line" d="M186 94 V52 A8 8 0 0 1 202 52 V94 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/>
+              <path class="lay-line" d="M208 94 V38 A8 8 0 0 1 224 38 V94 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/>
+              <path class="lay-line" d="M230 94 V24 A8 8 0 0 1 246 24 V94 Z" fill="#B38C52" stroke="#1E1A16" stroke-width="2"/>
+              <path class="lay-line" d="M252 94 V38 A8 8 0 0 1 268 38 V94 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/>
+              <path class="lay-line" d="M274 94 V52 A8 8 0 0 1 290 52 V94 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/>
+              <path d="M180 94 H296" stroke="#1E1A16" stroke-width="2.4"/>
+            </g>
+            <g class="lay" data-lay="1">
+              <rect class="lay-line" x="180" y="116" width="120" height="44" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2.4"/>
+              <path d="M180 130 H300 M180 146 H300" stroke="#8A6A35" stroke-width="1.4"/>
+              <path d="M196 116 V160 M220 116 V160 M260 116 V160 M284 116 V160" stroke="#1E1A16" stroke-width="1.4"/>
+              <path d="M300 138 H330 M330 138 V126 M330 138 V150" fill="none" stroke="#8A6A35" stroke-width="2"/>
+            </g>
+            <g class="lay" data-lay="2">
+              <rect class="lay-line" x="176" y="186" width="128" height="48" fill="#1E1A16" stroke="#1E1A16" stroke-width="2.4"/>
+              <g fill="#B38C52">
+                <circle cx="192" cy="198" r="3.6"/><circle cx="206" cy="198" r="3.6"/><circle cx="220" cy="198" r="3.6"/><circle cx="234" cy="198" r="3.6"/><circle cx="248" cy="198" r="3.6"/><circle cx="262" cy="198" r="3.6"/><circle cx="276" cy="198" r="3.6"/><circle cx="290" cy="198" r="3.6"/>
+                <circle cx="192" cy="212" r="3.6"/><circle cx="206" cy="212" r="3.6"/><circle cx="220" cy="212" r="3.6"/><circle cx="234" cy="212" r="3.6"/><circle cx="248" cy="212" r="3.6"/><circle cx="262" cy="212" r="3.6"/><circle cx="276" cy="212" r="3.6"/><circle cx="290" cy="212" r="3.6"/>
+              </g>
+              <rect x="184" y="222" width="112" height="6" fill="#8A6A35"/>
+            </g>
+            <g class="lay" data-lay="3">
+              <rect class="lay-line" x="164" y="258" width="152" height="44" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2.4"/>
+              <path d="M164 272 H316" stroke="#1E1A16" stroke-width="1.6"/>
+              <path d="M180 272 V302 M196 272 V302 M212 272 V302 M228 272 V302 M244 272 V302 M260 272 V302 M276 272 V302 M292 272 V302 M308 272 V302" stroke="#1E1A16" stroke-width="1.2"/>
+              <path d="M188 272 V286 M204 272 V286 M236 272 V286 M252 272 V286 M284 272 V286 M300 272 V286" stroke="#8A6A35" stroke-width="3.4"/>
+            </g>
+            <g class="lay" data-lay="4">
+              <path class="lay-line" d="M144 314 H336 L348 340 H132 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2.4"/>
+              <path d="M158 324 H322 M152 332 H328" stroke="#8A6A35" stroke-width="1.4"/>
+              <path d="M240 314 V302" stroke="#1E1A16" stroke-width="2.4"/>
+              <path d="M240 306 L228 300 M240 306 L252 300" stroke="#1E1A16" stroke-width="2"/>
+            </g>
+            <g fill="none" stroke="#8A6A35" stroke-width="1.4">
+              <path d="M356 94 V108 M356 108 L351 103 M356 108 L361 103"/>
+              <path d="M356 160 V176 M356 176 L351 171 M356 176 L361 171"/>
+              <path d="M356 234 V246 M356 246 L351 241 M356 246 L361 241"/>
+              <path d="M356 302 V310 M356 310 L351 305 M356 310 L361 305"/>
+            </g>
+          </svg>
+          <span class="layer-spot" id="layerSpot" aria-hidden="true"></span>
+          <span class="stage-code">G-88 / EXPLODED VIEW</span>
+          <div class="struct-ctl">
+            <button class="btn btn--sm" type="button" id="btnOverview" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#lt-i-layers"/></svg>五层总览</button>
+            <span class="stage-hint">点击页签切换结构模块</span>
+          </div>
+        </div>
+        <div class="struct-panel" data-reveal style="--d:1">
+          <div class="layer-tabs" id="layerTabs" role="tablist" aria-label="管风琴结构分层"></div>
+          <div class="layer-detail" id="layerDetail" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="configs" aria-label="型号配置">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">03 / CONFIGURATIONS</span>
+        <h2>三种型号，<em class="ak-mk">按厅堂而配</em></h2>
+        <p class="lead">同一套风压与调律架构，按音乐厅、剧院乐池与学院排练厅的体量调整音管组数与音栓配置；选定型号后可直接带入下方试奏预约单。</p>
+      </header>
+      <div class="plans" id="planGrid"></div>
+      <p class="plan-note">* 以上价格、配置与读数均为演示数据，非官方设定。</p>
+    </div>
+  </section>
+  <section class="sec sec--dark" id="scenes" aria-label="应用场景">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">04 / DEPLOYMENT</span>
+        <h2>四处厅堂，<em>一套调律</em></h2>
+        <p class="lead">从音乐厅到学院排练厅，晨钟系列以同一套风压与调律基准按体量配器，音栓记忆与预设库在三种型号间通用。</p>
+      </header>
+      <div class="scenes">
+        <article class="scene" data-reveal>
+          <span class="scene-no">SCENE 01</span>
+          <h3>音乐厅开幕与演出季</h3>
+          <p>立面音管与塔楼按厅堂声学配器，2.4 s 混响下 96 音栓全开仍保持声部清晰，单场演出后完成一次调律复核。</p>
+          <div class="scene-meta"><b>1,200<i>座</i></b><span>厅堂规模 · 适配度 100%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 100%" style="--w:100%"><i></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:1">
+          <span class="scene-no">SCENE 02</span>
+          <h3>音乐学院教学与排练</h3>
+          <p>G-48 学院型以 48 音栓与 4 组预设库服务教学，音栓记忆可保存学生组合，MIDI 接口接入课堂录音。</p>
+          <div class="scene-meta"><b>48<i>音栓</i></b><span>教学配置 · 适配度 90%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 90%" style="--w:90%"><i></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:2">
+          <span class="scene-no">SCENE 03</span>
+          <h3>剧院乐池与歌剧</h3>
+          <p>G-64 剧院型加装风暴音栓与移调装置，可移动音栓台随指挥要求整体移调 ±1 全音，乐池与舞台同步。</p>
+          <div class="scene-meta"><b>±1<i>全音</i></b><span>移调范围 · 适配度 84%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 84%" style="--w:84%"><i></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:3">
+          <span class="scene-no">SCENE 04</span>
+          <h3>教堂与修道院礼拜</h3>
+          <p>塔楼与建筑同高比例，32′ 低音列支撑圣咏伴奏；整琴调律周期 12 个月，礼拜前后无需现场校音。</p>
+          <div class="scene-meta"><b>32′</b><span>低音管列 · 适配度 76%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 76%" style="--w:76%"><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs" aria-label="规格参数">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">05 / SPECIFICATIONS</span>
+        <h2>规格参数，<em class="ak-mk">一表看清</em></h2>
+      </header>
+      <div class="spec-grid">
+        <aside class="spec-aside" data-reveal>
+          <div class="rule-gold" aria-hidden="true"><i></i></div>
+          <div class="spec-stamp">
+            <b>晨钟 G-88</b>
+            <span>MORNING BELL / TYPE-G88 CONCERT</span>
+            <span>编号 GS-G88-2026 · 金弦工坊</span>
+          </div>
+          <p>标准配置（G-88 音乐厅型）参数。剧院型与学院型在音栓数、键盘层数与音管组数上有所调整，可在预约试奏时索取完整声学配置书。</p>
+          <div class="kit-title">交付清单 / DELIVERY KIT</div>
+          <ul class="ak-rows kit-list" id="kitList">
+            <li style="--i:0"><span>音管列阵与塔楼外壳</span><span>×1</span></li>
+            <li style="--i:1"><span>三级风箱与风道</span><span>×1</span></li>
+            <li style="--i:2"><span>音栓控制台（96 音栓）</span><span>×1</span></li>
+            <li style="--i:3"><span>演奏台与脚键盘</span><span>×1</span></li>
+            <li style="--i:4"><span>变频鼓风机 7.5 kW</span><span>×1</span></li>
+            <li style="--i:5"><span>调律工具与音管图谱</span><span>×1</span></li>
+          </ul>
+        </aside>
+        <div data-reveal style="--d:1">
+          <table class="spec-table">
+            <caption>G-88 音乐厅型 · 声学与结构参数表（演示数据）</caption>
+            <tbody>
+              <tr><th scope="row">乐器型号</th><td><b>G-88</b> / GS-G88-2026</td></tr>
+              <tr><th scope="row">音栓总数</th><td>96（6 组）</td></tr>
+              <tr><th scope="row">键盘</th><td>4 层手键盘（61 键）+ 1 层脚键盘（32 键）</td></tr>
+              <tr><th scope="row">音管总数</th><td>6,412 根 · 锡铅合金（锡 50%）</td></tr>
+              <tr><th scope="row">低音列</th><td>32′ 木质低音管 12 根</td></tr>
+              <tr><th scope="row">音高分组</th><td>8′ / 4′ / 2⅔′ / 2′ / 1⅗′ / 1⅓′ / 1′</td></tr>
+              <tr><th scope="row">调律基准</th><td>A4 = 442 Hz（可调 415–466 Hz）</td></tr>
+              <tr><th scope="row">律制</th><td>平均律 / 中庸全音律 / 基恩伯格 III</td></tr>
+              <tr><th scope="row">风压</th><td>90 mm 水柱（波动 ±0.5 mm）</td></tr>
+              <tr><th scope="row">风量</th><td>3,200 m³/h</td></tr>
+              <tr><th scope="row">鼓风机</th><td>7.5 kW 变频</td></tr>
+              <tr><th scope="row">厅堂混响</th><td>2.4 s（1,200 座音乐厅）</td></tr>
+              <tr><th scope="row">音栓记忆</th><td>1,000 组 · 4 组预设库</td></tr>
+              <tr><th scope="row">控制接口</th><td>MIDI / DMX512 / 以太网</td></tr>
+              <tr><th scope="row">塔楼高度</th><td>12.6 m</td></tr>
+              <tr><th scope="row">琴体重量</th><td>18.4 t（不含塔楼）</td></tr>
+              <tr><th scope="row">供电</th><td>380 V 三相 · 鼓风机 7.5 kW</td></tr>
+              <tr><th scope="row">工作环境</th><td>16–24 °C · 湿度 45–65 %</td></tr>
+              <tr><th scope="row">调律周期</th><td>每 12 个月一次</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-label="常见问题">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">06 / FAQ</span>
+        <h2>常见问题，<em class="ak-mk">先问后约</em></h2>
+      </header>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.01</span><span>96 音栓如何分组，现场怎么选音色？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>96 音栓按主音、和声、混合、簧管、低音与特殊音效分 6 组，每组音栓可在控制台整组编入组合键；1,000 组音栓记忆与 4 组预设库由演奏者按曲目预置，切换时机械与电气双路同步。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.02</span><span>风压与厅堂混响如何匹配？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>90 mm 水柱风压对应 1,200 座、2.4 s 混响的厅堂；体量更小或混响更短的厅堂，会在现场勘测后把风压调至 70–85 mm，并调整混合音栓的组数，避免高次泛音过亮。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.03</span><span>可以切换历史律制吗？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>可以。平均律、中庸全音律与基恩伯格 III 三种律制按整琴切换，切换后音管不重新调律，由控制系统按律制偏置各组音管的音分差，适合巴洛克与浪漫派曲目对照。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.04</span><span>塔楼与建筑结构荷载如何配合？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>琴体 18.4 t 与塔楼荷载经独立钢架传至地面，与建筑主体结构脱开；勘测阶段提供荷载图与预留洞口尺寸，12.6 m 塔楼可按厅堂净高分两段吊装。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.05</span><span>三种型号如何选择？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>800 座以上音乐厅选 G-88 音乐厅型；乐池与歌剧演出、需要移调与风暴音栓选 G-64 剧院型；教学与排练、预算与层高受限选 G-48 学院型。三型共用同一套控制系统与音栓记忆格式。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="trial" aria-label="预约试奏">
+    <div class="wrap">
+      <div class="brief-grid">
+        <div class="brief-info" data-reveal>
+          <header class="sec-head">
+            <span class="kicker">07 / REQUEST AN AUDITION</span>
+            <h2>预约试奏，<em>先听再定</em></h2>
+            <p class="lead">提交预约后，金弦工坊将以回执编号确认，并按所选型号安排工坊试奏、厅堂声学勘测与交付排期说明。</p>
+          </header>
+          <ul class="brief-points">
+            <li><b>STEP 01</b><span>确认厅堂体量、层高与使用场景</span></li>
+            <li><b>STEP 02</b><span>选定型号与音栓组合</span></li>
+            <li><b>STEP 03</b><span>出具声学配置书与排期（演示）</span></li>
+          </ul>
+          <div class="brief-actions">
+            <button class="btn btn--inv" type="button" id="btnWhitepaper"><svg class="ico" aria-hidden="true"><use href="#lt-i-doc"/></svg>查看声学配置书摘要</button>
+          </div>
+        </div>
+        <div class="form-card" data-reveal style="--d:1">
+          <form id="trialForm" novalidate>
+            <h3>试奏预约单</h3>
+            <p class="ak-notice" id="formNotice" hidden>请先补全标记为 * 的必填项</p>
+            <div class="form-row">
+              <div class="field" id="fieldName">
+                <label for="fName">姓名<b>*</b></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="如：林指挥" required aria-required="true" aria-describedby="errName">
+                <p class="err" id="errName">请填写姓名（至少 2 个字符）</p>
+              </div>
+              <div class="field" id="fieldOrg">
+                <label for="fOrg">机构<b>*</b></label>
+                <input id="fOrg" name="org" type="text" autocomplete="organization" placeholder="如：莱塔尼亚爱乐音乐厅" required aria-required="true" aria-describedby="errOrg">
+                <p class="err" id="errOrg">请填写机构名称（至少 2 个字符）</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" id="fieldContact">
+                <label for="fContact">联系方式<b>*</b></label>
+                <input id="fContact" name="contact" type="text" autocomplete="email" placeholder="手机号或邮箱" required aria-required="true" aria-describedby="errContact">
+                <p class="err" id="errContact">请填写有效的手机号或邮箱</p>
+              </div>
+              <div class="field" id="fieldModel">
+                <label for="fModel">意向型号<b>*</b></label>
+                <select id="fModel" name="model" required aria-required="true" aria-describedby="errModel"></select>
+                <p class="err" id="errModel">请选择意向型号</p>
+              </div>
+            </div>
+            <div class="field" id="fieldSite">
+              <label for="fSite">厅堂条件与曲目</label>
+              <textarea id="fSite" name="site" placeholder="厅堂座位数、净高、混响时间、常演曲目等（选填）"></textarea>
+            </div>
+            <div class="form-foot">
+              <button class="ak-mk-btn ak-mk-btn--primary" type="submit" id="btnSubmit"><svg class="ico" aria-hidden="true"><use href="#lt-i-arrow"/></svg>提交预约</button>
+              <small>* 必填 · 演示页面，不会真实发送</small>
+            </div>
+          </form>
+          <div class="form-done" id="formDone" hidden>
+            <span class="done-seal" aria-hidden="true">律</span>
+            <h4>预约已登记</h4>
+            <p id="doneSummary">已收到你的试奏预约。</p>
+            <span class="done-code" id="doneCode">GS-G88-20261224-0000</span>
+            <div><button class="btn btn--sm" type="button" id="btnAgain">再填一单</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" fill="#1B1815"/>
+          <rect x="6.5" y="6.5" width="35" height="35" fill="none" stroke="#B38C52" stroke-width="2"/>
+          <use href="#lt-seal" x="9" y="9" width="30" height="30" color="#F1EBDD"/>
+        </svg>
+        <div><b>金弦工坊 · 莱塔尼亚</b><span>GOLDEN STRING ORGAN WORKS / MORNING BELL G-88</span></div>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="#features">核心特性</a>
+        <a href="#structure">结构分层</a>
+        <a href="#configs">型号配置</a>
+        <a href="#scenes">应用场景</a>
+        <a href="#specs">规格参数</a>
+        <a href="#faq">常见问题</a>
+        <a href="#trial">预约试奏</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 金弦工坊 · 莱塔尼亚 · 界面演示</span>
+      <span>配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值</span>
+      <span>演示页面，非官方设定，产品与数据为虚构演示用途</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ak-dialog-scrim" id="dlg" hidden>
+  <div class="ak-dialog dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" tabindex="-1">
+    <div class="dlg-head">
+      <div>
+        <span class="dlg-kicker">ACOUSTIC DOSSIER / 演示</span>
+        <h3 id="dlgTitle">晨钟 G-88 声学配置书摘要</h3>
+      </div>
+      <button class="dlg-close" type="button" id="dlgClose" aria-label="关闭声学配置书摘要"><svg class="ico" aria-hidden="true"><use href="#lt-i-close"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <p>摘要覆盖音乐厅型的音管、风箱、控制台与塔楼四部分，完整版在预约试奏后由声学工程师随配置书提供（演示内容）。</p>
+      <ul>
+        <li><b>01</b><span>音管：七组音高的配比、32′ 低音列的布置与唇口高度的调音余量。</span></li>
+        <li><b>02</b><span>风箱：90 mm 水柱风压的稳定方式、3,200 m³/h 风量与 18 条风道分配。</span></li>
+        <li><b>03</b><span>控制台：96 音栓分组、1,000 组记忆与三种律制的偏置表。</span></li>
+        <li><b>04</b><span>塔楼：12.6 m 塔楼的荷载传递、反射板角度与 2.4 s 混响校核。</span></li>
+      </ul>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn--sm" type="button" id="dlgOk">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="ak-toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  /* ================= 可复用动效套件（assets/motion.js 内联） ================= */
+  (function (global) {
+    var reduce = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function randGlyph(ch) {
+      if (/\d/.test(ch)) return String(Math.floor(Math.random() * 10));
+      if (/[A-Za-z]/.test(ch)) return String.fromCharCode((ch < 'a' ? 65 : 97) + Math.floor(Math.random() * 26));
+      return ch;
+    }
+    function scramble(el, final, opts) {
+      opts = opts || {};
+      var ms = opts.ms == null ? 600 : opts.ms;
+      var delay = opts.delay || 0;
+      var cls = opts.cls === undefined ? 'is-scramble' : opts.cls;
+      var token = (el._akScr = (el._akScr || 0) + 1);
+      if (cls) el.classList.remove(cls);
+      if (reduce.matches) { el.textContent = final; return; }
+      var len = final.length, startAt = null;
+      el.setAttribute('aria-label', final);
+      if (cls) el.classList.add(cls);
+      function finish() {
+        el.textContent = final;
+        el.removeAttribute('aria-label');
+        if (cls) el.classList.remove(cls);
+        el._akScr = token + 1;
+      }
+      function frame(ts) {
+        if (el._akScr !== token) return;
+        if (startAt === null) startAt = ts + delay;
+        var t = ts < startAt ? 0 : Math.min(1, (ts - startAt) / ms);
+        var locked = Math.floor(t * len);
+        var out = final.slice(0, locked);
+        for (var i = locked; i < len; i++) out += randGlyph(final.charAt(i));
+        if (out !== el.textContent) el.textContent = out;
+        if (t < 1) { requestAnimationFrame(frame); return; }
+        finish();
+      }
+      requestAnimationFrame(frame);
+      setTimeout(function () { if (el._akScr === token) finish(); }, delay + ms + 120);
+    }
+    function scrambleAll(root, opts) {
+      opts = opts || {};
+      root = root || document;
+      var els = Array.prototype.slice.call(root.querySelectorAll(opts.selector || '[data-final]'));
+      var gap = els.length > 1 ? Math.min(40, 180 / (els.length - 1)) : 0;
+      els.forEach(function (el, i) {
+        var f = el.getAttribute('data-final');
+        if (f == null) f = el.textContent.trim();
+        el.style.setProperty('--sc-ch', f.length + 'ch');
+        if (!reduce.matches) el.textContent = f.split('').map(randGlyph).join('');
+        scramble(el, f, { ms: opts.ms == null ? 600 : opts.ms, delay: i * gap, cls: opts.cls });
+      });
+    }
+    function reveal(els, origin, opts) {
+      opts = opts || {};
+      if (!els) return;
+      if (!els.length) els = [els];
+      if (reduce.matches) return;
+      var dur = opts.duration || 500;
+      Array.prototype.forEach.call(els, function (el) {
+        if (!el) return;
+        var rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var ox = origin && origin.x != null ? origin.x : rect.left;
+        var oy = origin && origin.y != null ? origin.y : rect.top;
+        var cx = clamp(ox, rect.left, rect.right) - rect.left;
+        var cy = clamp(oy, rect.top, rect.bottom) - rect.top;
+        var rad = Math.max(Math.hypot(cx, cy), Math.hypot(rect.width - cx, cy), Math.hypot(cx, rect.height - cy), Math.hypot(rect.width - cx, rect.height - cy));
+        el.style.setProperty('--rv-x', cx.toFixed(1) + 'px');
+        el.style.setProperty('--rv-y', cy.toFixed(1) + 'px');
+        el.style.setProperty('--rv-r', Math.ceil(rad + 6) + 'px');
+        el.style.setProperty('--rv-d', dur + 'ms');
+        el.classList.remove('ak-reveal-in');
+        void el.offsetWidth;
+        el.classList.add('ak-reveal-in');
+        var clean = function () { el.classList.remove('ak-reveal-in'); el.removeEventListener('animationend', clean); };
+        el.addEventListener('animationend', clean);
+        setTimeout(clean, dur + 80);
+      });
+    }
+    function toast(el, opts) {
+      if (!el) return;
+      opts = opts || {};
+      var hold = opts.hold == null ? 2000 : opts.hold;
+      clearTimeout(el._akToastIn); clearTimeout(el._akToastOut);
+      el.classList.remove('is-show', 'is-closing');
+      void el.offsetWidth;
+      el.classList.add('is-show');
+      el._akToastIn = setTimeout(function () {
+        el.classList.add('is-closing');
+        el._akToastOut = setTimeout(function () { el.classList.remove('is-show', 'is-closing'); }, 160);
+      }, hold);
+    }
+    function openDialog(scrim) {
+      if (!scrim) return;
+      clearTimeout(scrim._akDialogTimer);
+      scrim.classList.remove('is-closing');
+      scrim.hidden = false;
+      if (reduce.matches) return;
+      scrim.classList.remove('is-opening');
+      void scrim.offsetWidth;
+      scrim.classList.add('is-opening');
+      scrim._akDialogTimer = setTimeout(function () { scrim.classList.remove('is-opening'); }, 300);
+    }
+    function closeDialog(scrim, done) {
+      if (!scrim || scrim.hidden || scrim.classList.contains('is-closing')) return;
+      clearTimeout(scrim._akDialogTimer);
+      scrim.classList.remove('is-opening');
+      var restore = function () {
+        scrim.hidden = true;
+        scrim.classList.remove('is-closing');
+        if (typeof done === 'function') done();
+      };
+      if (reduce.matches) { restore(); return; }
+      scrim.classList.add('is-closing');
+      scrim._akDialogTimer = setTimeout(restore, 190);
+    }
+    function markReading(root, selector) {
+      root = root || document;
+      var els = root.querySelectorAll(selector || '.ak-mk');
+      Array.prototype.forEach.call(els, function (el) {
+        el.classList.remove('is-reading');
+        void el.offsetWidth;
+        el.classList.add('is-reading');
+      });
+    }
+    global.AKMotion = { reduce: reduce, scramble: scramble, scrambleAll: scrambleAll, reveal: reveal, toast: toast, openDialog: openDialog, closeDialog: closeDialog, markReading: markReading };
+  })(window);
+  /* ================= 页面逻辑 ================= */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var params = new URLSearchParams(location.search);
+  var skipIntro = params.has('skipintro') || reduceMotion.matches;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#lt-i-check"/></svg><span>' + esc(msg) + '</span>';
+    AKMotion.toast(el, { hold: 2000 });
+  }
+
+  /* ================= 加载动画：音管列阵 · 音符落定 · 向上收束 ================= */
+  var boot = $('#boot');
+  var bootPct = $('#bootPct'), bootPhase = $('#bootPhase'), bootCount = $('#bootCount'), bootNote = $('#bootNote'), bootPitch = $('#bootPitch'), bootTrack = $('#bootTrack');
+  var bootPipes = $$('.boot-pipeg'), bootNotes = $$('.boot-note');
+  var NOTE_NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C′'];
+  var bootDone = false, bootRaf = 0, bootStart = 0, bootFallback = 0, bootHideTimer = 0;
+  var BOOT_MS = 1500;
+  var BOOT_PHASES = [[0, '校准风压基准'], [0.2, '音管列阵就位'], [0.44, '音栓联动'], [0.66, '调律至 A=442 Hz'], [0.86, '厅堂混响校核']];
+
+  function bootApply(p) {
+    var pct = Math.round(p * 100);
+    if (bootPct) bootPct.textContent = (pct < 10 ? '0' : '') + pct + '%';
+    if (bootTrack) {
+      bootTrack.setAttribute('aria-valuenow', String(pct));
+      bootTrack.style.setProperty('--ep', p.toFixed(3));
+    }
+    if (bootPitch) bootPitch.textContent = (415.3 + 26.7 * p).toFixed(1);
+    var n = Math.min(7, Math.floor(p * 7 + 0.001));
+    bootPipes.forEach(function (el, i) { el.classList.toggle('is-on', i < n); });
+    if (bootCount) bootCount.textContent = (n < 10 ? '0' : '') + n + '/07';
+    if (bootNote) bootNote.textContent = NOTE_NAMES[Math.min(7, n)];
+    bootNotes.forEach(function (el, i) { el.classList.toggle('is-on', p > (i + 1) / 6.4); });
+    var ph = BOOT_PHASES[0][1];
+    for (var k = 0; k < BOOT_PHASES.length; k++) if (p >= BOOT_PHASES[k][0]) ph = BOOT_PHASES[k][1];
+    if (bootPhase) bootPhase.textContent = ph;
+  }
+  var heroMotionDone = false, revealStarted = false;
+  function runHeroMotion(force) {
+    if (heroMotionDone && !force) return;
+    heroMotionDone = true;
+    var box = $('.hero-stats');
+    if (box) AKMotion.scrambleAll(box, { selector: '.ak-scramble' });
+    if (!reduceMotion.matches) AKMotion.markReading(document, '.hero h1 .ak-mk');
+  }
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    clearInterval(bootFallback);
+    clearTimeout(bootHideTimer);
+    bootApply(1);
+    if (boot) {
+      boot.classList.add('is-done');
+      bootHideTimer = setTimeout(function () { if (boot) boot.classList.add('is-gone'); }, 560);
+    }
+    runHeroMotion(false);
+    startReveal();
+  }
+  function bootLoop() {
+    bootStart = performance.now();
+    function step(now) {
+      if (bootDone) return;
+      var p = Math.min(1, (now - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p < 1) { bootRaf = requestAnimationFrame(step); }
+      else { setTimeout(finishBoot, 140); }
+    }
+    bootRaf = requestAnimationFrame(step);
+    bootFallback = setInterval(function () {
+      if (bootDone) { clearInterval(bootFallback); return; }
+      var p = Math.min(1, (performance.now() - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p >= 1) finishBoot();
+    }, 60);
+  }
+  function runBoot() {
+    if (!boot) return;
+    if (skipIntro || reduceMotion.matches) {
+      boot.classList.add('is-gone');
+      document.body.classList.add('is-static');
+      runHeroMotion(false);
+      startReveal();
+      return;
+    }
+    bootDone = false;
+    boot.classList.remove('is-done', 'is-gone');
+    bootApply(0);
+    bootLoop();
+  }
+  if (boot) {
+    boot.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#btnBootSkip')) return;
+      finishBoot();
+    });
+    var skipBtn = $('#btnBootSkip');
+    if (skipBtn) skipBtn.addEventListener('click', function (e) { e.stopPropagation(); finishBoot(); });
+    document.addEventListener('keydown', function () {
+      if (!bootDone && boot && !boot.classList.contains('is-gone')) finishBoot();
+    });
+  }
+  var btnReplay = $('#btnReplay');
+  if (btnReplay) {
+    btnReplay.addEventListener('click', function () {
+      if (!boot) return;
+      if (reduceMotion.matches) { toast('当前为减少动态效果模式，已跳过加载动画'); return; }
+      skipIntro = false;
+      document.body.classList.remove('is-static');
+      heroMotionDone = false;
+      revealStarted = false;
+      if (revealIO) revealIO.disconnect();
+      $$('[data-reveal]').forEach(function (el) { el.classList.remove('is-in'); });
+      $$('.section-marked').forEach(function (el) { el.classList.remove('section-marked'); });
+      window.scrollTo(0, 0);
+      boot.classList.remove('is-gone', 'is-done');
+      bootApply(0);
+      bootLoop();
+    });
+  }
+
+  /* ================= 入场揭示 ================= */
+  var revealEls = $$('[data-reveal]');
+  var revealIO = null;
+  function markSection(sec) {
+    if (!sec || sec.classList.contains('section-marked')) return;
+    sec.classList.add('section-marked');
+    if (reduceMotion.matches) return;
+    AKMotion.markReading(sec, '.sec-head .ak-mk');
+    if (sec.id === 'specs') {
+      var kit = $('#kitList');
+      if (kit) {
+        kit.classList.add('is-stagger');
+        setTimeout(function () { kit.classList.remove('is-stagger'); }, 1100);
+      }
+    }
+  }
+  function revealAll() {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    $$('main > section').forEach(markSection);
+  }
+  function startReveal() {
+    if (revealStarted) return;
+    revealStarted = true;
+    if (skipIntro || reduceMotion.matches) { revealAll(); return; }
+    if ('IntersectionObserver' in window) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-in');
+          var sec = en.target.closest('section');
+          if (sec) markSection(sec);
+          revealIO.unobserve(en.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { revealIO.observe(el); });
+    } else {
+      revealAll();
+    }
+  }
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches) {
+        finishBoot();
+        revealAll();
+        var bootEl = $('#boot');
+        if (bootEl) bootEl.classList.add('is-gone');
+        document.body.classList.add('is-static');
+      }
+    });
+  }
+
+  /* ================= 顶栏：滚动状态 / 进度 / 当前分区 ================= */
+  var top = $('#top'), topProgress = $('#topProgress');
+  var navLinks = $$('#topNav a');
+  var navSections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (top) top.classList.toggle('is-scrolled', y > 12);
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var p = docH > 0 ? Math.min(1, y / docH) : 0;
+    if (topProgress) topProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var cur = -1;
+    for (var i = 0; i < navSections.length; i++) {
+      if (navSections[i] && navSections[i].getBoundingClientRect().top <= window.innerHeight * 0.38) cur = i;
+    }
+    navLinks.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+
+  /* ================= 结构分层：五层模块切换 ================= */
+  var LAYERS = [
+    { name: '音管列阵', en: 'PIPE ARRAYS', code: 'L-01', region: { t: 4, l: 37, w: 24, h: 23 },
+      desc: '6,412 根锡铅合金音管（锡 50%）分七组音高排布，含 32′ 木质低音管 12 根；外露立面按塔楼分区，音管间距与唇口高度决定音色明亮度，可逐根微调。',
+      tags: ['6,412 根', '七组音高', '32′ 低音列', '锡铅合金'],
+      metrics: [['6,412 根', '音管总数'], ['7 组', '音高分组'], ['32′', '最低音管']] },
+    { name: '风箱与气路', en: 'WINDCHEST & AIR', code: 'L-02', region: { t: 31, l: 36, w: 34, h: 15 },
+      desc: '三级风箱把 7.5 kW 变频鼓风机送来的风稳定在 90 mm 水柱，波动 ±0.5 mm；3,200 m³/h 风量经 18 条风道分配至各组音管，96 音栓全开不塌音、不啸叫。',
+      tags: ['90 mm 水柱', '±0.5 mm 波动', '3,200 m³/h', '三级风箱'],
+      metrics: [['90 mm', '风压'], ['±0.5 mm', '风压波动'], ['3,200 m³/h', '风量']] },
+    { name: '音栓控制台', en: 'STOP CONSOLE', code: 'L-03', region: { t: 50, l: 36, w: 28, h: 16 },
+      desc: '96 音栓分 6 组排列，配 1,000 组音栓记忆与 4 组预设库；音栓以机械连杆与电气双路联动，切换时可整组编入组合键，控制台与演奏台双向同步显示。',
+      tags: ['96 音栓', '6 组', '1,000 组记忆', '双路联动'],
+      metrics: [['96', '音栓数'], ['6 组', '音栓分组'], ['1,000 组', '音栓记忆']] },
+    { name: '演奏台', en: 'PLAYING CONSOLE', code: 'L-04', region: { t: 70, l: 33, w: 34, h: 15 },
+      desc: '4 层手键盘（61 键）与 1 层脚键盘（32 键），键床实木包覆、触感分级可调；MIDI / DMX512 / 以太网接口可接入录音与舞台灯光同步。',
+      tags: ['4 层手键盘', '1 层脚键盘', 'MIDI', 'DMX512'],
+      metrics: [['5 层', '键盘'], ['61 键', '手键盘'], ['32 键', '脚键盘']] },
+    { name: '共鸣塔楼', en: 'RESONANCE TOWER', code: 'L-05', region: { t: 83, l: 27, w: 46, h: 12 },
+      desc: '12.6 m 高木质塔楼与可调反射板，把音管声压均匀投向 1,200 座厅堂；塔楼荷载经独立钢架传至地面，与建筑主体脱开，厅堂混响 2.4 s。',
+      tags: ['12.6 m 塔楼', '可调反射板', '独立钢架', '2.4 s 混响'],
+      metrics: [['12.6 m', '塔楼高度'], ['18.4 t', '琴体重量'], ['2.4 s', '厅堂混响']] }
+  ];
+  var OVERVIEW = {
+    name: '五层分解总览', en: 'FIVE MODULES / OVERVIEW', code: 'L-00',
+    desc: '晨钟 G-88 由音管列阵、风箱与气路、音栓控制台、演奏台与共鸣塔楼五层模块组成：各层以统一风道与调律基准连接，可按厅堂体量现场配器与分段吊装。点击上方任一结构页签，查看该模块的说明与参数。',
+    tags: ['五层分解', '96 音栓', '6,412 根音管', '2.4 s 混响'],
+    metrics: [['5 层', '模块结构'], ['96', '音栓数'], ['2.4 s', '厅堂混响']]
+  };
+  var activeLayer = -1;
+  function renderLayerTabs() {
+    var box = $('#layerTabs');
+    if (!box) return;
+    box.innerHTML = LAYERS.map(function (l, i) {
+      var on = i === activeLayer;
+      return '<button class="layer-tab ak-tab-expand' + (on ? ' is-active' : '') + '" type="button" role="tab" id="layerTab-' + i + '" aria-controls="layerDetail" aria-selected="' + on + '" data-layer="' + i + '">' +
+        '<small>0' + (i + 1) + '</small>' +
+        '<div><b>' + l.name + '</b><span>' + l.en + '</span></div></button>';
+    }).join('');
+  }
+  function renderLayerDetail() {
+    var box = $('#layerDetail');
+    if (!box) return;
+    var l = activeLayer >= 0 ? LAYERS[activeLayer] : OVERVIEW;
+    if (activeLayer >= 0) box.setAttribute('aria-labelledby', 'layerTab-' + activeLayer);
+    else box.removeAttribute('aria-labelledby');
+    box.innerHTML = '<div class="ld-top"><span>' + l.code + ' / MODULE</span><span>' + l.en + '</span></div>' +
+      '<h3>' + l.name + '</h3>' +
+      '<p>' + l.desc + '</p>' +
+      '<div class="ld-tags">' + l.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="ld-metrics">' + l.metrics.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div>';
+  }
+  function applyStruct(origin) {
+    var spot = $('#layerSpot');
+    if (spot) {
+      if (activeLayer >= 0) {
+        var r = LAYERS[activeLayer].region;
+        spot.style.top = r.t + '%';
+        spot.style.left = r.l + '%';
+        spot.style.width = r.w + '%';
+        spot.style.height = r.h + '%';
+        spot.classList.add('is-on');
+      } else {
+        spot.classList.remove('is-on');
+      }
+    }
+    $$('.struct-svg .lay').forEach(function (g, i) {
+      g.classList.toggle('is-dim', activeLayer >= 0 && i !== activeLayer);
+      g.classList.toggle('is-hi', activeLayer >= 0 && i === activeLayer);
+    });
+    var btn = $('#btnOverview');
+    if (btn) btn.setAttribute('aria-pressed', activeLayer < 0 ? 'true' : 'false');
+    renderLayerTabs();
+    renderLayerDetail();
+    if (origin) AKMotion.reveal($('#layerDetail'), origin);
+  }
+  var layerTabsEl = $('#layerTabs');
+  if (layerTabsEl) {
+    layerTabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-layer]');
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-layer'), 10);
+      if (i === activeLayer) return;
+      activeLayer = i;
+      applyStruct({ x: e.clientX, y: e.clientY });
+      var nb = layerTabsEl.querySelector('[data-layer="' + i + '"]');
+      if (nb) nb.focus();
+    });
+  }
+  var btnOverview = $('#btnOverview');
+  if (btnOverview) {
+    btnOverview.addEventListener('click', function () {
+      if (activeLayer === -1) return;
+      activeLayer = -1;
+      applyStruct(null);
+    });
+  }
+  applyStruct(null);
+
+  /* ================= 型号配置 ================= */
+  var PLAN_SVG = {
+    a: '<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M46 122 V64 C46 40 74 28 100 14 C126 28 154 40 154 64 V122" fill="none" stroke="#1E1A16" stroke-width="2.4"/><path d="M62 122 V70 A9 9 0 0 1 80 70 V122 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/><path d="M86 122 V54 A9 9 0 0 1 104 54 V122 Z" fill="#B38C52" stroke="#1E1A16" stroke-width="2"/><path d="M110 122 V70 A9 9 0 0 1 128 70 V122 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/><path d="M40 122 H160" stroke="#1E1A16" stroke-width="3"/><rect x="68" y="128" width="64" height="9" fill="none" stroke="#1E1A16" stroke-width="2"/><path d="M80 128 V137 M92 128 V137 M104 128 V137 M116 128 V137" stroke="#1E1A16" stroke-width="1.4"/></svg>',
+    b: '<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="30" y="14" width="140" height="100" fill="none" stroke="#1E1A16" stroke-width="2.4"/><path d="M30 14 C54 44 42 82 30 114 M170 14 C146 44 158 82 170 114" fill="none" stroke="#9F3F35" stroke-width="2.4"/><path d="M76 114 V64 A8 8 0 0 1 92 64 V114 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/><path d="M96 114 V44 A8 8 0 0 1 112 44 V114 Z" fill="#B38C52" stroke="#1E1A16" stroke-width="2"/><path d="M116 114 V64 A8 8 0 0 1 132 64 V114 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/><path d="M40 126 H160 V138 H40 Z" fill="none" stroke="#1E1A16" stroke-width="2"/><path d="M64 126 V138 M84 126 V138 M104 126 V138 M124 126 V138" stroke="#1E1A16" stroke-width="1.4"/></svg>',
+    c: '<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M64 76 V34 A8 8 0 0 1 80 34 V76 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/><path d="M84 76 V22 A8 8 0 0 1 100 22 V76 Z" fill="#B38C52" stroke="#1E1A16" stroke-width="2"/><path d="M104 76 V34 A8 8 0 0 1 120 34 V76 Z" fill="#F7F2E7" stroke="#1E1A16" stroke-width="2"/><path d="M54 76 H136" stroke="#1E1A16" stroke-width="3"/><rect x="44" y="90" width="112" height="13" fill="none" stroke="#1E1A16" stroke-width="2"/><rect x="38" y="110" width="124" height="13" fill="none" stroke="#1E1A16" stroke-width="2"/><path d="M60 90 V103 M76 90 V103 M92 90 V103 M108 90 V103 M124 90 V103 M140 90 V103" stroke="#1E1A16" stroke-width="1.4"/><path d="M54 110 V123 M70 110 V123 M86 110 V123 M102 110 V123 M118 110 V123 M134 110 V123 M150 110 V123" stroke="#1E1A16" stroke-width="1.4"/></svg>'
+  };
+  var PLANS = [
+    { code: 'G-88', name: '音乐厅型', sub: 'CONCERT HALL', flag: '最常用', label: 'G-88 音乐厅型', svg: PLAN_SVG.a,
+      desc: '800 座以上音乐厅：96 音栓、5 层键盘与 6,412 根音管，立面按塔楼分区配器。',
+      price: '486', unit: '万元 / 座（演示）',
+      features: ['96 音栓 · 5 层键盘 · 6,412 根音管', '32′ 低音列 · 90 mm 水柱风压', '塔楼 12.6 m · 2.4 s 混响', '含三年调律与两次整琴校音'] },
+    { code: 'G-64', name: '剧院型', sub: 'THEATRE', flag: '乐池与歌剧', label: 'G-64 剧院型', svg: PLAN_SVG.b,
+      desc: '剧院乐池与歌剧演出：64 音栓、可移动音栓台，加装风暴音栓与 ±1 全音移调装置。',
+      price: '368', unit: '万元 / 座（演示）',
+      features: ['64 音栓 · 4 层键盘 · 4,180 根音管', '风暴音栓 · 移调装置 ±1 全音', '可移动音栓台 · 乐池随指挥移调', '含两年调律与舞台联动接口'] },
+    { code: 'G-48', name: '学院型', sub: 'CONSERVATORY', flag: '教学与排练', label: 'G-48 学院型', svg: PLAN_SVG.c,
+      desc: '音乐学院教学与排练：48 音栓、3 层键盘与 2,860 根音管，4 组预设库可保存学生组合。',
+      price: '246', unit: '万元 / 座（演示）',
+      features: ['48 音栓 · 3 层键盘 · 2,860 根音管', '4 组预设库 · 学生组合保存', 'MIDI 与录音接口 · 教学演示模式', '含一年调律与教学用音栓图谱'] }
+  ];
+  var selectedPlan = 0;
+  function renderPlans() {
+    var grid = $('#planGrid');
+    if (!grid) return;
+    grid.innerHTML = PLANS.map(function (p, i) {
+      var sel = i === selectedPlan;
+      return '<article class="plan' + (sel ? ' is-selected' : '') + '" data-plan="' + i + '">' +
+        (p.flag ? '<span class="plan-flag">' + p.flag + '</span>' : '') +
+        '<div class="plan-media">' + p.svg + '</div>' +
+        '<span class="plan-code">' + p.code + ' / ' + p.sub + '</span>' +
+        '<h3>' + p.name + '</h3>' +
+        '<p class="plan-desc">' + p.desc + '</p>' +
+        '<div class="plan-price"><b>' + p.price + '</b><span>' + p.unit + '</span></div>' +
+        '<ul class="plan-list">' + p.features.map(function (f) {
+          return '<li><svg class="ico" aria-hidden="true"><use href="#lt-i-check"/></svg><span>' + f + '</span></li>';
+        }).join('') + '</ul>' +
+        '<button class="btn plan-cta' + (sel ? ' btn--accent' : '') + '" type="button" data-pick="' + i + '" aria-pressed="' + sel + '">' + (sel ? '已选此型号' : '选用此型号') + '</button>' +
+        '</article>';
+    }).join('');
+  }
+  function renderPlanOptions() {
+    var sel = $('#fModel');
+    if (!sel) return;
+    sel.innerHTML = PLANS.map(function (p, i) {
+      return '<option value="' + i + '">' + p.label + '</option>';
+    }).join('');
+    sel.value = String(selectedPlan);
+  }
+  function selectPlan(i, silent) {
+    if (i < 0 || i >= PLANS.length) return;
+    selectedPlan = i;
+    renderPlans();
+    var sel = $('#fModel');
+    if (sel) sel.value = String(i);
+    if (!silent) toast('已选 ' + PLANS[i].label + '，可在下方预约试奏');
+  }
+  var planGrid = $('#planGrid');
+  if (planGrid) {
+    planGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      var idx = parseInt(b.getAttribute('data-pick'), 10);
+      selectPlan(idx, false);
+      var nb = planGrid.querySelector('[data-pick="' + idx + '"]');
+      if (nb) nb.focus();
+    });
+  }
+  renderPlans();
+  renderPlanOptions();
+
+  /* ================= FAQ（单开手风琴） ================= */
+  $$('.faq-item').forEach(function (item) {
+    var btn = $('.faq-q', item);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var willOpen = !item.classList.contains('is-open');
+      $$('.faq-item').forEach(function (other) {
+        other.classList.remove('is-open');
+        var q = $('.faq-q', other);
+        if (q) q.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ================= 试奏预约表单 ================= */
+  var form = $('#trialForm'), formDone = $('#formDone'), formNotice = $('#formNotice');
+  var FIELD_MAP = { fName: 'fieldName', fOrg: 'fieldOrg', fContact: 'fieldContact', fModel: 'fieldModel' };
+  function setFieldState(fieldId, bad) {
+    var f = $('#' + fieldId);
+    if (!f) return;
+    f.classList.toggle('is-invalid', bad);
+    var input = f.querySelector('input, select, textarea');
+    if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  function validContact(v) {
+    if (/^1[3-9]\d{9}$/.test(v)) return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function showNotice(msg) {
+    if (!formNotice) return;
+    if (msg) formNotice.textContent = msg;
+    formNotice.hidden = true;
+    void formNotice.offsetWidth;
+    formNotice.hidden = false;
+  }
+  Object.keys(FIELD_MAP).forEach(function (id) {
+    var el = $('#' + id);
+    if (!el) return;
+    var handler = function () {
+      setFieldState(FIELD_MAP[id], false);
+      if (formNotice) formNotice.hidden = true;
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#fName').value.trim();
+      var org = $('#fOrg').value.trim();
+      var contact = $('#fContact').value.trim();
+      var modelVal = $('#fModel').value;
+      var badName = name.length < 2;
+      var badOrg = org.length < 2;
+      var badContact = !validContact(contact);
+      var badModel = modelVal === '' || isNaN(parseInt(modelVal, 10));
+      setFieldState('fieldName', badName);
+      setFieldState('fieldOrg', badOrg);
+      setFieldState('fieldContact', badContact);
+      setFieldState('fieldModel', badModel);
+      if (badName || badOrg || badContact || badModel) {
+        showNotice('请先补全标记为 * 的必填项，再提交预约');
+        var first = badName ? $('#fName') : badOrg ? $('#fOrg') : badContact ? $('#fContact') : $('#fModel');
+        if (first) first.focus();
+        toast('请先补全标记为 * 的必填项');
+        return;
+      }
+      var p = PLANS[parseInt(modelVal, 10)] || PLANS[0];
+      var code = 'GS-G88-20261224-' + String(Math.floor(Math.random() * 9000) + 1000);
+      $('#doneSummary').textContent = name + '（' + org + '），已登记「' + p.label + '」试奏预约，回执编号如下：';
+      $('#doneCode').textContent = code;
+      if (formNotice) formNotice.hidden = true;
+      form.hidden = true;
+      if (formDone) formDone.hidden = false;
+      toast('预约已登记 · ' + p.label);
+    });
+  }
+  var btnAgain = $('#btnAgain');
+  if (btnAgain) {
+    btnAgain.addEventListener('click', function () {
+      if (form) {
+        form.reset();
+        ['fieldName', 'fieldOrg', 'fieldContact', 'fieldModel'].forEach(function (id) { setFieldState(id, false); });
+        if (formNotice) formNotice.hidden = true;
+        renderPlanOptions();
+        form.hidden = false;
+      }
+      if (formDone) formDone.hidden = true;
+      var n = $('#fName');
+      if (n) n.focus();
+    });
+  }
+
+  /* ================= 声学配置书摘要对话框 ================= */
+  var dlg = $('#dlg'), dlgLastFocus = null;
+  function openDlg() {
+    if (!dlg) return;
+    dlgLastFocus = document.activeElement;
+    AKMotion.openDialog(dlg);
+    var c = $('#dlgClose');
+    setTimeout(function () { if (c) c.focus(); }, 30);
+  }
+  function closeDlg() {
+    if (!dlg) return;
+    AKMotion.closeDialog(dlg, function () {
+      if (dlgLastFocus && dlgLastFocus.focus) dlgLastFocus.focus();
+    });
+  }
+  var btnWhitepaper = $('#btnWhitepaper');
+  if (btnWhitepaper) btnWhitepaper.addEventListener('click', openDlg);
+  var dlgClose = $('#dlgClose'), dlgOk = $('#dlgOk');
+  if (dlgClose) dlgClose.addEventListener('click', closeDlg);
+  if (dlgOk) dlgOk.addEventListener('click', closeDlg);
+  if (dlg) {
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeDlg(); return; }
+      if (e.key !== 'Tab') return;
+      var f = $$('button,[href],input,select,textarea', dlg).filter(function (el) { return !el.disabled && el.offsetWidth > 0; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ================= 启动 ================= */
+  var solo = params.get('solo');
+  if (solo) {
+    document.body.classList.add('is-solo');
+    $$('main > section').forEach(function (s) { s.classList.toggle('is-solo', s.id === solo); });
+  }
+  var goId = params.get('go');
+  if (goId) {
+    setTimeout(function () {
+      var t = document.getElementById(goId);
+      if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 140);
+  }
+  if (params.has('bootstill')) { bootApply(0.72); }
+  else { runBoot(); }
+})();
+</script>
+</body>
+</html>

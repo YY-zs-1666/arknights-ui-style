@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长明 L-12 灯塔助航灯组 | 伊比利亚航标署</title>
+<meta name="description" content="伊比利亚航标署产品落地页：长明 L-12 灯塔助航灯组——射程 24 海里、三级菲涅尔透镜、双路供电与远程灯质监控。浅色羊皮纸白 + 石板蓝 + 黄铜。演示页面。">
+<link rel="preload" as="image" href="../../assets/bg/伊比利亚/iberia-05-sailing-deck.webp">
+<style>
+/* ============================================================
+   伊比利亚 · 伊比利亚航标署 · 长明 L-12 灯塔助航灯组 · 产品落地页
+   浅色羊皮纸白 + 石板蓝 + 黄铜；衬线展示字；单文件无外链
+   加载动画：六模组点亮 + 光强读数 + 灯罩下放收束
+   背景图：B 模式 · 已有背景图 iberia-05-sailing-deck.png（首屏 hero）
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-purple-700:#4E3596;--ak-purple-600:#6E4FC2;--ak-purple-500:#8E65EA;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-bg-page:#F0E9DA;--ak-bg-page-dark:#1A1D22;--ak-bg-panel:#F8F3E7;--ak-bg-panel-dark:#23262C;--ak-bg-elevated:#D8D8D6;--ak-bg-inset:#D8D8D6;
+  --ak-bg-scrim:rgba(11,11,13,.78);--ak-bg-glass:rgba(20,23,28,.78);
+  --ak-text-primary:#24211C;--ak-text-secondary:#746B5C;--ak-text-muted:#9599A1;--ak-text-inverse:#F4EFE3;--ak-text-inverse-muted:#C3BBA9;
+  --ak-border-hairline:rgba(36,33,28,.16);--ak-border-strong:#2D2C2F;--ak-border-inverse:rgba(244,239,227,.2);--ak-border-accent:#3B6387;
+  --ak-accent:#3B6387;--ak-accent-strong:#2C4C6A;--ak-accent-deep:#203A52;--ak-accent-soft:rgba(67,104,137,.16);--ak-accent-contrast:#FFFFFF;
+  --ak-status-info:#0795D5;--ak-status-success:#4EAC72;--ak-status-warning:#F79A00;--ak-status-danger:#B3372E;--ak-status-premium:#EECF0B;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;--ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-tab-h:36px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;--ak-item-plate:88px;--ak-icon:24px;--ak-badge:20px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-serif);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:.14em;--ak-track-tight:-.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-reveal:500ms;--ak-dur-toast-in:280ms;--ak-dur-toast-out:160ms;--ak-dur-row:320ms;--ak-dur-row-step:38ms;
+  /* 页面别名 */
+  --bg:var(--ak-bg-page);--panel:var(--ak-bg-panel);--ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);
+  --sea:var(--ak-accent);--sea-strong:var(--ak-accent-strong);--sea-deep:var(--ak-accent-deep);--sea-soft:var(--ak-accent-soft);
+  --brass:var(--ak-gold-500);--brass-hi:var(--ak-gold-400);--brass-deep:var(--ak-gold-600);--brass-dark:var(--ak-gold-700);
+  --dark:var(--ak-bg-page-dark);--dark-2:var(--ak-bg-panel-dark);--inv:var(--ak-text-inverse);--inv-2:var(--ak-text-inverse-muted);
+  --line:rgba(36,33,28,.16);--line-2:rgba(36,33,28,.36);--line-inv:var(--ak-border-inverse);--line-inv-2:rgba(244,239,227,.38);
+  --pad:clamp(16px,4.4vw,84px);--nav-h:clamp(50px,4.2vw,68px);
+  --ease:var(--ak-ease-out);--mech:var(--ak-ease-mech);
+}
+[data-ak-faction="iberia"]{
+  --ak-bg-page:#F0E9DA;--ak-bg-page-dark:#1A1D22;--ak-bg-panel:#F8F3E7;--ak-bg-panel-dark:#23262C;
+  --ak-bg-glass:rgba(20,23,28,.78);--ak-text-primary:#24211C;--ak-text-secondary:#746B5C;--ak-text-inverse:#F4EFE3;--ak-text-inverse-muted:#C3BBA9;
+  --ak-border-hairline:rgba(36,33,28,.16);--ak-border-inverse:rgba(244,239,227,.2);
+  --ak-accent:#3B6387;--ak-accent-strong:#2C4C6A;--ak-accent-deep:#203A52;--ak-accent-soft:rgba(67,104,137,.16);
+  --ak-accent-contrast:#FFFFFF;--ak-font-display:var(--ak-font-serif);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--ak-font-sans);font-size:clamp(13px,.82vw,16px);line-height:1.72;letter-spacing:.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* ---------- 背景图层（B 模式 · 已有背景图：iberia-05-sailing-deck.png） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-color:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(100deg,rgba(240,233,218,.975) 0%,rgba(240,233,218,.955) 42%,rgba(240,233,218,.72) 64%,rgba(240,233,218,.36) 86%,rgba(240,233,218,.18) 100%)}
+.ak-page{position:relative;z-index:1}
+@media (max-width:1100px){.ak-bg__mask{background:linear-gradient(180deg,rgba(240,233,218,.975) 0%,rgba(240,233,218,.96) 56%,rgba(240,233,218,.82) 100%)}}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+:focus-visible{outline:2px solid var(--brass-deep);outline-offset:3px}
+::selection{background:var(--sea);color:var(--ak-paper-0)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex:none}
+.wrap{width:100%;padding-left:var(--pad);padding-right:var(--pad)}
+.mono{font-family:var(--ak-font-mono);letter-spacing:.1em}
+em{font-style:normal;color:var(--sea-strong)}
+
+/* ================= 加载动画：六模组点亮 · 光强读数 · 灯罩下放收束 ================= */
+.boot{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background-color:var(--dark);background-image:radial-gradient(ellipse 60% 46% at 50% 34%,rgba(59,99,135,.22),transparent 70%),linear-gradient(90deg,rgba(244,239,227,.03) 1px,transparent 1px),linear-gradient(rgba(244,239,227,.025) 1px,transparent 1px);background-size:auto,60px 60px,60px 60px;color:var(--inv);overflow:hidden;transition:clip-path 420ms var(--mech),opacity 220ms linear 220ms}
+.boot.is-done{clip-path:inset(0 0 100% 0);opacity:.85}
+.boot-top,.boot-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:clamp(14px,1.6vw,28px) var(--pad);font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,13px);letter-spacing:.16em;color:var(--inv-2);text-transform:uppercase}
+.boot-top{border-bottom:1px solid var(--line-inv)}
+.boot-foot{border-top:1px solid var(--line-inv)}
+.boot-top b{color:var(--brass-hi);letter-spacing:.1em}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,84px);padding:clamp(8px,1.4vw,20px) var(--pad)}
+.boot-visual{flex:none;width:clamp(210px,23vw,400px);max-height:68vh}
+.boot-visual svg{width:100%;height:auto;overflow:visible}
+.boot-module{fill:#23262C;stroke:#B68B37;stroke-width:1.6;transition:fill 200ms linear,stroke 200ms linear}
+.boot-module.is-on{fill:#D8B443;stroke:#FDFDFD}
+.boot-core{transition:opacity 200ms linear;opacity:.28}
+.boot-copy{min-width:0;max-width:clamp(280px,40vw,660px)}
+.boot-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(10px,.6vw,15px);letter-spacing:.18em;color:var(--brass-hi);text-transform:uppercase}
+.boot-kicker::before{content:"";width:8px;height:8px;background:var(--brass-hi);transform:rotate(45deg)}
+.boot-title{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(38px,5vw,108px);line-height:1.04;letter-spacing:.04em;margin-top:clamp(4px,.6vw,10px);white-space:nowrap}
+.boot-title span{color:var(--brass-hi)}
+.boot-sub{margin-top:clamp(6px,.6vw,12px);font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,14px);letter-spacing:.16em;color:var(--inv-2)}
+.boot-read{margin-top:clamp(14px,1.4vw,26px);display:flex;align-items:baseline;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,15px);letter-spacing:.12em;color:var(--inv-2)}
+.boot-read b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,2.4vw,50px);color:var(--brass-hi);line-height:1;font-variant-numeric:tabular-nums}
+.boot-read i{font-style:normal;color:var(--ak-gold-400);letter-spacing:.1em;font-size:.86em}
+.boot-phase{margin-top:10px;font-family:var(--ak-font-mono);font-size:clamp(11px,.68vw,16px);letter-spacing:.12em}
+.boot-phase b{color:var(--brass-hi);font-weight:600}
+.boot-bar{margin-top:clamp(10px,1vw,16px);height:3px;background:rgba(244,239,227,.14);position:relative;overflow:hidden}
+.boot-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--sea),var(--brass-hi))}
+.boot-pct{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,1.8vw,40px);color:var(--brass-hi);font-variant-numeric:tabular-nums}
+.boot-foot .btn{color:var(--inv);border-color:var(--line-inv-2)}
+.boot-foot .btn:hover{background:var(--inv);color:var(--dark)}
+
+/* ================= 顶栏 ================= */
+.top{position:fixed;top:0;left:0;right:0;z-index:70;height:var(--nav-h);display:flex;align-items:center;gap:clamp(10px,1.6vw,28px);padding:0 var(--pad);background:rgba(240,233,218,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:background-color 220ms linear,border-color 220ms linear}
+.top.is-scrolled{background:rgba(248,243,231,.96);border-bottom-color:var(--line-2)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-seal{width:clamp(28px,2vw,40px);height:clamp(28px,2vw,40px)}
+.brand-tx{display:flex;flex-direction:column;line-height:1.16}
+.brand-tx b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(14px,.92vw,20px);letter-spacing:.08em;white-space:nowrap}
+.brand-tx span{font-family:var(--ak-font-mono);font-size:clamp(6px,.36vw,10px);letter-spacing:.16em;color:var(--ink-2);white-space:nowrap}
+.top-nav{margin-left:clamp(8px,2vw,40px);display:flex;align-items:center;gap:clamp(10px,1.4vw,28px)}
+.top-nav a{position:relative;font-size:clamp(11px,.66vw,14px);font-weight:600;letter-spacing:.05em;color:var(--ink-2);white-space:nowrap;padding:6px 0;transition:color 160ms linear}
+.top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sea);transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease)}
+.top-nav a:hover,.top-nav a.is-active{color:var(--ink)}
+.top-nav a:hover::after,.top-nav a.is-active::after{transform:scaleX(1)}
+.top-cta{margin-left:auto;display:flex;align-items:center;gap:8px}
+.top-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--sea);transform:scaleX(0);transform-origin:left}
+
+/* ================= 按钮 / 标签 ================= */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:clamp(36px,2.4vw,50px);padding:0 clamp(14px,1.4vw,28px);border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:clamp(11px,.68vw,14px);font-weight:700;letter-spacing:.06em;white-space:nowrap;transition:background-color 180ms var(--ease),color 180ms var(--ease),border-color 180ms var(--ease),transform 100ms var(--ease)}
+.btn:hover{background:var(--ink);color:var(--panel)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+.btn--sea{background:var(--sea);border-color:var(--sea);color:var(--ak-accent-contrast)}
+.btn--sea:hover{background:var(--sea-strong);border-color:var(--sea-strong);color:var(--ak-accent-contrast)}
+.btn--ghost{border-color:var(--line-2)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.btn--inv{border-color:var(--line-inv-2);color:var(--inv)}
+.btn--inv:hover{background:var(--inv);border-color:var(--inv);color:var(--dark)}
+.btn--sm{height:clamp(30px,1.9vw,38px);padding:0 clamp(10px,.9vw,18px);font-size:clamp(10px,.58vw,13px)}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid var(--line-2);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--ink-2);text-transform:uppercase}
+.tag--brass{border-color:var(--brass);color:var(--brass-dark)}
+/* ================= 首屏 ================= */
+.hero{position:relative;min-height:100vh;padding-top:calc(var(--nav-h) + clamp(20px,3.6vh,52px));padding-bottom:clamp(28px,4vh,56px);padding-left:var(--pad);padding-right:var(--pad);display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(14px,2.2vw,44px);align-items:center;overflow:hidden;scroll-margin-top:var(--nav-h)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(36,33,28,.05) 1px,transparent 1px),linear-gradient(rgba(36,33,28,.03) 1px,transparent 1px);background-size:clamp(48px,4vw,88px) clamp(48px,4vw,88px);mask-image:linear-gradient(to bottom,transparent,var(--ink) 12%,var(--ink) 84%,transparent)}
+.hero-ghost{position:absolute;right:clamp(2px,2vw,40px);top:50%;transform:translateY(-50%);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(130px,17vw,320px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(59,99,135,.18);pointer-events:none;user-select:none}
+.hero-copy{position:relative;z-index:2;min-width:0}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,13px);letter-spacing:.18em;color:var(--sea-strong);text-transform:uppercase}
+.hero-kicker::before{content:"";width:clamp(16px,2vw,36px);height:2px;background:var(--brass)}
+.hero h1{margin-top:clamp(10px,1.2vw,20px);font-family:var(--ak-font-display);font-weight:800;line-height:1.04;letter-spacing:.04em;font-size:clamp(40px,5.6vw,108px)}
+.hero h1 .h1-model{display:inline-block;margin-left:.12em;font-family:var(--ak-font-mono);font-weight:700;font-size:.4em;letter-spacing:.06em;color:var(--brass-deep);vertical-align:.24em}
+.hero h1 .h1-sub{display:block;font-size:clamp(20px,2.2vw,44px);margin-top:clamp(6px,.6vw,12px);letter-spacing:.05em}
+.hero h1 .h1-en{display:block;font-family:var(--ak-font-mono);font-weight:500;font-size:clamp(11px,.86vw,17px);letter-spacing:.28em;color:var(--ink-2);margin-top:clamp(6px,.6vw,12px);text-transform:uppercase}
+.hero-lead{margin-top:clamp(12px,1.4vw,24px);max-width:38em;font-size:clamp(13px,.86vw,17px);line-height:1.85;color:var(--ak-ink-500)}
+.hero-lead b{font-weight:700;color:var(--ink);box-shadow:inset 0 -.42em 0 rgba(182,139,55,.34)}
+.hero-cta{margin-top:clamp(16px,1.8vw,30px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,.8vw,14px)}
+.hero-stats{margin-top:clamp(20px,2.4vw,42px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--sea);border-bottom:1px solid var(--line-2)}
+.hero-stats>div{padding:clamp(10px,1vw,18px) clamp(8px,.8vw,16px);border-left:1px solid var(--line)}
+.hero-stats>div:first-child{border-left:0;padding-left:0}
+.hero-stats b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,2vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.hero-stats b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.46em;color:var(--brass-deep);margin-left:2px}
+.hero-stats span{display:block;margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.1em;color:var(--ink-2);white-space:nowrap}
+.hero-stage{position:relative;z-index:2;align-self:stretch;min-height:clamp(340px,64vh,720px);border:1px solid var(--line-2);background:linear-gradient(100deg,rgba(248,243,231,.93) 0%,rgba(240,233,218,.87) 46%,rgba(240,233,218,.62) 74%,rgba(240,233,218,.4) 100%);overflow:hidden}
+.hero-stage::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.hero-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage-corner{position:absolute;width:clamp(16px,1.4vw,26px);height:clamp(16px,1.4vw,26px);border:0 solid var(--brass);pointer-events:none}
+.stage-corner--tl{left:0;top:0;border-left-width:2px;border-top-width:2px}
+.stage-corner--tr{right:0;top:0;border-right-width:2px;border-top-width:2px}
+.stage-corner--bl{left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}
+.stage-corner--br{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+.stage-code{position:absolute;left:clamp(14px,1.2vw,22px);top:clamp(14px,1.2vw,22px);padding:3px 7px;background:rgba(248,243,231,.94);border:1px solid var(--line);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.14em;color:var(--ak-ink-500);pointer-events:none}
+.stage-tag{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;background:rgba(248,243,231,.94);border:1px solid var(--brass);font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,11px);letter-spacing:.06em;white-space:nowrap;pointer-events:none}
+.stage-tag::before{content:"";width:6px;height:6px;background:var(--sea);transform:rotate(45deg);flex:none}
+.stage-tag--a{left:6%;top:12%}
+.stage-tag--b{right:4%;top:36%}
+.stage-tag--c{left:8%;bottom:12%}
+.stage-hint{position:absolute;left:50%;bottom:clamp(12px,1vw,18px);transform:translateX(-50%);padding:3px 9px;background:rgba(248,243,231,.94);border:1px solid var(--line);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.12em;color:var(--ak-ink-500);white-space:nowrap;pointer-events:none}
+
+/* ================= 通用分区 ================= */
+.sec{position:relative;padding:clamp(52px,7vw,120px) 0;scroll-margin-top:var(--nav-h);background:var(--bg)}
+.sec--dark{background-color:var(--dark);background-image:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(59,99,135,.22),transparent 70%),linear-gradient(90deg,rgba(244,239,227,.03) 1px,transparent 1px),linear-gradient(rgba(244,239,227,.025) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px;color:var(--inv)}
+.sec--alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:clamp(22px,3vw,52px)}
+.sec-head .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,13px);letter-spacing:.18em;color:var(--sea-strong);text-transform:uppercase}
+.sec-head .kicker::before{content:"";width:8px;height:8px;background:var(--brass);transform:rotate(45deg)}
+.sec-head h2{margin-top:clamp(8px,.8vw,14px);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,3.4vw,62px);line-height:1.14;letter-spacing:.03em}
+.sec-head .sec-en{margin-top:8px;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.2em;color:var(--ink-2);text-transform:uppercase}
+.sec-head p.lead{margin-top:clamp(8px,.8vw,14px);max-width:44em;color:var(--ink-2);font-size:clamp(13px,.82vw,16px)}
+.sec--dark .sec-head h2{color:var(--inv)}
+.sec--dark .sec-head .kicker{color:var(--brass-hi)}
+.sec--dark .sec-head .kicker::before{background:var(--brass-hi)}
+.sec--dark .sec-head .sec-en,.sec--dark .sec-head p.lead{color:var(--inv-2)}
+.sec--dark em{color:var(--brass-hi)}
+.rule{display:flex;align-items:center;gap:8px;height:10px;margin-bottom:clamp(14px,1.4vw,24px)}
+.rule::before{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--brass),transparent)}
+.rule i{width:8px;height:8px;background:var(--sea);transform:rotate(45deg);flex:none}
+.rule::after{content:"";width:clamp(28px,3vw,60px);height:4px;background:repeating-linear-gradient(90deg,var(--brass) 0 4px,transparent 4px 8px);flex:none}
+
+/* ================= 三大特性 ================= */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,24px)}
+.feat{position:relative;padding:clamp(18px,2vw,34px);border:1px solid var(--line-2);border-top:3px double var(--brass);background:var(--panel);min-width:0;transition:border-color 200ms linear,transform 240ms var(--ease),box-shadow 240ms var(--ease)}
+.feat:hover{transform:translateY(-4px);box-shadow:0 12px 0 -8px rgba(36,33,28,.14)}
+.feat-no{position:absolute;right:clamp(12px,1.2vw,22px);top:clamp(10px,1vw,18px);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(32px,3.4vw,60px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(59,99,135,.34)}
+.feat-ico{width:clamp(44px,3.6vw,68px);height:clamp(44px,3.6vw,68px);display:grid;place-items:center;border:1px solid var(--brass);border-radius:var(--ak-radius-circle);color:var(--sea-strong);margin-bottom:clamp(12px,1.2vw,20px);background:var(--sea-soft)}
+.feat-ico svg{width:56%;height:56%}
+.feat h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.6vw,30px);letter-spacing:.04em}
+.feat .feat-en{margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,11px);letter-spacing:.16em;color:var(--sea-strong)}
+.feat p{margin-top:clamp(8px,.8vw,14px);color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.85}
+.feat-kv{margin-top:clamp(10px,1vw,18px);display:flex;flex-wrap:wrap;gap:6px}
+.feat-kv span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid var(--line);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;color:var(--ink-2)}
+
+/* ================= 结构层次切换 ================= */
+.struct-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(18px,2.4vw,48px);align-items:stretch}
+.struct-view{position:relative;min-height:clamp(380px,58vh,660px);border:1px solid var(--line-2);background:radial-gradient(ellipse 76% 76% at 50% 50%,var(--panel),var(--bg) 84%);overflow:hidden}
+.struct-view svg{position:absolute;inset:0;width:100%;height:100%}
+.struct-view .lv{transition:opacity 320ms var(--ease)}
+.struct-view[data-layer="overview"] .lv{opacity:1}
+.struct-view[data-layer="0"] .lv:not([data-g="0"]),.struct-view[data-layer="1"] .lv:not([data-g="1"]),.struct-view[data-layer="2"] .lv:not([data-g="2"]),.struct-view[data-layer="3"] .lv:not([data-g="3"]){opacity:.15}
+.struct-ctl{position:absolute;left:clamp(10px,.9vw,18px);right:clamp(10px,.9vw,18px);bottom:clamp(10px,.9vw,18px);display:flex;align-items:center;gap:12px}
+.struct-ctl .hint{margin-left:auto;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.1em;color:var(--ink-2)}
+.struct-panel{display:flex;flex-direction:column;min-width:0}
+.layer-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.layer-tab{display:flex;align-items:center;gap:10px;padding:clamp(8px,.8vw,14px) clamp(10px,.9vw,16px);border:1px solid var(--line-2);background:transparent;text-align:left;transition:background-color 180ms linear,border-color 180ms linear,color 180ms linear}
+.layer-tab small{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:var(--ink);color:var(--panel);font-family:var(--ak-font-mono);font-weight:700;font-size:12px;transition:background-color 180ms linear,color 180ms linear}
+.layer-tab b{display:block;font-family:var(--ak-font-display);font-size:clamp(13px,.86vw,17px);letter-spacing:.04em}
+.layer-tab span{display:block;font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,10px);letter-spacing:.1em;color:var(--ink-2)}
+.layer-tab:hover{border-color:var(--sea)}
+.layer-tab.is-active{background:var(--sea);border-color:var(--sea);color:var(--ak-paper-0)}
+.layer-tab.is-active small{background:var(--brass-hi);color:var(--ink)}
+.layer-tab.is-active span{color:rgba(253,253,253,.8)}
+.layer-detail{margin-top:clamp(14px,1.4vw,22px);padding:clamp(16px,1.6vw,28px);border:1px solid var(--line-2);background:var(--panel);flex:1;display:flex;flex-direction:column}
+.layer-detail .ld-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.12em;color:var(--sea-strong)}
+.layer-detail h3{margin-top:10px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,1.9vw,32px);letter-spacing:.04em}
+.layer-detail p{margin-top:10px;color:var(--ink-2);font-size:clamp(12px,.82vw,15px);line-height:1.85}
+.layer-detail .ld-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.layer-detail .ld-metrics{margin-top:auto;padding-top:clamp(12px,1.2vw,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.layer-detail .ld-metrics>div{padding:clamp(8px,.8vw,14px) 10px;border-left:1px solid var(--line)}
+.layer-detail .ld-metrics>div:first-child{border-left:0;padding-left:0}
+.layer-detail .ld-metrics b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(16px,1.5vw,26px);line-height:1.15;color:var(--sea-deep);font-variant-numeric:tabular-nums}
+.layer-detail .ld-metrics span{display:block;margin-top:2px;font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,11px);letter-spacing:.08em;color:var(--ink-2)}
+
+/* ================= 型号配置 ================= */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(18px,1.8vw,32px);border:1px solid var(--line-2);background:var(--panel);transition:border-color 200ms linear,transform 240ms var(--ease),box-shadow 240ms var(--ease)}
+.plan:hover{transform:translateY(-4px);box-shadow:0 12px 0 -8px rgba(36,33,28,.14)}
+.plan.is-selected{border-color:var(--brass);background:var(--ak-paper-0);box-shadow:0 0 0 2px var(--brass),0 14px 0 -8px rgba(182,139,55,.34)}
+.plan-flag{position:absolute;right:-1px;top:-1px;z-index:2;padding:5px 12px;background:var(--sea);color:var(--ak-paper-0);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em}
+.plan-media{position:relative;margin:calc(clamp(18px,1.8vw,32px) * -1) calc(clamp(18px,1.8vw,32px) * -1) clamp(12px,1.2vw,20px);aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(59,99,135,.14),var(--panel))}
+.plan-media svg{width:100%;height:100%}
+.plan-code{font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.14em;color:var(--sea-strong)}
+.plan h3{margin-top:8px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,2vw,36px);letter-spacing:.04em;line-height:1.16}
+.plan h3 small{display:block;font-family:var(--ak-font-mono);font-weight:500;font-size:clamp(9px,.54vw,11px);letter-spacing:.14em;color:var(--ink-2);margin-top:4px}
+.plan-desc{margin-top:clamp(8px,.8vw,14px);color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.8;min-height:3.6em}
+.plan-price{margin-top:clamp(10px,1vw,18px);padding:clamp(10px,.9vw,16px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan-price b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,2vw,34px);color:var(--sea-deep);font-variant-numeric:tabular-nums}
+.plan-price span{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,11px);letter-spacing:.08em;color:var(--ink-2);margin-left:6px}
+.plan-list{margin-top:clamp(10px,1vw,18px);display:grid;gap:8px;flex:1}
+.plan-list li{display:flex;align-items:flex-start;gap:8px;font-size:clamp(12px,.78vw,14px);line-height:1.55}
+.plan-list li svg{flex:none;margin-top:.32em;color:var(--brass-deep)}
+.plan-cta{margin-top:clamp(14px,1.4vw,22px);width:100%}
+.plan-note{margin-top:clamp(14px,1.4vw,20px);font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,11px);letter-spacing:.06em;color:var(--ink-2)}
+
+/* ================= 应用场景 ================= */
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.scene{position:relative;padding:clamp(16px,1.7vw,28px);border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);min-width:0;transition:background-color 200ms linear}
+.scene:hover{background:rgba(182,139,55,.1)}
+.scene-no{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,11px);letter-spacing:.14em;color:var(--brass-hi)}
+.scene h3{margin-top:10px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.5vw,26px);letter-spacing:.04em}
+.scene p{margin-top:8px;color:var(--inv-2);font-size:clamp(12px,.78vw,14px);line-height:1.8;min-height:5.4em}
+.scene-meta{margin-top:clamp(10px,1vw,18px);padding-top:10px;border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.scene-meta b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.6vw,28px);color:var(--brass-hi);font-variant-numeric:tabular-nums}
+.scene-meta b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.46em;color:var(--inv-2);margin-left:2px}
+.scene-meta span{font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,10px);letter-spacing:.08em;color:var(--inv-2);white-space:nowrap}
+.scene-line{margin-top:6px;height:3px;background:rgba(244,239,227,.14);position:relative;overflow:hidden}
+.scene-line i{position:absolute;left:0;top:0;bottom:0;width:var(--w,40%);background:linear-gradient(90deg,var(--sea),var(--brass-hi))}
+
+/* ================= 规格参数 ================= */
+.spec-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,2.6vw,52px);align-items:start}
+.spec-aside .spec-stamp{margin-top:clamp(14px,1.4vw,22px);display:inline-flex;flex-direction:column;gap:6px;padding:clamp(12px,1.1vw,20px);border:1px solid var(--brass);border-left:4px solid var(--sea);background:var(--panel)}
+.spec-aside .spec-stamp b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(16px,1.3vw,22px);letter-spacing:.05em}
+.spec-aside .spec-stamp span{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.12em;color:var(--ink-2)}
+.spec-aside p{margin-top:14px;color:var(--ink-2);font-size:clamp(12px,.8vw,14px);line-height:1.85;max-width:26em}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table caption{text-align:left;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.14em;color:var(--sea-strong);padding-bottom:10px}
+.spec-table th,.spec-table td{text-align:left;padding:clamp(8px,.78vw,13px) clamp(8px,.8vw,16px);border-bottom:1px solid var(--line);vertical-align:baseline}
+.spec-table th{width:34%;font-weight:600;color:var(--ink-2);font-size:clamp(12px,.78vw,14px);white-space:nowrap}
+.spec-table td{font-family:var(--ak-font-mono);font-size:clamp(12px,.78vw,14px);letter-spacing:.01em}
+.spec-table tr:hover td,.spec-table tr:hover th{background:var(--sea-soft)}
+.spec-table td b{font-family:var(--ak-font-display);font-weight:800;color:var(--sea-deep)}
+
+/* ================= FAQ ================= */
+.faq{display:grid;border-top:1px solid var(--line-2)}
+.faq-item{border-bottom:1px solid var(--line-2)}
+.faq-q{width:100%;display:flex;align-items:center;gap:clamp(10px,1vw,18px);padding:clamp(13px,1.2vw,20px) 0;background:transparent;border:0;text-align:left;font-family:var(--ak-font-display);font-weight:700;font-size:clamp(14px,1.06vw,20px);letter-spacing:.03em;color:var(--ink)}
+.faq-q:hover{color:var(--sea-strong)}
+.faq-q .faq-idx{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.1em;color:var(--brass-deep);width:2.4em}
+.faq-q .faq-sign{margin-left:auto;flex:none;width:clamp(20px,1.5vw,26px);height:clamp(20px,1.5vw,26px);display:grid;place-items:center;border:1px solid var(--line-2);position:relative}
+.faq-q .faq-sign::before,.faq-q .faq-sign::after{content:"";position:absolute;background:var(--ink);transition:transform 240ms var(--ease)}
+.faq-q .faq-sign::before{width:10px;height:1.5px}
+.faq-q .faq-sign::after{width:1.5px;height:10px}
+.faq-item.is-open .faq-sign{background:var(--sea);border-color:var(--sea)}
+.faq-item.is-open .faq-sign::before,.faq-item.is-open .faq-sign::after{background:var(--ak-paper-0)}
+.faq-item.is-open .faq-sign::after{transform:scaleY(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--ease)}
+.faq-item.is-open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 0 clamp(14px,1.4vw,22px) calc(2.4em + clamp(10px,1vw,18px));color:var(--ink-2);font-size:clamp(12px,.82vw,15px);line-height:1.9;max-width:54em}
+
+/* ================= 预约表单 ================= */
+.brief-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3vw,60px);align-items:start}
+.brief-info .brief-points{margin-top:clamp(16px,1.6vw,26px);display:grid;border-top:1px solid var(--line-inv)}
+.brief-points li{display:flex;align-items:baseline;gap:14px;padding:clamp(10px,.9vw,16px) 0;border-bottom:1px solid var(--line-inv);color:var(--inv-2);font-size:clamp(12px,.82vw,15px)}
+.brief-points li b{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,11px);letter-spacing:.12em;color:var(--brass-hi)}
+.brief-actions{margin-top:clamp(16px,1.6vw,26px);display:flex;flex-wrap:wrap;gap:10px}
+.form-card{background:var(--panel);color:var(--ink);border:1px solid var(--brass);padding:clamp(18px,2vw,36px);position:relative}
+.form-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--sea) 0 16px,var(--brass) 16px 32px)}
+.form-card h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.5vw,26px);letter-spacing:.04em;margin-bottom:clamp(10px,1vw,18px)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:clamp(10px,1vw,16px);min-width:0}
+.field label{font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,11px);letter-spacing:.1em;color:var(--ink-2)}
+.field label b{color:var(--ak-red-500);margin-left:2px}
+.field input,.field select,.field textarea{width:100%;height:clamp(36px,2.3vw,44px);padding:0 12px;border:1px solid var(--line-2);background:var(--ak-paper-0);font-size:clamp(12px,.8vw,14px);color:var(--ink);appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+.field textarea{height:auto;min-height:clamp(74px,6vw,104px);padding:10px 12px;resize:vertical;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 2px var(--sea-soft)}
+.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:var(--ak-red-500);background:rgba(179,55,46,.05)}
+.field .err{display:none;font-size:clamp(10px,.62vw,12px);color:var(--ak-red-600);font-family:var(--ak-font-mono)}
+.field.is-invalid .err{display:block}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.form-foot small{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.06em;color:var(--ink-2)}
+.form-done{padding:clamp(8px,1vw,16px) 0}
+.form-done .done-seal{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:var(--ak-radius-circle);background:var(--sea);color:var(--ak-paper-0);font-family:var(--ak-font-display);font-weight:800;font-size:24px;box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--brass)}
+.form-done h4{margin-top:14px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.4vw,24px);letter-spacing:.04em}
+.form-done p{margin-top:8px;color:var(--ink-2);font-size:clamp(12px,.8vw,14px);line-height:1.8}
+.form-done .done-code{display:inline-block;margin-top:12px;padding:6px 10px;border:1px dashed var(--brass);font-family:var(--ak-font-mono);font-size:clamp(11px,.72vw,14px);letter-spacing:.1em;color:var(--brass-dark)}
+.form-done .btn{margin-top:16px}
+
+/* ================= 页脚 ================= */
+.foot{background:var(--dark);color:var(--inv-2);padding:clamp(28px,3vw,50px) 0 clamp(18px,1.8vw,28px);border-top:4px solid var(--brass)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,1.6vw,26px)}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(15px,1.05vw,20px);letter-spacing:.06em;color:var(--inv)}
+.foot-brand span{display:block;font-family:var(--ak-font-mono);font-size:clamp(7px,.4vw,10px);letter-spacing:.14em}
+.foot-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,22px);font-size:clamp(11px,.66vw,13px)}
+.foot-nav a:hover{color:var(--brass-hi)}
+.foot-bot{margin-top:clamp(18px,1.8vw,28px);padding-top:clamp(12px,1vw,18px);border-top:1px solid var(--line-inv);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.06em}
+
+/* ================= toast / 入场 ================= */
+.toast{position:fixed;left:50%;bottom:clamp(18px,2.4vw,36px);z-index:140;transform:translate(-50%,18px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--ink);color:var(--panel);border-left:3px solid var(--brass-hi);font-size:clamp(12px,.78vw,14px);transition:opacity 200ms linear,transform 260ms var(--ease);max-width:min(92vw,560px)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.toast.is-closing{opacity:0;transform:translate(-50%,10px)}
+.toast svg{color:var(--brass-hi);flex:none}
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity 560ms var(--ease),transform 560ms var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+[data-reveal].is-in{opacity:1;transform:none}
+body.is-static [data-reveal]{opacity:1;transform:none;transition:none}
+body.is-static .boot{display:none}
+body.is-solo main>section:not(.is-solo){display:none!important}
+body.is-solo .foot{display:none!important}
+
+/* ================= 响应式 ================= */
+@media (max-width:1100px){
+  .top-nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--nav-h) + 28px)}
+  .hero-stage{min-height:clamp(300px,54vw,520px)}
+  .hero-ghost{display:none}
+  .feats{grid-template-columns:1fr}
+  .struct-grid{grid-template-columns:1fr}
+  .struct-view{min-height:clamp(340px,60vw,540px)}
+  .plans{grid-template-columns:1fr}
+  .scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec-grid{grid-template-columns:1fr}
+  .brief-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats>div:nth-child(3){border-left:0;padding-left:0}
+  .hero-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stage-tag{display:none}
+  .scenes{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .layer-tabs{grid-template-columns:1fr}
+  .layer-detail .ld-metrics{grid-template-columns:1fr}
+  .layer-detail .ld-metrics>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .layer-detail .ld-metrics>div:first-child{border-top:0}
+  .boot-main{flex-direction:column;justify-content:center;gap:14px}
+  .boot-visual{width:clamp(140px,34vw,200px)}
+  .boot-title{font-size:clamp(32px,9vw,54px)}
+  .foot-nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .boot{display:none}
+}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="iberia">
+<!-- ============ 背景图层（B 模式 · 已有背景图：iberia-05-sailing-deck.png） ============ -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/伊比利亚/iberia-05-sailing-deck.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ib-crest" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+      <path d="M24 5 L27.4 20.6 L43 24 L27.4 27.4 L24 43 L20.6 27.4 L5 24 L20.6 20.6 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M24 13 L26 22 L35 24 L26 26 L24 35 L22 26 L13 24 L22 22 Z" fill="currentColor"/>
+      <path d="M19 41 H29 M21 44 H27" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="ib-i-check" viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ib-i-arrow" viewBox="0 0 24 24"><path d="M4 12 H20 M13 5 L20 12 L13 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ib-i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10 H20.5 M8 3 V6.5 M16 3 V6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ib-i-doc" viewBox="0 0 24 24"><path d="M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19 M9 13 H16 M9 17 H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ib-i-layers" viewBox="0 0 24 24"><path d="M12 3 L21 8 L12 13 L3 8 Z M3 12 L12 17 L21 12 M3 16 L12 21 L21 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="ib-i-lamp" viewBox="0 0 24 24"><path d="M12 2.5 V5 M7 9 A5 5 0 0 1 17 9 M7 9 H17 L18.6 15 H5.4 Z M9 15 L8 21 H16 L15 15 M12 5 V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="11.6" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="ib-i-lens" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 9 H19 M5 15 H19 M9 4.6 C6.8 9 6.8 15 9 19.4 M15 4.6 C17.2 9 17.2 15 15 19.4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="ib-i-power" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6 V6 M12 18 V21.4 M2.6 12 H6 M18 12 H21.4 M5.4 5.4 L7.8 7.8 M16.2 16.2 L18.6 18.6 M18.6 5.4 L16.2 7.8 M7.8 16.2 L5.4 18.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="ib-i-range" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2.4"/><path d="M12 12 L18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="ib-i-wave" viewBox="0 0 24 24"><path d="M2 9 C5 6 8 6 11 9 C14 12 17 12 20 9 M2 15 C5 12 8 12 11 15 C14 18 17 18 20 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="长明 L-12 灯组点亮加载动画">
+  <div class="boot-top">
+    <span><b>伊比利亚航标署</b> // IBERIA MARITIME BEACON OFFICE</span>
+    <span>长明 L-12 · 六模组点亮序列</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <circle cx="210" cy="190" r="170" fill="none" stroke="#C3BBA9" stroke-width="1" opacity=".35"/>
+        <circle cx="210" cy="190" r="140" fill="none" stroke="#B68B37" stroke-width="1.2" stroke-dasharray="2 8" opacity=".8"/>
+        <g stroke="#C3BBA9" stroke-width="1.2" opacity=".5">
+          <path d="M210 20 V40 M210 340 V360 M40 190 H60 M360 190 H380"/>
+        </g>
+        <!-- 灯组外壳 -->
+        <rect x="118" y="98" width="184" height="184" fill="#1A1D22" stroke="#B68B37" stroke-width="2"/>
+        <rect x="130" y="110" width="160" height="160" fill="none" stroke="#3B6387" stroke-width="1.2" stroke-dasharray="4 5" opacity=".8"/>
+        <!-- 中央透镜（菲涅尔环） -->
+        <g class="boot-core" id="bootCore">
+          <circle cx="210" cy="190" r="50" fill="#D8B443" opacity=".22"/>
+          <circle cx="210" cy="190" r="44" fill="none" stroke="#D8B443" stroke-width="1.6"/>
+          <circle cx="210" cy="190" r="34" fill="none" stroke="#D8B443" stroke-width="1.2" opacity=".8"/>
+          <circle cx="210" cy="190" r="24" fill="none" stroke="#FDFDFD" stroke-width="1.2" opacity=".7"/>
+          <circle cx="210" cy="190" r="10" fill="#D8B443"/>
+        </g>
+        <!-- 六枚灯珠模组 -->
+        <circle class="boot-module" data-mod="0" cx="210" cy="128" r="10"/>
+        <circle class="boot-module" data-mod="1" cx="264" cy="158" r="10"/>
+        <circle class="boot-module" data-mod="2" cx="264" cy="222" r="10"/>
+        <circle class="boot-module" data-mod="3" cx="210" cy="252" r="10"/>
+        <circle class="boot-module" data-mod="4" cx="156" cy="222" r="10"/>
+        <circle class="boot-module" data-mod="5" cx="156" cy="158" r="10"/>
+        <!-- 底座 -->
+        <path d="M150 282 H270 L286 310 H134 Z" fill="#23262C" stroke="#B68B37" stroke-width="2"/>
+        <path d="M110 326 H310 M130 342 H290" stroke="#3B6387" stroke-width="1.6" stroke-dasharray="14 8" opacity=".7"/>
+        <text x="210" y="384" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.2em" fill="#C3BBA9">LAMP HEAD · 6 MODULES · 180 W</text>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <div class="boot-kicker">IBERIA MARITIME BEACON OFFICE · 灯塔助航</div>
+      <div class="boot-title">长明 <span>L-12</span></div>
+      <div class="boot-sub">灯塔助航灯组 · 六模组点亮序列</div>
+      <div class="boot-read"><b id="bootCd">00.0</b><span>×10⁶ cd 有效光强</span><i id="bootMods">模组 0/6</i></div>
+      <div class="boot-phase"><b id="bootPhase">校验灯质周期</b></div>
+      <div class="boot-bar"><i id="bootBar"></i></div>
+    </div>
+  </div>
+  <div class="boot-foot">
+    <span>点击任意处 / 按任意键 可立即点亮</span>
+    <button class="btn btn--inv btn--sm" type="button" id="btnBootSkip">跳过开场</button>
+    <span class="boot-pct" id="bootPct" aria-hidden="true">00%</span>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+
+<div class="ak-page">
+<header class="top" id="top">
+  <a class="brand" href="#top-hero" aria-label="伊比利亚航标署 首页">
+    <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" fill="#203A52"/><rect x="4.5" y="4.5" width="39" height="39" fill="none" stroke="#B68B37" stroke-width="1.4"/><use href="#ib-crest" x="8" y="8" width="32" height="32" color="#F4EFE3"/></svg>
+    <span class="brand-tx"><b>伊比利亚航标署</b><span>IBERIA MARITIME BEACON OFFICE</span></span>
+  </a>
+  <nav class="top-nav" id="topNav" aria-label="页面导航">
+    <a href="#features">三大特性</a>
+    <a href="#structure">结构层次</a>
+    <a href="#configs">型号配置</a>
+    <a href="#scenes">应用场景</a>
+    <a href="#specs">规格参数</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <div class="top-cta">
+    <a class="btn btn--sea btn--sm" href="#briefing"><svg class="ico" aria-hidden="true"><use href="#ib-i-cal"/></svg>预约勘测</a>
+  </div>
+  <span class="top-progress" id="topProgress" aria-hidden="true"></span>
+</header>
+
+<main>
+  <section class="hero" id="top-hero" aria-label="长明 L-12 产品首屏">
+    <span class="hero-ghost" aria-hidden="true">L-12</span>
+    <div class="hero-copy">
+      <span class="hero-kicker">伊比利亚航标署 / 海事 · 灯塔助航设备</span>
+      <h1>长明<span class="h1-model">L-12</span><span class="h1-sub">灯塔助航<em>灯组</em></span><span class="h1-en">ETERNAL L-12 LIGHTHOUSE BEACON</span></h1>
+      <p class="hero-lead">三级菲涅尔透镜将 180 W 的光汇聚成一束可及 <b>24 海里</b>的灯质。长明 L-12 由灯室、透镜组、旋转机构与双路供电组成，按港口进港航道与岬角灯塔两类灯位成套配置，灯质周期与闪光节拍可在远程监控端逐项核对。</p>
+      <div class="hero-cta">
+        <a class="btn btn--sea" href="#briefing"><svg class="ico" aria-hidden="true"><use href="#ib-i-cal"/></svg>预约灯位勘测</a>
+        <a class="btn btn--ghost" href="#structure"><svg class="ico" aria-hidden="true"><use href="#ib-i-layers"/></svg>查看结构层次</a>
+      </div>
+      <div class="hero-stats" aria-label="产品关键读数（演示数据）">
+        <div><b>24<i>nmi</i></b><span>额定射程</span></div>
+        <div><b>1.2<i>×10⁶ cd</i></b><span>有效光强</span></div>
+        <div><b>10<i>s</i></b><span>灯质周期</span></div>
+        <div><b>72<i>h</i></b><span>断电续航</span></div>
+      </div>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <svg viewBox="0 0 760 520" role="img" aria-label="长明 L-12 灯塔助航灯组立面示意图：塔身、灯室、菲涅尔透镜、旋转光束、射程刻度圈与海面">
+        <text x="38" y="40" font-family="Consolas,monospace" font-size="11" letter-spacing="2" fill="#746B5C">FIG. 01 / L-12 LIGHTHOUSE ELEVATION</text>
+        <text x="38" y="58" font-family="Consolas,monospace" font-size="10" letter-spacing="1.6" fill="#2C4C6A">RANGE 24 nmi · FLASH 10 s · LENS ORDER 3</text>
+        <!-- 射程弧 -->
+        <g fill="none" stroke="#3B6387" opacity=".5">
+          <path d="M470 132 A 130 130 0 0 1 600 262" stroke-width="1.4" stroke-dasharray="4 6"/>
+          <path d="M470 132 A 210 210 0 0 1 680 342" stroke-width="1.2" stroke-dasharray="2 8"/>
+        </g>
+        <g fill="none" stroke="#B68B37" opacity=".7">
+          <path d="M430 132 A 60 60 0 0 1 490 192" stroke-width="1.4" stroke-dasharray="5 5"/>
+        </g>
+        <!-- 光束 -->
+        <path d="M390 132 L690 84 L690 180 Z" fill="#D8B443" opacity=".14"/>
+        <path d="M390 132 L90 84 L90 180 Z" fill="#D8B443" opacity=".14"/>
+        <path d="M390 132 L690 132" stroke="#B68B37" stroke-width="1.6" stroke-dasharray="10 8"/>
+        <path d="M390 132 L90 132" stroke="#B68B37" stroke-width="1.6" stroke-dasharray="10 8"/>
+        <!-- 海面 -->
+        <path d="M40 452 H720" stroke="#203A52" stroke-width="2"/>
+        <g stroke="#3B6387" stroke-width="1.6" fill="none" opacity=".8">
+          <path d="M40 470 C70 462 100 462 130 470 C160 478 190 478 220 470 C250 462 280 462 310 470 C340 478 370 478 400 470 C430 462 460 462 490 470 C520 478 550 478 580 470 C610 462 640 462 670 470"/>
+          <path d="M70 494 C100 486 130 486 160 494 C190 502 220 502 250 494 C280 486 310 486 340 494 C370 502 400 502 430 494 C460 486 490 486 520 494 C550 502 580 502 610 494 C640 486 670 486 700 494"/>
+        </g>
+        <!-- 礁石基座 -->
+        <path d="M290 452 L318 414 H462 L490 452 Z" fill="#D8D8D6" stroke="#24211C" stroke-width="2"/>
+        <path d="M310 430 H470 M300 440 H480" stroke="#746B5C" stroke-width="1.4"/>
+        <!-- 塔身 -->
+        <path d="M352 168 L428 168 L452 414 H328 Z" fill="#F8F3E7" stroke="#24211C" stroke-width="2.6"/>
+        <path d="M348 210 H432 M344 252 H436 M340 294 H440 M336 336 H444 M332 378 H448" stroke="#3B6387" stroke-width="10" opacity=".78"/>
+        <path d="M360 392 V414 H378 V392 Z" fill="#203A52"/>
+        <rect x="340" y="160" width="100" height="10" fill="#24211C"/>
+        <path d="M344 160 V148 M358 160 V148 M372 160 V148 M386 160 V148 M400 160 V148 M414 160 V148 M428 160 V148 M440 160 V148" stroke="#24211C" stroke-width="2"/>
+        <line x1="336" y1="148" x2="444" y2="148" stroke="#24211C" stroke-width="2.4"/>
+        <!-- 灯室 -->
+        <rect x="362" y="112" width="56" height="36" fill="#203A52" stroke="#24211C" stroke-width="2.2"/>
+        <g stroke="#D8B443" stroke-width="1.6"><path d="M376 112 V148 M390 112 V148 M404 112 V148 M362 124 H418 M362 136 H418"/></g>
+        <path d="M362 112 C362 92 376 84 390 84 C404 84 418 92 418 112 Z" fill="#24211C"/>
+        <path d="M390 84 V66 M382 66 H398" stroke="#24211C" stroke-width="2.4"/>
+        <circle cx="390" cy="130" r="13" fill="#D8B443"/>
+        <circle cx="390" cy="130" r="5" fill="#FDFDFD"/>
+        <!-- 帆船 -->
+        <g transform="translate(150 416)">
+          <path d="M0 16 H44 L38 26 H6 Z" fill="#24211C"/>
+          <path d="M22 16 V0 M22 2 L38 14 H22" fill="none" stroke="#24211C" stroke-width="2"/>
+          <path d="M18 16 V4 L6 14 H18" fill="#3B6387"/>
+        </g>
+        <!-- 罗盘玫瑰 -->
+        <g transform="translate(100 100)">
+          <circle r="34" fill="none" stroke="#B68B37" stroke-width="1.4"/>
+          <circle r="26" fill="none" stroke="#B68B37" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="M0 -30 L6 -6 L30 0 L6 6 L0 30 L-6 6 L-30 0 L-6 -6 Z" fill="none" stroke="#24211C" stroke-width="1.6"/>
+          <path d="M0 -30 L4 -4 L0 0 Z M0 30 L-4 4 L0 0 Z" fill="#3B6387"/>
+          <text y="-38" text-anchor="middle" font-family="Consolas,monospace" font-size="9" fill="#24211C">N</text>
+        </g>
+        <!-- 尺寸与标注 -->
+        <g stroke="#746B5C" stroke-width="1">
+          <line x1="300" y1="66" x2="300" y2="452"/><line x1="292" y1="66" x2="308" y2="66"/><line x1="292" y1="452" x2="308" y2="452"/>
+          <line x1="328" y1="440" x2="452" y2="440"/><line x1="328" y1="434" x2="328" y2="446"/><line x1="452" y1="434" x2="452" y2="446"/>
+        </g>
+        <text x="286" y="264" text-anchor="middle" font-family="Consolas,monospace" font-size="10" letter-spacing="1.4" fill="#24211C" transform="rotate(-90 286 264)">H 42 m</text>
+        <text x="390" y="436" text-anchor="middle" font-family="Consolas,monospace" font-size="9" letter-spacing="1.2" fill="#24211C">BASE 8.4 m</text>
+        <text x="600" y="270" font-family="Consolas,monospace" font-size="10" letter-spacing="1.4" fill="#2C4C6A">24 nmi</text>
+        <text x="470" y="196" font-family="Consolas,monospace" font-size="9" letter-spacing="1.2" fill="#6B5618">FLASH 10 s</text>
+      </svg>
+      <span class="stage-corner stage-corner--tl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--tr" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--bl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--br" aria-hidden="true"></span>
+      <span class="stage-code">L-12 / UNIT VIEW</span>
+      <span class="stage-tag stage-tag--a">灯室 · 三级菲涅尔透镜</span>
+      <span class="stage-tag stage-tag--b">射程 · 24 海里</span>
+      <span class="stage-tag stage-tag--c">供电 · 太阳能 + 市电双路</span>
+      <span class="stage-hint">结构示意图 · 演示数据</span>
+    </div>
+  </section>
+  <section class="sec sec--alt" id="features" aria-label="三大特性">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">01 / CORE FEATURES</span>
+        <h2>三重光路，<em>照彻航道</em></h2>
+        <p class="lead">透镜聚光、旋转成束、双路供电保底：把一盏灯做成一座可以托付航道的助航装置。</p>
+      </header>
+      <div class="feats">
+        <article class="feat" data-reveal>
+          <span class="feat-no" aria-hidden="true">01</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ib-i-lens"/></svg></div>
+          <h3>三级菲涅尔透镜</h3>
+          <span class="feat-en">FRESNEL LENS · ORDER 3</span>
+          <p>三级菲涅尔透镜以 180 W 光源实现 1.2 × 10⁶ cd 有效光强，额定射程 24 海里；透镜分瓣可单片更换，海上盐雾环境下每 24 个月复检一次透光率。</p>
+          <div class="feat-kv"><span>三级透镜</span><span>1.2 × 10⁶ cd</span><span>24 nmi 射程</span><span>180 W 光源</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:1">
+          <span class="feat-no" aria-hidden="true">02</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ib-i-range"/></svg></div>
+          <h3>灯质周期与闪光节拍</h3>
+          <span class="feat-en">CHARACTER &amp; FLASH CYCLE</span>
+          <p>旋转机构由步进电机直驱，灯质周期 10 秒、每周期 2 闪，节拍误差小于 0.2 秒；灯质（明暗、周期、闪次）可在远程监控端逐项核对并留存记录。</p>
+          <div class="feat-kv"><span>10 s 周期</span><span>每周期 2 闪</span><span>误差 &lt; 0.2 s</span><span>远程核对</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:2">
+          <span class="feat-no" aria-hidden="true">03</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ib-i-power"/></svg></div>
+          <h3>双路供电与远程监控</h3>
+          <span class="feat-en">DUAL POWER &amp; REMOTE MONITOR</span>
+          <p>太阳能与市电双路自动切换，蓄电池组断电续航 72 小时；灯况、电流与仓内温湿度经北斗 / 4G 回传，异常先本地告警再上报航标署。</p>
+          <div class="feat-kv"><span>太阳能 + 市电</span><span>72 h 续航</span><span>北斗 / 4G 回传</span><span>本地告警</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="structure" aria-label="结构层次切换">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">02 / STRUCTURE LAYERS</span>
+        <h2>四层结构，<em>逐层看清</em></h2>
+        <p class="lead">点击右侧页签切换结构层，左侧立面示意图同步高亮该层并给出对应参数；「四层总览」查看灯塔助航灯组的完整装配关系。</p>
+      </header>
+      <div class="struct-grid">
+        <div class="struct-view" id="structView" data-layer="overview" data-reveal>
+          <svg viewBox="0 0 680 480" role="img" aria-label="长明 L-12 结构层次示意图，可切换高亮塔身与基座、灯室与透镜、旋转机构与光束、供电与监控四层">
+            <text x="30" y="34" font-family="Consolas,monospace" font-size="11" letter-spacing="2" fill="#746B5C">L-12 / LAYER VIEW</text>
+            <!-- L0 塔身与基座 -->
+            <g class="lv" data-g="0">
+              <path d="M296 172 L384 172 L404 400 H276 Z" fill="none" stroke="#24211C" stroke-width="2.6"/>
+              <path d="M294 214 H386 M291 256 H389 M288 298 H392 M285 340 H395 M282 382 H398" stroke="#3B6387" stroke-width="8" opacity=".7"/>
+              <path d="M322 400 V368 H352 V400" fill="none" stroke="#24211C" stroke-width="2.4"/>
+              <path d="M250 400 H430 L450 432 H230 Z" fill="none" stroke="#24211C" stroke-width="2.6"/>
+              <path d="M268 416 H412" stroke="#746B5C" stroke-width="1.4"/>
+              <rect x="284" y="164" width="112" height="10" fill="#24211C"/>
+              <path d="M288 164 V152 M300 164 V152 M312 164 V152 M324 164 V152 M336 164 V152 M348 164 V152 M360 164 V152 M372 164 V152 M384 164 V152 M396 164 V152" stroke="#24211C" stroke-width="2"/>
+              <line x1="280" y1="152" x2="400" y2="152" stroke="#24211C" stroke-width="2.4"/>
+              <text x="250" y="456" font-family="Consolas,monospace" font-size="9" letter-spacing="1.4" fill="#2C4C6A">L-01 / TOWER &amp; BASE</text>
+            </g>
+            <!-- L1 灯室与透镜 -->
+            <g class="lv" data-g="1">
+              <rect x="306" y="116" width="68" height="44" fill="none" stroke="#24211C" stroke-width="2.4"/>
+              <circle cx="340" cy="138" r="22" fill="none" stroke="#B68B37" stroke-width="2"/>
+              <circle cx="340" cy="138" r="14" fill="none" stroke="#B68B37" stroke-width="1.6"/>
+              <circle cx="340" cy="138" r="7" fill="#D8B443"/>
+              <path d="M318 116 V160 M330 116 V160 M350 116 V160 M362 116 V160 M318 130 H362 M318 146 H362" stroke="#3B6387" stroke-width="1.4"/>
+              <path d="M306 116 C306 96 320 88 340 88 C360 88 374 96 374 116 Z" fill="none" stroke="#24211C" stroke-width="2.4"/>
+              <path d="M340 88 V68 M331 68 H349" stroke="#24211C" stroke-width="2.4"/>
+              <text x="250" y="106" font-family="Consolas,monospace" font-size="9" letter-spacing="1.4" fill="#2C4C6A">L-02 / LANTERN &amp; LENS</text>
+            </g>
+            <!-- L2 旋转机构与光束 -->
+            <g class="lv" data-g="2">
+              <rect x="308" y="160" width="64" height="14" fill="none" stroke="#B68B37" stroke-width="2"/>
+              <g stroke="#B68B37" stroke-width="2"><path d="M312 160 V154 M320 160 V154 M328 160 V154 M336 160 V154 M344 160 V154 M352 160 V154 M360 160 V154 M368 160 V154"/></g>
+              <circle cx="340" cy="167" r="4" fill="#D8B443"/>
+              <path d="M340 138 L640 94 L640 182 Z" fill="#D8B443" opacity=".16" stroke="#B68B37" stroke-width="1.4"/>
+              <path d="M340 138 L40 94 L40 182 Z" fill="#D8B443" opacity=".16" stroke="#B68B37" stroke-width="1.4"/>
+              <path d="M340 138 L600 138" stroke="#B68B37" stroke-width="1.4" stroke-dasharray="8 6"/>
+              <path d="M340 138 L80 138" stroke="#B68B37" stroke-width="1.4" stroke-dasharray="8 6"/>
+              <path d="M446 76 A 116 116 0 0 1 446 200" fill="none" stroke="#2C4C6A" stroke-width="1.6" stroke-dasharray="3 5"/>
+              <text x="470" y="62" font-family="Consolas,monospace" font-size="9" letter-spacing="1.4" fill="#2C4C6A">L-03 / ROTATION · 10 s</text>
+            </g>
+            <!-- L3 供电与监控 -->
+            <g class="lv" data-g="3">
+              <path d="M182 160 L242 138 L252 164 L192 186 Z" fill="none" stroke="#3B6387" stroke-width="2.4"/>
+              <path d="M188 173 L247 151 M204 166 L208 180 M222 159 L226 173 M236 154 L240 168" stroke="#3B6387" stroke-width="1.4"/>
+              <path d="M216 186 V320 M204 320 H228 L222 336 H210 Z" fill="none" stroke="#24211C" stroke-width="2"/>
+              <path d="M216 320 V400 H276" fill="none" stroke="#24211C" stroke-width="1.6" stroke-dasharray="6 5"/>
+              <rect x="472" y="300" width="76" height="100" fill="none" stroke="#24211C" stroke-width="2.4"/>
+              <path d="M500 318 L486 346 H498 L492 378 L512 342 H500 Z" fill="#3B6387"/>
+              <rect x="484" y="386" width="52" height="5" fill="#B68B37"/>
+              <path d="M510 300 V262 M498 274 L510 262 L522 274 M498 286 L510 274 L522 286" fill="none" stroke="#24211C" stroke-width="2"/>
+              <path d="M472 330 H404" fill="none" stroke="#B68B37" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="472" y="424" font-family="Consolas,monospace" font-size="9" letter-spacing="1.4" fill="#2C4C6A">L-04 / POWER &amp; MONITOR</text>
+            </g>
+            <text x="30" y="464" font-family="Consolas,monospace" font-size="9" letter-spacing="1.4" fill="#746B5C">FIG. 02 · 4 LAYERS / ASSEMBLY</text>
+          </svg>
+          <div class="struct-ctl">
+            <button class="btn btn--sm" type="button" id="btnOverview" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#ib-i-layers"/></svg>四层总览</button>
+            <span class="hint">点击页签切换高亮层</span>
+          </div>
+        </div>
+        <div class="struct-panel" data-reveal style="--d:1">
+          <div class="layer-tabs" id="layerTabs" role="tablist" aria-label="结构层次"></div>
+          <div class="layer-detail" id="layerDetail" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="configs" aria-label="型号配置">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">03 / CONFIGURATIONS</span>
+        <h2>三种配置，<em>按灯位而设</em></h2>
+        <p class="lead">同一套灯组平台，按港口灯桩、岬角灯塔与航道浮标三种灯位调整塔高、透镜级次与供电方式；选定后自动带入下方预约表单。</p>
+      </header>
+      <div class="plans" id="planGrid"></div>
+      <p class="plan-note">* 以上参考价、配置与读数为演示数据，非官方报价。</p>
+    </div>
+  </section>
+  <section class="sec sec--dark" id="scenes" aria-label="应用场景">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">04 / DEPLOYMENT</span>
+        <h2>四类灯位，<em>各守一段海</em></h2>
+        <p class="lead">灯桩守港门，灯塔守岬角，浮标守航道，防波堤灯桩守口门；同一套灯组按灯位换塔高与供电配置。</p>
+      </header>
+      <div class="scenes">
+        <article class="scene" data-reveal>
+          <span class="scene-no">SCENE 01</span>
+          <h3>港口进港航道</h3>
+          <p>防波堤两端与口门灯桩成对布设，L-12P 射程 18 海里，引导船舶对准进港导向线，与航道浮标灯质错开辨识。</p>
+          <div class="scene-meta"><b>18<i>nmi</i></b><span>灯桩型额定射程</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:74%"></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:1">
+          <span class="scene-no">SCENE 02</span>
+          <h3>岬角灯塔</h3>
+          <p>L-12C 配 42 m 塔高与三级透镜，射程 24 海里，为绕行岬角的沿岸航线提供第一可见光弧。</p>
+          <div class="scene-meta"><b>24<i>nmi</i></b><span>灯塔型额定射程</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:100%"></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:2">
+          <span class="scene-no">SCENE 03</span>
+          <h3>外海航道浮标</h3>
+          <p>L-12B 浮标灯组自持 90 天，太阳能与蓄电池双路，灯质周期 4 秒；漂移超过 200 m 即上报航标署。</p>
+          <div class="scene-meta"><b>90<i>d</i></b><span>无人自持周期</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:56%"></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:3">
+          <span class="scene-no">SCENE 04</span>
+          <h3>港口防波堤灯桩</h3>
+          <p>低塔身灯桩抗风 60 m/s，灯室防护 IP66；市电与太阳能自动切换，台风季断电后仍可续航 72 小时。</p>
+          <div class="scene-meta"><b>60<i>m/s</i></b><span>抗风等级</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:64%"></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs" aria-label="规格参数">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">05 / SPECIFICATIONS</span>
+        <h2>规格参数，<em>一盏看清</em></h2>
+      </header>
+      <div class="spec-grid">
+        <aside class="spec-aside" data-reveal>
+          <div class="rule" aria-hidden="true"><i></i></div>
+          <div class="spec-stamp">
+            <b>长明 L-12C</b>
+            <span>ETERNAL L-12C / CAPE LIGHTHOUSE</span>
+            <span>编号 IMBO-L12C-2026 · 伊比利亚航标署</span>
+          </div>
+          <p>岬角灯塔型（L-12C）参数。港口灯桩型与浮标灯型在塔高、透镜级次、供电方式与自持周期上有所调整，可在预约勘测时索取完整技术规格书。</p>
+        </aside>
+        <div data-reveal style="--d:1">
+          <table class="spec-table">
+            <caption>L-12C 岬角灯塔型 · 光学与电气参数表（演示数据）</caption>
+            <tbody>
+              <tr><th scope="row">产品型号</th><td><b>L-12C</b> / IMBO-L12C-2026</td></tr>
+              <tr><th scope="row">透镜级次</th><td>三级菲涅尔透镜（分瓣可换）</td></tr>
+              <tr><th scope="row">有效光强</th><td>1.2 × 10⁶ cd</td></tr>
+              <tr><th scope="row">额定射程</th><td>24 海里（气象能见度 10 海里）</td></tr>
+              <tr><th scope="row">光源功率</th><td>180 W（LED 阵列）</td></tr>
+              <tr><th scope="row">灯质</th><td>闪白 10 s（每周期 2 闪）· 误差 &lt; 0.2 s</td></tr>
+              <tr><th scope="row">灯高</th><td>42 m（自平均大潮高潮面）</td></tr>
+              <tr><th scope="row">塔身高度</th><td>36 m · 底径 8.4 m</td></tr>
+              <tr><th scope="row">旋转机构</th><td>步进电机直驱 · 0 ~ 6 r/min</td></tr>
+              <tr><th scope="row">供电方式</th><td>太阳能 1.8 kWp + 市电双路自动切换</td></tr>
+              <tr><th scope="row">蓄电池续航</th><td>72 h（灯组满功率）</td></tr>
+              <tr><th scope="row">通信回传</th><td>北斗短报文 / 4G · 每 15 min 上报</td></tr>
+              <tr><th scope="row">防护等级</th><td>IP66（灯室）/ IP65（电控舱）</td></tr>
+              <tr><th scope="row">抗风等级</th><td>60 m/s（灯室与透镜窗）</td></tr>
+              <tr><th scope="row">工作温度</th><td>-20 ~ 50 °C</td></tr>
+              <tr><th scope="row">复检周期</th><td>透镜透光率 24 个月 · 整机 12 个月</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="faq" aria-label="常见问题">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">06 / FAQ</span>
+        <h2>常见问题，<em>先问后约</em></h2>
+      </header>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.01</span><span>灯质能否按航道要求定制？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>可以。灯质（明暗方式、周期、闪次与光色）可在订货技术协议中约定，常规组合为闪白 10 s 两闪、闪白 4 s 单闪与定光；变更灯质仅需在监控端重新下发光质参数，不更换硬件。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.02</span><span>透镜与灯室如何维护？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>透镜分瓣安装，单片可独立拆换；每 24 个月复检一次透光率，低于出厂值 90% 时建议更换该瓣。灯室防护 IP66，盐雾环境建议每季度以淡水冲洗透镜窗并检查密封条。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.03</span><span>断电或断网后灯组如何工作？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>市电中断后 3 秒内自动切换至蓄电池组，满功率续航 72 小时；断网期间灯质按本地时钟继续运行，恢复后自动补传断网时段记录。漂移或倾斜告警由本地蜂鸣器先行提示。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.04</span><span>浮标灯型的自持周期如何计算？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>按 L-12B 配置 120 W 太阳能板与 400 Ah 蓄电池组，在年均日照 4 小时的条件下无人自持 90 天；连续阴雨超过 7 天时自动降为低功耗灯质，续航延长至 120 天。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.05</span><span>勘测与交付周期如何安排？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>预约后安排灯位勘测，含视距核算、遮挡扇区测量与供电接入方案；标准配置交付周期 7 个月，灯塔型含塔身施工配合 11 个月，交付前完成 72 小时连续点亮试验。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="briefing" aria-label="预约灯位勘测">
+    <div class="wrap">
+      <div class="brief-grid">
+        <div class="brief-info" data-reveal>
+          <header class="sec-head">
+            <span class="kicker">07 / REQUEST A SURVEY</span>
+            <h2>预约勘测，<em>先看灯位再配灯</em></h2>
+            <p class="lead">提交预约后，伊比利亚航标署将以受理编号回执，并按所选配置与灯位安排视距核算、供电方案与灯质建议。</p>
+          </header>
+          <ul class="brief-points">
+            <li><b>STEP 01</b><span>确认灯位坐标、遮挡扇区与航道走向</span></li>
+            <li><b>STEP 02</b><span>结构层次与光学配置方案讲解</span></li>
+            <li><b>STEP 03</b><span>出具配置单、灯质建议与参考报价（演示）</span></li>
+          </ul>
+          <div class="brief-actions">
+            <button class="btn btn--inv" type="button" id="btnSpecSheet"><svg class="ico" aria-hidden="true"><use href="#ib-i-doc"/></svg>获取技术规格书摘要</button>
+          </div>
+        </div>
+        <div class="form-card" data-reveal style="--d:1">
+          <form id="briefForm" novalidate>
+            <h3>灯位勘测预约单</h3>
+            <div class="form-row">
+              <div class="field" id="fieldName">
+                <label for="fName">姓名<b>*</b></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="如：迭戈">
+                <p class="err" id="errName">请填写姓名（至少 2 个字符）</p>
+              </div>
+              <div class="field" id="fieldOrg">
+                <label for="fOrg">机构 / 单位<b>*</b></label>
+                <input id="fOrg" name="org" type="text" autocomplete="organization" placeholder="如：圣港港务局">
+                <p class="err" id="errOrg">请填写机构或单位名称</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" id="fieldContact">
+                <label for="fContact">联系方式<b>*</b></label>
+                <input id="fContact" name="contact" type="text" autocomplete="email" placeholder="手机号或邮箱">
+                <p class="err" id="errContact">请填写有效的手机号或邮箱</p>
+              </div>
+              <div class="field" id="fieldPlan">
+                <label for="fPlan">型号配置<b>*</b></label>
+                <select id="fPlan" name="plan"></select>
+                <p class="err" id="errPlan">请选择型号配置</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" id="fieldSite">
+                <label for="fSite">灯位类型</label>
+                <select id="fSite" name="site">
+                  <option value="s1" selected>港口灯桩 · 防波堤口门</option>
+                  <option value="s2">岬角灯塔 · 沿岸航线</option>
+                  <option value="s3">航道浮标 · 外海航道</option>
+                  <option value="s4">待勘测后确定</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fDate">期望勘测时间</label>
+                <input id="fDate" name="date" type="date" value="2026-12-30">
+              </div>
+            </div>
+            <div class="field" id="fieldMsg">
+              <label for="fMsg">补充说明</label>
+              <textarea id="fMsg" name="msg" placeholder="灯位坐标、遮挡扇区、供电条件与期望灯质等（选填）"></textarea>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn--sea" type="submit" id="btnSubmit"><svg class="ico" aria-hidden="true"><use href="#ib-i-arrow"/></svg>提交预约</button>
+              <small>* 必填 · 演示页面，不会真实发送</small>
+            </div>
+          </form>
+          <div class="form-done" id="formDone" hidden>
+            <span class="done-seal" aria-hidden="true">IB</span>
+            <h4>预约已登记</h4>
+            <p id="doneSummary">已收到你的灯位勘测预约。</p>
+            <span class="done-code" id="doneCode">IMBO-L12-20261224-0000</span>
+            <div><button class="btn btn--sm" type="button" id="btnAgain">再填一单</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" fill="#203A52"/><rect x="4.5" y="4.5" width="39" height="39" fill="none" stroke="#B68B37" stroke-width="1.4"/><use href="#ib-crest" x="8" y="8" width="32" height="32" color="#F4EFE3"/></svg>
+        <div><b>伊比利亚航标署</b><span>IBERIA MARITIME BEACON OFFICE / ETERNAL L-12</span></div>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="#features">三大特性</a>
+        <a href="#structure">结构层次</a>
+        <a href="#configs">型号配置</a>
+        <a href="#scenes">应用场景</a>
+        <a href="#specs">规格参数</a>
+        <a href="#faq">常见问题</a>
+        <a href="#briefing">预约勘测</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 伊比利亚航标署 · 界面演示</span>
+      <span>演示页面，非官方设定，产品与数据为虚构演示用途 · 配色依据阵营 PV 帧实测（非实机 UI），动效时长为推断值 · 背景图：航行甲板场景（iberia-05-sailing-deck.png）</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var params = new URLSearchParams(location.search);
+  var skipIntro = params.has('skipintro') || reduceMotion.matches;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ================= toast ================= */
+  var toastTimer = 0, toastOut = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    clearTimeout(toastTimer); clearTimeout(toastOut);
+    el.classList.remove('is-show', 'is-closing');
+    el.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#ib-i-check"/></svg><span>' + esc(msg) + '</span>';
+    void el.offsetWidth;
+    el.classList.add('is-show');
+    toastTimer = setTimeout(function () {
+      el.classList.add('is-closing');
+      toastOut = setTimeout(function () { el.classList.remove('is-show', 'is-closing'); }, 220);
+    }, 2200);
+  }
+
+  /* ================= 加载动画：六模组点亮 · 光强读数 · 灯罩下放收束 ================= */
+  var boot = $('#boot');
+  var bootPct = $('#bootPct'), bootPhase = $('#bootPhase'), bootBar = $('#bootBar'), bootCd = $('#bootCd'), bootMods = $('#bootMods');
+  var bootCore = $('#bootCore'), bootModEls = $$('.boot-module');
+  var bootDone = false, bootRaf = 0, bootStart = 0, bootFallback = 0;
+  var BOOT_MS = 1550;
+  var BOOT_PHASES = [[0, '校验灯质周期'], [0.22, '逐枚点亮模组'], [0.52, '透镜聚光 · 校准光强'], [0.78, '核对双路供电'], [0.92, '灯组就绪 · 点亮完成']];
+  var MOD_AT = [0.1, 0.22, 0.34, 0.46, 0.58, 0.7];
+
+  function bootApply(p) {
+    var pct = Math.round(p * 100);
+    if (bootPct) bootPct.textContent = (pct < 10 ? '0' : '') + pct + '%';
+    if (bootBar) bootBar.style.width = (p * 100).toFixed(1) + '%';
+    var cd = p * 1.2;
+    if (bootCd) bootCd.textContent = (cd < 10 ? '0' : '') + cd.toFixed(1);
+    var n = 0;
+    bootModEls.forEach(function (m, i) { var on = p >= MOD_AT[i]; m.classList.toggle('is-on', on); if (on) n++; });
+    if (bootMods) bootMods.textContent = '模组 ' + n + '/6';
+    if (bootCore) bootCore.style.opacity = (0.26 + 0.74 * p).toFixed(2);
+    var ph = BOOT_PHASES[0][1];
+    for (var k = 0; k < BOOT_PHASES.length; k++) if (p >= BOOT_PHASES[k][0]) ph = BOOT_PHASES[k][1];
+    if (bootPhase) bootPhase.textContent = ph;
+  }
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    clearInterval(bootFallback);
+    bootApply(1);
+    if (boot) boot.classList.add('is-done');
+    document.body.classList.add('is-enter');
+    setTimeout(function () {
+      if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+      boot = null;
+    }, 640);
+  }
+  function runBoot() {
+    if (skipIntro || !boot) {
+      if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+      boot = null;
+      document.body.classList.add('is-static');
+      revealAll();
+      return;
+    }
+    bootStart = performance.now();
+    function step(now) {
+      if (bootDone) return;
+      var p = Math.min(1, (now - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p < 1) { bootRaf = requestAnimationFrame(step); }
+      else { setTimeout(finishBoot, 150); }
+    }
+    bootRaf = requestAnimationFrame(step);
+    bootFallback = setInterval(function () {
+      if (bootDone) { clearInterval(bootFallback); return; }
+      var p = Math.min(1, (performance.now() - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p >= 1) finishBoot();
+    }, 60);
+    boot.addEventListener('click', finishBoot);
+    var skipBtn = $('#btnBootSkip');
+    if (skipBtn) skipBtn.addEventListener('click', function (e) { e.stopPropagation(); finishBoot(); });
+    document.addEventListener('keydown', function onKey() {
+      if (!bootDone) finishBoot();
+      document.removeEventListener('keydown', onKey);
+    });
+  }
+
+  /* ================= 入场揭示 ================= */
+  var revealEls = $$('[data-reveal]');
+  function revealAll() { revealEls.forEach(function (el) { el.classList.add('is-in'); }); }
+  if (skipIntro) {
+    revealAll();
+  } else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealAll();
+  }
+
+  /* ================= 顶栏 ================= */
+  var top = $('#top'), topProgress = $('#topProgress');
+  var navLinks = $$('#topNav a');
+  var navSections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (top) top.classList.toggle('is-scrolled', y > 12);
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var p = docH > 0 ? Math.min(1, y / docH) : 0;
+    if (topProgress) topProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var cur = -1;
+    for (var i = 0; i < navSections.length; i++) {
+      if (navSections[i] && navSections[i].getBoundingClientRect().top <= window.innerHeight * 0.38) cur = i;
+    }
+    navLinks.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+
+  /* ================= 结构层次切换 ================= */
+  var LAYERS = [
+    {
+      name: '塔身与基座', en: 'TOWER & BASE', code: 'L-01',
+      desc: '锥形塔身自基座收分至灯室平台，塔高 36 m、底径 8.4 m，灯高 42 m；外壁以石板蓝环带标示高度，内设螺旋梯与设备检修平台，基座以块石压边。',
+      tags: ['塔高 36 m', '底径 8.4 m', '灯高 42 m', '螺旋检修梯'],
+      metrics: [['42 m', '灯高'], ['36 m', '塔身高度'], ['8.4 m', '底径']]
+    },
+    {
+      name: '灯室与菲涅尔透镜', en: 'LANTERN & FRESNEL LENS', code: 'L-02',
+      desc: '灯室防护 IP66，内装三级菲涅尔透镜，分瓣可单片更换；透镜将 180 W 光源汇聚为 1.2 × 10⁶ cd 有效光强，额定射程 24 海里，顶设通风帽与避雷针。',
+      tags: ['三级透镜', '分瓣可换', 'IP66 灯室', '180 W 光源'],
+      metrics: [['1.2 × 10⁶ cd', '有效光强'], ['24 nmi', '额定射程'], ['180 W', '光源功率']]
+    },
+    {
+      name: '旋转机构与光束', en: 'ROTATION & BEAM', code: 'L-03',
+      desc: '步进电机直驱旋转平台，转速 0 ~ 6 r/min，按灯质周期 10 秒、每周期 2 闪运行，节拍误差小于 0.2 秒；平台下置齿圈与编码器，便于现场校准闪次相位。',
+      tags: ['步进直驱', '10 s 周期', '每周期 2 闪', '误差 < 0.2 s'],
+      metrics: [['10 s', '灯质周期'], ['2 闪', '每周期闪次'], ['0.2 s', '节拍误差']]
+    },
+    {
+      name: '供电与监控模组', en: 'POWER & MONITOR', code: 'L-04',
+      desc: '太阳能 1.8 kWp 与市电双路自动切换，蓄电池组满功率续航 72 小时；电控舱集成电流、温湿度与灯况采集，经北斗短报文与 4G 每 15 分钟上报航标署。',
+      tags: ['太阳能 + 市电', '72 h 续航', '北斗 / 4G', '15 min 上报'],
+      metrics: [['1.8 kWp', '太阳能装机'], ['72 h', '断电续航'], ['15 min', '上报间隔']]
+    }
+  ];
+  var OVERVIEW = {
+    name: '四层装配总览', en: 'FOUR LAYERS / OVERVIEW', code: 'L-00',
+    desc: '长明 L-12 由塔身与基座、灯室与菲涅尔透镜、旋转机构与光束、供电与监控模组四层装配而成：塔身承托灯室并抬高灯高，透镜与旋转机构装于灯室平台，供电与电控舱置于塔底侧舱。点击页签查看单层参数。',
+    tags: ['三级透镜', '24 nmi 射程', '双路供电', '四层装配'],
+    metrics: [['4 层', '装配结构'], ['24 nmi', '额定射程'], ['72 h', '断电续航']]
+  };
+  var activeLayer = -1;
+  function renderLayerTabs() {
+    var box = $('#layerTabs');
+    if (!box) return;
+    box.innerHTML = LAYERS.map(function (l, i) {
+      var on = i === activeLayer;
+      return '<button class="layer-tab' + (on ? ' is-active' : '') + '" type="button" role="tab" aria-selected="' + on + '" data-layer="' + i + '">' +
+        '<small>0' + (i + 1) + '</small>' +
+        '<div><b>' + l.name + '</b><span>' + l.en + '</span></div></button>';
+    }).join('');
+  }
+  function renderLayerDetail() {
+    var box = $('#layerDetail');
+    if (!box) return;
+    var l = activeLayer >= 0 ? LAYERS[activeLayer] : OVERVIEW;
+    box.innerHTML = '<div class="ld-top"><span>' + l.code + ' / LAYER</span><span>' + l.en + '</span></div>' +
+      '<h3>' + l.name + '</h3>' +
+      '<p>' + l.desc + '</p>' +
+      '<div class="ld-tags">' + l.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="ld-metrics">' + l.metrics.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div>';
+  }
+  function applyStruct() {
+    var view = $('#structView');
+    if (view) view.setAttribute('data-layer', activeLayer >= 0 ? String(activeLayer) : 'overview');
+    var btn = $('#btnOverview');
+    if (btn) btn.setAttribute('aria-pressed', activeLayer < 0 ? 'true' : 'false');
+    renderLayerTabs();
+    renderLayerDetail();
+  }
+  var layerTabsEl = $('#layerTabs');
+  if (layerTabsEl) {
+    layerTabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-layer]');
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-layer'), 10);
+      if (i === activeLayer) return;
+      activeLayer = i;
+      applyStruct();
+    });
+  }
+  var btnOverview = $('#btnOverview');
+  if (btnOverview) {
+    btnOverview.addEventListener('click', function () {
+      if (activeLayer === -1) return;
+      activeLayer = -1;
+      applyStruct();
+    });
+  }
+  applyStruct();
+
+  /* ================= 型号配置 ================= */
+  var PLANS = [
+    {
+      code: 'L-12P', name: '港口灯桩型', sub: 'HARBOUR POST / 18 nmi', flag: '港区常用', label: 'L-12P 港口灯桩型',
+      desc: '低塔身灯桩，四级菲涅尔透镜配 120 W 光源，射程 18 海里，适合防波堤口门与港口进港导向。',
+      price: '86', unit: '万 / 套（参考价 · 演示）',
+      features: ['射程 18 nmi · 灯高 16 m', '四级菲涅尔透镜 · 120 W', '太阳能 + 市电双路 · 续航 72 h', '抗风 60 m/s · 灯室 IP66']
+    },
+    {
+      code: 'L-12C', name: '岬角灯塔型', sub: 'CAPE LIGHTHOUSE / 24 nmi', flag: '远距射程', label: 'L-12C 岬角灯塔型',
+      desc: '42 m 灯高与三级菲涅尔透镜，有效光强 1.2 × 10⁶ cd，射程 24 海里，面向岬角与沿岸航线第一可见光弧。',
+      price: '164', unit: '万 / 套（参考价 · 演示）',
+      features: ['射程 24 nmi · 灯高 42 m', '三级菲涅尔透镜 · 180 W', '太阳能 1.8 kWp + 市电 · 续航 72 h', '灯质 10 s 两闪 · 误差 < 0.2 s']
+    },
+    {
+      code: 'L-12B', name: '浮标灯型', sub: 'CHANNEL BUOY / 12 nmi', flag: '无人自持', label: 'L-12B 浮标灯型',
+      desc: '浮标灯组配 120 W 太阳能板与 400 Ah 蓄电池，射程 12 海里，无人自持 90 天，漂移超 200 m 自动上报。',
+      price: '58', unit: '万 / 套（参考价 · 演示）',
+      features: ['射程 12 nmi · 自持 90 天', '四级透镜 · 60 W 低功耗光源', '太阳能 120 W · 蓄电池 400 Ah', '漂移 / 倾斜告警 · 北斗回传']
+    }
+  ];
+  function beaconSvg(kind) {
+    var s = '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F8F3E7"/>';
+    s += '<g stroke="#3B6387" stroke-width="1.2" opacity=".55"><path d="M0 146 C30 140 60 140 90 146 C120 152 150 152 180 146 C210 140 240 140 270 146 C290 150 305 150 320 146"/><path d="M0 160 C30 154 60 154 90 160 C120 166 150 166 180 160 C210 154 240 154 270 160 C290 164 305 164 320 160"/></g>';
+    if (kind === 2) {
+      // 浮标
+      s += '<path d="M136 120 H184 L176 144 H144 Z" fill="#203A52" stroke="#24211C" stroke-width="1.8"/>';
+      s += '<rect x="148" y="86" width="24" height="34" fill="#F8F3E7" stroke="#24211C" stroke-width="1.8"/>';
+      s += '<rect x="142" y="76" width="36" height="12" fill="#D8B443" stroke="#24211C" stroke-width="1.6"/>';
+      s += '<path d="M160 76 V62 M152 62 H168" stroke="#24211C" stroke-width="2"/>';
+      s += '<path d="M142 96 H118 M178 96 H202" stroke="#B68B37" stroke-width="1.4" stroke-dasharray="5 4"/>';
+      s += '<path d="M144 128 H176 M148 136 H172" stroke="#D8B443" stroke-width="2"/>';
+      s += '<text x="14" y="26" font-family="Consolas,monospace" font-size="8" letter-spacing="1.4" fill="#24211C">L-12B BUOY / 12 nmi</text>';
+    } else {
+      var tall = kind === 1;
+      var top = tall ? 44 : 78, baseW = tall ? 34 : 44, topW = tall ? 18 : 26, cx = 160;
+      s += '<path d="M' + (cx - baseW) + ' 144 L' + (cx - topW) + ' ' + top + ' H' + (cx + topW) + ' L' + (cx + baseW) + ' 144 Z" fill="#F8F3E7" stroke="#24211C" stroke-width="1.8"/>';
+      var bands = tall ? [62, 84, 106, 128] : [96, 120];
+      for (var b = 0; b < bands.length; b++) {
+        var y = bands[b], w = baseW - (baseW - topW) * ((144 - y) / (144 - top));
+        s += '<path d="M' + (cx - w + 2).toFixed(1) + ' ' + y + ' H' + (cx + w - 2).toFixed(1) + '" stroke="#3B6387" stroke-width="7" opacity=".72"/>';
+      }
+      s += '<rect x="' + (cx - topW - 4) + '" y="' + (top - 4) + '" width="' + (topW * 2 + 8) + '" height="5" fill="#24211C"/>';
+      s += '<rect x="' + (cx - 12) + '" y="' + (top - 24) + '" width="24" height="20" fill="#203A52" stroke="#24211C" stroke-width="1.6"/>';
+      s += '<circle cx="' + cx + '" cy="' + (top - 14) + '" r="5" fill="#D8B443"/>';
+      s += '<path d="M' + (cx - 12) + ' ' + (top - 24) + ' Q' + cx + ' ' + (top - 38) + ' ' + (cx + 12) + ' ' + (top - 24) + '" fill="#24211C"/>';
+      s += '<path d="M' + cx + ' ' + (top - 14) + ' L' + (cx + 96) + ' ' + (top - 32) + ' M' + cx + ' ' + (top - 14) + ' L' + (cx - 96) + ' ' + (top - 32) + '" stroke="#B68B37" stroke-width="1.4" stroke-dasharray="6 5"/>';
+      s += '<path d="M' + (cx - baseW - 10) + ' 144 H' + (cx + baseW + 10) + '" stroke="#24211C" stroke-width="2"/>';
+      s += '<text x="14" y="26" font-family="Consolas,monospace" font-size="8" letter-spacing="1.4" fill="#24211C">' + (tall ? 'L-12C LIGHTHOUSE / 24 nmi' : 'L-12P POST / 18 nmi') + '</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+  var selectedPlan = 0;
+  function renderPlans() {
+    var grid = $('#planGrid');
+    if (!grid) return;
+    grid.innerHTML = PLANS.map(function (p, i) {
+      var sel = i === selectedPlan;
+      return '<article class="plan' + (sel ? ' is-selected' : '') + '" data-plan="' + i + '">' +
+        (p.flag ? '<span class="plan-flag">' + p.flag + '</span>' : '') +
+        '<div class="plan-media">' + beaconSvg(i) + '</div>' +
+        '<span class="plan-code">' + p.code + ' / ' + p.sub + '</span>' +
+        '<h3>' + p.name + '</h3>' +
+        '<p class="plan-desc">' + p.desc + '</p>' +
+        '<div class="plan-price"><b>' + p.price + '</b><span>' + p.unit + '</span></div>' +
+        '<ul class="plan-list">' + p.features.map(function (f) {
+          return '<li><svg class="ico" aria-hidden="true"><use href="#ib-i-check"/></svg><span>' + f + '</span></li>';
+        }).join('') + '</ul>' +
+        '<button class="btn plan-cta' + (sel ? ' btn--sea' : '') + '" type="button" data-pick="' + i + '" aria-pressed="' + sel + '">' + (sel ? '已选此配置' : '选用此配置') + '</button>' +
+        '</article>';
+    }).join('');
+  }
+  function renderPlanOptions() {
+    var sel = $('#fPlan');
+    if (!sel) return;
+    sel.innerHTML = PLANS.map(function (p, i) {
+      return '<option value="' + i + '">' + p.label + '</option>';
+    }).join('');
+    sel.value = String(selectedPlan);
+  }
+  function selectPlan(i, silent) {
+    if (i < 0 || i >= PLANS.length) return;
+    selectedPlan = i;
+    renderPlans();
+    var sel = $('#fPlan');
+    if (sel) sel.value = String(i);
+    setFieldState('fieldPlan', false);
+    if (!silent) toast('已选 ' + PLANS[i].label + '，已带入下方预约表单');
+  }
+  var planGrid = $('#planGrid');
+  if (planGrid) {
+    planGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      selectPlan(parseInt(b.getAttribute('data-pick'), 10), false);
+    });
+  }
+  renderPlans();
+  renderPlanOptions();
+
+  /* ================= FAQ ================= */
+  $$('.faq-item').forEach(function (item) {
+    var btn = $('.faq-q', item);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ================= 预约表单 ================= */
+  var form = $('#briefForm'), formDone = $('#formDone'), btnSubmit = $('#btnSubmit');
+  function setFieldState(fieldId, bad) {
+    var f = $('#' + fieldId);
+    if (!f) return;
+    f.classList.toggle('is-invalid', bad);
+    var input = f.querySelector('input, select, textarea');
+    if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  function validContact(v) {
+    if (/^1[3-9]\d{9}$/.test(v)) return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  ['fName', 'fOrg', 'fContact', 'fPlan'].forEach(function (id) {
+    var el = $('#' + id);
+    if (!el) return;
+    var handler = function () {
+      var map = { fName: 'fieldName', fOrg: 'fieldOrg', fContact: 'fieldContact', fPlan: 'fieldPlan' };
+      setFieldState(map[id], false);
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  var SITE_LABEL = { s1: '港口灯桩', s2: '岬角灯塔', s3: '航道浮标', s4: '待勘测确定' };
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#fName').value.trim();
+      var org = $('#fOrg').value.trim();
+      var contact = $('#fContact').value.trim();
+      var planVal = $('#fPlan').value;
+      var siteVal = $('#fSite') ? $('#fSite').value : 's1';
+      var badName = name.length < 2;
+      var badOrg = org.length < 2;
+      var badContact = !validContact(contact);
+      var badPlan = planVal === '' || isNaN(parseInt(planVal, 10));
+      setFieldState('fieldName', badName);
+      setFieldState('fieldOrg', badOrg);
+      setFieldState('fieldContact', badContact);
+      setFieldState('fieldPlan', badPlan);
+      if (badName || badOrg || badContact || badPlan) {
+        var first = badName ? $('#fName') : badOrg ? $('#fOrg') : badContact ? $('#fContact') : $('#fPlan');
+        if (first) first.focus();
+        toast('请先补全标记为 * 的必填项');
+        return;
+      }
+      var p = PLANS[parseInt(planVal, 10)] || PLANS[0];
+      if (btnSubmit) {
+        btnSubmit.disabled = true;
+        btnSubmit.setAttribute('aria-busy', 'true');
+        btnSubmit.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#ib-i-arrow"/></svg>提交中';
+      }
+      setTimeout(function () {
+        var code = 'IMBO-L12-20261224-' + String(Math.floor(Math.random() * 9000) + 1000);
+        var summary = $('#doneSummary');
+        if (summary) summary.textContent = name + '（' + org + '），已登记「' + p.label + '」灯位勘测预约，灯位 ' + (SITE_LABEL[siteVal] || '待勘测确定') + '，回执编号如下：';
+        var codeEl = $('#doneCode');
+        if (codeEl) codeEl.textContent = code;
+        form.hidden = true;
+        if (formDone) formDone.hidden = false;
+        if (btnSubmit) {
+          btnSubmit.disabled = false;
+          btnSubmit.removeAttribute('aria-busy');
+          btnSubmit.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#ib-i-arrow"/></svg>提交预约';
+        }
+        toast('预约已登记 · ' + p.label);
+      }, 480);
+    });
+  }
+  var btnAgain = $('#btnAgain');
+  if (btnAgain) {
+    btnAgain.addEventListener('click', function () {
+      if (form) {
+        form.reset();
+        ['fieldName', 'fieldOrg', 'fieldContact', 'fieldPlan'].forEach(function (id) { setFieldState(id, false); });
+        renderPlanOptions();
+        form.hidden = false;
+      }
+      if (formDone) formDone.hidden = true;
+      var n = $('#fName');
+      if (n) n.focus();
+    });
+  }
+  var btnSpecSheet = $('#btnSpecSheet');
+  if (btnSpecSheet) {
+    btnSpecSheet.addEventListener('click', function () {
+      toast('《长明 L-12 技术规格书》摘要已加入演示清单（演示）');
+    });
+  }
+
+  /* ================= 启动 ================= */
+  var solo = params.get('solo');
+  if (solo) {
+    document.body.classList.add('is-solo');
+    $$('main > section').forEach(function (s) { s.classList.toggle('is-solo', s.id === solo); });
+  }
+  var goId = params.get('go');
+  if (goId) {
+    setTimeout(function () {
+      var t = document.getElementById(goId);
+      if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 140);
+  }
+  if (params.has('bootstill')) { bootApply(0.72); } else { runBoot(); }
+})();
+</script>
+</body>
+</html>

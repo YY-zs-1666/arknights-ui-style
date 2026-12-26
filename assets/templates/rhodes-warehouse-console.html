@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仓储总览 · WAREHOUSE 07 · PRTS 终端</title>
+<style>
+/* ===== Arknights UI Style · tokens (inlined from assets/tokens.css) ===== */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-purple-700:#4E3596;--ak-purple-600:#6E4FC2;--ak-purple-500:#8E65EA;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-bg-page:var(--ak-gray-100);--ak-bg-page-dark:var(--ak-ink-800);--ak-bg-panel:var(--ak-paper-0);--ak-bg-panel-dark:var(--ak-ink-900);
+  --ak-bg-elevated:var(--ak-gray-200);--ak-bg-inset:var(--ak-gray-200);--ak-bg-scrim:rgba(11,11,13,0.78);--ak-bg-glass:rgba(29,30,32,0.72);
+  --ak-text-primary:var(--ak-ink-800);--ak-text-secondary:var(--ak-gray-500);--ak-text-muted:var(--ak-gray-400);--ak-text-inverse:var(--ak-paper-0);--ak-text-inverse-muted:var(--ak-gray-300);
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-strong:var(--ak-ink-700);--ak-border-inverse:rgba(253,253,253,0.22);--ak-border-accent:var(--ak-blue-500);
+  --ak-accent:var(--ak-blue-500);--ak-accent-strong:var(--ak-blue-600);--ak-accent-deep:var(--ak-blue-700);--ak-accent-soft:rgba(7,149,213,0.14);--ak-accent-contrast:var(--ak-paper-0);
+  --ak-status-info:var(--ak-blue-500);--ak-status-success:var(--ak-green-500);--ak-status-warning:var(--ak-orange-500);--ak-status-danger:var(--ak-red-500);--ak-status-premium:var(--ak-gold-300);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;--ak-shadow-hard:0 2px 0 rgba(11,11,13,0.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,0.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-tab-h:36px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;--ak-icon:24px;--ak-badge:20px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:0.14em;--ak-track-tight:-0.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1);--ak-ease-out:cubic-bezier(0.16,1,0.3,1);
+  /* PRTS industrial terminal palette */
+  --ak-prts-bg-900:#0B0F12;--ak-prts-bg-800:#10171B;--ak-prts-bg-700:#151F24;
+  --ak-prts-line:#2A383F;--ak-prts-line-hi:#3D4D55;
+  --ak-prts-orange:#F2A23A;--ak-prts-orange-hi:#FFB454;
+  --ak-prts-green:#78D48D;--ak-prts-green-deep:#4FB978;
+  --ak-prts-alert:#E5604D;--ak-prts-text-2:#8EA3AD;--ak-prts-text-1:#E8F0F2;
+}
+[data-ak-faction="rhodes-island"]{
+  --ak-bg-page:#E9EAEB;--ak-bg-page-dark:#1D1E20;--ak-bg-panel:#FDFDFD;--ak-bg-panel-dark:#131114;--ak-bg-glass:rgba(29,30,32,0.72);
+  --ak-text-primary:#1D1E20;--ak-text-secondary:#7B818A;--ak-text-inverse:#FDFDFD;--ak-text-inverse-muted:#C0C2C6;
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-inverse:rgba(253,253,253,0.22);
+  --ak-accent:#0795D5;--ak-accent-strong:#0173A8;--ak-accent-deep:#0A607B;--ak-accent-soft:rgba(7,149,213,0.14);
+}
+/* ===== PRTS terminal layer (rhodes-island skin, terminal strength) ===== */
+body[data-ak-faction="rhodes-island"]{
+  --prts-bg-900:var(--ak-prts-bg-900);
+  --prts-bg-800:var(--ak-prts-bg-800);
+  --prts-bg-700:var(--ak-prts-bg-700);
+  --prts-line:var(--ak-prts-line);
+  --prts-line-hi:var(--ak-prts-line-hi);
+  --prts-frame:rgba(168,192,204,0.38);
+  --prts-frame-hi:rgba(200,222,232,0.62);
+  --prts-orange:var(--ak-prts-orange);
+  --prts-orange-hi:var(--ak-prts-orange-hi);
+  --prts-green:var(--ak-prts-green);
+  --prts-green-deep:var(--ak-prts-green-deep);
+  --prts-alert:var(--ak-prts-alert);
+  --prts-text:var(--ak-prts-text-1);
+  --prts-text-2:var(--ak-prts-text-2);
+  --prts-text-3:color-mix(in srgb, var(--ak-prts-text-2) 66%, var(--ak-prts-bg-800) 34%);
+  --prts-panel:color-mix(in srgb, var(--ak-prts-bg-800) 93%, transparent);
+  --prts-panel-head:color-mix(in srgb, var(--ak-prts-bg-800) 95%, transparent);
+  --prts-panel-solid:color-mix(in srgb, var(--ak-prts-bg-800) 96%, transparent);
+  --prts-panel-2:color-mix(in srgb, var(--ak-prts-bg-700) 70%, transparent);
+  --prts-cut:clamp(9px, .62vw, 20px);
+  --prts-bar-dim:color-mix(in srgb, var(--ak-gray-400) 52%, var(--ak-prts-bg-700) 48%);
+  --prts-orange-soft:rgba(242,162,58,0.12);
+  --prts-orange-glow:rgba(255,180,84,0.30);
+  --prts-green-soft:rgba(120,212,141,0.12);
+  --prts-alert-soft:rgba(229,96,77,0.12);
+}
+/* ===== base ===== */
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--prts-text);font-family:var(--ak-font-sans);font-size:var(--ak-text-body);line-height:var(--ak-leading-body);letter-spacing:0.012em;
+  background-color:var(--prts-bg-900);
+  background-image:
+    linear-gradient(rgba(11,15,18,0.34), rgba(11,15,18,0.52)),
+    linear-gradient(rgba(142,163,173,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142,163,173,0.035) 1px, transparent 1px),
+    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,0.12) 3px 4px),
+    url("rhodes-warehouse-bg.jpg");
+  background-size:100% 100%, 28px 28px, 28px 28px, 100% 4px, cover;
+  background-position:0 0, 0 0, 0 0, 0 0, center center;
+  background-repeat:repeat, repeat, repeat, repeat, no-repeat;
+  background-attachment:fixed, fixed, fixed, fixed, fixed;
+}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--prts-orange-hi);outline-offset:2px}
+.micro{font-size:var(--ak-text-micro);letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--prts-text-3);font-weight:600;line-height:1.4}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:18px;height:18px;display:block;flex:none}
+/* ===== topbar ===== */
+.topbar{height:clamp(48px, 2.8vw, 88px);background:color-mix(in srgb, var(--ak-prts-bg-900) 86%, transparent);color:var(--prts-text);display:flex;align-items:center;gap:clamp(4px, .35vw, 10px);padding:0 clamp(8px, .7vw, 22px);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--prts-frame)}
+.topbar-title{display:flex;flex-direction:column;justify-content:center;margin-left:clamp(4px, .5vw, 14px);min-width:0}
+.topbar-title b{position:relative;font-size:clamp(14px, .82vw, 28px);font-weight:700;line-height:1.2;white-space:nowrap;padding-bottom:clamp(2px, .15vw, 5px)}
+.topbar-title b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--prts-orange)}
+.topbar-title .micro{color:var(--prts-text-2);font-size:clamp(8px, .46vw, 16px);line-height:1.35;letter-spacing:0.16em;font-family:var(--ak-font-mono)}
+.topbar-status{margin-left:clamp(20px, 20vw, 700px);display:flex;align-items:center;gap:clamp(8px, .55vw, 18px);font-family:var(--ak-font-mono);font-size:clamp(10px, .58vw, 20px);color:var(--prts-text-2);white-space:nowrap;min-width:0;overflow:hidden}
+.topbar-status .st-item{display:inline-flex;align-items:center;gap:clamp(5px, .35vw, 10px)}
+.topbar-status .st-dot{width:clamp(5px, .32vw, 10px);height:clamp(5px, .32vw, 10px);border-radius:var(--ak-radius-circle);background:var(--prts-green);box-shadow:0 0 6px var(--prts-green);flex:none}
+.topbar-status .st-ico{width:clamp(12px, .7vw, 22px);height:clamp(12px, .7vw, 22px);color:var(--prts-green)}
+.topbar-status .sep{color:var(--prts-text-3)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:clamp(4px, .35vw, 10px)}
+.shift-chip{display:flex;align-items:center;gap:clamp(6px, .4vw, 12px);height:clamp(28px, 1.6vw, 48px);padding:0 clamp(8px, .55vw, 18px);border:1px solid var(--prts-frame);font-family:var(--ak-font-mono);font-size:clamp(10px, .58vw, 20px);color:var(--prts-text-2);white-space:nowrap}
+.shift-chip b{color:var(--prts-text);font-weight:600}
+.amb-btn{display:inline-flex;align-items:center;gap:clamp(5px, .32vw, 10px);height:clamp(28px, 1.6vw, 48px);padding:0 clamp(8px, .55vw, 18px);border:1px solid var(--prts-orange);background:color-mix(in srgb, var(--prts-orange) 10%, transparent);color:var(--prts-orange-hi);font-family:var(--ak-font-mono);font-size:clamp(10px, .58vw, 20px);letter-spacing:0.04em;border-radius:var(--ak-radius-none);transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.amb-btn::before{content:"";width:clamp(5px, .32vw, 10px);height:clamp(5px, .32vw, 10px);border-radius:var(--ak-radius-circle);background:var(--prts-orange-hi);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.amb-btn:hover{border-color:var(--prts-orange-hi);background:var(--prts-orange-soft)}
+.amb-btn[aria-pressed="false"]{border-color:var(--prts-frame);color:var(--prts-text-2);background:transparent}
+.amb-btn[aria-pressed="false"]::before{background:var(--prts-text-3)}
+.user-chip{display:flex;align-items:center;gap:clamp(6px, .4vw, 12px);height:clamp(34px, 1.9vw, 58px);padding:0 clamp(6px, .4vw, 12px);border:1px solid transparent;background:transparent;color:var(--prts-text);font-size:clamp(12px, .68vw, 22px)}
+.user-chip:hover{border-color:var(--prts-orange);background:var(--prts-orange-soft)}
+.avatar{width:clamp(22px, 1.3vw, 40px);height:clamp(22px, 1.3vw, 40px);border-radius:var(--ak-radius-circle);background:var(--prts-orange);color:var(--ak-ink-1000);display:flex;align-items:center;justify-content:center;font-size:clamp(9px, .52vw, 17px);font-weight:700;font-family:var(--ak-font-mono)}
+.iconbtn{position:relative;width:clamp(40px, 2.3vw, 68px);height:clamp(40px, 2.3vw, 68px);display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:var(--prts-text);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.iconbtn:hover{border-color:var(--prts-orange-hi);color:var(--prts-orange-hi);background:var(--prts-orange-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn[disabled]{opacity:0.42;cursor:not-allowed;transform:none;pointer-events:none}
+.iconbtn--panel{background:color-mix(in srgb, var(--prts-text) 78%, transparent);color:var(--ak-ink-1000);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);margin-left:clamp(2px, .2vw, 6px)}
+.iconbtn--panel:hover{background:var(--prts-orange-hi);color:var(--ak-ink-1000);border-color:transparent}
+.badge{position:absolute;top:clamp(2px, .15vw, 6px);right:clamp(2px, .15vw, 6px);min-width:clamp(14px, .85vw, 28px);height:clamp(14px, .85vw, 28px);padding:0 clamp(3px, .2vw, 6px);border-radius:var(--ak-radius-pill);background:var(--prts-orange);color:var(--ak-ink-1000);font-size:clamp(8px, .46vw, 15px);font-weight:700;line-height:clamp(14px, .85vw, 28px);text-align:center;font-family:var(--ak-font-mono)}
+/* ===== layout ===== */
+.wrap{position:relative;z-index:1;width:100%;margin:0;padding:clamp(10px, .8vw, 28px) clamp(10px, .9vw, 34px) clamp(12px, 1vw, 36px);display:flex;flex-direction:column;min-height:calc(100vh - clamp(48px, 2.8vw, 88px))}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(10px, .9vw, 26px)}
+.title-line{display:flex;align-items:center;gap:clamp(10px, .65vw, 22px);flex-wrap:wrap}
+.title-line h1{font-size:clamp(30px, 2.05vw, 72px);font-weight:800;line-height:1.05;letter-spacing:0.02em;color:var(--prts-text)}
+.title-sep{width:2px;height:clamp(20px, 1.3vw, 44px);background:var(--prts-orange);display:inline-block;flex:none}
+.title-code{font-family:var(--ak-font-mono);font-size:clamp(13px, .8vw, 28px);letter-spacing:0.14em;color:var(--prts-text)}
+.head-actions{display:flex;align-items:center;gap:clamp(6px, .45vw, 14px);flex-wrap:wrap}
+.cmd-btn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(6px, .4vw, 14px);height:clamp(32px, 1.85vw, 56px);padding:0 clamp(10px, .7vw, 22px);border:1px solid var(--prts-frame);background:color-mix(in srgb, var(--ak-prts-bg-800) 55%, transparent);color:var(--prts-text);font-family:var(--ak-font-mono);font-size:clamp(11px, .64vw, 22px);font-weight:500;letter-spacing:0.04em;border-radius:var(--ak-radius-none);clip-path:polygon(clamp(6px, .45vw, 14px) 0,100% 0,100% calc(100% - clamp(6px, .45vw, 14px)),calc(100% - clamp(6px, .45vw, 14px)) 100%,0 100%,0 clamp(6px, .45vw, 14px));transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.cmd-btn::before{content:"[";color:var(--prts-text-3);font-weight:400}
+.cmd-btn::after{content:"]";color:var(--prts-text-3);font-weight:400}
+.cmd-btn:hover{border-color:var(--prts-orange-hi);color:var(--prts-orange-hi);background:var(--prts-orange-soft)}
+.cmd-btn:hover::before,.cmd-btn:hover::after{color:var(--prts-orange-hi)}
+.cmd-btn:active{transform:translateY(1px)}
+.cmd-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--prts-orange-hi)}
+.cmd-btn .ico{width:clamp(14px, .8vw, 26px);height:clamp(14px, .8vw, 26px)}
+.cmd-btn--primary{border-color:var(--prts-orange);color:var(--ak-ink-1000);background:var(--prts-orange);font-weight:700}
+.cmd-btn--primary::before,.cmd-btn--primary::after{color:var(--ak-ink-1000)}
+.cmd-btn--primary:hover{border-color:var(--prts-orange-hi);background:var(--prts-orange-hi);color:var(--ak-ink-1000)}
+.cmd-btn--primary:hover::before,.cmd-btn--primary:hover::after{color:var(--ak-ink-1000)}
+.cmd-btn--sm{height:clamp(26px, 1.55vw, 46px);padding:0 clamp(7px, .5vw, 16px);font-size:clamp(10px, .58vw, 20px)}
+.cmd-btn[disabled]{opacity:0.4;cursor:not-allowed;transform:none;pointer-events:none}
+/* ===== stats (KPI cards) ===== */
+.stats{display:grid;grid-template-columns:1.42fr 1fr 1fr 1fr;gap:clamp(6px, .42vw, 14px);margin-bottom:clamp(6px, .45vw, 14px)}
+.stat{position:relative;background:var(--prts-panel);border:1px solid var(--prts-frame);padding:clamp(14px, 1.05vw, 38px) clamp(16px, 1.1vw, 40px) clamp(12px, .9vw, 32px);clip-path:polygon(var(--prts-cut) 0,100% 0,100% calc(100% - var(--prts-cut)),calc(100% - var(--prts-cut)) 100%,0 100%,0 var(--prts-cut));box-shadow:inset 0 1px 0 rgba(210,230,240,0.18);transition:border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.stat:hover{border-color:var(--prts-frame-hi)}
+.stat-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.stat-label{font-size:clamp(12px, .72vw, 26px);font-weight:600;color:var(--prts-text);letter-spacing:0.06em}
+.stat-num{font-family:var(--ak-font-mono);font-size:clamp(40px, 2.9vw, 108px);font-weight:700;line-height:1.05;letter-spacing:-0.02em;margin-top:clamp(4px, .35vw, 12px);color:var(--prts-text);font-variant-numeric:tabular-nums}
+.stat--accent .stat-num{color:var(--prts-orange-hi)}
+.stat--accent .stat-num small{color:var(--prts-orange-hi)}
+.stat-num small{font-size:clamp(12px, .7vw, 24px);font-weight:500;color:var(--prts-text-2);margin-left:clamp(2px, .2vw, 6px);letter-spacing:0}
+.stat.is-flash .stat-num{animation:flash 360ms var(--ak-ease-out)}
+@keyframes flash{0%{opacity:0.35}100%{opacity:1}}
+.stat-delta{display:flex;justify-content:flex-end;align-items:center;gap:clamp(4px, .3vw, 10px);margin-top:clamp(4px, .3vw, 10px);font-size:clamp(9px, .54vw, 19px);font-family:var(--ak-font-mono);color:var(--prts-green)}
+.stat-delta.is-warn{color:var(--prts-orange-hi)}
+.stat-delta .vs{color:var(--prts-text-2);font-family:var(--ak-font-sans)}
+/* ===== console grid ===== */
+.console{display:grid;grid-template-columns:clamp(170px, 14vw, 560px) minmax(0,1fr);gap:clamp(6px, .42vw, 14px);align-items:stretch;flex:1;min-height:0}
+.side{background:var(--prts-panel);border:1px solid var(--prts-frame);clip-path:polygon(var(--prts-cut) 0,100% 0,100% calc(100% - var(--prts-cut)),calc(100% - var(--prts-cut)) 100%,0 100%,0 var(--prts-cut));align-self:start;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.side:hover{border-color:var(--prts-frame-hi)}
+.side-block{padding:clamp(10px, .65vw, 24px)}
+.side-block + .side-block{border-top:1px solid var(--prts-frame)}
+.side-block > .micro{display:block;margin-bottom:clamp(6px, .4vw, 14px);color:var(--prts-text-2)}
+.zone-btn{display:block;width:100%;text-align:left;padding:clamp(7px, .5vw, 18px) clamp(8px, .55vw, 18px) clamp(7px, .5vw, 18px) clamp(10px, .65vw, 22px);border:0;border-left:2px solid transparent;background:transparent;color:var(--prts-text-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.zone-btn + .zone-btn{margin-top:2px}
+.zone-btn:hover{background:var(--prts-orange-soft);color:var(--prts-text)}
+.zone-btn.is-active{border-left-color:var(--prts-orange-hi);background:color-mix(in srgb, var(--prts-orange) 10%, transparent);color:var(--prts-text)}
+.zone-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.zone-name{font-size:clamp(12px, .74vw, 24px);font-weight:600;color:var(--prts-text)}
+.zone-btn.is-active .zone-name{color:var(--prts-orange-hi)}
+.zone-name span{display:block;font-size:clamp(9px, .52vw, 18px);font-weight:400;color:var(--prts-text-2);margin-top:1px}
+.zone-count{font-size:clamp(10px, .6vw, 20px);font-family:var(--ak-font-mono);color:var(--prts-text-2);white-space:nowrap}
+.zone-btn.is-active .zone-count{color:var(--prts-orange-hi)}
+.bar{position:relative;height:clamp(3px, .22vw, 6px);background:rgba(142,163,173,0.16);margin-top:clamp(5px, .35vw, 12px);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--prts-orange)}
+.zone-btn.is-active .bar > i{background:var(--prts-orange-hi)}
+.side-info{font-size:clamp(11px, .66vw, 22px);color:var(--prts-text-2);display:grid;gap:clamp(4px, .28vw, 10px)}
+.side-info b{color:var(--prts-text);font-weight:600;font-family:var(--ak-font-mono);font-size:clamp(10px, .6vw, 20px)}
+.side-info .row{display:flex;justify-content:space-between;gap:8px}
+.main-col{display:flex;min-width:0;min-height:0}
+.grid-2{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:clamp(6px, .42vw, 14px);flex:1;min-width:0;min-height:0;align-items:stretch}
+.stack{display:grid;gap:clamp(6px, .42vw, 14px);min-width:0;min-height:0}
+.stack--left{grid-template-rows:1.15fr 1fr}
+.stack--left.is-iso{grid-template-rows:1.8fr 1fr}
+.stack--right{grid-template-rows:auto auto 1fr}
+.stack--right .panel-head,.stack--right .panel-body{padding-left:clamp(10px, .75vw, 24px);padding-right:clamp(10px, .75vw, 24px)}
+.stack--right .panel:last-child .panel-body{justify-content:flex-start}
+.panel{position:relative;background:var(--prts-panel);border:1px solid var(--prts-frame);clip-path:polygon(var(--prts-cut) 0,100% 0,100% calc(100% - var(--prts-cut)),calc(100% - var(--prts-cut)) 100%,0 100%,0 var(--prts-cut));min-width:0;display:flex;flex-direction:column;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.panel:hover{border-color:var(--prts-frame-hi)}
+.panel--glass{background:color-mix(in srgb, var(--ak-prts-bg-800) 36%, transparent);background-image:linear-gradient(rgba(142,163,173,.09) 1px, transparent 1px),linear-gradient(90deg, rgba(142,163,173,.09) 1px, transparent 1px);background-size:clamp(26px, 2.1vw, 52px) clamp(26px, 2.1vw, 52px)}
+.panel--glass .panel-body{position:relative}
+.blueprint-tag{position:absolute;font-family:var(--ak-font-mono);font-size:clamp(8px,.44vw,15px);letter-spacing:.14em;color:var(--prts-text-2);opacity:.22;pointer-events:none;user-select:none;white-space:nowrap;z-index:0}
+.blueprint-tag.bt-a{left:clamp(16px,1.1vw,40px);top:clamp(4px,.35vw,12px)}
+.blueprint-tag.bt-b{right:clamp(16px,1.1vw,40px);bottom:clamp(4px,.35vw,12px)}
+.panel--glass .panel-head{background:color-mix(in srgb, var(--ak-prts-bg-800) 44%, transparent)}
+.panel--glass .slot-strip{background:color-mix(in srgb, var(--ak-prts-bg-900) 26%, transparent)}
+.panel--glass .slot{background:color-mix(in srgb, var(--ak-prts-bg-700) 40%, transparent)}
+.panel--glass .slot.is-occupied,.panel--glass .slot.is-exception{background:color-mix(in srgb, var(--ak-prts-bg-800) 52%, transparent)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px, .5vw, 16px);flex-wrap:wrap;padding:clamp(9px, .6vw, 22px) clamp(12px, .85vw, 30px);border-bottom:1px solid var(--prts-frame);background:var(--prts-panel-head)}
+.panel-title{display:flex;align-items:baseline;gap:clamp(8px, .5vw, 16px);min-width:0}
+.panel-title h2{font-size:clamp(14px, .88vw, 30px);font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:0.02em;color:var(--prts-text)}
+.panel-extra{display:flex;align-items:center;gap:clamp(8px, .6vw, 20px);flex-wrap:wrap}
+.panel-body{padding:clamp(10px, .7vw, 24px) clamp(12px, .85vw, 30px);flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+/* ===== slot matrix ===== */
+.legend{display:flex;align-items:center;gap:clamp(8px, .6vw, 20px);flex-wrap:wrap;font-size:clamp(9px, .54vw, 19px);color:var(--prts-text-2);font-family:var(--ak-font-mono)}
+.legend span{display:inline-flex;align-items:center;gap:clamp(4px, .28vw, 8px);white-space:nowrap}
+.sw{width:clamp(8px, .5vw, 16px);height:clamp(8px, .5vw, 16px);display:inline-block;border:1px solid rgba(170,195,205,0.45)}
+.sw--occ{background:color-mix(in srgb, var(--ak-prts-bg-800) 66%, transparent)}
+.sw--free{background:color-mix(in srgb, var(--ak-prts-bg-700) 52%, transparent)}
+.sw--exc{background:color-mix(in srgb, var(--ak-prts-bg-800) 66%, transparent);border-color:var(--prts-alert);position:relative}
+.sw--exc::after{content:"";position:absolute;left:1px;bottom:1px;width:3px;height:3px;border-radius:var(--ak-radius-circle);background:var(--prts-alert)}
+.sw--sel{background:color-mix(in srgb, var(--prts-orange) 24%, transparent);border-color:var(--prts-orange-hi)}
+.matrix{display:grid;gap:clamp(5px, .35vw, 12px);flex:1;align-content:space-evenly}
+.mrow{display:grid;grid-template-columns:clamp(18px, 1.15vw, 42px) repeat(12,minmax(0,1fr));gap:clamp(5px, .35vw, 12px);align-items:center}
+.mrow-label{font-size:clamp(9px, .52vw, 18px);font-family:var(--ak-font-mono);color:var(--prts-text-2);text-align:left}
+.slot{position:relative;aspect-ratio:1.5/1;width:100%;padding:clamp(4px, .3vw, 10px) clamp(5px, .38vw, 12px);border:1px solid rgba(170,195,205,0.32);background:color-mix(in srgb, var(--ak-prts-bg-700) 42%, transparent);color:var(--prts-text-2);font-size:clamp(9px, .52vw, 18px);font-family:var(--ak-font-mono);display:flex;align-items:flex-start;justify-content:flex-start;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),box-shadow var(--ak-dur-fast) var(--ak-ease-snap)}
+.slot.is-occupied{background:color-mix(in srgb, var(--ak-prts-bg-800) 54%, transparent);border-color:rgba(170,195,205,0.38);color:var(--prts-text-2)}
+.slot.is-occupied::after{content:"";position:absolute;left:clamp(5px, .38vw, 12px);bottom:clamp(5px, .35vw, 11px);width:clamp(4px, .26vw, 8px);height:clamp(4px, .26vw, 8px);border-radius:var(--ak-radius-circle);background:var(--prts-orange);opacity:0.9}
+.slot.is-exception{background:color-mix(in srgb, var(--ak-prts-bg-800) 54%, transparent);border-color:color-mix(in srgb, var(--prts-alert) 75%, transparent)}
+.slot.is-exception::after{content:"";position:absolute;left:clamp(5px, .38vw, 12px);bottom:clamp(5px, .35vw, 11px);width:clamp(4px, .26vw, 8px);height:clamp(4px, .26vw, 8px);border-radius:var(--ak-radius-circle);background:var(--prts-alert);box-shadow:0 0 5px var(--prts-alert)}
+.slot:hover{border-color:var(--prts-orange-hi);color:var(--prts-orange-hi)}
+.slot.is-occupied:hover,.slot.is-exception:hover{color:var(--prts-orange-hi)}
+.slot.is-selected{border-color:var(--prts-orange-hi);background:var(--prts-orange);color:var(--ak-ink-1000);font-weight:700;box-shadow:0 0 14px var(--prts-orange-glow);z-index:2}
+.panel--glass .slot.is-selected{background:var(--prts-orange);color:var(--ak-ink-1000)}
+.slot.is-selected::before{content:"";position:absolute;inset:-4px;pointer-events:none;background:linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) left top/8px 2px no-repeat,linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) left top/2px 8px no-repeat,linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) right top/8px 2px no-repeat,linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) right top/2px 8px no-repeat,linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) left bottom/8px 2px no-repeat,linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) left bottom/2px 8px no-repeat,linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) right bottom/8px 2px no-repeat,linear-gradient(var(--prts-orange-hi),var(--prts-orange-hi)) right bottom/2px 8px no-repeat}
+.slot.is-selected::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:clamp(12px, 1vw, 34px);background:linear-gradient(to bottom,var(--prts-orange-hi),transparent);pointer-events:none}
+.slot.is-pulse{animation:pulse 420ms var(--ak-ease-out) 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--prts-orange-glow),inset 0 0 0 1px var(--prts-orange-hi)}100%{box-shadow:0 0 0 8px transparent,inset 0 0 0 1px var(--prts-orange-hi)}}
+.slot-tip{position:fixed;z-index:50;pointer-events:none;background:color-mix(in srgb, var(--ak-prts-bg-900) 94%, transparent);border:1px solid var(--prts-frame);border-left:2px solid var(--prts-orange-hi);padding:clamp(8px, .5vw, 18px) clamp(10px, .65vw, 24px);font-family:var(--ak-font-mono);font-size:clamp(10px, .58vw, 20px);line-height:1.55;color:var(--prts-text-2);white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-fast) var(--ak-ease-snap)}
+.slot-tip.is-show{opacity:1;transform:translateY(0)}
+.slot-tip b{color:var(--prts-text);display:block;font-size:clamp(11px, .62vw, 22px);font-weight:600}
+.slot-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:clamp(7px, .5vw, 18px) clamp(12px, .85vw, 30px);border-top:1px solid var(--prts-frame);font-family:var(--ak-font-mono);font-size:clamp(10px, .58vw, 20px);color:var(--prts-text-2);background:color-mix(in srgb, var(--ak-prts-bg-900) 30%, transparent)}
+.slot-strip .cur{color:var(--prts-text)}
+.tag{display:inline-flex;align-items:center;gap:4px;height:clamp(20px, 1.15vw, 40px);padding:0 clamp(8px, .5vw, 18px);font-size:clamp(10px, .55vw, 20px);font-weight:600;letter-spacing:0.04em;border:1px solid currentColor;border-radius:var(--ak-radius-pill);white-space:nowrap;font-family:var(--ak-font-mono)}
+.tag--ok{color:var(--prts-green);border-color:color-mix(in srgb, var(--prts-green) 60%, transparent);background:var(--prts-green-soft)}
+.tag--info{color:var(--prts-orange-hi);border-color:color-mix(in srgb, var(--prts-orange) 60%, transparent);background:var(--prts-orange-soft)}
+.tag--warn{color:var(--prts-orange-hi);border-color:color-mix(in srgb, var(--prts-orange) 65%, transparent);background:var(--prts-orange-soft)}
+.tag--danger{color:var(--prts-alert);border-color:color-mix(in srgb, var(--prts-alert) 70%, transparent);background:var(--prts-alert-soft)}
+.tag--muted{color:var(--prts-text-3)}
+.view-toggle{position:relative;display:inline-flex;border:1px solid var(--prts-frame);background:color-mix(in srgb, var(--ak-prts-bg-800) 55%, transparent);clip-path:polygon(clamp(5px, .35vw, 10px) 0,100% 0,100% calc(100% - clamp(5px, .35vw, 10px)),calc(100% - clamp(5px, .35vw, 10px)) 100%,0 100%,0 clamp(5px, .35vw, 10px))}
+.view-thumb{position:absolute;top:0;bottom:0;left:0;width:50%;z-index:0;background:var(--prts-orange);clip-path:polygon(clamp(5px, .35vw, 10px) 0,100% 0,100% calc(100% - clamp(5px, .35vw, 10px)),calc(100% - clamp(5px, .35vw, 10px)) 100%,0 100%,0 clamp(5px, .35vw, 10px));transform:translateX(0);transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.view-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);opacity:0;transform:translateX(-100%)}
+.view-toggle.is-flat .view-thumb{transform:translateX(100%)}
+.view-toggle.is-switching .view-thumb::after{animation:thumbSheen 280ms var(--ak-ease-out)}
+@keyframes thumbSheen{0%{opacity:.9;transform:translateX(-100%)}100%{opacity:0;transform:translateX(100%)}}
+.view-btn{position:relative;z-index:1;flex:1 1 0;min-width:clamp(40px, 3vw, 84px);appearance:none;border:0;background:transparent;color:var(--prts-text-2);font-family:var(--ak-font-mono);font-size:clamp(9px, .55vw, 19px);padding:0 clamp(8px, .55vw, 18px);height:clamp(24px, 1.45vw, 44px);cursor:pointer;letter-spacing:.06em;transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.view-btn:hover{color:var(--prts-text)}
+.view-btn.is-active{background:transparent;color:var(--ak-ink-1000);font-weight:700}
+.view-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--prts-orange-hi)}
+.is-view-in{animation:viewIn 240ms var(--ak-ease-out) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#slotDetail{display:inline-block}
+#slotDetail.is-swap{animation:stripSwap 180ms var(--ak-ease-out)}
+@keyframes stripSwap{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+.iso-svg.is-sel-anim .iso-slot.is-selected .iso-stack{animation:isoSel 240ms var(--ak-ease-out)}
+@keyframes isoSel{from{opacity:.55}to{opacity:1}}
+.iso-svg.is-sel-anim .iso-slot.is-selected .iso-pin{animation:pinIn 240ms var(--ak-ease-out) both}
+@keyframes pinIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* ===== isometric bay view ===== */
+.iso-wrap{position:relative;flex:1;min-height:0;width:100%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.iso-wrap.is-dragging{cursor:grabbing}
+.iso-wrap.is-dragging .iso-slot{cursor:grabbing}
+.iso-hint{position:absolute;left:clamp(16px,1.1vw,40px);bottom:clamp(2px,.25vw,8px);font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,15px);letter-spacing:.08em;color:var(--prts-text-2);opacity:.6;pointer-events:none;z-index:2;white-space:nowrap}
+.iso-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.iso-slot{cursor:pointer;outline:none}
+.iso-floor{fill:rgba(142,163,173,.06);stroke:rgba(170,195,205,.22);stroke-width:1;transition:fill var(--ak-dur-fast) var(--ak-ease-snap),stroke var(--ak-dur-fast) var(--ak-ease-snap)}
+.iso-slot.is-occupied .iso-floor{fill:rgba(142,163,173,.13);stroke:rgba(170,195,205,.38)}
+.iso-slot.is-exception .iso-floor{fill:rgba(229,96,77,.14);stroke:rgba(229,96,77,.7)}
+.iso-slot:hover .iso-floor{stroke:var(--prts-orange-hi)}
+.iso-slot:focus-visible .iso-floor{stroke:var(--prts-orange-hi);stroke-width:2.5}
+.iso-slot.is-selected .iso-floor{fill:var(--prts-orange);stroke:var(--prts-orange-hi);stroke-width:1.5}
+.iso-floor-ghost{fill:rgba(142,163,173,.025);stroke:rgba(170,195,205,.09);stroke-width:1}
+.iso-stack{transition:transform var(--ak-dur-fast) var(--ak-ease-snap)}
+.iso-slot:hover .iso-stack{transform:translateY(-3px)}
+.iso-face{stroke:rgba(11,15,18,.55);stroke-width:1;stroke-linejoin:round}
+.iso-face-top{fill:var(--ak-gray-200)}
+.iso-face-left{fill:var(--ak-gray-400)}
+.iso-face-right{fill:var(--ak-gray-600)}
+.iso-slot.is-hot .iso-face-top{fill:var(--prts-orange)}
+.iso-slot.is-exception .iso-face-top{fill:var(--prts-alert)}
+.iso-slot.is-exception .iso-face-left{fill:color-mix(in srgb, var(--prts-alert) 78%, var(--ak-ink-1000))}
+.iso-slot.is-exception .iso-face-right{fill:color-mix(in srgb, var(--prts-alert) 55%, var(--ak-ink-1000))}
+.iso-slot.is-selected .iso-face{stroke:var(--prts-orange-hi);stroke-width:1.4}
+.iso-slot.is-selected .iso-face-top{fill:color-mix(in srgb, var(--prts-orange-hi) 74%, var(--ak-paper-0))}
+.iso-slot.is-selected .iso-face-left{fill:var(--prts-orange)}
+.iso-slot.is-selected .iso-face-right{fill:color-mix(in srgb, var(--prts-orange) 72%, var(--ak-ink-1000))}
+.iso-slot.is-selected .iso-stack{filter:drop-shadow(0 0 8px var(--prts-orange-glow))}
+.iso-slot:focus-visible .iso-stack{filter:drop-shadow(0 0 6px var(--prts-orange-glow))}
+.iso-pin{pointer-events:none}
+.iso-pin-stem{stroke:var(--prts-orange-hi);stroke-width:1.5;stroke-dasharray:3 3}
+.iso-pin-head{fill:var(--prts-orange-hi);stroke:var(--ak-ink-1000);stroke-width:1.2;filter:drop-shadow(0 0 6px var(--prts-orange-glow))}
+.iso-pin-core{fill:var(--ak-ink-1000)}
+.iso-pin-ring{fill:none;stroke:var(--prts-orange-hi);stroke-width:1;opacity:.6;transform-box:fill-box;transform-origin:center;animation:isoRing 1.8s ease-out infinite}
+@keyframes isoRing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.iso-beacon{fill:var(--prts-alert)}
+.iso-slot.is-exception .iso-beacon{animation:isoBeacon 2.2s ease-in-out infinite}
+@keyframes isoBeacon{0%,100%{opacity:1}50%{opacity:.35}}
+.iso-label{font-family:var(--ak-font-mono);font-size:11px;fill:var(--prts-text-2);opacity:.55;letter-spacing:.08em}
+@media (prefers-reduced-motion: reduce){.iso-slot.is-exception .iso-beacon{animation:none}.iso-pin-ring{animation:none;opacity:.5}.iso-slot:hover .iso-stack{transform:none}}
+/* ===== chart ===== */
+.chart{position:relative;flex:1;min-height:clamp(100px, 6.5vw, 260px);display:grid;grid-template-columns:clamp(24px, 1.5vw, 56px) minmax(0,1fr);gap:clamp(6px, .45vw, 16px)}
+.chart-y{display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(9px, .5vw, 18px);font-family:var(--ak-font-mono);color:var(--prts-text-2);padding-bottom:clamp(16px, 1.1vw, 38px);text-align:right}
+.chart-plot{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(8px, .6vw, 20px);padding:0 clamp(4px, .3vw, 10px) clamp(16px, 1.1vw, 38px);background-image:linear-gradient(to top, rgba(142,163,173,0.16) 1px, transparent 1px);background-size:100% clamp(34px, 2vw, 76px);background-repeat:repeat}
+.bar-col{position:relative;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.bar-btn{position:relative;width:100%;max-width:clamp(30px, 3vw, 96px);height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0;border:0;background:transparent}
+.bar-fill{width:100%;background:var(--prts-bar-dim);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.bar-btn:hover .bar-fill,.bar-btn:focus-visible .bar-fill{background:var(--prts-orange-hi)}
+.bar-col.is-today .bar-fill{background:linear-gradient(to top,var(--prts-orange),var(--prts-orange-hi))}
+.bar-col.is-today .bar-btn:hover .bar-fill{background:var(--prts-orange-hi)}
+.bar-day{position:absolute;bottom:calc(-1 * clamp(16px, 1.1vw, 38px));left:50%;transform:translateX(-50%);font-size:clamp(9px, .5vw, 18px);font-family:var(--ak-font-mono);color:var(--prts-text-2);white-space:nowrap}
+.bar-col.is-today .bar-day{color:var(--prts-text)}
+.bar-val{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(10px, .58vw, 20px);font-family:var(--ak-font-mono);color:var(--prts-text-2);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--ak-dur-fast) var(--ak-ease-snap)}
+.bar-btn:hover .bar-val,.bar-btn:focus-visible .bar-val{opacity:1}
+.bar-col.is-today .bar-val{opacity:1;color:var(--prts-orange-hi);font-weight:700}
+/* ===== tasks ===== */
+.task + .task{margin-top:clamp(10px, .7vw, 26px)}
+.task-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:clamp(12px, .74vw, 24px);color:var(--prts-text)}
+.task-top .num{font-family:var(--ak-font-mono);font-size:clamp(10px, .6vw, 20px);color:var(--prts-text-2)}
+.task .bar{margin-top:clamp(5px, .35vw, 12px);overflow:visible;background-color:rgba(142,163,173,0.14);background-image:repeating-linear-gradient(90deg,transparent 0 clamp(10px, .65vw, 20px),rgba(142,163,173,0.22) clamp(10px, .65vw, 20px) clamp(11px, .7vw, 21px))}
+.task .bar > i{position:relative;background:var(--prts-orange)}
+.task .bar > i::after{content:"";position:absolute;right:-2px;top:50%;width:clamp(4px, .28vw, 8px);height:clamp(4px, .28vw, 8px);border-radius:var(--ak-radius-circle);transform:translateY(-50%);background:var(--prts-orange-hi);box-shadow:0 0 8px var(--prts-orange-glow)}
+/* ===== cold chain log ===== */
+.log{display:grid;gap:clamp(4px, .28vw, 10px);font-family:var(--ak-font-mono);font-size:clamp(10px, .6vw, 20px);line-height:1.55;color:var(--prts-green)}
+.log-line{display:flex;gap:clamp(6px, .4vw, 14px);flex-wrap:wrap}
+.log-line .ts{color:var(--prts-text-2);flex:none}
+.log-line.is-err{color:var(--prts-alert)}
+.log-line.is-ok{color:var(--prts-green)}
+.log-line.is-dim{color:var(--prts-text-2)}
+.log-actions{margin-top:clamp(8px, .6vw, 20px);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.loading-strip{position:relative;overflow:hidden;height:2px;background:rgba(142,163,173,0.14);margin-top:8px}
+.loading-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--prts-green),transparent);transform:translateX(-100%);animation:scan 1.1s linear infinite}
+@keyframes scan{to{transform:translateX(100%)}}
+/* ===== exceptions ===== */
+.exc-list{display:grid;gap:0}
+.exc-row{display:flex;align-items:center;gap:clamp(8px, .55vw, 18px);padding:clamp(7px, .5vw, 18px) 0;border-bottom:1px solid var(--prts-frame)}
+.exc-row:last-child{border-bottom:0}
+.exc-time{font-family:var(--ak-font-mono);font-size:clamp(9px, .55vw, 19px);color:var(--prts-text-2);flex:none;min-width:clamp(34px, 2.1vw, 76px)}
+.risk{flex:none;font-family:var(--ak-font-mono);font-size:clamp(10px, .58vw, 20px);font-weight:700;line-height:1;color:var(--prts-orange-hi)}
+.risk--high{color:var(--prts-alert)}
+.exc-row.is-done .exc-time,.exc-row.is-done .risk{color:var(--prts-text-3)}
+.exc-row.is-done .exc-title{color:var(--prts-text-3);text-decoration:line-through}
+.exc-main{min-width:0;flex:1}
+.exc-title{font-size:clamp(12px, .72vw, 24px);font-weight:600;line-height:1.35;color:var(--prts-text)}
+.exc-meta{font-size:clamp(9px, .54vw, 19px);color:var(--prts-text-2);margin-top:2px}
+/* ===== drawer ===== */
+.drawer-scrim{position:fixed;inset:0;background:rgba(5,8,10,0.66);z-index:55;opacity:0;pointer-events:none;transition:opacity var(--ak-dur-base) var(--ak-ease-snap)}
+.drawer-scrim.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(clamp(720px, 50vw, 1800px), 100vw);z-index:56;background:var(--prts-panel-solid);border-left:1px solid var(--prts-frame);box-shadow:-12px 0 32px rgba(0,0,0,0.5);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform var(--ak-dur-base) var(--ak-ease-out),visibility 0s linear var(--ak-dur-base)}
+.drawer.is-open{transform:translateX(0);visibility:visible;transition:transform var(--ak-dur-base) var(--ak-ease-out),visibility 0s}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:clamp(10px, .65vw, 24px) clamp(14px, .9vw, 32px);border-bottom:1px solid var(--prts-frame);border-left:2px solid var(--prts-orange);background:var(--prts-panel-head)}
+.drawer-head-right{display:flex;align-items:center;gap:8px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:clamp(10px, .7vw, 24px);flex-wrap:wrap;padding:clamp(10px, .65vw, 24px) clamp(14px, .9vw, 32px);border-bottom:1px solid var(--prts-frame);background:var(--prts-panel-head)}
+.toolbar-left{display:flex;align-items:center;gap:clamp(6px, .45vw, 14px);flex-wrap:wrap;min-width:0}
+.toolbar-right{display:flex;align-items:center;gap:clamp(6px, .45vw, 14px);flex-wrap:wrap}
+.search{position:relative;display:flex;align-items:center;height:clamp(32px, 1.9vw, 54px);border:1px solid var(--prts-frame);background:var(--prts-panel-2);padding:0 clamp(8px, .55vw, 18px);gap:clamp(6px, .4vw, 12px);transition:border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.search:focus-within{border-color:var(--prts-orange-hi)}
+.search .prompt{font-family:var(--ak-font-mono);font-size:clamp(10px, .58vw, 20px);color:var(--prts-orange-hi);white-space:nowrap;flex:none}
+.search .ico{width:clamp(13px, .72vw, 24px);height:clamp(13px, .72vw, 24px);color:var(--prts-text-2);flex:none}
+.search input{height:100%;width:clamp(190px, 13vw, 420px);max-width:100%;padding:0;border:0;background:transparent;color:var(--prts-text);font-family:var(--ak-font-mono);font-size:clamp(11px, .62vw, 22px);outline:none;border-radius:var(--ak-radius-none)}
+.search input::placeholder{color:var(--prts-text-2);font-family:var(--ak-font-sans)}
+.search input:focus-visible{outline:none}
+.seg{display:inline-flex;border:1px solid var(--prts-frame);background:var(--prts-panel-2)}
+.seg button{height:clamp(30px, 1.8vw, 52px);padding:0 clamp(9px, .6vw, 22px);border:0;border-right:1px solid var(--prts-frame);background:transparent;color:var(--prts-text-2);font-size:clamp(11px, .62vw, 22px);font-weight:500;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--prts-orange-soft);color:var(--prts-text)}
+.seg button[aria-pressed="true"]{background:var(--prts-orange);color:var(--ak-ink-1000);font-weight:700}
+.selected-count{font-size:clamp(10px, .56vw, 20px);font-family:var(--ak-font-mono);color:var(--prts-text-2);white-space:nowrap}
+.table-scroll{overflow:auto;flex:1;min-height:0}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px, .68vw, 24px);min-width:clamp(700px, 42vw, 1360px)}
+th{font-size:clamp(9px, .54vw, 19px);letter-spacing:0.1em;text-transform:uppercase;color:var(--prts-text-2);font-weight:600;text-align:left;padding:clamp(8px, .5vw, 18px) clamp(10px, .7vw, 24px);border-bottom:1px solid var(--prts-frame);white-space:nowrap;background:color-mix(in srgb, var(--ak-prts-bg-900) 40%, transparent)}
+td{padding:0 clamp(10px, .7vw, 24px);height:clamp(44px, 2.7vw, 92px);border-bottom:1px solid var(--prts-frame);white-space:nowrap;vertical-align:middle;color:var(--prts-text)}
+tbody tr{transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),box-shadow var(--ak-dur-fast) var(--ak-ease-snap)}
+tbody tr:hover{background:var(--prts-orange-soft);box-shadow:inset 2px 0 0 var(--prts-orange)}
+tbody tr.is-selected{background:var(--prts-orange-soft);box-shadow:inset 2px 0 0 var(--prts-orange)}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums;text-align:right}
+th.num{text-align:right}
+td .cell-code{font-family:var(--ak-font-mono);font-size:clamp(11px, .62vw, 22px);color:var(--prts-text-2)}
+.chk{width:clamp(40px, 2.3vw, 68px);height:clamp(40px, 2.3vw, 68px);display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;vertical-align:middle}
+.chk input{width:clamp(14px, .8vw, 26px);height:clamp(14px, .8vw, 26px);accent-color:var(--prts-orange);cursor:pointer}
+.state-cell{text-align:center;padding:32px 16px;white-space:normal}
+.state-box{display:flex;flex-direction:column;align-items:center;gap:clamp(8px, .5vw, 18px);color:var(--prts-text-2);font-size:clamp(12px, .7vw, 24px)}
+.state-box .ico{width:clamp(24px, 1.4vw, 48px);height:clamp(24px, 1.4vw, 48px);color:var(--prts-text-2)}
+.state-box b{color:var(--prts-text);font-size:clamp(13px, .76vw, 26px)}
+.sk{height:10px;background:rgba(142,163,173,0.14);display:block}
+/* ===== modal ===== */
+.scrim{position:fixed;inset:0;background:rgba(5,8,10,0.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.scrim.is-open{display:flex;animation:fade var(--ak-dur-fast) var(--ak-ease-snap) both}
+.modal{width:100%;max-width:clamp(520px, 32vw, 1080px);max-height:calc(100vh - 32px);overflow:auto;background:var(--prts-panel-solid);border:1px solid var(--prts-frame);clip-path:polygon(var(--prts-cut) 0,100% 0,100% calc(100% - var(--prts-cut)),calc(100% - var(--prts-cut)) 100%,0 100%,0 var(--prts-cut));box-shadow:var(--ak-shadow-float);animation:pop var(--ak-dur-base) var(--ak-ease-out) both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(10px, .65vw, 24px) clamp(14px, .9vw, 32px);border-bottom:1px solid var(--prts-frame);border-left:2px solid var(--prts-orange)}
+.modal-head h2{font-size:clamp(16px, .95vw, 34px);font-weight:700;line-height:1.2}
+.modal-body{padding:clamp(14px, .85vw, 30px);display:grid;gap:clamp(12px, .75vw, 28px)}
+.field{display:grid;gap:clamp(6px, .35vw, 12px)}
+.field label,.field .flabel{font-size:clamp(11px, .66vw, 22px);font-weight:600;color:var(--prts-text-2)}
+.field label .req{color:var(--prts-alert);margin-left:2px}
+.field input,.field textarea,.field select{width:100%;height:clamp(34px, 2vw, 58px);padding:0 clamp(10px, .65vw, 24px);border:1px solid var(--prts-frame);background:var(--prts-panel-2);color:var(--prts-text);font-size:clamp(12px, .68vw, 24px);font-family:var(--ak-font-mono);border-radius:var(--ak-radius-none)}
+.field textarea{height:auto;padding:clamp(6px, .4vw, 14px) clamp(10px, .65vw, 24px);resize:vertical;min-height:60px;font-family:var(--ak-font-sans)}
+.field input::placeholder,.field textarea::placeholder{color:var(--prts-text-2)}
+.field input:hover,.field textarea:hover{border-color:var(--prts-orange-hi)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--prts-orange-hi);outline-offset:-1px;border-color:var(--prts-orange-hi)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--prts-alert);box-shadow:inset 0 0 0 1px var(--prts-alert)}
+.field .hint{font-size:clamp(9px, .54vw, 19px);color:var(--prts-text-2);font-family:var(--ak-font-mono)}
+.field .err{font-size:clamp(10px, .58vw, 20px);color:var(--prts-alert);font-weight:600;display:none}
+.field.has-error .err{display:block}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px, .75vw, 28px)}
+.modal-foot{display:flex;justify-content:flex-end;gap:clamp(8px, .5vw, 18px);padding:clamp(10px, .65vw, 24px) clamp(14px, .9vw, 32px);border-top:1px solid var(--prts-frame);background:color-mix(in srgb, var(--ak-prts-bg-900) 60%, transparent)}
+/* ===== toast ===== */
+.toast{position:fixed;right:clamp(16px, 1.2vw, 48px);bottom:clamp(16px, 1.2vw, 48px);z-index:80;display:flex;align-items:center;gap:clamp(6px, .4vw, 14px);padding:clamp(9px, .6vw, 22px) clamp(12px, .85vw, 30px);background:var(--prts-panel-solid);color:var(--prts-text);border:1px solid var(--prts-frame);border-left:2px solid var(--prts-orange-hi);box-shadow:var(--ak-shadow-float);font-family:var(--ak-font-mono);font-size:clamp(11px, .62vw, 22px);max-width:min(380px,calc(100vw - 32px));clip-path:polygon(clamp(6px, .4vw, 12px) 0,100% 0,100% calc(100% - clamp(6px, .4vw, 12px)),calc(100% - clamp(6px, .4vw, 12px)) 100%,0 100%,0 clamp(6px, .4vw, 12px));opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity var(--ak-dur-base) var(--ak-ease-out),transform var(--ak-dur-base) var(--ak-ease-out)}
+.toast.is-show{opacity:1;transform:translateY(0)}
+.toast .ico{width:clamp(14px, .8vw, 26px);height:clamp(14px, .8vw, 26px);color:var(--prts-green)}
+/* ===== ambience off ===== */
+body.ambient-off::before{display:none}
+body.ambient-off{background-image:linear-gradient(rgba(11,15,18,0.36), rgba(11,15,18,0.54)), url("rhodes-warehouse-bg.jpg");background-size:100% 100%, cover;background-position:0 0, center center;background-repeat:repeat, no-repeat;background-attachment:fixed, fixed}
+body.ambient-off .task .bar > i::after{box-shadow:none;opacity:0.6}
+/* ===== responsive ===== */
+/* ===== PRTS rack-scan loading overlay (independent from Rhine Lab boot) ===== */
+.boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:clamp(12px,1.1vw,26px);padding:clamp(18px,1.8vw,46px) clamp(20px,2.2vw,56px);color:var(--prts-text);background-color:var(--ak-prts-bg-900);background-image:radial-gradient(1200px 600px at 78% 18%, rgba(242,162,58,0.10), transparent 62%),radial-gradient(900px 500px at 12% 86%, rgba(120,212,141,0.08), transparent 60%),linear-gradient(180deg, var(--ak-prts-bg-900), var(--ak-prts-bg-800));overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path 380ms var(--ak-ease-snap),opacity 180ms linear 250ms}
+.boot::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(142,163,173,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(142,163,173,.06) 1px,transparent 1px);background-size:clamp(26px,2vw,48px) clamp(26px,2vw,48px)}
+.boot::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.16) 3px 4px);opacity:.5}
+.boot.is-done{clip-path:inset(49.6% 0 49.6% 0);opacity:0}
+.boot-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--ak-font-mono);font-size:clamp(9px,.55vw,16px);letter-spacing:.14em;color:var(--prts-text-2);text-transform:uppercase;border-bottom:1px solid var(--prts-line);padding-bottom:clamp(8px,.6vw,14px)}
+.boot-brand{color:var(--prts-text);font-weight:700}
+.boot-brand i{color:var(--prts-orange);font-style:normal;margin:0 4px}
+.boot-scan{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(16px,2.2vw,56px);align-items:stretch}
+.boot-rack{position:relative;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(4px,.42vw,10px);padding:clamp(14px,1.2vw,30px);border:1px solid var(--prts-line);background:rgba(142,163,173,.05);overflow:hidden}
+.boot-rack::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(142,163,173,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(142,163,173,.08) 1px,transparent 1px);background-size:clamp(18px,1.4vw,34px) clamp(18px,1.4vw,34px);opacity:.6}
+.rack-beam{position:absolute;left:0;right:0;top:0;height:clamp(2px,.16vw,4px);background:linear-gradient(90deg,transparent,var(--prts-orange-hi) 18%,var(--prts-orange) 50%,var(--prts-orange-hi) 82%,transparent);box-shadow:0 0 clamp(10px,.9vw,22px) var(--prts-orange-glow);z-index:3;animation:rackBeam 1.25s linear infinite;pointer-events:none}
+@keyframes rackBeam{0%{top:0;opacity:.2}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:.2}}
+.boot-cell{position:relative;border:1px solid var(--prts-line);background:rgba(11,15,18,.55);transition:background-color 140ms var(--ak-ease-snap),border-color 140ms var(--ak-ease-snap),box-shadow 140ms var(--ak-ease-snap)}
+.boot-cell::before{content:"";position:absolute;left:clamp(3px,.28vw,6px);bottom:clamp(3px,.28vw,6px);width:clamp(8px,.7vw,16px);height:2px;background:var(--prts-line-hi);transition:background-color 140ms var(--ak-ease-snap)}
+.boot-cell.is-on{border-color:var(--prts-orange);background:var(--prts-orange-soft);box-shadow:inset 0 0 0 1px rgba(242,162,58,.25)}
+.boot-cell.is-on::before{background:var(--prts-orange-hi)}
+.boot-cell.is-on::after{content:"";position:absolute;left:clamp(4px,.32vw,7px);top:clamp(4px,.32vw,7px);width:clamp(6px,.5vw,12px);height:clamp(6px,.5vw,12px);border-radius:var(--ak-radius-circle);background:var(--prts-orange-hi);box-shadow:0 0 8px var(--prts-orange-glow)}
+.boot-cell.is-done{border-color:var(--prts-green-deep);background:var(--prts-green-soft)}
+.boot-cell.is-done::before{background:var(--prts-green)}
+.boot-cell.is-done::after{content:"";position:absolute;left:clamp(4px,.32vw,7px);top:clamp(4px,.32vw,7px);width:clamp(6px,.5vw,12px);height:clamp(6px,.5vw,12px);border-radius:var(--ak-radius-circle);background:var(--prts-green);box-shadow:0 0 8px var(--prts-green)}
+.rack-tag{position:absolute;z-index:2;font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,14px);letter-spacing:.14em;color:var(--prts-text-2);text-transform:uppercase;background:color-mix(in srgb, var(--ak-prts-bg-900) 82%, transparent);padding:3px 8px;border:1px solid var(--prts-line)}
+.rack-tag--tl{left:clamp(20px,1.7vw,40px);top:clamp(20px,1.7vw,40px)}
+.rack-tag--br{right:clamp(20px,1.7vw,40px);bottom:clamp(20px,1.7vw,40px)}
+.rack-tag b{color:var(--prts-orange-hi);font-weight:700}
+.boot-side{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,.8vw,18px);min-width:0;min-height:0}
+.boot-kicker{display:flex;align-items:center;gap:clamp(6px,.5vw,12px);font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,18px);letter-spacing:.16em;color:var(--prts-orange-hi);text-transform:uppercase}
+.boot-dot{width:clamp(6px,.4vw,11px);height:clamp(6px,.4vw,11px);border-radius:var(--ak-radius-circle);background:var(--prts-green);box-shadow:0 0 10px var(--prts-green);animation:dotBreath 1.6s ease-in-out infinite}
+.boot-title{font-family:var(--ak-font-condensed);font-weight:700;font-size:clamp(42px,5.4vw,126px);line-height:.92;letter-spacing:.02em;white-space:nowrap}
+.boot-title b{color:var(--prts-orange);font-weight:700}
+.boot-sub{font-family:var(--ak-font-mono);font-size:clamp(10px,.6vw,17px);letter-spacing:.1em;color:var(--prts-text-2)}
+.boot-counter{display:flex;align-items:baseline;gap:clamp(6px,.5vw,12px);padding-top:clamp(8px,.7vw,14px);border-top:1px solid var(--prts-line)}
+.boot-counter b{font-family:var(--ak-font-mono);font-weight:700;font-size:clamp(34px,3vw,72px);line-height:1;color:var(--prts-orange-hi);font-variant-numeric:tabular-nums}
+.boot-counter span{font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,15px);letter-spacing:.12em;color:var(--prts-text-2);text-transform:uppercase}
+.boot-steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(3px,.3vw,7px)}
+.boot-step{display:flex;align-items:center;gap:clamp(6px,.5vw,12px);font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,15px);letter-spacing:.08em;color:var(--prts-text-3);text-transform:uppercase;transition:color 140ms var(--ak-ease-snap)}
+.boot-step i{width:clamp(7px,.46vw,12px);height:clamp(7px,.46vw,12px);border:1px solid var(--prts-line-hi);flex:none;background:transparent}
+.boot-step em{margin-left:auto;font-style:normal;font-size:.86em;letter-spacing:.12em}
+.boot-step.is-active{color:var(--prts-text)}
+.boot-step.is-active i{border-color:var(--prts-orange);background:var(--prts-orange);box-shadow:0 0 8px var(--prts-orange-glow);animation:dotBreath 1s ease-in-out infinite}
+.boot-step.is-active em{color:var(--prts-orange-hi)}
+.boot-step.is-done{color:var(--prts-text-2)}
+.boot-step.is-done i{border-color:var(--prts-green);background:var(--prts-green)}
+.boot-step.is-done em{color:var(--prts-green)}
+.boot-leds{display:flex;gap:clamp(3px,.26vw,6px)}
+.boot-leds i{flex:1;height:clamp(8px,.62vw,14px);background:rgba(142,163,173,.14);border:1px solid var(--prts-line);transition:background-color 140ms var(--ak-ease-snap),border-color 140ms var(--ak-ease-snap)}
+.boot-leds i.is-on{background:var(--prts-orange);border-color:var(--prts-orange-hi)}
+.boot-leds i.is-ready{background:var(--prts-green);border-color:var(--prts-green)}
+.boot-foot{display:flex;align-items:center;gap:clamp(8px,.7vw,16px);font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,14px);letter-spacing:.12em;color:var(--prts-text-2);flex-wrap:wrap}
+.boot-phase{color:var(--prts-text);font-weight:600}
+.boot-foot .boot-skip-hint{margin-left:auto}
+/* ===== motion: page enter / chart / glass sweep ===== */
+.st-dot{animation:dotBreath 2.4s ease-in-out infinite}
+@keyframes dotBreath{0%,100%{opacity:1}50%{opacity:.45}}
+body.is-enter .topbar{animation:akIn 260ms var(--ak-ease-out) both}
+body.is-enter .pagehead{animation:akIn 280ms var(--ak-ease-out) 38ms both}
+body.is-enter .stat{animation:akIn 300ms var(--ak-ease-out) both}
+body.is-enter .stat:nth-child(1){animation-delay:38ms}
+body.is-enter .stat:nth-child(2){animation-delay:76ms}
+body.is-enter .stat:nth-child(3){animation-delay:114ms}
+body.is-enter .stat:nth-child(4){animation-delay:152ms}
+body.is-enter .side{animation:akIn 300ms var(--ak-ease-out) 100ms both}
+body.is-enter .panel{animation:akIn 300ms var(--ak-ease-out) both}
+body.is-enter .stack--left .panel:nth-child(1){animation-delay:100ms}
+body.is-enter .stack--left .panel:nth-child(2){animation-delay:138ms}
+body.is-enter .stack--right .panel:nth-child(1){animation-delay:138ms}
+body.is-enter .stack--right .panel:nth-child(2){animation-delay:176ms}
+body.is-enter .stack--right .panel:nth-child(3){animation-delay:214ms}
+@keyframes akIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel--glass{overflow:hidden}
+.panel--glass::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(48px,4vw,110px);z-index:-1;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(120,212,141,.07) 62%,rgba(120,212,141,.16));transform:translateY(-130%);animation:glassSweep 7s linear infinite}
+@keyframes glassSweep{0%,70%{transform:translateY(-130%)}100%{transform:translateY(calc(100% + 420px))}}
+.chart.is-enter .bar-fill{transform-origin:center bottom;animation:barGrow 420ms var(--ak-ease-out) both;animation-delay:calc(var(--i, 0) * 38ms)}
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.chart.is-enter .bar-col.is-today .bar-val{animation:akIn 220ms var(--ak-ease-out) 320ms both}
+.cmd-btn:active:not([disabled]),.iconbtn:active,.amb-btn:active,.view-btn:active,.chip:active{transform:translateY(1px)}
+body.ambient-off .panel--glass::after{display:none}
+body.ambient-off .st-dot,body.ambient-off .boot-dot{animation:none}
+
+@media (max-width:1100px){
+  .topbar-status{display:none}
+  .console{grid-template-columns:1fr}
+  .side{display:flex;overflow-x:auto;width:100%}
+  .side-block{flex:none}
+  .side-block + .side-block{border-top:0;border-left:1px solid var(--prts-frame)}
+  .side-zones{display:flex;gap:2px}
+  .zone-btn{width:168px}
+  .grid-2{grid-template-columns:1fr}
+  .stack--left,.stack--right,.stack--left.is-iso{grid-template-rows:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat--primary{grid-column:span 2}
+  .iso-wrap{min-height:clamp(260px, 38vw, 520px)}
+}
+@media (max-width:720px){
+  .wrap{padding:12px 12px 40px;min-height:0}
+  .side{display:block;overflow:visible}
+  .side-block + .side-block{border-top:1px solid var(--prts-frame);border-left:0}
+  .side-zones{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .zone-btn{width:auto}
+  .title-line h1{font-size:24px}
+  .topbar-title .micro{display:none}
+  .shift-chip{display:none}
+  .user-chip span:not(.avatar){display:none}
+  .amb-btn{padding:0 8px}
+  .stats{gap:8px}
+  .stat-top .micro{display:none}
+  .stat{padding:12px}
+  .stat-num{font-size:36px}
+  .grid-2{gap:8px}
+  .stack{gap:8px}
+  .panel-head,.panel-body,.toolbar,.drawer-head{padding-left:12px;padding-right:12px}
+  .search input{width:150px}
+  .field-row{grid-template-columns:1fr}
+  .toast{right:16px;bottom:16px}
+  .mrow{grid-template-columns:16px repeat(12,minmax(0,1fr));gap:4px}
+  .matrix{gap:4px}
+  .slot{font-size:0;padding:0}
+  .slot.is-occupied::after,.slot.is-exception::after{left:3px;bottom:3px}
+  .slot-strip{padding:8px 12px}
+  .legend{gap:8px}
+  .iso-wrap{min-height:220px}
+}
+@media (max-width:430px){
+  .stat-num{font-size:30px}
+  .cmd-btn{font-size:10px;padding:0 6px}
+  .head-actions{gap:6px}
+  .chart{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
+  .loading-strip::after{animation:none;transform:none;background:var(--prts-green);opacity:0.5}
+  .boot{display:none!important}
+  .view-thumb::after{display:none}
+  .panel--glass::after{display:none}
+  .st-dot,.boot-dot{animation:none}
+  .chart.is-enter .bar-fill{animation:none;transform:none}
+}
+</style>
+</head>
+
+<body data-ak-faction="rhodes-island">
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="PRTS 仓储库位扫描序列">
+  <div class="boot-top">
+    <span class="boot-brand">RHODES ISLAND <i>//</i> PRTS TERMINAL</span>
+    <span class="boot-meta">SECURE CHANNEL · WAREHOUSE 07 · 08:44:00</span>
+  </div>
+  <div class="boot-scan">
+    <div class="boot-rack" id="bootRack" aria-hidden="true">
+      <span class="rack-beam"></span>
+      <span class="rack-tag rack-tag--tl">BAY GRID <b>// A–F · 01–06</b></span>
+      <span class="rack-tag rack-tag--br">WAREHOUSE 07 <b>· 36 SLOTS</b></span>
+    </div>
+    <div class="boot-side">
+      <div class="boot-kicker"><span class="boot-dot" aria-hidden="true"></span> PRTS // RACK SCAN <span>/</span> 仓储控制台</div>
+      <div class="boot-title">WAREHOUSE <b>07</b></div>
+      <div class="boot-sub">库位扫描与冷链回路自检</div>
+      <div class="boot-counter"><b id="bootCount">00</b><span>/ 36 库位已校验</span></div>
+      <ol class="boot-steps" id="bootSteps" aria-hidden="true"></ol>
+      <div class="boot-leds" id="bootLeds" role="progressbar" aria-label="仓储库位扫描进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      <div class="boot-foot">
+        <span class="boot-phase" id="bootPhase">终端握手</span>
+        <span class="boot-skip-hint">CLICK / ESC 跳过扫描</span>
+        <button class="cmd-btn cmd-btn--sm" type="button" id="btnBootSkip">跳过扫描</button>
+      </div>
+    </div>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}</style></noscript>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M10 10v10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3 3 12l9 9 9-9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<header class="topbar">
+  <button class="iconbtn" type="button" aria-label="返回" data-toast="返回上一页">
+    <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+  </button>
+  <button class="iconbtn" type="button" aria-label="首页" data-toast="返回首页">
+    <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+  </button>
+  <div class="topbar-title">
+    <b>仓储控制台</b>
+    <span class="micro">PRTS // RHODES ISLAND LOGISTICS</span>
+  </div>
+  <div class="topbar-status" id="topStatus" aria-live="polite">
+    <span class="st-item"><i class="st-dot" aria-hidden="true"></i><span>PRTS 远程链路</span></span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span id="stQuality">信号质量：良好</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span>上次同步 <span id="stSync">08:44</span></span>
+    <svg class="st-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+  </div>
+  <div class="topbar-right">
+    <div class="shift-chip"><b>早班</b> 08:00 - 16:00</div>
+    <button class="amb-btn" type="button" id="btnReplayBoot" title="重播 PRTS 接入加载动画">重播加载</button>
+    <button class="amb-btn" type="button" id="btnAmbient" aria-pressed="true" title="开关扫描线与氛围效果">氛围 开</button>
+    <button class="iconbtn" type="button" aria-label="通知，3 条未读" data-toast="3 条未读通知">
+      <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+      <span class="badge">3</span>
+    </button>
+    <button class="user-chip" type="button" aria-label="当前用户：值班主管 07" data-toast="账号：值班主管 07">
+      <span class="avatar" aria-hidden="true">07</span>
+      <span>值班主管</span>
+    </button>
+    <button class="iconbtn iconbtn--panel" type="button" aria-label="切换面板" data-toast="面板布局已锁定">
+      <svg class="ico" aria-hidden="true"><use href="#i-panel"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="pagehead">
+    <div class="title-line">
+      <h1>仓储总览</h1>
+      <span class="title-sep" aria-hidden="true"></span>
+      <span class="title-code">WAREHOUSE 07</span>
+    </div>
+    <div class="head-actions">
+      <button class="cmd-btn" type="button" id="btnLedger">
+        <svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>库存台账
+      </button>
+      <button class="cmd-btn" type="button" id="btnExport">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出日报
+      </button>
+      <button class="cmd-btn cmd-btn--primary" type="button" id="btnNewInbound">
+        <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>新建入库单
+      </button>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="关键指标">
+    <article class="stat stat--primary" data-stat>
+      <div class="stat-top"><span class="stat-label">在库托盘</span><span class="micro">PALLETS IN STOCK</span></div>
+      <div class="stat-num"><span class="num-anim" data-final="1284" data-decimals="0" aria-hidden="true">1,284</span><span class="sr-only">1,284</span><small>托</small></div>
+      <div class="stat-delta"><span aria-hidden="true">▲</span>+3.2%<span class="vs">vs 昨日 · +40 托</span></div>
+    </article>
+    <article class="stat stat--accent" data-stat>
+      <div class="stat-top"><span class="stat-label">库容利用率</span><span class="micro">UTILIZATION</span></div>
+      <div class="stat-num"><span class="num-anim" data-final="78.4" data-decimals="1" aria-hidden="true">78.4</span><span class="sr-only">78.4</span><small>%</small></div>
+      <div class="stat-delta"><span aria-hidden="true">▲</span>+1.8 pt<span class="vs">vs 上周</span></div>
+    </article>
+    <article class="stat" data-stat>
+      <div class="stat-top"><span class="stat-label">今日出库</span><span class="micro">OUTBOUND TODAY</span></div>
+      <div class="stat-num"><span class="num-anim" data-final="312" data-decimals="0" aria-hidden="true">312</span><span class="sr-only">312</span><small>托</small></div>
+      <div class="stat-delta"><span aria-hidden="true">▲</span>+24<span class="vs">vs 昨日</span></div>
+    </article>
+    <article class="stat stat--alert" data-stat>
+      <div class="stat-top"><span class="stat-label">异常件</span><span class="micro">EXCEPTIONS</span></div>
+      <div class="stat-num"><span class="num-anim" data-final="7" data-decimals="0" aria-hidden="true">7</span><span class="sr-only">7</span><small>件</small></div>
+      <div class="stat-delta is-warn"><span aria-hidden="true">■</span>3 项超过 30 分钟</div>
+    </article>
+  </section>
+
+  <div class="console">
+    <aside class="side" aria-label="库区与班次">
+      <div class="side-block">
+        <span class="micro">库区 / ZONES</span>
+        <div class="side-zones" role="group" aria-label="选择库区">
+          <button class="zone-btn is-active" type="button" data-zone="A" aria-pressed="true">
+            <span class="zone-row"><span class="zone-name">A 区 · 常温件<span>412 托在库</span></span><span class="zone-count">78%</span></span>
+            <span class="bar" aria-hidden="true"><i style="width:78%"></i></span>
+          </button>
+          <button class="zone-btn" type="button" data-zone="B" aria-pressed="false">
+            <span class="zone-row"><span class="zone-name">B 区 · 冷链件<span>268 托在库</span></span><span class="zone-count">64%</span></span>
+            <span class="bar" aria-hidden="true"><i style="width:64%"></i></span>
+          </button>
+          <button class="zone-btn" type="button" data-zone="C" aria-pressed="false">
+            <span class="zone-row"><span class="zone-name">C 区 · 大件<span>486 托在库</span></span><span class="zone-count">88%</span></span>
+            <span class="bar" aria-hidden="true"><i style="width:88%"></i></span>
+          </button>
+          <button class="zone-btn" type="button" data-zone="D" aria-pressed="false">
+            <span class="zone-row"><span class="zone-name">D 区 · 暂存<span>118 托在库</span></span><span class="zone-count">52%</span></span>
+            <span class="bar" aria-hidden="true"><i style="width:52%"></i></span>
+          </button>
+        </div>
+      </div>
+      <div class="side-block">
+        <span class="micro">班次 / SHIFT</span>
+        <div class="side-info">
+          <div class="row"><span>值班主管</span><b>07 号</b></div>
+          <div class="row"><span>在岗人数</span><b>12 人</b></div>
+          <div class="row"><span>下次盘点</span><b>12-23 09:00</b></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <div class="grid-2">
+        <div class="stack stack--left is-iso">
+          <section class="panel panel--glass" aria-labelledby="h-bays">
+            <div class="panel-head">
+              <div class="panel-title"><h2 id="h-bays">库位占用</h2><span class="micro">BAY OCCUPANCY</span></div>
+              <div class="panel-extra">
+                <div class="view-toggle" id="viewToggle" role="group" aria-label="库位视图切换">
+                  <span class="view-thumb" aria-hidden="true"></span>
+                  <button type="button" class="view-btn is-active" data-view="iso" aria-pressed="true">立体</button>
+                  <button type="button" class="view-btn" data-view="flat" aria-pressed="false">平面</button>
+                </div>
+                <span class="micro" id="zoneLabel">A 区 · 常温件 · 36 库位</span>
+                <div class="legend" aria-label="图例">
+                  <span><i class="sw sw--occ" aria-hidden="true"></i>占用</span>
+                  <span><i class="sw sw--free" aria-hidden="true"></i>空闲</span>
+                  <span><i class="sw sw--exc" aria-hidden="true"></i>异常</span>
+                  <span><i class="sw sw--sel" aria-hidden="true"></i>选中</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <span class="blueprint-tag bt-a" aria-hidden="true">FLOOR 07 // BAY GRID</span>
+              <span class="blueprint-tag bt-b" aria-hidden="true">TEMP SENSOR</span>
+              <div class="iso-wrap" id="isoWrap"><svg class="iso-svg" id="isoSvg" role="group" aria-label="A 区库位立体视图，3 排 × 12 列，可拖动旋转"></svg><span class="iso-hint" aria-hidden="true">拖动旋转 · 滚轮缩放 · 方向键旋转</span></div>
+              <div class="matrix" id="matrix" role="group" aria-label="A 区库位矩阵，3 排 × 12 列" hidden></div>
+            </div>
+            <div class="slot-strip">
+              <span id="slotDetail" aria-live="polite"></span>
+              <button class="cmd-btn cmd-btn--sm" type="button" id="btnSlotBatch">查看批次</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="h-chart">
+            <div class="panel-head">
+              <div class="panel-title"><h2 id="h-chart">近 7 日出库</h2><span class="micro">7-DAY OUTBOUND</span></div>
+              <span class="micro">周累计 1,994 托</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart" id="chart" aria-label="近 7 日每日出库量（托）"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="stack stack--right">
+          <section class="panel" aria-labelledby="h-tasks">
+            <div class="panel-head">
+              <div class="panel-title"><h2 id="h-tasks">作业进度</h2><span class="micro">SHIFT TASKS</span></div>
+              <span class="micro">早班 08:00 - 16:00</span>
+            </div>
+            <div class="panel-body">
+              <div class="task">
+                <div class="task-top"><span>收货入库</span><span class="num">46 / 52 单</span></div>
+                <div class="bar" aria-hidden="true"><i style="width:88%"></i></div>
+              </div>
+              <div class="task">
+                <div class="task-top"><span>上架</span><span class="num">118 / 140 托</span></div>
+                <div class="bar" aria-hidden="true"><i style="width:84%"></i></div>
+              </div>
+              <div class="task">
+                <div class="task-top"><span>拣货出库</span><span class="num">312 / 340 托</span></div>
+                <div class="bar" aria-hidden="true"><i style="width:92%"></i></div>
+              </div>
+              <div class="task">
+                <div class="task-top"><span>盘点 A 区</span><span class="num">12 / 18 库位</span></div>
+                <div class="bar" aria-hidden="true"><i style="width:67%"></i></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="h-cold">
+            <div class="panel-head">
+              <div class="panel-title"><h2 id="h-cold">冷链链路</h2><span class="micro">COLD CHAIN LINK</span></div>
+              <span class="tag tag--ok" id="coldTag">正常</span>
+            </div>
+            <div class="panel-body">
+              <div class="log" id="coldLog" role="log" aria-label="冷链链路日志">
+                <div class="log-line is-ok"><span class="ts">08:44:02</span><span>LINK B-COLD // ONLINE</span></div>
+                <div class="log-line is-ok"><span class="ts">08:44:02</span><span>TEMP 4.2°C · RH 45% · STABLE</span></div>
+              </div>
+              <div class="log-actions">
+                <button class="cmd-btn cmd-btn--sm" type="button" id="btnColdRetry">更新监测</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="h-exc">
+            <div class="panel-head">
+              <div class="panel-title"><h2 id="h-exc">异常情报</h2><span class="micro">ALERT INTEL</span></div>
+              <span class="tag tag--warn" id="excCount">7 件</span>
+            </div>
+            <div class="panel-body">
+              <div class="exc-list" id="excList">
+                <div class="exc-row" data-exc="B-01-04" data-prio="high">
+                  <span class="exc-time">08:26</span>
+                  <span class="risk risk--high" aria-label="高危">[H]</span>
+                  <div class="exc-main"><div class="exc-title">B-01-04 · 温度超限 8.6°C</div><div class="exc-meta">冷链件 · 高危</div></div>
+                  <button class="cmd-btn cmd-btn--sm" type="button">处理</button>
+                </div>
+                <div class="exc-row" data-exc="C-03-09" data-prio="high">
+                  <span class="exc-time">06:22</span>
+                  <span class="risk risk--high" aria-label="高危">[H]</span>
+                  <div class="exc-main"><div class="exc-title">C-03-09 · 托盘倾倒</div><div class="exc-meta">大件 · 高危</div></div>
+                  <button class="cmd-btn cmd-btn--sm" type="button">处理</button>
+                </div>
+                <div class="exc-row" data-exc="A-02-11">
+                  <span class="exc-time">07:36</span>
+                  <span class="risk" aria-label="一般">[A]</span>
+                  <div class="exc-main"><div class="exc-title">A-02-11 · 批次标签缺失</div><div class="exc-meta">常温件 · 一般</div></div>
+                  <button class="cmd-btn cmd-btn--sm" type="button">处理</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="panel-title"><h2 id="drawerTitle">库存台账</h2><span class="micro">STOCK LEDGER</span></div>
+    <div class="drawer-head-right">
+      <span class="micro" id="syncNote">数据同步于 08:44</span>
+      <button class="iconbtn" type="button" id="btnDrawerClose" aria-label="关闭库存台账">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <label class="search">
+        <span class="prompt" aria-hidden="true">SEARCH&gt;</span>
+        <span class="sr-only">搜索库存</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="库位 / 批次 / 品名" autocomplete="off">
+      </label>
+      <div class="seg" role="group" aria-label="按状态筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="待入库" aria-pressed="false">待入库</button>
+        <button type="button" data-filter="已上架" aria-pressed="false">已上架</button>
+        <button type="button" data-filter="异常" aria-pressed="false">异常</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <span class="selected-count" id="selCount">已选 0 项</span>
+      <button class="iconbtn" type="button" id="btnRefresh" aria-label="刷新库存数据">
+        <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>
+      </button>
+      <button class="cmd-btn cmd-btn--sm" type="button" id="btnBulkShelf" disabled>
+        <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>批量上架
+      </button>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44px"><span class="chk"><input type="checkbox" id="chkAll" aria-label="全选当前列表"></span></th>
+          <th>库位</th>
+          <th>批次号</th>
+          <th>品名</th>
+          <th class="num">数量（托）</th>
+          <th>状态</th>
+          <th>入库时间</th>
+        </tr>
+      </thead>
+      <tbody id="stockBody"></tbody>
+    </table>
+  </div>
+</aside>
+
+<div class="scrim" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="modalTitle">新建入库单</h2><span class="micro">INBOUND ORDER // 入库指令</span></div>
+      <button class="iconbtn" type="button" id="btnModalClose" aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <form id="inboundForm" novalidate>
+      <div class="modal-body">
+        <div class="field" id="f-name">
+          <label for="inName">品名<span class="req" aria-hidden="true">*</span></label>
+          <input id="inName" name="name" type="text" autocomplete="off" placeholder="如：冻干试剂" aria-describedby="e-name">
+          <span class="err" id="e-name">请填写品名</span>
+        </div>
+        <div class="field-row">
+          <div class="field" id="f-batch">
+            <label for="inBatch">批次号<span class="req" aria-hidden="true">*</span></label>
+            <input id="inBatch" name="batch" type="text" autocomplete="off" placeholder="LOT-20261221-03" aria-describedby="e-batch">
+            <span class="hint">格式 LOT-YYYYMMDD-NN</span>
+            <span class="err" id="e-batch">批次号格式应为 LOT-YYYYMMDD-NN</span>
+          </div>
+          <div class="field" id="f-qty">
+            <label for="inQty">数量（托）<span class="req" aria-hidden="true">*</span></label>
+            <input id="inQty" name="qty" type="number" min="1" max="99" inputmode="numeric" placeholder="2" aria-describedby="e-qty">
+            <span class="err" id="e-qty">请输入 1–99 之间的整数</span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="flabel" id="zonePickLabel">目标库区</span>
+          <div class="seg" role="group" aria-labelledby="zonePickLabel" id="zonePick">
+            <button type="button" data-zonepick="A" aria-pressed="true">A 区 · 常温件</button>
+            <button type="button" data-zonepick="B" aria-pressed="false">B 区 · 冷链件</button>
+            <button type="button" data-zonepick="C" aria-pressed="false">C 区 · 大件</button>
+            <button type="button" data-zonepick="D" aria-pressed="false">D 区 · 暂存</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inNote">备注</label>
+          <textarea id="inNote" name="note" placeholder="选填，如温控要求或到货说明"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="cmd-btn" type="button" id="btnModalCancel">取消</button>
+        <button class="cmd-btn cmd-btn--primary" type="submit">
+          <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>提交入库单
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="slot-tip" id="slotTip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function svgIcon(id) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ico'); svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#' + id); svg.appendChild(use);
+    return svg;
+  }
+  function trapTab(container, e) {
+    var f = $$('button, input, textarea, select, [href]', container).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.innerHTML = '';
+    toastEl.appendChild(svgIcon('i-check'));
+    var span = document.createElement('span'); span.textContent = msg;
+    toastEl.appendChild(span);
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2400);
+  }
+  $$('[data-toast]').forEach(function (b) {
+    b.addEventListener('click', function () { toast(b.getAttribute('data-toast')); });
+  });
+
+  /* ---------- ambient toggle ---------- */
+  var btnAmb = $('#btnAmbient');
+  btnAmb.addEventListener('click', function () {
+    var off = document.body.classList.toggle('ambient-off');
+    btnAmb.setAttribute('aria-pressed', off ? 'false' : 'true');
+    btnAmb.textContent = off ? '氛围 关' : '氛围 开';
+  });
+
+  /* ---------- top status ---------- */
+  function flashStats() {
+    $$('[data-stat]').forEach(function (s) {
+      s.classList.remove('is-flash'); void s.offsetWidth; s.classList.add('is-flash');
+    });
+    setTimeout(function () { $$('[data-stat]').forEach(function (s) { s.classList.remove('is-flash'); }); }, 420);
+  }
+  function setSyncBusy(busy) {
+    $('#stQuality').textContent = busy ? '同步中…' : '信号质量：良好';
+  }
+
+  /* ---------- slot matrix ---------- */
+  var ZONES = {
+    A: { name: '常温件', occupied: 28, exceptions: ['A-02-11'], pinned: ['A-02-07'] },
+    B: { name: '冷链件', occupied: 23, exceptions: ['B-01-04', 'B-03-08'], pinned: ['B-02-05'] },
+    C: { name: '大件', occupied: 31, exceptions: ['C-03-09'], pinned: ['C-01-08'] },
+    D: { name: '暂存', occupied: 18, exceptions: ['D-01-02', 'D-02-06', 'D-03-11'], pinned: ['D-02-06'] }
+  };
+  var ITEMS = ['冻干试剂', '医用耗材', '冷链箱', '抗生素原料', '玻璃输液瓶', '包装纸箱', '校准标准品', '消毒液', '一次性注射器', '冷链冰袋', '纱布敷料', '试剂瓶'];
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function seeded(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
+  var currentSlots = [];
+  var selectedMeta = null;
+
+  var slotTip = $('#slotTip');
+  function showTip(meta, el) {
+    slotTip.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = meta.code + ' · ' + meta.title;
+    slotTip.appendChild(b);
+    var lines = meta.state === 'occupied'
+      ? ['BATCH ' + meta.batch, 'ITEM  ' + meta.item, 'PALLETS ' + meta.pallets]
+      : meta.state === 'exception'
+        ? ['ALERT 见异常情报列表', 'ZONE ' + meta.zone + ' 区']
+        : ['STATUS 空闲 · 可分配'];
+    lines.forEach(function (t) {
+      var s = document.createElement('span'); s.style.display = 'block'; s.textContent = t; slotTip.appendChild(s);
+    });
+    slotTip.classList.add('is-show');
+    var r = el.getBoundingClientRect();
+    var tw = slotTip.offsetWidth, th = slotTip.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
+    var y = r.top - th - 8;
+    if (y < 8) y = r.bottom + 8;
+    slotTip.style.left = x + 'px'; slotTip.style.top = y + 'px';
+  }
+  function hideTip() { slotTip.classList.remove('is-show'); }
+  window.addEventListener('scroll', hideTip, true);
+  window.addEventListener('resize', hideTip);
+
+  function buildZone(zone) {
+    var cfg = ZONES[zone];
+    var excSet = new Set(cfg.exceptions);
+    var codes = [];
+    for (var r = 1; r <= 3; r++) for (var c = 1; c <= 12; c++) codes.push(zone + '-' + pad2(r) + '-' + pad2(c));
+    var order = codes.map(function (code, i) { return { code: code, k: seeded(i + zone.charCodeAt(0) * 17) }; })
+      .filter(function (x) { return !excSet.has(x.code); })
+      .sort(function (a, b) { return a.k - b.k; });
+    var occSet = new Set();
+    (cfg.pinned || []).forEach(function (c) { if (!excSet.has(c)) occSet.add(c); });
+    order.slice(0, Math.max(0, cfg.occupied - occSet.size)).forEach(function (x) { occSet.add(x.code); });
+
+    var matrix = $('#matrix');
+    matrix.innerHTML = '';
+    matrix.setAttribute('aria-label', zone + ' 区库位矩阵，3 排 × 12 列');
+    currentSlots = [];
+    for (var rr = 1; rr <= 3; rr++) {
+      var rowEl = document.createElement('div'); rowEl.className = 'mrow';
+      var lab = document.createElement('span'); lab.className = 'mrow-label'; lab.textContent = zone + rr; lab.setAttribute('aria-hidden', 'true');
+      rowEl.appendChild(lab);
+      for (var cc = 1; cc <= 12; cc++) {
+        var code = zone + '-' + pad2(rr) + '-' + pad2(cc);
+        var state = excSet.has(code) ? 'exception' : (occSet.has(code) ? 'occupied' : 'empty');
+        var idx = (rr - 1) * 12 + (cc - 1);
+        var meta = { code: code, state: state, zone: zone, batch: '', item: '', pallets: '', title: '', meta: '' };
+        if (state === 'empty') {
+          meta.title = '空闲'; meta.meta = '可分配';
+        } else if (state === 'exception') {
+          meta.title = '异常'; meta.meta = '已列入异常情报';
+        } else {
+          meta.title = '已上架';
+          meta.batch = 'LOT-202612' + pad2(10 + (idx % 11)) + '-' + pad2((idx % 5) + 1);
+          meta.item = ITEMS[(idx + rr + cc) % ITEMS.length];
+          meta.pallets = ((idx % 2) + 1) + '/2';
+          meta.meta = meta.batch + ' · ' + meta.item + ' · ' + meta.pallets + ' 托 · 12-' + pad2(15 + (idx % 6)) + ' ' + pad2(8 + (idx % 9)) + ':' + pad2((idx * 7) % 60);
+        }
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot is-' + state;
+        btn.setAttribute('data-slot', code);
+        btn.setAttribute('aria-label', code + '，' + (state === 'exception' ? '异常' : state === 'occupied' ? '占用' : '空闲'));
+        btn.textContent = zone + rr + '-' + pad2(cc);
+        (function (m, el) {
+          el.addEventListener('click', function () { selectSlot(m, el); });
+          el.addEventListener('mouseenter', function () { showTip(m, el); });
+          el.addEventListener('mouseleave', hideTip);
+          el.addEventListener('focus', function () { showTip(m, el); });
+          el.addEventListener('blur', hideTip);
+        })(meta, btn);
+        rowEl.appendChild(btn);
+        currentSlots.push({ meta: meta, el: btn });
+      }
+      matrix.appendChild(rowEl);
+    }
+    $('#zoneLabel').textContent = zone + ' 区 · ' + cfg.name + ' · 36 库位';
+  }
+
+  function selectSlot(meta, el) {
+    selectedMeta = meta;
+    var detail = $('#slotDetail');
+    detail.innerHTML = '';
+    var cur = document.createElement('span'); cur.className = 'cur'; cur.textContent = meta.code;
+    detail.appendChild(cur);
+    detail.appendChild(document.createTextNode(' · ' + meta.title + ' · ' + meta.meta));
+    detail.classList.remove('is-swap'); void detail.offsetWidth; detail.classList.add('is-swap');
+    var btn = $('#btnSlotBatch');
+    btn.disabled = meta.state === 'empty';
+    btn.textContent = meta.state === 'exception' ? '查看异常' : '查看批次';
+    if (viewMode === 'iso') {
+      renderIso();
+      flashIsoSel();
+    } else {
+      $$('.slot.is-selected').forEach(function (x) { x.classList.remove('is-selected'); });
+      var flatEl = (el && el.classList && el.classList.contains('slot')) ? el : document.querySelector('.slot[data-slot="' + meta.code + '"]');
+      if (flatEl) {
+        flatEl.classList.add('is-selected');
+        flatEl.classList.remove('is-pulse'); void flatEl.offsetWidth; flatEl.classList.add('is-pulse');
+        setTimeout(function () { flatEl.classList.remove('is-pulse'); }, 460);
+      }
+    }
+  }
+
+  function initZone(zone, preferred) {
+    buildZone(zone);
+    var target = currentSlots.find(function (s) { return s.meta.code === preferred; }) ||
+      currentSlots.find(function (s) { return s.meta.state === 'occupied'; }) || currentSlots[0];
+    if (target) selectSlot(target.meta, target.el);
+  }
+
+  $$('.zone-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.zone-btn').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('is-active'); b.setAttribute('aria-pressed', 'true');
+      var zone = b.getAttribute('data-zone');
+      initZone(zone, (ZONES[zone].pinned || [])[0]);
+      animateViewIn(viewMode === 'iso' ? $('#isoWrap') : $('#matrix'));
+    });
+  });
+  $('#btnSlotBatch').addEventListener('click', function () {
+    if (!selectedMeta) return;
+    toast(selectedMeta.state === 'exception'
+      ? '异常件 ' + selectedMeta.code + ' 已列入处理队列'
+      : '批次 ' + selectedMeta.batch + ' · ' + selectedMeta.item);
+  });
+
+  /* ---------- isometric 3D bay view（正交投影 + 拖动旋转 / 滚轮缩放） ---------- */
+  var isoMap = {};
+  var viewMode = 'iso';
+  var ISO_COL = 1.14, ISO_ROW = 0.84, ISO_BOX_X = 0.37, ISO_BOX_Z = 0.33, ISO_LAYER = 0.62, ISO_K = 100;
+  var isoView = { yaw: 0.20, pitch: 0.62, zoom: 1 };
+  var isoRaf = 0;
+  function isoDiamond(cx, cy, r) {
+    return [
+      cx.toFixed(1) + ',' + (cy - r).toFixed(1),
+      (cx + r * 0.78).toFixed(1) + ',' + cy.toFixed(1),
+      cx.toFixed(1) + ',' + (cy + r).toFixed(1),
+      (cx - r * 0.78).toFixed(1) + ',' + cy.toFixed(1)
+    ].join(' ');
+  }
+  function renderIso() {
+    var svg = $('#isoSvg');
+    if (!svg) return;
+    var active = document.activeElement;
+    var focusCode = active && active.getAttribute && active.getAttribute('data-slot') && active.classList && active.classList.contains('iso-slot') ? active.getAttribute('data-slot') : null;
+    var zone = (selectedMeta && selectedMeta.zone) || (currentSlots[0] && currentSlots[0].meta.zone) || 'A';
+    var st = isoView;
+    var cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);
+    function pr(x, y, z) {
+      var xr = x * cy - z * sy, zr = x * sy + z * cy;
+      return { x: xr * ISO_K, y: (zr * sp - y * cp) * ISO_K, d: zr * cp + y * sp };
+    }
+    function poly(pts3) {
+      var s = '';
+      for (var i = 0; i < pts3.length; i++) {
+        var q = pr(pts3[i][0], pts3[i][1], pts3[i][2]);
+        if (i) s += ' ';
+        s += q.x.toFixed(1) + ',' + q.y.toFixed(1);
+      }
+      return s;
+    }
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    function acc(x, y) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+    var items = [];
+    var hxT = ISO_COL / 2, hzT = ISO_ROW / 2, bx = ISO_BOX_X, bz = ISO_BOX_Z;
+    var facesDef = [
+      { nx: 1, nz: 0, cls: 'iso-face iso-face-right', s: 1 },
+      { nx: -1, nz: 0, cls: 'iso-face iso-face-right', s: -1 },
+      { nx: 0, nz: 1, cls: 'iso-face iso-face-left', s: 1 },
+      { nx: 0, nz: -1, cls: 'iso-face iso-face-left', s: -1 }
+    ];
+    for (var r = -1; r <= 3; r++) {
+      for (var c = -1; c <= 12; c++) {
+        var gx = (c - 5.5) * ISO_COL, gz = (r - 1) * ISO_ROW;
+        var inside = r >= 0 && r <= 2 && c >= 0 && c <= 11;
+        var floor3 = [[gx - hxT, 0, gz - hzT], [gx + hxT, 0, gz - hzT], [gx + hxT, 0, gz + hzT], [gx - hxT, 0, gz + hzT]];
+        floor3.forEach(function (p) { var q = pr(p[0], p[1], p[2]); acc(q.x, q.y); });
+        if (!inside) {
+          items.push({ d: pr(gx, 0, gz).d, html: '<g class="iso-ghost"><polygon class="iso-floor-ghost" points="' + poly(floor3) + '"/></g>' });
+          continue;
+        }
+        var meta = currentSlots[r * 12 + c].meta;
+        var idx = r * 12 + c;
+        var isSel = !!(selectedMeta && selectedMeta.code === meta.code);
+        var cls = 'iso-slot is-' + meta.state + (isSel ? ' is-selected' : '');
+        if (meta.state === 'occupied' && idx % 5 === 0) cls += ' is-hot';
+        var layers = meta.state === 'empty' ? 0 : (meta.state === 'occupied' ? Math.max(1, parseInt(meta.pallets || '1', 10)) : 1);
+        var inner = '<polygon class="iso-floor" points="' + poly(floor3) + '"/>';
+        if (layers) {
+          var stackHtml = '';
+          for (var k = 0; k < layers; k++) {
+            var y0 = k * ISO_LAYER, y1 = y0 + ISO_LAYER;
+            facesDef.forEach(function (f) {
+              if ((f.nx * sy + f.nz * cy) <= 0.0001) return;
+              var fp;
+              if (f.nx !== 0) {
+                var fx = gx + f.s * bx;
+                fp = [[fx, y0, gz - bz], [fx, y0, gz + bz], [fx, y1, gz + bz], [fx, y1, gz - bz]];
+              } else {
+                var fz = gz + f.s * bz;
+                fp = [[gx - bx, y0, fz], [gx + bx, y0, fz], [gx + bx, y1, fz], [gx - bx, y1, fz]];
+              }
+              fp.forEach(function (p) { var q = pr(p[0], p[1], p[2]); acc(q.x, q.y); });
+              stackHtml += '<polygon class="' + f.cls + '" points="' + poly(fp) + '"/>';
+            });
+            var top3 = [[gx - bx, y1, gz - bz], [gx + bx, y1, gz - bz], [gx + bx, y1, gz + bz], [gx - bx, y1, gz + bz]];
+            top3.forEach(function (p) { var q = pr(p[0], p[1], p[2]); acc(q.x, q.y); });
+            stackHtml += '<polygon class="iso-face iso-face-top" points="' + poly(top3) + '"/>';
+          }
+          inner += '<g class="iso-stack">' + stackHtml + '</g>';
+          if (meta.state === 'exception') {
+            var bq = pr(gx, layers * ISO_LAYER + 0.40, gz);
+            inner += '<polygon class="iso-beacon" points="' + isoDiamond(bq.x, bq.y, 9) + '"/>';
+            acc(bq.x - 10, bq.y - 10); acc(bq.x + 10, bq.y + 10);
+          }
+        }
+        // 包围盒按「所有库位最高 2 层 + 定位标记」预留，切换选中 / 库区时视图不抖动
+        var vt = pr(gx, 2 * ISO_LAYER + 0.62, gz);
+        acc(vt.x - 16, vt.y - 16); acc(vt.x + 16, vt.y + 16);
+        var stackD = layers ? pr(gx, layers * ISO_LAYER / 2, gz).d : pr(gx, 0, gz).d;
+        items.push({
+          d: Math.max(stackD, pr(gx, 0, gz).d),
+          html: '<g class="' + cls + '" data-slot="' + meta.code + '" tabindex="0" role="button" aria-label="' +
+            meta.code + '，' + (meta.state === 'exception' ? '异常' : meta.state === 'occupied' ? '占用' : '空闲') + '">' + inner + '</g>'
+        });
+      }
+    }
+    items.sort(function (a, b) { return a.d - b.d; });
+    var body = items.map(function (it) { return it.html; }).join('');
+    var overlay = '';
+    for (var cc = 0; cc < 12; cc++) {
+      var lq = pr((cc - 5.5) * ISO_COL, 0, ISO_ROW + hzT + 0.34);
+      overlay += '<text class="iso-label" x="' + lq.x.toFixed(1) + '" y="' + (lq.y + 4).toFixed(1) + '" text-anchor="middle">' + pad2(cc + 1) + '</text>';
+      acc(lq.x - 12, lq.y - 10); acc(lq.x + 12, lq.y + 16);
+    }
+    for (var rr = 0; rr < 3; rr++) {
+      var rq = pr(-5.5 * ISO_COL - hxT - 0.34, 0, (rr - 1) * ISO_ROW);
+      overlay += '<text class="iso-label" x="' + rq.x.toFixed(1) + '" y="' + (rq.y + 4).toFixed(1) + '" text-anchor="end">' + zone + (rr + 1) + '</text>';
+      acc(rq.x - 28, rq.y - 10); acc(rq.x + 6, rq.y + 16);
+    }
+    if (selectedMeta) {
+      var pm = /^[A-Z]-(\d{2})-(\d{2})$/.exec(selectedMeta.code || '');
+      if (pm) {
+        var pc = parseInt(pm[2], 10) - 1, prr = parseInt(pm[1], 10) - 1;
+        var px = (pc - 5.5) * ISO_COL, pz = (prr - 1) * ISO_ROW;
+        var players = selectedMeta.state === 'empty' ? 0 : (selectedMeta.state === 'occupied' ? Math.max(1, parseInt(selectedMeta.pallets || '1', 10)) : 1);
+        var ptop = players * ISO_LAYER;
+        var pbase = pr(px, ptop, pz);
+        var ptip = pr(px, ptop + 0.52, pz);
+        var pmk = pr(px, ptop + 0.62, pz);
+        overlay += '<g class="iso-pin">' +
+          '<line class="iso-pin-stem" x1="' + pbase.x.toFixed(1) + '" y1="' + pbase.y.toFixed(1) + '" x2="' + ptip.x.toFixed(1) + '" y2="' + ptip.y.toFixed(1) + '"/>' +
+          '<polygon class="iso-pin-ring" points="' + isoDiamond(pmk.x, pmk.y, 15) + '"/>' +
+          '<polygon class="iso-pin-head" points="' + isoDiamond(pmk.x, pmk.y, 9) + '"/>' +
+          '<polygon class="iso-pin-core" points="' + isoDiamond(pmk.x, pmk.y, 3) + '"/>' +
+          '</g>';
+        acc(pmk.x - 16, pmk.y - 16); acc(pmk.x + 16, pmk.y + 16);
+      }
+    }
+    svg.innerHTML = body + overlay;
+    isoMap = {};
+    $$('.iso-slot', svg).forEach(function (g) { isoMap[g.getAttribute('data-slot')] = g; });
+    svg.setAttribute('aria-label', zone + ' 区库位立体视图，3 排 × 12 列，可拖动旋转');
+    var pad = 16;
+    var bw = (maxX - minX) + pad * 2, bh = (maxY - minY) + pad * 2;
+    var z = Math.max(0.6, Math.min(3, st.zoom));
+    var vw = bw / z, vh = bh / z;
+    var cx0 = (minX + maxX) / 2, cy0 = (minY + maxY) / 2;
+    svg.setAttribute('viewBox', (cx0 - vw / 2).toFixed(1) + ' ' + (cy0 - vh / 2).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
+    if (focusCode && isoMap[focusCode]) { try { isoMap[focusCode].focus({ preventScroll: true }); } catch (err) {} }
+  }
+  function scheduleIso() {
+    if (isoRaf) return;
+    isoRaf = requestAnimationFrame(function () { isoRaf = 0; renderIso(); });
+  }
+  var isoWrapEl = $('#isoWrap'), isoSvgEl = $('#isoSvg');
+  function isoSlotFromEvent(e) {
+    var t = e.target;
+    while (t && t !== isoSvgEl) {
+      if (t.getAttribute && t.getAttribute('data-slot') && t.classList && t.classList.contains('iso-slot')) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  function isoMetaByCode(code) {
+    for (var i = 0; i < currentSlots.length; i++) if (currentSlots[i].meta.code === code) return currentSlots[i].meta;
+    return null;
+  }
+  var isoSuppressClick = false;
+  isoSvgEl.addEventListener('click', function (e) {
+    if (isoSuppressClick) { isoSuppressClick = false; return; }
+    var g = isoSlotFromEvent(e);
+    if (!g) return;
+    var m = isoMetaByCode(g.getAttribute('data-slot'));
+    if (m) selectSlot(m, g);
+  });
+  isoSvgEl.addEventListener('mouseover', function (e) {
+    if (isoDragState) return;
+    var g = isoSlotFromEvent(e);
+    if (g) { var m = isoMetaByCode(g.getAttribute('data-slot')); if (m) showTip(m, g); } else hideTip();
+  });
+  isoSvgEl.addEventListener('mouseleave', function () { hideTip(); });
+  isoSvgEl.addEventListener('focusin', function (e) {
+    var g = isoSlotFromEvent(e);
+    if (g) { var m = isoMetaByCode(g.getAttribute('data-slot')); if (m) showTip(m, g); }
+  });
+  isoSvgEl.addEventListener('focusout', function () { hideTip(); });
+  isoSvgEl.addEventListener('keydown', function (e) {
+    var g = isoSlotFromEvent(e);
+    if (g && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      var m = isoMetaByCode(g.getAttribute('data-slot'));
+      if (m) selectSlot(m, g);
+      return;
+    }
+    if ((g || e.target === isoSvgEl) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      e.preventDefault();
+      if (e.key === 'ArrowLeft') isoView.yaw -= 0.09;
+      else if (e.key === 'ArrowRight') isoView.yaw += 0.09;
+      else if (e.key === 'ArrowUp') isoView.pitch = Math.min(1.35, isoView.pitch + 0.06);
+      else isoView.pitch = Math.max(0.20, isoView.pitch - 0.06);
+      scheduleIso();
+    }
+  });
+  var isoDragState = null, isoDragging = false;
+  function isoOnMove(e) {
+    if (!isoDragState) return;
+    var dx = e.clientX - isoDragState.x, dy = e.clientY - isoDragState.y;
+    if (!isoDragging && (dx * dx + dy * dy) > 16) {
+      isoDragging = true;
+      isoWrapEl.classList.add('is-dragging');
+      hideTip();
+    }
+    if (!isoDragging) return;
+    isoView.yaw = isoDragState.yaw - dx * 0.0065;
+    isoView.pitch = Math.min(1.35, Math.max(0.20, isoDragState.pitch + dy * 0.005));
+    scheduleIso();
+  }
+  function isoEndDrag() {
+    if (!isoDragState) return;
+    var moved = isoDragging;
+    isoDragState = null; isoDragging = false;
+    isoWrapEl.classList.remove('is-dragging');
+    window.removeEventListener('pointermove', isoOnMove);
+    window.removeEventListener('pointerup', isoEndDrag);
+    window.removeEventListener('pointercancel', isoEndDrag);
+    if (moved) {
+      isoSuppressClick = true;
+      setTimeout(function () { isoSuppressClick = false; }, 80);
+    }
+  }
+  isoWrapEl.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    isoDragState = { x: e.clientX, y: e.clientY, yaw: isoView.yaw, pitch: isoView.pitch };
+    isoDragging = false;
+    window.addEventListener('pointermove', isoOnMove);
+    window.addEventListener('pointerup', isoEndDrag);
+    window.addEventListener('pointercancel', isoEndDrag);
+  });
+  isoWrapEl.addEventListener('wheel', function (e) {
+    if (isoWrapEl.hidden) return;
+    e.preventDefault();
+    isoView.zoom = Math.min(3, Math.max(0.65, isoView.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+    scheduleIso();
+  }, { passive: false });
+  var isoSelTimer = 0, viewAnimTimer = 0;
+  function flashIsoSel() {
+    var svg = $('#isoSvg');
+    if (!svg) return;
+    svg.classList.remove('is-sel-anim'); void svg.getBoundingClientRect();
+    svg.classList.add('is-sel-anim');
+    clearTimeout(isoSelTimer);
+    isoSelTimer = setTimeout(function () { svg.classList.remove('is-sel-anim'); }, 300);
+  }
+  function animateViewIn(el) {
+    if (!el || (reduceMotion && reduceMotion.matches)) return;
+    el.classList.remove('is-view-in'); void el.offsetWidth; el.classList.add('is-view-in');
+    clearTimeout(viewAnimTimer);
+    viewAnimTimer = setTimeout(function () { el.classList.remove('is-view-in'); }, 320);
+  }
+  function setView(mode) {
+    viewMode = mode;
+    var isoWrap = $('#isoWrap'), matrix = $('#matrix');
+    isoWrap.hidden = mode !== 'iso';
+    matrix.hidden = mode !== 'flat';
+    $('.stack--left').classList.toggle('is-iso', mode === 'iso');
+    var toggle = $('#viewToggle');
+    if (toggle) {
+      toggle.classList.toggle('is-flat', mode === 'flat');
+      toggle.classList.remove('is-switching'); void toggle.offsetWidth; toggle.classList.add('is-switching');
+      setTimeout(function () { toggle.classList.remove('is-switching'); }, 320);
+    }
+    $$('.view-btn').forEach(function (b) {
+      var on = b.getAttribute('data-view') === mode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    hideTip();
+    if (mode === 'iso') {
+      renderIso();
+      animateViewIn(isoWrap);
+      flashIsoSel();
+    } else {
+      $$('.slot.is-selected').forEach(function (x) { x.classList.remove('is-selected'); });
+      if (selectedMeta) {
+        var f = document.querySelector('.slot[data-slot="' + selectedMeta.code + '"]');
+        if (f) f.classList.add('is-selected');
+      }
+      animateViewIn(matrix);
+    }
+  }
+  $$('.view-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+  });
+
+  /* ---------- chart ---------- */
+  var CHART = [
+    { day: '12-15', v: 268 }, { day: '12-16', v: 291 }, { day: '12-17', v: 254 },
+    { day: '12-18', v: 305 }, { day: '12-19', v: 288 }, { day: '12-20', v: 276 }, { day: '12-21', v: 312 }
+  ];
+  function renderChart() {
+    var chart = $('#chart');
+    chart.innerHTML = '';
+    var y = document.createElement('div'); y.className = 'chart-y'; y.setAttribute('aria-hidden', 'true');
+    [400, 300, 200, 100, 0].forEach(function (n) { var s = document.createElement('span'); s.textContent = String(n); y.appendChild(s); });
+    var plot = document.createElement('div'); plot.className = 'chart-plot';
+    CHART.forEach(function (d, i) {
+      var pct = Math.round((d.v / 400) * 1000) / 10;
+      var col = document.createElement('div'); col.className = 'bar-col' + (i === CHART.length - 1 ? ' is-today' : '');
+      col.style.setProperty('--i', String(i));
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bar-btn';
+      btn.setAttribute('aria-label', d.day.slice(0, 2) + ' 月 ' + d.day.slice(3) + ' 日，出库 ' + d.v + ' 托');
+      var val = document.createElement('span'); val.className = 'bar-val'; val.style.bottom = 'calc(' + pct + '% + 4px)'; val.textContent = d.v + ' 托';
+      var fill = document.createElement('span'); fill.className = 'bar-fill'; fill.style.height = pct + '%';
+      btn.appendChild(val); btn.appendChild(fill);
+      var day = document.createElement('span'); day.className = 'bar-day'; day.textContent = d.day;
+      col.appendChild(btn); col.appendChild(day);
+      plot.appendChild(col);
+    });
+    chart.appendChild(y); chart.appendChild(plot);
+  }
+
+  /* ---------- cold chain link ---------- */
+  var coldBusy = false;
+  function addLog(log, ts, text, cls) {
+    var line = document.createElement('div'); line.className = 'log-line ' + cls;
+    var t = document.createElement('span'); t.className = 'ts'; t.textContent = ts;
+    var s = document.createElement('span'); s.textContent = text;
+    line.appendChild(t); line.appendChild(s); log.appendChild(line);
+  }
+  $('#btnColdRetry').addEventListener('click', function () {
+    if (coldBusy) return;
+    coldBusy = true;
+    var tag = $('#coldTag'); tag.className = 'tag tag--info'; tag.textContent = '同步中';
+    setSyncBusy(true);
+    var log = $('#coldLog'); log.innerHTML = '';
+    addLog(log, '08:44:01', 'SYNC B-COLD // REQUEST', 'is-dim');
+    var strip = document.createElement('div'); strip.className = 'loading-strip'; strip.setAttribute('role', 'progressbar'); strip.setAttribute('aria-label', '正在同步冷链链路');
+    log.appendChild(strip);
+    var btn = $('#btnColdRetry'); btn.disabled = true;
+    setTimeout(function () {
+      coldBusy = false;
+      tag.className = 'tag tag--ok'; tag.textContent = '正常';
+      log.innerHTML = '';
+      addLog(log, '08:44:02', 'LINK B-COLD // ONLINE', 'is-ok');
+      addLog(log, '08:44:02', 'TEMP 4.2°C · RH 45% · STABLE', 'is-ok');
+      setSyncBusy(false);
+      btn.disabled = false; btn.textContent = '更新监测';
+      flashStats();
+      toast('冷链监测已更新 · B 区 4.2°C');
+    }, 800);
+  });
+
+  /* ---------- exceptions ---------- */
+  var excCount = 7;
+  $$('#excList .exc-row').forEach(function (row) {
+    var btn = row.querySelector('button');
+    btn.addEventListener('click', function () {
+      if (row.classList.contains('is-done')) return;
+      row.classList.add('is-done');
+      btn.textContent = '已派单'; btn.disabled = true;
+      excCount = Math.max(0, excCount - 1);
+      $('#excCount').textContent = excCount + ' 件';
+      toast('已生成处理工单 · ' + row.getAttribute('data-exc'));
+    });
+  });
+
+  /* ---------- stock ledger (drawer) ---------- */
+  var stock = [
+    { slot: 'A-02-07', batch: 'LOT-20261218-04', name: '冻干试剂', qty: 2, status: '已上架', time: '12-18 14:20' },
+    { slot: 'A-01-03', batch: 'LOT-20261219-02', name: '医用耗材', qty: 4, status: '已上架', time: '12-19 09:05' },
+    { slot: 'B-02-05', batch: 'LOT-20261220-01', name: '冷链箱', qty: 3, status: '待入库', time: '12-20 16:40' },
+    { slot: 'A-03-02', batch: 'LOT-20261221-01', name: '抗生素原料', qty: 6, status: '待检', time: '12-21 07:35' },
+    { slot: 'C-01-08', batch: 'LOT-20261217-05', name: '玻璃输液瓶', qty: 8, status: '已上架', time: '12-17 11:12' },
+    { slot: 'C-02-04', batch: 'LOT-20261220-03', name: '包装纸箱', qty: 12, status: '待入库', time: '12-20 18:22' },
+    { slot: 'B-01-04', batch: 'LOT-20261215-02', name: '校准标准品', qty: 1, status: '异常', time: '12-15 10:48' },
+    { slot: 'D-02-06', batch: 'LOT-20261221-02', name: '消毒液', qty: 5, status: '待入库', time: '12-21 08:10' }
+  ];
+  var selected = new Set();
+  var activeFilter = 'all';
+  var query = '';
+  var loading = false;
+
+  function tagClass(status) {
+    return status === '已上架' ? 'tag--ok' : status === '待入库' ? 'tag--info' : status === '待检' ? 'tag--warn' : status === '异常' ? 'tag--danger' : 'tag--muted';
+  }
+  function visibleRows() {
+    var q = query.trim().toLowerCase();
+    return stock.filter(function (r) {
+      var okFilter = activeFilter === 'all' || r.status === activeFilter;
+      var okQuery = !q || (r.slot + ' ' + r.batch + ' ' + r.name).toLowerCase().indexOf(q) !== -1;
+      return okFilter && okQuery;
+    });
+  }
+  function updateSelectionUI() {
+    var rows = visibleRows();
+    var selVisible = rows.filter(function (r) { return selected.has(r.batch); }).length;
+    $('#selCount').textContent = '已选 ' + selVisible + ' 项';
+    $('#btnBulkShelf').disabled = selVisible === 0 || loading;
+    var all = $('#chkAll');
+    all.checked = rows.length > 0 && selVisible === rows.length;
+    all.indeterminate = selVisible > 0 && selVisible < rows.length;
+    all.disabled = rows.length === 0 || loading;
+  }
+  function renderStock() {
+    var tbody = $('#stockBody');
+    tbody.innerHTML = '';
+    if (loading) {
+      for (var i = 0; i < 5; i++) {
+        var tr = document.createElement('tr');
+        ['', '64px', '116px', '88px', '28px', '52px', '76px'].forEach(function (w, ci) {
+          var td = document.createElement('td');
+          if (ci === 0) td.innerHTML = '<span class="chk"></span>';
+          else { var sk = document.createElement('span'); sk.className = 'sk'; sk.style.width = w; td.appendChild(sk); }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+      updateSelectionUI();
+      return;
+    }
+    var rows = visibleRows();
+    if (!rows.length) {
+      var trE = document.createElement('tr');
+      var tdE = document.createElement('td'); tdE.colSpan = 7; tdE.className = 'state-cell';
+      var box = document.createElement('div'); box.className = 'state-box';
+      box.appendChild(svgIcon('i-info'));
+      var b = document.createElement('b'); b.textContent = '没有匹配的库存记录';
+      var p = document.createElement('span');
+      p.textContent = query.trim() ? '没有找到与「' + query.trim() + '」匹配的库位、批次或品名，换个关键词试试。' : '当前筛选条件下没有库存记录，切换状态筛选查看全部。';
+      var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'cmd-btn cmd-btn--sm'; clear.textContent = '清除筛选';
+      clear.addEventListener('click', function () {
+        query = ''; activeFilter = 'all'; $('#searchInput').value = '';
+        $$('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+        renderStock();
+      });
+      box.appendChild(b); box.appendChild(p); box.appendChild(clear);
+      tdE.appendChild(box); trE.appendChild(tdE); tbody.appendChild(trE);
+      updateSelectionUI();
+      return;
+    }
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      if (selected.has(r.batch)) tr.className = 'is-selected';
+      var tdChk = document.createElement('td');
+      var wrap = document.createElement('span'); wrap.className = 'chk';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = selected.has(r.batch);
+      cb.setAttribute('aria-label', '选择 ' + r.slot + ' ' + r.name);
+      cb.addEventListener('change', function () {
+        if (cb.checked) selected.add(r.batch); else selected.delete(r.batch);
+        tr.classList.toggle('is-selected', cb.checked);
+        updateSelectionUI();
+      });
+      wrap.appendChild(cb); tdChk.appendChild(wrap);
+      var tdSlot = document.createElement('td'); tdSlot.className = 'cell-code'; tdSlot.textContent = r.slot;
+      var tdBatch = document.createElement('td'); tdBatch.className = 'cell-code'; tdBatch.textContent = r.batch;
+      var tdName = document.createElement('td'); tdName.textContent = r.name;
+      var tdQty = document.createElement('td'); tdQty.className = 'num'; tdQty.textContent = String(r.qty);
+      var tdStatus = document.createElement('td');
+      var tag = document.createElement('span'); tag.className = 'tag ' + tagClass(r.status); tag.textContent = r.status;
+      tdStatus.appendChild(tag);
+      var tdTime = document.createElement('td'); tdTime.className = 'cell-code'; tdTime.textContent = r.time;
+      [tdChk, tdSlot, tdBatch, tdName, tdQty, tdStatus, tdTime].forEach(function (td) { tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    updateSelectionUI();
+  }
+
+  /* ---------- drawer ---------- */
+  var drawer = $('#drawer');
+  var drawerScrim = $('#drawerScrim');
+  var lastFocusDrawer = null;
+  function onDrawerKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === 'Tab') trapTab(drawer, e);
+  }
+  function openDrawer() {
+    lastFocusDrawer = document.activeElement;
+    drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden', 'false');
+    drawerScrim.classList.add('is-open');
+    document.addEventListener('keydown', onDrawerKey);
+    setTimeout(function () { $('#btnDrawerClose').focus(); }, 60);
+  }
+  function closeDrawer() {
+    drawer.classList.remove('is-open'); drawer.setAttribute('aria-hidden', 'true');
+    drawerScrim.classList.remove('is-open');
+    document.removeEventListener('keydown', onDrawerKey);
+    if (lastFocusDrawer && typeof lastFocusDrawer.focus === 'function') lastFocusDrawer.focus();
+  }
+  $('#btnLedger').addEventListener('click', openDrawer);
+  $('#btnDrawerClose').addEventListener('click', closeDrawer);
+  drawerScrim.addEventListener('click', closeDrawer);
+
+  /* ---------- stock interactions ---------- */
+  $('#searchInput').addEventListener('input', function (e) { query = e.target.value; renderStock(); });
+  $$('[data-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      activeFilter = b.getAttribute('data-filter');
+      $$('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      renderStock();
+    });
+  });
+  $('#chkAll').addEventListener('change', function (e) {
+    visibleRows().forEach(function (r) { if (e.target.checked) selected.add(r.batch); else selected.delete(r.batch); });
+    renderStock();
+  });
+  $('#btnRefresh').addEventListener('click', function () {
+    if (loading) return;
+    loading = true;
+    $('#btnRefresh').disabled = true;
+    $('#syncNote').textContent = '正在同步库存数据…';
+    setSyncBusy(true);
+    renderStock();
+    setTimeout(function () {
+      loading = false;
+      $('#btnRefresh').disabled = false;
+      $('#syncNote').textContent = '数据同步于 08:44';
+      setSyncBusy(false);
+      renderStock();
+      flashStats();
+      toast('库存台账已同步 · 08:44');
+    }, 700);
+  });
+  $('#btnBulkShelf').addEventListener('click', function () {
+    var n = 0;
+    stock.forEach(function (r) { if (selected.has(r.batch) && r.status !== '已上架') { r.status = '已上架'; n += 1; } });
+    selected.clear();
+    renderStock();
+    toast('已上架 ' + n + ' 项 · 库位已更新');
+  });
+  $('#btnExport').addEventListener('click', function () { toast('日报已生成 · 2026-12-21 早班'); });
+
+  /* ---------- modal ---------- */
+  var modal = $('#modal');
+  var form = $('#inboundForm');
+  var lastFocus = null;
+  var zonePickValue = 'A';
+
+  function onModalKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') trapTab(modal, e);
+  }
+  function clearErrors() {
+    ['name', 'batch', 'qty'].forEach(function (id) {
+      var wrap = $('#f-' + id); if (!wrap) return;
+      wrap.classList.remove('has-error');
+      var input = wrap.querySelector('input'); if (input) input.removeAttribute('aria-invalid');
+    });
+  }
+  function openModal() {
+    lastFocus = document.activeElement;
+    clearErrors();
+    modal.hidden = false;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onModalKey);
+    setTimeout(function () { $('#inName').focus(); }, 30);
+  }
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onModalKey);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  $('#btnNewInbound').addEventListener('click', openModal);
+  $('#btnModalClose').addEventListener('click', closeModal);
+  $('#btnModalCancel').addEventListener('click', closeModal);
+  modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeModal(); });
+
+  $$('#zonePick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      zonePickValue = b.getAttribute('data-zonepick');
+      $$('#zonePick button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+
+  function setErr(id, msg) {
+    var wrap = $('#f-' + id);
+    wrap.classList.add('has-error');
+    var input = wrap.querySelector('input');
+    if (input) input.setAttribute('aria-invalid', 'true');
+    if (msg) wrap.querySelector('.err').textContent = msg;
+  }
+  function validate() {
+    clearErrors();
+    var ok = true;
+    var name = $('#inName').value.trim();
+    var batch = $('#inBatch').value.trim().toUpperCase();
+    var qtyRaw = $('#inQty').value.trim();
+    if (!name) { setErr('name', '请填写品名'); ok = false; }
+    if (!/^LOT-\d{8}-\d{2}$/.test(batch)) { setErr('batch', '批次号格式应为 LOT-YYYYMMDD-NN'); ok = false; }
+    else if (stock.some(function (r) { return r.batch.toUpperCase() === batch; })) { setErr('batch', '该批次已存在，请核对批次号'); ok = false; }
+    var q = Number(qtyRaw);
+    if (!qtyRaw || !Number.isInteger(q) || q < 1 || q > 99) { setErr('qty', '请输入 1–99 之间的整数'); ok = false; }
+    return ok ? { name: name, batch: batch, qty: q, zone: zonePickValue } : null;
+  }
+  ['inName', 'inBatch', 'inQty'].forEach(function (id) {
+    var el = $('#' + id);
+    el.addEventListener('input', function () {
+      var wrap = el.closest('.field');
+      if (wrap && wrap.classList.contains('has-error')) { wrap.classList.remove('has-error'); el.removeAttribute('aria-invalid'); }
+    });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = validate();
+    if (!data) {
+      var firstErr = modal.querySelector('.has-error input');
+      if (firstErr) firstErr.focus();
+      return;
+    }
+    var now = new Date();
+    var time = pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    stock.unshift({ slot: '待分配', batch: data.batch, name: data.name, qty: data.qty, status: '待入库', time: time });
+    selected.clear();
+    query = ''; activeFilter = 'all';
+    $('#searchInput').value = '';
+    $$('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+    renderStock();
+    closeModal();
+    form.reset();
+    zonePickValue = 'A';
+    $$('#zonePick button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-zonepick') === 'A' ? 'true' : 'false'); });
+    toast('入库单已创建 · ' + data.batch + ' · ' + data.zone + ' 区待收货');
+  });
+
+  /* ---------- init ---------- */
+  initZone('A', 'A-02-07');
+  renderChart();
+  renderStock();
+
+  /* ---------- PRTS rack-scan loading & motion ---------- */
+  var bootEl = $('#boot');
+  var bootTimers = [];
+  var bootDone = false;
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var BOOT_BAYS = 36, BOOT_LEDS = 18;
+  var BOOT_STEPS = [
+    { at: 40, pct: 8, phase: '终端握手' },
+    { at: 300, pct: 28, phase: '权限校验' },
+    { at: 620, pct: 61, phase: '库位扫描' },
+    { at: 930, pct: 86, phase: '冷链回路' },
+    { at: 1200, pct: 100, phase: '库存对账' }
+  ];
+  var bootCells = [], bootStepEls = [], bootLedEls = [];
+  (function buildBootUI() {
+    var rack = $('#bootRack');
+    for (var i = 0; i < BOOT_BAYS; i++) {
+      var c = document.createElement('span'); c.className = 'boot-cell'; rack.appendChild(c); bootCells.push(c);
+    }
+    var steps = $('#bootSteps');
+    ['终端握手', '权限校验', '库位扫描', '冷链回路', '库存对账'].forEach(function (name, idx) {
+      var li = document.createElement('li'); li.className = 'boot-step';
+      var dot = document.createElement('i'); dot.setAttribute('aria-hidden', 'true');
+      var tx = document.createElement('span'); tx.textContent = '0' + (idx + 1) + ' ' + name;
+      var st = document.createElement('em'); st.textContent = 'STANDBY';
+      li.appendChild(dot); li.appendChild(tx); li.appendChild(st);
+      steps.appendChild(li); bootStepEls.push(li);
+    });
+    var leds = $('#bootLeds');
+    for (var j = 0; j < BOOT_LEDS; j++) {
+      var l = document.createElement('i'); leds.appendChild(l); bootLedEls.push(l);
+    }
+  })();
+  var enterTimer = 0, countTimer = 0, countToken = 0;
+  function runCountUp(instant) {
+    var token = ++countToken;
+    $$('.num-anim').forEach(function (el) {
+      var target = parseFloat(el.getAttribute('data-final'));
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      function fmt(v) {
+        if (dec) return v.toFixed(dec);
+        return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+      if (instant) { el.textContent = fmt(target); return; }
+      var start = null, dur = 320;
+      el.textContent = fmt(0);
+      function step(ts) {
+        if (token !== countToken) return;
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur);
+        var e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(target * e);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function playPageEnter() {
+    if (reduceMotion.matches) { runCountUp(true); return; }
+    document.body.classList.add('is-enter');
+    runCountUp(false);
+    clearTimeout(countTimer);
+    countTimer = setTimeout(function () { runCountUp(true); }, 480);
+    var chart = $('#chart');
+    chart.classList.remove('is-enter'); void chart.offsetWidth; chart.classList.add('is-enter');
+    clearTimeout(enterTimer);
+    enterTimer = setTimeout(function () {
+      document.body.classList.remove('is-enter');
+      chart.classList.remove('is-enter');
+    }, 900);
+  }
+  function finishBoot(instant) {
+    if (bootDone) return;
+    bootDone = true;
+    bootTimers.forEach(clearTimeout); bootTimers = [];
+    bootCells.forEach(function (c) { c.className = 'boot-cell is-done'; });
+    bootStepEls.forEach(function (li) { li.className = 'boot-step is-done'; var em = li.querySelector('em'); if (em) em.textContent = 'OK'; });
+    bootLedEls.forEach(function (l) { l.className = 'is-ready'; });
+    $('#bootCount').textContent = String(BOOT_BAYS);
+    $('#bootPhase').textContent = '扫描完成';
+    $('#bootLeds').setAttribute('aria-valuenow', '100');
+    bootEl.classList.add('is-done');
+    var hide = function () {
+      bootEl.hidden = true;
+      bootEl.classList.remove('is-done');
+      playPageEnter();
+    };
+    if (instant || reduceMotion.matches) hide();
+    else bootTimers.push(setTimeout(hide, 460));
+  }
+  function startBoot() {
+    bootDone = false;
+    bootTimers.forEach(clearTimeout); bootTimers = [];
+    bootEl.hidden = false;
+    bootEl.classList.remove('is-done');
+    bootCells.forEach(function (c) { c.className = 'boot-cell'; });
+    bootStepEls.forEach(function (li) { li.className = 'boot-step'; var em = li.querySelector('em'); if (em) em.textContent = 'STANDBY'; });
+    bootLedEls.forEach(function (l) { l.className = ''; });
+    $('#bootCount').textContent = '00';
+    $('#bootPhase').textContent = '终端握手';
+    $('#bootLeds').setAttribute('aria-valuenow', '0');
+    if (reduceMotion.matches) { finishBoot(true); return; }
+    for (var ci = 0; ci < BOOT_BAYS; ci++) {
+      (function (n) {
+        bootTimers.push(setTimeout(function () {
+          if (bootDone) return;
+          bootCells[n].classList.add('is-on');
+          var done = n + 1;
+          $('#bootCount').textContent = (done < 10 ? '0' : '') + done;
+        }, 60 + n * 31));
+      })(ci);
+    }
+    BOOT_STEPS.forEach(function (s, idx) {
+      bootTimers.push(setTimeout(function () {
+        if (bootDone) return;
+        $('#bootPhase').textContent = s.phase;
+        $('#bootLeds').setAttribute('aria-valuenow', String(s.pct));
+        var lit = Math.round(s.pct / 100 * BOOT_LEDS);
+        bootLedEls.forEach(function (l, i) { l.className = i < lit ? 'is-on' : ''; });
+        bootStepEls.forEach(function (li, i) {
+          li.className = 'boot-step' + (i < idx ? ' is-done' : i === idx ? ' is-active' : '');
+          var em = li.querySelector('em');
+          if (em) em.textContent = i < idx ? 'OK' : i === idx ? 'SCANNING' : 'STANDBY';
+        });
+      }, s.at));
+    });
+    bootTimers.push(setTimeout(function () { finishBoot(false); }, 1480));
+  }
+  bootEl.addEventListener('pointerdown', function () { if (!bootDone) finishBoot(false); });
+  $('#btnBootSkip').addEventListener('click', function () { if (!bootDone) finishBoot(false); });
+  document.addEventListener('keydown', function () {
+    if (!bootEl.hidden && !bootDone) finishBoot(false);
+  });
+  $('#btnReplayBoot').addEventListener('click', function () { startBoot(); });
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function () {
+      if (!reduceMotion.matches) return;
+      if (!bootEl.hidden) finishBoot(true);
+      document.body.classList.remove('is-enter');
+      var c = $('#chart'); if (c) c.classList.remove('is-enter');
+      runCountUp(true);
+    });
+  }
+  startBoot();
+
+})();
+</script>
+</body>
+</html>

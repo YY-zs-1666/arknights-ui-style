@@ -1,0 +1,480 @@
+﻿/* ============================================================
+   Arknights UI Style — Faction Skins
+   Layer 2 semantic token overrides, one block per faction.
+   Usage: <body class="ak-ui" data-ak-faction="rhine-lab">
+          <link rel="stylesheet" href="assets/factions.css">
+   Default (no attribute) = Rhodes Island base tokens.
+   Source: 《明日方舟阵营美术设计语言分析》论文集 (23 factions)
+           + 阵营 PV / 特别映像帧素材（本地私有资料，未随仓库发布）.
+   Evidence: rhodes-island = 197 in-game UI screenshots (measured).
+             rhine-lab, columbia, ursus, iberia, yan, laterano, minos,
+             victoria, leithanien, sargon, sami, kjerag, aegir = PV frame
+             palettes (measured, no in-game UI screenshots yet).
+             Remaining 9 factions = thesis-derived (inferred).
+   ============================================================ */
+
+/* ---------- Rhodes Island (default, evidence-backed) ---------- */
+[data-ak-faction="rhodes-island"] {
+  --ak-bg-page: #E9EAEB;
+  --ak-bg-page-dark: #1D1E20;
+  --ak-bg-panel: #FDFDFD;
+  --ak-bg-panel-dark: #131114;
+  --ak-bg-glass: rgba(29, 30, 32, 0.72);
+  --ak-text-primary: #1D1E20;
+  --ak-text-secondary: #7B818A;
+  --ak-text-inverse: #FDFDFD;
+  --ak-text-inverse-muted: #C0C2C6;
+  --ak-border-hairline: rgba(19, 17, 20, 0.16);
+  --ak-border-inverse: rgba(253, 253, 253, 0.22);
+  --ak-accent: #0795D5;
+  --ak-accent-strong: #0173A8;
+  --ak-accent-deep: #0A607B;
+  --ak-accent-soft: rgba(7, 149, 213, 0.14);
+}
+
+/* ---------- Rhine Lab (莱茵生命 · 医疗/生物科技 · PV 帧实测：暖象牙白 + 墨黑 + 单点橙) ---------- */
+[data-ak-faction="rhine-lab"] {
+  --ak-bg-page: #E4DFD8;
+  --ak-bg-page-dark: #0A0A0A;
+  --ak-bg-panel: #F6F3EE;
+  --ak-bg-panel-dark: #111111;
+  --ak-bg-glass: rgba(10, 10, 10, 0.78);
+  --ak-text-primary: #111111;
+  --ak-text-secondary: #6B655E;
+  --ak-text-inverse: #F5F5F2;
+  --ak-text-inverse-muted: #BFB8B0;
+  --ak-border-hairline: rgba(17, 17, 17, 0.16);
+  --ak-border-inverse: rgba(245, 245, 242, 0.22);
+  --ak-accent: #E27414;
+  --ak-accent-strong: #B85A08;
+  --ak-accent-deep: #8A4306;
+  --ak-accent-soft: rgba(225, 125, 17, 0.14);
+  --ak-accent-alt: #C7F34E; /* activation marker only, tiny area */
+  --ak-accent-contrast: #111111;
+}
+
+/* ---------- Penguin Logistics (企鹅物流 · 快递/潮流) ---------- */
+[data-ak-faction="penguin-logistics"] {
+  --ak-bg-page: #F4F1EC;
+  --ak-bg-page-dark: #17171A;
+  --ak-bg-panel: #FFFFFF;
+  --ak-bg-panel-dark: #101012;
+  --ak-bg-glass: rgba(20, 20, 24, 0.74);
+  --ak-text-primary: #141416;
+  --ak-text-secondary: #6E6A66;
+  --ak-text-inverse: #FFFFFF;
+  --ak-text-inverse-muted: #C9C5BF;
+  --ak-border-hairline: rgba(20, 20, 22, 0.18);
+  --ak-border-inverse: rgba(255, 255, 255, 0.24);
+  --ak-accent: #E0332B;
+  --ak-accent-strong: #B8241E;
+  --ak-accent-deep: #8A1A15;
+  --ak-accent-soft: rgba(224, 51, 43, 0.14);
+}
+
+/* ---------- Columbia (哥伦比亚 · 科技/金融/企业 · HAYDN 帧实测：黑白 + 琥珀金) ---------- */
+[data-ak-faction="columbia"] {
+  --ak-bg-page: #F1F0EE;
+  --ak-bg-page-dark: #0B0B0D;
+  --ak-bg-panel: #FDFDFC;
+  --ak-bg-panel-dark: #121214;
+  --ak-bg-glass: rgba(11, 11, 13, 0.78);
+  --ak-text-primary: #141416;
+  --ak-text-secondary: #6E6A66;
+  --ak-text-inverse: #F7F7F5;
+  --ak-text-inverse-muted: #BDB9B4;
+  --ak-border-hairline: rgba(20, 20, 22, 0.16);
+  --ak-border-inverse: rgba(247, 247, 245, 0.22);
+  --ak-accent: #B0732F;
+  --ak-accent-strong: #8E5A22;
+  --ak-accent-deep: #6B4318;
+  --ak-accent-soft: rgba(196, 137, 68, 0.16);
+  --ak-accent-contrast: #111111;
+}
+
+/* ---------- Blacksteel (黑钢国际 · 安保/军工/B2B) ---------- */
+[data-ak-faction="blacksteel"] {
+  --ak-bg-page: #E7E8EA;
+  --ak-bg-page-dark: #121418;
+  --ak-bg-panel: #F5F6F7;
+  --ak-bg-panel-dark: #0E1013;
+  --ak-bg-glass: rgba(16, 18, 22, 0.78);
+  --ak-text-primary: #14161A;
+  --ak-text-secondary: #6A7078;
+  --ak-text-inverse: #F5F6F7;
+  --ak-text-inverse-muted: #AEB4BC;
+  --ak-border-hairline: rgba(20, 22, 26, 0.18);
+  --ak-border-inverse: rgba(245, 246, 247, 0.22);
+  --ak-accent: #F07A1A;
+  --ak-accent-strong: #C45F0E;
+  --ak-accent-deep: #9A4A0A;
+  --ak-accent-soft: rgba(240, 122, 26, 0.14);
+  --ak-accent-contrast: #14110E;
+}
+
+/* ---------- Victoria (维多利亚 · 重工/制造/旧式机构 · PV 帧实测：煤黑蓝 + 黄铜 + 砖红) ---------- */
+[data-ak-faction="victoria"] {
+  --ak-bg-page: #E9E4D8;
+  --ak-bg-page-dark: #1A1815;
+  --ak-bg-panel: #F5F0E5;
+  --ak-bg-panel-dark: #23211D;
+  --ak-bg-glass: rgba(26, 24, 21, 0.78);
+  --ak-text-primary: #221E19;
+  --ak-text-secondary: #746B5E;
+  --ak-text-inverse: #F1ECE0;
+  --ak-text-inverse-muted: #C2B9A8;
+  --ak-border-hairline: rgba(34, 30, 25, 0.16);
+  --ak-border-inverse: rgba(241, 236, 224, 0.2);
+  --ak-accent: #A6803A;
+  --ak-accent-strong: #826329;
+  --ak-accent-deep: #634A1D;
+  --ak-accent-soft: rgba(174, 144, 86, 0.18);
+  --ak-accent-contrast: #14110E;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Rim Billiton (雷姆必拓 · 矿业/工程机械) ---------- */
+[data-ak-faction="rim-billiton"] {
+  --ak-bg-page: #E9E2D6;
+  --ak-bg-page-dark: #1C1915;
+  --ak-bg-panel: #F4EFE6;
+  --ak-bg-panel-dark: #15120F;
+  --ak-bg-glass: rgba(28, 25, 21, 0.76);
+  --ak-text-primary: #231E18;
+  --ak-text-secondary: #7A6E5F;
+  --ak-text-inverse: #F2ECE1;
+  --ak-text-inverse-muted: #C2B7A5;
+  --ak-border-hairline: rgba(35, 30, 24, 0.16);
+  --ak-border-inverse: rgba(242, 236, 225, 0.2);
+  --ak-accent: #C96A1E;
+  --ak-accent-strong: #A1510F;
+  --ak-accent-deep: #7E3F0B;
+  --ak-accent-soft: rgba(201, 106, 30, 0.14);
+  --ak-accent-contrast: #14110E;
+}
+
+/* ---------- Karlan Trade (喀兰贸易 · 国际贸易/高端零售) ---------- */
+[data-ak-faction="karlan-trade"] {
+  --ak-bg-page: #EEF1F5;
+  --ak-bg-page-dark: #141B26;
+  --ak-bg-panel: #FBFCFE;
+  --ak-bg-panel-dark: #0F1620;
+  --ak-bg-glass: rgba(15, 22, 32, 0.76);
+  --ak-text-primary: #17202E;
+  --ak-text-secondary: #6C7888;
+  --ak-text-inverse: #F6F9FC;
+  --ak-text-inverse-muted: #B7C3D2;
+  --ak-border-hairline: rgba(23, 32, 46, 0.14);
+  --ak-border-inverse: rgba(246, 249, 252, 0.22);
+  --ak-accent: #2C5C9C;
+  --ak-accent-strong: #1F4579;
+  --ak-accent-deep: #16345C;
+  --ak-accent-soft: rgba(44, 92, 156, 0.14);
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Siracusa (叙拉古 · 高端餐饮/酒廊/定制) ---------- */
+[data-ak-faction="siracusa"] {
+  --ak-bg-page: #E9E3DB;
+  --ak-bg-page-dark: #17110F;
+  --ak-bg-panel: #F5F0E8;
+  --ak-bg-panel-dark: #110C0A;
+  --ak-bg-glass: rgba(23, 17, 15, 0.78);
+  --ak-text-primary: #221915;
+  --ak-text-secondary: #7A6A5F;
+  --ak-text-inverse: #F3EDE3;
+  --ak-text-inverse-muted: #C3B6A6;
+  --ak-border-hairline: rgba(34, 25, 21, 0.16);
+  --ak-border-inverse: rgba(243, 237, 227, 0.2);
+  --ak-accent: #8E2F3A;
+  --ak-accent-strong: #6E2029;
+  --ak-accent-deep: #55171F;
+  --ak-accent-soft: rgba(142, 47, 58, 0.16);
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Higashi (东国 · 日式餐饮/文旅/动漫) ---------- */
+[data-ak-faction="higashi"] {
+  --ak-bg-page: #EFEBE3;
+  --ak-bg-page-dark: #14161C;
+  --ak-bg-panel: #F8F5EE;
+  --ak-bg-panel-dark: #0E1016;
+  --ak-bg-glass: rgba(20, 22, 28, 0.76);
+  --ak-text-primary: #1B1C20;
+  --ak-text-secondary: #6F6C68;
+  --ak-text-inverse: #F5F2EA;
+  --ak-text-inverse-muted: #BFBAB0;
+  --ak-border-hairline: rgba(27, 28, 32, 0.16);
+  --ak-border-inverse: rgba(245, 242, 234, 0.2);
+  --ak-accent: #C23A2E;
+  --ak-accent-strong: #9B2A20;
+  --ak-accent-deep: #7A1F18;
+  --ak-accent-soft: rgba(194, 58, 46, 0.14);
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Kjerag (谢拉格 · 冰雪文旅/宗教文化 · PV 帧实测：雪白 + 板岩蓝 + 暖铜) ---------- */
+[data-ak-faction="kjerag"] {
+  --ak-bg-page: #EFECE6;
+  --ak-bg-page-dark: #141A1F;
+  --ak-bg-panel: #FAF8F3;
+  --ak-bg-panel-dark: #1F262D;
+  --ak-bg-glass: rgba(20, 26, 31, 0.78);
+  --ak-text-primary: #1A2026;
+  --ak-text-secondary: #6B7076;
+  --ak-text-inverse: #F5F3EE;
+  --ak-text-inverse-muted: #BCBEC0;
+  --ak-border-hairline: rgba(26, 32, 38, 0.14);
+  --ak-border-inverse: rgba(245, 243, 238, 0.22);
+  --ak-accent: #A8642A;
+  --ak-accent-strong: #834C1D;
+  --ak-accent-deep: #633816;
+  --ak-accent-soft: rgba(190, 130, 75, 0.16);
+  --ak-accent-contrast: #FFFFFF;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Minos (米诺斯 · 体育/文旅/教育 · PV 帧实测：大理石白 + 爱琴海蓝 + 金) ---------- */
+[data-ak-faction="minos"] {
+  --ak-bg-page: #F3EEE2;
+  --ak-bg-page-dark: #1B2228;
+  --ak-bg-panel: #FBF8F0;
+  --ak-bg-panel-dark: #242D35;
+  --ak-bg-glass: rgba(24, 30, 36, 0.76);
+  --ak-text-primary: #1E2226;
+  --ak-text-secondary: #6F6B60;
+  --ak-text-inverse: #F7F4EB;
+  --ak-text-inverse-muted: #C4C0B2;
+  --ak-border-hairline: rgba(30, 34, 38, 0.14);
+  --ak-border-inverse: rgba(247, 244, 235, 0.22);
+  --ak-accent: #4F6FC8;
+  --ak-accent-strong: #3B57A6;
+  --ak-accent-deep: #2C4380;
+  --ak-accent-soft: rgba(105, 134, 218, 0.16);
+  --ak-accent-contrast: #FFFFFF;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Kazimierz (卡西米尔 · 体育赛事/娱乐传媒) ---------- */
+[data-ak-faction="kazimierz"] {
+  --ak-bg-page: #ECEDF0;
+  --ak-bg-page-dark: #14161C;
+  --ak-bg-panel: #FFFFFF;
+  --ak-bg-panel-dark: #0E1015;
+  --ak-bg-glass: rgba(16, 18, 24, 0.76);
+  --ak-text-primary: #17191E;
+  --ak-text-secondary: #6C727E;
+  --ak-text-inverse: #F8F9FB;
+  --ak-text-inverse-muted: #BCC2CC;
+  --ak-border-hairline: rgba(23, 25, 30, 0.14);
+  --ak-border-inverse: rgba(248, 249, 251, 0.22);
+  --ak-accent: #D4A017;
+  --ak-accent-strong: #A87D0F;
+  --ak-accent-deep: #7E5D0B;
+  --ak-accent-soft: rgba(212, 160, 23, 0.16);
+  --ak-accent-contrast: #14110E;
+}
+
+/* ---------- Leithanien (莱塔尼亚 · 音乐/演出/奢侈品 · PV 帧实测：暖黑 + 香槟金 + 深红) ---------- */
+[data-ak-faction="leithanien"] {
+  --ak-bg-page: #EEE8DB;
+  --ak-bg-page-dark: #12100E;
+  --ak-bg-panel: #F7F2E7;
+  --ak-bg-panel-dark: #1B1815;
+  --ak-bg-glass: rgba(18, 16, 14, 0.8);
+  --ak-text-primary: #1E1A16;
+  --ak-text-secondary: #6F665B;
+  --ak-text-inverse: #F1EBDD;
+  --ak-text-inverse-muted: #C1B7A5;
+  --ak-border-hairline: rgba(30, 26, 22, 0.16);
+  --ak-border-inverse: rgba(241, 235, 221, 0.2);
+  --ak-accent: #B38C52;
+  --ak-accent-strong: #8A6A35;
+  --ak-accent-deep: #685026;
+  --ak-accent-soft: rgba(201, 170, 108, 0.18);
+  --ak-accent-contrast: #14110E;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Laterano (拉特兰 · 法律/公证/政务 · PV 帧实测：墨黑 + 象牙白 + 古金) ---------- */
+[data-ak-faction="laterano"] {
+  --ak-bg-page: #F1ECE0;
+  --ak-bg-page-dark: #121115;
+  --ak-bg-panel: #FAF6EC;
+  --ak-bg-panel-dark: #1B1A20;
+  --ak-bg-glass: rgba(18, 17, 21, 0.78);
+  --ak-text-primary: #1B1A1C;
+  --ak-text-secondary: #6F6A62;
+  --ak-text-inverse: #F7F2E6;
+  --ak-text-inverse-muted: #C4BCAB;
+  --ak-border-hairline: rgba(27, 26, 28, 0.16);
+  --ak-border-inverse: rgba(247, 242, 230, 0.22);
+  --ak-accent: #B89A4E;
+  --ak-accent-strong: #8F7636;
+  --ak-accent-deep: #6C5926;
+  --ak-accent-soft: rgba(184, 154, 78, 0.16);
+  --ak-accent-contrast: #14131A;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Yan (大炎 · 文化/博物馆/出版/国风 · PV 帧实测：墨黑 + 旧纸 + 赭红) ---------- */
+[data-ak-faction="yan"] {
+  --ak-bg-page: #EDE6D8;
+  --ak-bg-page-dark: #141210;
+  --ak-bg-panel: #F7F2E6;
+  --ak-bg-panel-dark: #1D1916;
+  --ak-bg-glass: rgba(20, 18, 16, 0.78);
+  --ak-text-primary: #1F1B17;
+  --ak-text-secondary: #6E6558;
+  --ak-text-inverse: #F3EDE0;
+  --ak-text-inverse-muted: #C2B9A8;
+  --ak-border-hairline: rgba(31, 27, 23, 0.16);
+  --ak-border-inverse: rgba(243, 237, 224, 0.2);
+  --ak-accent: #B5542C;
+  --ak-accent-strong: #8E3F1E;
+  --ak-accent-deep: #6D2F15;
+  --ak-accent-soft: rgba(187, 92, 45, 0.16);
+  --ak-accent-contrast: #FFFFFF;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Sui (岁家 · 文创/艺术策展/高端茶酒) ---------- */
+[data-ak-faction="sui"] {
+  --ak-bg-page: #F0EEE6;
+  --ak-bg-page-dark: #121417;
+  --ak-bg-panel: #FAF8F1;
+  --ak-bg-panel-dark: #0C0E10;
+  --ak-bg-glass: rgba(18, 20, 23, 0.76);
+  --ak-text-primary: #1C1C19;
+  --ak-text-secondary: #6C6A61;
+  --ak-text-inverse: #F6F3EA;
+  --ak-text-inverse-muted: #C0BCAE;
+  --ak-border-hairline: rgba(28, 28, 25, 0.15);
+  --ak-border-inverse: rgba(246, 243, 234, 0.2);
+  --ak-accent: #3E7C74;
+  --ak-accent-strong: #2C5F59;
+  --ak-accent-deep: #204843;
+  --ak-accent-soft: rgba(62, 124, 116, 0.14);
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Babel (巴别塔 · 公益/救援/纪念) ---------- */
+[data-ak-faction="babel"] {
+  --ak-bg-page: #DEDCD8;
+  --ak-bg-page-dark: #141312;
+  --ak-bg-panel: #ECEAE6;
+  --ak-bg-panel-dark: #0D0C0B;
+  --ak-bg-glass: rgba(18, 17, 16, 0.78);
+  --ak-text-primary: #1C1B19;
+  --ak-text-secondary: #6C6862;
+  --ak-text-inverse: #EDEBE7;
+  --ak-text-inverse-muted: #B5B0A8;
+  --ak-border-hairline: rgba(28, 27, 25, 0.18);
+  --ak-border-inverse: rgba(237, 235, 231, 0.2);
+  --ak-accent: #A33B33;
+  --ak-accent-strong: #7E2A24;
+  --ak-accent-deep: #5F1F1A;
+  --ak-accent-soft: rgba(163, 59, 51, 0.14);
+}
+
+/* ---------- Iberia (伊比利亚 · 海事/港口/档案馆 · PV 帧实测：羊皮纸白 + 石板蓝 + 黄铜) ---------- */
+[data-ak-faction="iberia"] {
+  --ak-bg-page: #F0E9DA;
+  --ak-bg-page-dark: #1A1D22;
+  --ak-bg-panel: #F8F3E7;
+  --ak-bg-panel-dark: #23262C;
+  --ak-bg-glass: rgba(20, 23, 28, 0.78);
+  --ak-text-primary: #24211C;
+  --ak-text-secondary: #746B5C;
+  --ak-text-inverse: #F4EFE3;
+  --ak-text-inverse-muted: #C3BBA9;
+  --ak-border-hairline: rgba(36, 33, 28, 0.16);
+  --ak-border-inverse: rgba(244, 239, 227, 0.2);
+  --ak-accent: #3B6387;
+  --ak-accent-strong: #2C4C6A;
+  --ak-accent-deep: #203A52;
+  --ak-accent-soft: rgba(67, 104, 137, 0.16);
+  --ak-accent-contrast: #FFFFFF;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Ursus (乌萨斯 · 重工/国防/政务宣传 · PV 帧实测：炭黑 + 钢灰蓝 + 警示红) ---------- */
+[data-ak-faction="ursus"] {
+  --ak-bg-page: #E7E5E1;
+  --ak-bg-page-dark: #121010;
+  --ak-bg-panel: #F4F2EE;
+  --ak-bg-panel-dark: #1C1A19;
+  --ak-bg-glass: rgba(18, 16, 16, 0.78);
+  --ak-text-primary: #1A1716;
+  --ak-text-secondary: #6E6862;
+  --ak-text-inverse: #E9E6E1;
+  --ak-text-inverse-muted: #B8B2A8;
+  --ak-border-hairline: rgba(26, 23, 22, 0.16);
+  --ak-border-inverse: rgba(233, 230, 225, 0.2);
+  --ak-accent: #C23A1F;
+  --ak-accent-strong: #9A2B15;
+  --ak-accent-deep: #75200F;
+  --ak-accent-soft: rgba(212, 49, 17, 0.14);
+  --ak-accent-contrast: #FFFFFF;
+}
+
+/* ---------- Sami (萨米 · 极地科考/户外装备/气象 · PV 帧实测：雪灰白 + 冰钢蓝) ---------- */
+[data-ak-faction="sami"] {
+  --ak-bg-page: #E9EEF0;
+  --ak-bg-page-dark: #0E1418;
+  --ak-bg-panel: #F6F9FA;
+  --ak-bg-panel-dark: #182026;
+  --ak-bg-glass: rgba(14, 20, 24, 0.78);
+  --ak-text-primary: #182026;
+  --ak-text-secondary: #66747E;
+  --ak-text-inverse: #F0F5F6;
+  --ak-text-inverse-muted: #B4C2C9;
+  --ak-border-hairline: rgba(24, 32, 38, 0.14);
+  --ak-border-inverse: rgba(240, 245, 246, 0.22);
+  --ak-accent: #3A7897;
+  --ak-accent-strong: #2A5B75;
+  --ak-accent-deep: #1E4358;
+  --ak-accent-soft: rgba(71, 113, 140, 0.16);
+  --ak-accent-contrast: #FFFFFF;
+}
+
+/* ---------- Sargon (萨尔贡 · 文旅/农业/手工艺 · PV 帧实测：沙金 + 赭石 + 深褐) ---------- */
+[data-ak-faction="sargon"] {
+  --ak-bg-page: #EFE7D6;
+  --ak-bg-page-dark: #1B1713;
+  --ak-bg-panel: #F8F2E2;
+  --ak-bg-panel-dark: #241F1A;
+  --ak-bg-glass: rgba(25, 21, 17, 0.78);
+  --ak-text-primary: #221D17;
+  --ak-text-secondary: #75695A;
+  --ak-text-inverse: #F4EDDD;
+  --ak-text-inverse-muted: #C3B8A2;
+  --ak-border-hairline: rgba(34, 29, 23, 0.16);
+  --ak-border-inverse: rgba(244, 237, 221, 0.2);
+  --ak-accent: #B36A34;
+  --ak-accent-strong: #8A4F22;
+  --ak-accent-deep: #693B19;
+  --ak-accent-soft: rgba(182, 111, 61, 0.16);
+  --ak-accent-contrast: #14110E;
+  --ak-font-display: var(--ak-font-serif);
+}
+
+/* ---------- Aegir (阿戈尔 · 海洋科研/深海探测/导览 · PV 帧实测：海雾白 + 深青 + 旧金) ---------- */
+[data-ak-faction="aegir"] {
+  --ak-bg-page: #E8EEEC;
+  --ak-bg-page-dark: #0B1414;
+  --ak-bg-panel: #F5F9F7;
+  --ak-bg-panel-dark: #142020;
+  --ak-bg-glass: rgba(11, 20, 20, 0.8);
+  --ak-text-primary: #14201F;
+  --ak-text-secondary: #5F7372;
+  --ak-text-inverse: #EDF4F2;
+  --ak-text-inverse-muted: #AEC2BE;
+  --ak-border-hairline: rgba(20, 32, 31, 0.16);
+  --ak-border-inverse: rgba(237, 244, 242, 0.2);
+  --ak-accent: #2E7F84;
+  --ak-accent-strong: #1F6065;
+  --ak-accent-deep: #16484C;
+  --ak-accent-soft: rgba(60, 113, 127, 0.16);
+  --ak-accent-contrast: #FFFFFF;
+}

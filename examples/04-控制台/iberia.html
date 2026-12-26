@@ -1,0 +1,1875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>港口航运调度台 · 科瓦角港务与灯塔管理局 | COVA HARBOUR</title>
+<meta name="description" content="伊比利亚科瓦角港务与灯塔管理局港口航运调度台：港区泊位岸线图、船期、潮汐时间轴与灯塔状态演示页面。">
+<link rel="preload" as="image" href="../../assets/bg/伊比利亚/iberia-02-storm-lighthouse.webp">
+<style>
+/* ===== 流体适配层（本页专属，非模板套用）：以 1920 为基准宽度，字号 / 行距 / 内外边距 / 控件高度 / 侧栏宽度
+   随视口宽度按 clamp(基准, 基准÷19.2 vw, 基准×1.75) 线性放大，约 3360px 封顶；
+   中央可视化沿用本页原有 SVG 构图，仅随栏宽等比缩放，不再挤占两侧信息栏。
+   小屏（≤1920）保持原设计尺寸，仅把 9–10px 的微型标注抬到 11px 下限。 ===== */
+/* ============================================================
+   伊比利亚 · 科瓦角港务与灯塔管理局 · 港口航运调度台（04-控制台）
+   深色全宽终端：#1A1D22 底 + 石板蓝 #3B6387 + 黄铜点缀 + 衬线标题
+   中央主视觉：港区泊位岸线平面图（2D 平面图，非 3D）
+   ============================================================ */
+/* ---------- tokens（内联自 assets/tokens.css） ---------- */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-serif);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;
+  --ak-track-micro:.14em;--ak-track-tight:-.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+}
+/* ---------- 阵营 token（内联自 assets/factions.css iberia） ---------- */
+[data-ak-faction="iberia"]{
+  --ak-bg-page:#F0E9DA;--ak-bg-page-dark:#1A1D22;
+  --ak-bg-panel:#F8F3E7;--ak-bg-panel-dark:#23262C;
+  --ak-bg-glass:rgba(20,23,28,.78);
+  --ak-text-primary:#24211C;--ak-text-secondary:#746B5C;
+  --ak-text-inverse:#F4EFE3;--ak-text-inverse-muted:#C3BBA9;
+  --ak-border-hairline:rgba(36,33,28,.16);--ak-border-inverse:rgba(244,239,227,.2);
+  --ak-accent:#3B6387;--ak-accent-strong:#2C4C6A;--ak-accent-deep:#203A52;--ak-accent-soft:rgba(67,104,137,.16);
+  --ak-accent-contrast:#FFFFFF;--ak-font-display:var(--ak-font-serif);
+}
+/* ---------- 页面语义（深色终端：墨蓝灰 + 石板蓝 + 黄铜） ---------- */
+body[data-ak-faction="iberia"]{
+  --bg:var(--ak-bg-page-dark);
+  --panel:var(--ak-bg-panel-dark);
+  --panel-2:color-mix(in srgb, var(--ak-bg-panel-dark) 82%, var(--ak-accent) 18%);
+  --water:color-mix(in srgb, var(--ak-accent-deep) 40%, var(--ak-bg-page-dark) 60%);
+  --water-2:color-mix(in srgb, var(--ak-accent) 30%, var(--ak-bg-page-dark) 70%);
+  --land:color-mix(in srgb, var(--ak-bg-panel-dark) 66%, var(--ak-accent-deep) 34%);
+  --inv:var(--ak-text-inverse);
+  --inv-2:var(--ak-text-inverse-muted);
+  --accent:var(--ak-accent);--accent-strong:var(--ak-accent-strong);--accent-deep:var(--ak-accent-deep);
+  --accent-hi:color-mix(in srgb, var(--ak-accent) 56%, white);
+  --accent-soft:color-mix(in srgb, var(--ak-accent) 22%, transparent);
+  --brass:var(--ak-gold-500);--brass-hi:var(--ak-gold-400);--brass-deep:var(--ak-gold-700);
+  --ok:var(--ak-green-500);--red:var(--ak-red-500);--red-hi:color-mix(in srgb, var(--ak-red-500) 52%, white);--warn:var(--ak-orange-500);
+  --line:rgba(244,239,227,.13);--line-soft:rgba(244,239,227,.07);--line-strong:rgba(244,239,227,.28);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background-color:var(--bg);color:var(--inv);
+  font-family:var(--ak-font-sans);font-size:clamp(14px,0.7292vw,24.5px);line-height:1.5;letter-spacing:.012em;
+  background-image:
+    linear-gradient(rgba(26,29,34,.36),rgba(26,29,34,.5)),
+    linear-gradient(rgba(244,239,227,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(244,239,227,.028) 1px,transparent 1px);
+  background-size:100% 100%,32px 32px,32px 32px;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
+::selection{background:var(--accent);color:#FFFFFF}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.micro{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;text-transform:uppercase;color:var(--inv-2);font-weight:500;line-height:1.4}
+.ico{width:clamp(17px,0.8854vw,29.75px);height:clamp(17px,0.8854vw,29.75px);display:block;flex:none}
+svg{display:block}
+/* ---------- 背景图（B 模式：iberia-02-storm-lighthouse.png） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block}
+.ak-bg__mask{position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(26,29,34,.78) 0%,rgba(26,29,34,.86) 36%,rgba(26,29,34,.93) 100%),
+    linear-gradient(100deg,rgba(26,29,34,.9) 0%,rgba(26,29,34,.84) 42%,rgba(26,29,34,.5) 74%,rgba(26,29,34,.3) 100%),
+    repeating-linear-gradient(to bottom,transparent 0 3px,rgba(11,11,13,.14) 3px 4px);
+}
+.ak-page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+/* ---------- 加载动画：灯塔射束旋转 + 泊位逐格靠泊 ---------- */
+.boot{position:fixed;inset:0;z-index:200;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  background:radial-gradient(ellipse 70% 60% at 32% 44%,color-mix(in srgb,var(--accent-deep) 82%,black),var(--bg) 78%);
+  clip-path:inset(0);transition:clip-path 460ms var(--ak-ease-mech)}
+.boot.is-out{clip-path:inset(0 0 100% 0)}
+.boot-stage{position:relative;min-width:0;min-height:0;overflow:hidden;border-right:1px solid var(--line);transition:opacity 220ms linear,transform 380ms var(--ak-ease-mech)}
+.boot-svg{position:absolute;inset:0;width:100%;height:100%}
+.boot.is-out .boot-stage{opacity:0;transform:translateY(-18px)}
+.boot.is-out .boot-panel{opacity:0;transform:translateY(-18px)}
+.boot-svg text{font-family:var(--ak-font-mono);font-size:12px;fill:var(--inv-2);letter-spacing:.1em}
+.boot-svg .b-title{font-family:var(--ak-font-mono);font-size:13px;fill:var(--brass-hi);letter-spacing:.2em}
+.boot-svg .b-sea{fill:color-mix(in srgb,var(--accent-deep) 54%,var(--bg) 46%)}
+.boot-svg .b-land{fill:color-mix(in srgb,var(--panel) 70%,var(--bg) 30%)}
+.boot-svg .b-tower{fill:var(--panel);stroke:var(--inv-2);stroke-width:1.5}
+.boot-svg .b-glass{fill:color-mix(in srgb,var(--brass-hi) 34%,var(--panel))}
+.boot-svg .b-lamp{fill:var(--brass-hi)}
+.boot-svg .b-rock{fill:color-mix(in srgb,var(--panel) 78%,var(--bg) 22%)}
+.boot-svg .b-horizon{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:4 5}
+.boot-beam{transform-box:view-box;transform-origin:560px 126px;animation:bootSpin 2.6s linear infinite}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.boot-slot{fill:rgba(244,239,227,.03);stroke:rgba(244,239,227,.26);stroke-width:1;transition:stroke 160ms linear,fill 160ms linear}
+.boot-slot-lbl{font-family:var(--ak-font-mono);font-size:11px;fill:rgba(244,239,227,.5);letter-spacing:.06em;transition:fill 160ms linear}
+.boot-ship{fill:rgba(244,239,227,.14);stroke:rgba(244,239,227,.34);stroke-width:1;opacity:0;transform:translateX(40px);transition:opacity 160ms linear,transform 280ms var(--ak-ease-out),fill 160ms linear,stroke 160ms linear}
+.boot-berth.is-docked .boot-slot{stroke:var(--brass-hi);fill:color-mix(in srgb,var(--brass) 22%,transparent)}
+.boot-berth.is-docked .boot-ship{opacity:1;transform:none;fill:var(--brass-hi);stroke:var(--brass-hi)}
+.boot-berth.is-docked .boot-slot-lbl{fill:var(--inv)}
+.boot-panel{min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6vh,18px);padding:clamp(18px,4vw,56px);transition:opacity 200ms linear,transform 380ms var(--ak-ease-mech)}
+.boot-kicker{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.2em;color:var(--brass-hi);text-transform:uppercase}
+.boot-title{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(30px,4vw,58px);line-height:1.08;letter-spacing:.06em}
+.boot-title em{font-style:normal;color:var(--brass-hi)}
+.boot-sub{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.14em;color:var(--inv-2)}
+.boot-count{display:flex;align-items:baseline;gap:10px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.12em;color:var(--inv-2)}
+.boot-count b{font-family:var(--ak-font-display);font-size:clamp(28px,3.2vw,48px);font-weight:800;color:var(--brass-hi);line-height:1;font-variant-numeric:tabular-nums}
+.boot-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--inv-2)}
+.boot-steps li{display:flex;align-items:center;gap:7px;min-width:0;transition:color 140ms linear}
+.boot-steps li::before{content:"";width:7px;height:7px;flex:none;border:1px solid rgba(244,239,227,.36)}
+.boot-steps li.is-on{color:var(--inv)}
+.boot-steps li.is-on::before{border-color:var(--brass-hi);background:color-mix(in srgb,var(--brass-hi) 34%,transparent)}
+.boot-steps li.is-done{color:var(--brass-hi)}
+.boot-steps li.is-done::before{background:var(--brass-hi);border-color:var(--brass-hi)}
+.boot-steps em{margin-left:auto;font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--inv-2)}
+.boot-steps li.is-done em{color:var(--brass-hi)}
+.boot-bar{display:flex;align-items:center;gap:12px;margin-top:4px}
+.boot-track{flex:1;height:5px;background:rgba(244,239,227,.14);position:relative;overflow:hidden}
+.boot-track i{position:absolute;inset:0;background:var(--brass-hi);transform-origin:left center;transform:scaleX(0)}
+.boot-pct{font-family:var(--ak-font-mono);font-size:13px;letter-spacing:.06em;color:var(--brass-hi);min-width:44px;text-align:right}
+.boot-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.1em;color:var(--inv-2);border-top:1px solid var(--line);padding-top:10px}
+.boot-skip{border:1px solid var(--line-strong);background:transparent;color:var(--inv);height:36px;padding:0 14px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;border-radius:var(--ak-radius-none);transition:border-color var(--ak-dur-fast) linear,color var(--ak-dur-fast) linear}
+.boot-skip:hover{border-color:var(--brass-hi);color:var(--brass-hi)}
+@media (max-width:760px){
+  .boot{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.82fr) minmax(0,1fr)}
+  .boot-stage{border-right:0;border-bottom:1px solid var(--line)}
+  .boot-panel{justify-content:flex-start}
+  .boot-steps{grid-template-columns:minmax(0,1fr)}
+}
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:40;min-height:clamp(54px,2.8125vw,94.5px);display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);padding:0 clamp(6px,0.3125vw,10.5px) 0 clamp(4px,0.2083vw,7px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line-strong);backdrop-filter:blur(6px)}
+.iconbtn{width:clamp(38px,1.9792vw,66.5px);height:clamp(38px,1.9792vw,66.5px);flex:none;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:var(--inv);transition:border-color var(--ak-dur-fast) linear,background-color var(--ak-dur-fast) linear,color var(--ak-dur-fast) linear}
+.iconbtn:hover{border-color:var(--accent-hi);color:var(--accent-hi);background:var(--accent-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.brand{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);min-width:0;margin-left:2px}
+.brand-mark{width:clamp(32px,1.6667vw,56px);height:clamp(32px,1.6667vw,56px);flex:none;color:var(--brass-hi)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-txt b{font-family:var(--ak-font-display);font-size:clamp(17px,0.8854vw,29.75px);font-weight:800;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt .micro{font-size:clamp(12px,0.625vw,21px);letter-spacing:.16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--inv-2)}
+.top-status{display:flex;align-items:center;gap:clamp(9px,0.4688vw,15.75px);margin-left:clamp(10px,0.5208vw,17.5px);min-width:0;overflow:hidden;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;color:var(--inv-2);white-space:nowrap}
+.top-status b{color:var(--inv);font-weight:600}
+.top-status .sep{color:var(--line-strong)}
+.st-dot{width:clamp(7px,0.3646vw,12.25px);height:clamp(7px,0.3646vw,12.25px);flex:none;border-radius:var(--ak-radius-circle);background:var(--ok);box-shadow:0 0 6px var(--ok);animation:stPulse 2.4s ease-in-out infinite}
+@keyframes stPulse{0%,100%{opacity:1}50%{opacity:.32}}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px);flex:none}
+.tbtn{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(36px,1.875vw,63px);padding:0 clamp(11px,0.5729vw,19.25px);border:1px solid var(--line-strong);background:transparent;color:var(--inv);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;border-radius:var(--ak-radius-none);transition:border-color var(--ak-dur-fast) linear,background-color var(--ak-dur-fast) linear,color var(--ak-dur-fast) linear}
+.tbtn:hover{border-color:var(--brass-hi);color:var(--brass-hi);background:color-mix(in srgb,var(--brass) 14%,transparent)}
+.tbtn:active{transform:translateY(1px)}
+.tbtn--amb::before{content:"";width:clamp(7px,0.3646vw,12.25px);height:clamp(7px,0.3646vw,12.25px);border-radius:var(--ak-radius-circle);background:var(--brass-hi)}
+.tbtn--amb[aria-pressed="false"]{color:var(--inv-2);border-color:var(--line)}
+.tbtn--amb[aria-pressed="false"]::before{background:var(--inv-2)}
+.user-chip{display:inline-flex;align-items:center;gap:clamp(7px,0.3646vw,12.25px);height:clamp(36px,1.875vw,63px);padding:0 clamp(9px,0.4688vw,15.75px) 0 clamp(4px,0.2083vw,7px);border:1px solid var(--line);background:transparent;color:var(--inv);font-size:clamp(12px,0.625vw,21px);white-space:nowrap;border-radius:var(--ak-radius-none)}
+.user-chip:hover{border-color:var(--brass-hi)}
+.avatar{width:clamp(26px,1.3542vw,45.5px);height:clamp(26px,1.3542vw,45.5px);border-radius:var(--ak-radius-circle);background:var(--brass);color:var(--ak-ink-1000);display:grid;place-items:center;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700}
+@media (max-width:1180px){.top-status .opt{display:none}}
+@media (max-width:960px){.top-status{display:none}}
+@media (max-width:600px){
+  .brand-txt .micro{display:none}
+  .brand-txt b{font-size:clamp(15px,0.7812vw,26.25px)}
+  .tbtn .lbl{display:none}
+  .tbtn{padding:0 clamp(9px,0.4688vw,15.75px)}
+  .user-chip .uname{display:none}
+  .user-chip{padding:0 clamp(4px,0.2083vw,7px)}
+}
+/* ---------- 全宽主区（左右贴边，1px 缝隙） ---------- */
+.wrap{flex:1;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1px;padding:1px;min-height:calc(100vh - clamp(54px,2.8125vw,94.5px));min-width:0}
+@media (min-width:1081px){.ak-page{height:100vh;min-height:0;overflow:hidden}.wrap{height:auto;min-height:0;overflow:hidden}}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px) clamp(16px,0.8333vw,28px);flex-wrap:wrap;padding:clamp(9px,0.4688vw,15.75px) clamp(12px,0.625vw,21px) clamp(8px,0.4167vw,14px);min-width:0}
+.title-line{display:flex;align-items:baseline;gap:clamp(10px,0.5208vw,17.5px) clamp(14px,0.7292vw,24.5px);flex-wrap:wrap;min-width:0}
+.title-line h1{font-family:var(--ak-font-display);font-size:clamp(32px,1.6667vw,56px);font-weight:800;letter-spacing:.06em;line-height:1.1;color:var(--inv)}
+.title-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;color:var(--brass-hi);border-left:1px solid var(--line-strong);padding-left:clamp(12px,0.625vw,21px)}
+.title-sub{width:100%;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.18em;color:var(--inv-2);margin-top:2px}
+.head-actions{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap}
+.cmd{display:inline-flex;align-items:center;justify-content:center;gap:clamp(7px,0.3646vw,12.25px);height:clamp(38px,1.9792vw,66.5px);padding:0 clamp(14px,0.7292vw,24.5px);border:1px solid var(--line-strong);
+  background:color-mix(in srgb,var(--panel) 66%,transparent);color:var(--inv);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;border-radius:var(--ak-radius-none);
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  transition:border-color var(--ak-dur-fast) linear,background-color var(--ak-dur-fast) linear,color var(--ak-dur-fast) linear}
+.cmd:hover{border-color:var(--accent-hi);color:var(--accent-hi);background:var(--accent-soft)}
+.cmd:active{transform:translateY(1px)}
+.cmd:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent-hi)}
+.cmd:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.cmd--primary{background:var(--accent);border-color:var(--accent);color:var(--ak-accent-contrast);font-weight:700}
+.cmd--primary:hover{background:var(--accent-strong);border-color:var(--accent-hi);color:var(--ak-accent-contrast)}
+.cmd--sm{height:clamp(32px,1.6667vw,56px);padding:0 clamp(10px,0.5208vw,17.5px);font-size:clamp(12px,0.625vw,21px)}
+/* ---------- 读数条 ---------- */
+.stats{display:grid;grid-template-columns:1.32fr 1fr 1fr 1fr;gap:1px;min-width:0}
+.stat{position:relative;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);padding:clamp(9px,0.4688vw,15.75px) clamp(12px,0.625vw,21px) clamp(8px,0.4167vw,14px) clamp(16px,0.8333vw,28px);min-width:0;
+  clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brass)}
+.stat--main{background:color-mix(in srgb,var(--accent-deep) 72%,var(--panel) 28%)}
+.stat--alert::before{background:var(--red)}
+.stat-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);min-width:0}
+.stat-label{font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.06em;color:var(--inv);white-space:nowrap}
+.stat-top .micro{font-size:clamp(12px,0.625vw,21px);letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-num{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);margin-top:clamp(4px,0.2083vw,7px);font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.stat-num .v{font-size:clamp(50px,2.6042vw,87.5px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--inv)}
+.stat--main .stat-num .v{font-family:var(--ak-font-display);color:var(--brass-hi)}
+.stat--alert .stat-num .v{color:var(--red-hi)}
+.stat-num small{font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);letter-spacing:.03em}
+.stat-delta{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);margin-top:clamp(5px,0.2604vw,8.75px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ok);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-delta .vs{color:var(--inv-2);font-family:var(--ak-font-sans);letter-spacing:.02em}
+.stat--main .stat-delta{color:var(--brass-hi)}
+.stat-delta.is-warn{color:var(--red-hi)}
+.stat-delta.is-down{color:var(--accent-hi)}
+.stat.is-flash .stat-num .v{animation:flash 360ms var(--ak-ease-out)}
+@keyframes flash{0%{opacity:.35}100%{opacity:1}}
+/* ---------- 三栏控制台 ---------- */
+.console{display:grid;grid-template-columns:clamp(198px,15vw,584px) minmax(0,1fr) clamp(272px,21.5vw,732px);grid-template-areas:"side viz right";gap:1px;min-height:0;min-width:0}
+.panel{position:relative;background:color-mix(in srgb,var(--panel) 89%,transparent);border:1px solid var(--line);min-width:0;min-height:0}
+.panel::before{content:"";position:absolute;left:0;top:0;width:clamp(44px,2.2917vw,77px);height:2px;background:var(--brass);z-index:2;pointer-events:none}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(8px,0.4167vw,14px) clamp(11px,0.5729vw,19.25px) clamp(7px,0.3646vw,12.25px);border-bottom:1px solid var(--line);min-width:0}
+.panel-title{display:flex;flex-direction:column;gap:1px;min-width:0}
+.panel-title h2{font-family:var(--ak-font-display);font-size:clamp(15.5px,0.8073vw,27.125px);font-weight:700;letter-spacing:.05em;line-height:1.2;color:var(--inv)}
+.panel-title .micro{font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em}
+.panel-extra{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;min-width:0}
+.panel-body{padding:clamp(9px,0.4688vw,15.75px) clamp(11px,0.5729vw,19.25px);min-height:0;min-width:0}
+.tag{display:inline-flex;align-items:center;height:clamp(20px,1.0417vw,35px);padding:0 clamp(7px,0.3646vw,12.25px);border:1px solid var(--line-strong);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--inv-2);white-space:nowrap}
+.tag--ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.tag--warn{color:var(--brass-hi);border-color:color-mix(in srgb,var(--brass) 70%,transparent)}
+.tag--alert{color:var(--red-hi);border-color:color-mix(in srgb,var(--red) 70%,transparent)}
+.tag--in{color:var(--brass-hi);border-color:color-mix(in srgb,var(--brass) 70%,transparent)}
+.tag--out{color:var(--accent-hi);border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.tag--arr{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
+.tag--free{color:var(--inv-2);border-color:var(--line-strong);border-style:dashed}
+.bar{position:relative;display:block;height:clamp(5px,0.2604vw,8.75px);background:rgba(244,239,227,.12);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--accent);transition:width var(--ak-dur-slow) var(--ak-ease-out)}
+/* ---------- 左栏：泊区 / 泊位列表 ---------- */
+.side{grid-area:side;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto;background:color-mix(in srgb,var(--panel) 89%,transparent);border:1px solid var(--line)}
+.side-block{padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px) clamp(10px,0.5208vw,17.5px);min-width:0}
+.side-block + .side-block{border-top:1px solid var(--line)}
+.side-h{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);margin-bottom:clamp(7px,0.3646vw,12.25px)}
+.side-h .micro{font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em}
+.zone-btn{display:block;width:100%;text-align:left;padding:clamp(7px,0.3646vw,12.25px) clamp(8px,0.4167vw,14px) clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);border:1px solid transparent;border-left:2px solid transparent;background:transparent;color:var(--inv-2);border-radius:var(--ak-radius-none);transition:background-color var(--ak-dur-fast) linear,border-color var(--ak-dur-fast) linear}
+.zone-btn + .zone-btn{margin-top:2px}
+.zone-btn:hover{background:var(--accent-soft);color:var(--inv)}
+.zone-btn.is-active{border-color:var(--line);border-left-color:var(--brass-hi);background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--inv)}
+.zone-row{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px)}
+.zone-name{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;letter-spacing:.04em;color:var(--inv);min-width:0}
+.zone-name span{display:block;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:400;letter-spacing:.1em;color:var(--inv-2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zone-btn.is-active .zone-name{color:var(--brass-hi)}
+.zone-count{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);white-space:nowrap}
+.zone-btn.is-active .zone-count{color:var(--brass-hi)}
+.zone-btn .bar{margin-top:clamp(5px,0.2604vw,8.75px)}
+.zone-btn.is-active .bar > i{background:var(--brass-hi)}
+.zone-meta{display:block;font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);margin-top:clamp(4px,0.2083vw,7px);letter-spacing:.02em}
+.berth-list{display:flex;flex-direction:column;gap:3px;min-width:0}
+.berth-item{display:block;width:100%;text-align:left;padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px) clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px);border:1px solid transparent;border-left:2px solid var(--line);background:transparent;color:var(--inv);border-radius:var(--ak-radius-none);transition:background-color var(--ak-dur-fast) linear,border-color var(--ak-dur-fast) linear}
+.berth-item:hover{background:var(--accent-soft);border-color:var(--line)}
+.berth-item.is-active{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--line-strong);border-left-color:var(--brass-hi)}
+.bi-top{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.bi-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--brass-hi);flex:none}
+.bi-name{font-family:var(--ak-font-display);font-size:clamp(13.5px,0.7031vw,23.625px);font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.bi-pct{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);flex:none}
+.bi-sub{display:block;font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);margin:1px 0 clamp(4px,0.2083vw,7px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.berth-item .bar{height:clamp(4px,0.2083vw,7px)}
+.berth-item.is-active .bar > i{background:var(--brass-hi)}
+.berth-item.is-free{border-left-color:var(--line-strong)}
+.berth-item.is-free .bi-name{color:var(--inv-2);font-weight:400}
+.berth-item.is-warn .bi-pct{color:var(--red-hi)}
+.berth-item.is-warn .bar > i{background:var(--red)}
+.side-foot .row{display:flex;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);line-height:1.7}
+.side-foot .row b{color:var(--inv);font-family:var(--ak-font-mono);font-weight:600}
+/* ---------- 中央：港区泊位岸线图 ---------- */
+.viz{grid-area:viz;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0}
+.viz .panel-head{padding:clamp(8px,0.4167vw,14px) clamp(12px,0.625vw,21px) clamp(7px,0.3646vw,12.25px)}
+.legend{display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;font-size:clamp(12px,0.625vw,21px);color:var(--inv-2)}
+.legend i{display:inline-block;width:clamp(10px,0.5208vw,17.5px);height:clamp(10px,0.5208vw,17.5px);margin-right:clamp(4px,0.2083vw,7px);vertical-align:-1px;border:1px solid transparent}
+.sw-in{background:var(--brass)}
+.sw-out{background:var(--accent-hi)}
+.sw-arr{background:transparent;border:1px dashed var(--brass-hi)!important}
+.sw-free{background:transparent;border:1px dashed var(--line-strong)!important}
+.sw-beam{background:var(--brass-hi);opacity:.6}
+.seg{display:inline-flex;border:1px solid var(--line-strong);background:var(--bg);border-radius:var(--ak-radius-none)}
+.seg button{height:clamp(32px,1.6667vw,56px);padding:0 clamp(11px,0.5729vw,19.25px);border:0;border-left:1px solid var(--line);background:transparent;color:var(--inv-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;transition:background-color var(--ak-dur-fast) linear,color var(--ak-dur-fast) linear}
+.seg button:first-child{border-left:0}
+.seg button:hover{color:var(--inv);background:var(--accent-soft)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--ak-accent-contrast);font-weight:700}
+.viz-body{position:relative;min-height:0;min-width:0;overflow:hidden;background:var(--bg)}
+.viz-body::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(11,11,13,.12) 3px 4px);opacity:.5}
+.harbor-svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.harbor-svg text{font-family:var(--ak-font-mono);font-size:13px;fill:var(--inv-2);letter-spacing:.03em}
+.harbor-svg .t-chart{font-size:13px;letter-spacing:.14em;fill:var(--brass-hi)}
+.harbor-svg .t-micro{font-size:11.5px;letter-spacing:.06em;fill:var(--inv-2)}
+.harbor-svg .t-brass{fill:var(--brass-hi)}
+.harbor-svg .t-name{font-family:var(--ak-font-display);font-size:15px;letter-spacing:.03em;fill:var(--inv)}
+.harbor-svg .t-berth{font-family:var(--ak-font-display);font-size:21px;font-weight:700;fill:var(--brass-hi)}
+.harbor-svg .t-state{font-size:11.5px;letter-spacing:.06em}
+.harbor-svg .t-zone{font-family:var(--ak-font-display);font-size:15px;font-weight:700;letter-spacing:.1em;fill:var(--inv-2);transition:fill var(--ak-dur-base) linear}
+.harbor-svg .t-zone.is-on{fill:var(--brass-hi)}
+.sv-water{fill:var(--water)}
+.sv-land-base{fill:var(--land)}
+.sv-land-edge{stroke:var(--accent-hi);stroke-width:1;opacity:.4}
+.sv-wh rect{fill:color-mix(in srgb,var(--panel) 84%,var(--accent-deep) 16%);stroke:var(--line-strong);stroke-width:1}
+.sv-wh path{stroke:var(--line-strong);stroke-width:1}
+.sv-wh text{font-family:var(--ak-font-display);font-size:13px;fill:var(--inv-2);letter-spacing:.04em}
+.sv-quay{stroke:var(--brass);stroke-width:3}
+.sv-contour{fill:none;stroke:var(--accent-hi);stroke-width:1;opacity:.16;stroke-dasharray:2 6}
+.sv-contour-lbl{font-size:11px!important;fill:var(--accent-hi)!important;opacity:.7;letter-spacing:.08em}
+.sv-mole{stroke:color-mix(in srgb,var(--inv-2) 46%,var(--bg));stroke-width:22;stroke-linecap:round}
+.sv-mole-stone{stroke:var(--inv-2);stroke-width:1.2;opacity:.4;fill:none}
+.lh-base{fill:var(--panel);stroke:var(--brass);stroke-width:2}
+.lh-tower{fill:var(--accent);stroke:var(--brass-hi);stroke-width:1.5}
+.lh-lamp{fill:var(--brass-hi)}
+.lh-ring{fill:none;stroke:var(--brass-hi);stroke-width:1;stroke-dasharray:3 4;opacity:.7}
+.beam{transform-box:view-box;transform-origin:1146px 336px;animation:beamSpin 12s linear infinite}
+@keyframes beamSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.sv-aid{cursor:pointer}
+.sv-aid .aid-ring{fill:none;stroke:var(--brass-hi);stroke-width:2;opacity:0;transition:opacity var(--ak-dur-fast) linear}
+.sv-aid.is-sel .aid-ring{opacity:1}
+.sv-aid:hover .aid-ring,.sv-aid:focus-visible .aid-ring{opacity:.65}
+.sv-aid:focus-visible{outline:none}
+.sv-lane{fill:none;stroke:var(--accent-hi);stroke-width:1.5;stroke-dasharray:7 6;opacity:.7}
+.sv-lane-arrow{fill:var(--accent-hi);opacity:.8}
+.buoy-hit{fill:transparent}
+.buoy-green{fill:var(--ok);stroke:var(--ok);stroke-width:1}
+.buoy-red{fill:var(--red-hi);stroke:var(--red-hi);stroke-width:1}
+.aid-lamp{fill:var(--red-hi)}
+.aid-lamp--warn{fill:var(--warn)}
+.anchor-zone{fill:color-mix(in srgb,var(--accent) 12%,transparent);stroke:var(--brass);stroke-width:1.4;stroke-dasharray:6 5}
+.mini-ship{fill:var(--brass);opacity:.62}
+.scale-line{stroke:var(--inv-2);stroke-width:1.4;fill:none}
+.compass-ring{fill:none;stroke:var(--line-strong);stroke-width:1}
+.compass-needle{fill:var(--brass-hi)}
+.sv-staff{fill:color-mix(in srgb,var(--panel) 70%,var(--bg));stroke:var(--line-strong);stroke-width:1}
+.sv-tick{stroke:var(--inv-2);stroke-width:1.2}
+.sv-tick-lbl{font-size:11.5px!important;fill:var(--inv-2)!important}
+.tide-mark{transition:transform 460ms var(--ak-ease-out)}
+.sv-tideline{stroke:var(--brass-hi);stroke-width:1.2;stroke-dasharray:8 6;opacity:.5}
+.sv-tidemarker{fill:var(--brass-hi)}
+.t-tide{font-size:13px!important;fill:var(--brass-hi)!important;letter-spacing:.06em}
+.berth{cursor:pointer}
+.berth *{pointer-events:none}
+.berth .berth-hit{pointer-events:all;fill:transparent}
+.berth-pocket{fill:color-mix(in srgb,var(--accent) 16%,var(--water));stroke:var(--line);stroke-width:1;stroke-dasharray:5 4;transition:fill var(--ak-dur-fast) linear,stroke var(--ak-dur-fast) linear}
+.berth-edge{stroke:var(--brass);stroke-width:2.5;opacity:.5;transition:opacity var(--ak-dur-fast) linear}
+.berth:hover .berth-pocket,.berth:focus-visible .berth-pocket{fill:color-mix(in srgb,var(--accent) 34%,var(--water));stroke:var(--accent-hi)}
+.berth:hover .berth-edge,.berth:focus-visible .berth-edge{opacity:1}
+.berth:focus-visible{outline:none}
+.hull-in{fill:var(--brass);stroke:var(--brass-hi);stroke-width:1}
+.hull-out{fill:var(--accent-hi);stroke:var(--inv);stroke-width:1}
+.hull-arr{fill:color-mix(in srgb,var(--brass) 26%,var(--water));stroke:var(--brass-hi);stroke-width:1.6;stroke-dasharray:6 4}
+.hull-free{fill:none;stroke:var(--line-strong);stroke-width:1.2;stroke-dasharray:4 5}
+.hull-deck{fill:color-mix(in srgb,var(--panel) 70%,var(--brass-deep) 30%);opacity:.75}
+.hull-deck--out{fill:color-mix(in srgb,var(--panel) 70%,var(--accent-deep) 30%);opacity:.8}
+.hull-free{opacity:.8}
+.berth-bar-bg{fill:rgba(244,239,227,.14)}
+.berth-bar{fill:var(--brass-hi);transition:width var(--ak-dur-slow) var(--ak-ease-out)}
+.berth-bar--out{fill:var(--accent-hi)}
+.berth-sel{fill:none;stroke:var(--brass-hi);stroke-width:2.5;opacity:0;transition:opacity var(--ak-dur-fast) linear}
+.berth-sel-fill{fill:color-mix(in srgb,var(--brass-hi) 8%,transparent);opacity:0;transition:opacity var(--ak-dur-fast) linear}
+.berth.is-sel .berth-sel,.berth.is-sel .berth-sel-fill{opacity:1}
+.berth.is-dim{opacity:.34;transition:opacity var(--ak-dur-base) linear}
+.berth.is-dim:hover{opacity:.72}
+.berth.is-sel.is-dim{opacity:1}
+.approach{fill:none;stroke:var(--brass-hi);stroke-width:1.6;stroke-dasharray:5 4;opacity:.85}
+.approach-head{fill:var(--brass-hi)}
+.state-in{fill:var(--brass-hi)}
+.state-out{fill:var(--accent-hi)}
+.state-arr{fill:var(--brass-hi)}
+.state-free{fill:var(--inv-2)}
+.viz-strip{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px) clamp(12px,0.625vw,21px);padding:clamp(7px,0.3646vw,12.25px) clamp(12px,0.625vw,21px);border-top:1px solid var(--line);min-width:0;flex-wrap:wrap;background:color-mix(in srgb,var(--panel) 92%,transparent)}
+.viz-detail{display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;min-width:0;font-size:clamp(12.5px,0.651vw,21.875px);color:var(--inv-2);line-height:1.5}
+.viz-detail b{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;color:var(--brass-hi);letter-spacing:.04em}
+.viz-detail .sep{color:var(--line-strong)}
+.viz-hint{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--inv-2);opacity:.85}
+/* ---------- 右列 ---------- */
+.right-col{grid-area:right;display:grid;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.16fr);gap:1px;min-height:0;min-width:0}
+.right-col .panel{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.right-col .panel-body{overflow:auto}
+.tide-now{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap}
+.tide-val{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.tide-val .v{font-family:var(--ak-font-display);font-size:clamp(34px,1.7708vw,59.5px);font-weight:800;line-height:1;color:var(--brass-hi)}
+.tide-val small{font-size:clamp(12px,0.625vw,21px);color:var(--inv-2)}
+.tide-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);text-align:right}
+.tide-curve{margin-top:clamp(6px,0.3125vw,10.5px)}
+.tide-curve svg{width:100%;height:auto;display:block}
+.tc-axis{stroke:var(--line-strong);stroke-width:1}
+.tc-line{fill:none;stroke:var(--accent-hi);stroke-width:2}
+.tc-area{fill:color-mix(in srgb,var(--accent) 22%,transparent)}
+.tc-node{fill:var(--bg);stroke:var(--inv-2);stroke-width:1.5}
+.tc-node.is-on{fill:var(--brass-hi);stroke:var(--brass-hi)}
+.tc-guide{stroke:var(--brass-hi);stroke-width:1;stroke-dasharray:3 3;opacity:.8}
+.tc-lbl{font-family:var(--ak-font-mono);font-size:9px;fill:var(--inv-2);letter-spacing:.04em}
+.tc-lbl.is-on{fill:var(--brass-hi)}
+.tc-txt{font-family:var(--ak-font-mono);font-size:9px;fill:var(--inv-2);letter-spacing:.08em}
+.tide-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:clamp(6px,0.3125vw,10.5px)}
+.tide-times button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:clamp(5px,0.2604vw,8.75px) 2px;border:1px solid var(--line);background:transparent;color:var(--inv-2);border-radius:var(--ak-radius-none);transition:border-color var(--ak-dur-fast) linear,background-color var(--ak-dur-fast) linear,color var(--ak-dur-fast) linear}
+.tide-times button:hover{border-color:var(--accent-hi);color:var(--inv)}
+.tide-times button[aria-pressed="true"]{border-color:var(--brass-hi);background:color-mix(in srgb,var(--brass) 16%,transparent);color:var(--inv)}
+.tide-times .tt-time{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.02em}
+.tide-times .tt-lbl{font-size:clamp(12px,0.625vw,21px);white-space:nowrap}
+.tide-times button[aria-pressed="true"] .tt-lbl{color:var(--brass-hi)}
+.ukc{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;margin-top:clamp(7px,0.3646vw,12.25px);padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);border:1px solid var(--line);border-left:2px solid var(--accent-hi);background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2)}
+.ukc b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--accent-hi);font-weight:600}
+.ukc.is-warn{border-left-color:var(--warn)}
+.ukc.is-warn b{color:var(--warn)}
+.ukc.is-ok{border-left-color:var(--ok)}
+.ukc.is-ok b{color:var(--ok)}
+.lh-rows{display:grid;gap:0;margin-top:clamp(8px,0.4167vw,14px);border-top:1px solid var(--line)}
+.lh-row{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);padding:clamp(4px,0.2083vw,7px) 0;border-bottom:1px solid var(--line-soft);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);min-width:0}
+.lh-row span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lh-row b{font-family:var(--ak-font-mono);font-weight:600;color:var(--inv);white-space:nowrap;font-size:clamp(12px,0.625vw,21px)}
+.lh-row b.ok{color:var(--ok)}
+.lh-row b.warn{color:var(--brass-hi)}
+.log{margin-top:clamp(7px,0.3646vw,12.25px);display:flex;flex-direction:column;gap:2px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.02em;color:var(--inv-2);min-width:0}
+.log-line{display:flex;gap:clamp(7px,0.3646vw,12.25px);min-width:0;line-height:1.5}
+.log-line .ts{color:var(--brass-hi);flex:none}
+.log-line span:last-child{min-width:0;overflow-wrap:anywhere}
+.log-line.is-new{animation:logIn 320ms var(--ak-ease-out)}
+@keyframes logIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* 装卸作业进度 */
+.task{padding:3px 0 clamp(5px,0.2604vw,8.75px)}
+.task + .task{border-top:1px solid var(--line-soft)}
+.task-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);color:var(--inv);min-width:0}
+.task-top span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-top .num{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);white-space:nowrap;flex:none}
+.task-sub{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);margin:1px 0 3px}
+.task-sub b{font-family:var(--ak-font-mono);font-weight:600;color:var(--brass-hi)}
+.task.is-wait .bar > i{background:var(--line-strong)}
+.task.is-wait .task-sub b{color:var(--inv-2)}
+/* 异常情报 */
+.exc-list{display:flex;flex-direction:column;gap:clamp(4px,0.2083vw,7px)}
+.exc-row{display:flex;align-items:center;gap:clamp(7px,0.3646vw,12.25px);padding:clamp(6px,0.3125vw,10.5px) clamp(7px,0.3646vw,12.25px);border:1px solid var(--line);border-left:2px solid var(--line-strong);background:color-mix(in srgb,var(--bg) 40%,transparent);min-width:0;transition:opacity var(--ak-dur-base) linear}
+.exc-row.is-high{border-left-color:var(--red)}
+.exc-row.is-handled{opacity:.5}
+.exc-row.is-handled .exc-title{text-decoration:line-through}
+.exc-time{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);flex:none}
+.risk{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);padding:1px clamp(4px,0.2083vw,7px);border:1px solid var(--line-strong);color:var(--inv-2);flex:none}
+.risk--high{color:var(--red-hi);border-color:color-mix(in srgb,var(--red) 70%,transparent)}
+.exc-main{flex:1;min-width:0}
+.exc-title{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--inv);line-height:1.35;overflow-wrap:anywhere}
+.exc-meta{font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);line-height:1.4;overflow-wrap:anywhere}
+.exc-row .cmd{flex:none;height:clamp(30px,1.5625vw,52.5px);padding:0 clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px)}
+.alert-empty{margin-top:clamp(6px,0.3125vw,10.5px);padding:clamp(7px,0.3646vw,12.25px) clamp(8px,0.4167vw,14px);border:1px dashed var(--line-strong);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);line-height:1.5}
+/* ---------- 页脚 ---------- */
+.foot-note{display:flex;justify-content:space-between;gap:clamp(4px,0.2083vw,7px) clamp(18px,0.9375vw,31.5px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(12px,0.625vw,21px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.05em;color:var(--inv-2);min-width:0}
+/* ---------- 抽屉 ---------- */
+.drawer-scrim{position:fixed;inset:0;z-index:80;background:rgba(11,11,13,.64);opacity:0;pointer-events:none;transition:opacity var(--ak-dur-base) linear}
+.drawer-scrim.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(clamp(480px,25vw,840px),100vw);max-width:100vw;background:var(--panel);border-left:1px solid var(--brass);display:flex;flex-direction:column;min-height:0;
+  transform:translateX(102%);visibility:hidden;transition:transform 280ms var(--ak-ease-out),visibility 0s linear 280ms}
+.drawer.is-open{transform:none;visibility:visible;transition:transform 280ms var(--ak-ease-out),visibility 0s linear 0s}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);padding:clamp(12px,0.625vw,21px) clamp(12px,0.625vw,21px) clamp(11px,0.5729vw,19.25px) clamp(16px,0.8333vw,28px);border-bottom:1px solid var(--line);flex:none}
+.drawer-head-right{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex:none}
+.drawer-body{flex:1;min-height:0;overflow:auto;padding:clamp(14px,0.7292vw,24.5px) clamp(16px,0.8333vw,28px)}
+.drawer-foot{flex:none;display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;padding:clamp(10px,0.5208vw,17.5px) clamp(16px,0.8333vw,28px);border-top:1px solid var(--line)}
+.drawer-foot .spacer{flex:1}
+.dr-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap}
+.dr-hero-id{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.12em;color:var(--brass-hi)}
+.dr-hero-name{font-family:var(--ak-font-display);font-size:clamp(24px,1.25vw,42px);font-weight:800;letter-spacing:.05em;color:var(--inv);line-height:1.2;margin-top:2px}
+.dr-hero-sub{font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);margin-top:2px}
+.dr-tags{display:flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);flex-wrap:wrap}
+.dr-route{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;margin-top:clamp(12px,0.625vw,21px);padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 46%,transparent);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2)}
+.dr-route b{color:var(--inv);font-weight:600}
+.dr-route i{font-style:normal;color:var(--brass-hi)}
+.dr-sec{margin-top:clamp(14px,0.7292vw,24.5px)}
+.dr-sec > h3{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.14em;color:var(--inv-2);text-transform:uppercase;padding-bottom:clamp(5px,0.2604vw,8.75px);border-bottom:1px solid var(--line);margin-bottom:clamp(7px,0.3646vw,12.25px)}
+.dr-sec > h3 em{font-style:normal;color:var(--brass-hi);letter-spacing:.06em}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-soft)}
+.kv > div{display:flex;flex-direction:column;gap:2px;padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px);background:var(--panel);min-width:0}
+.kv span{font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);letter-spacing:.04em}
+.kv b{font-family:var(--ak-font-mono);font-size:clamp(12.5px,0.651vw,21.875px);font-weight:600;color:var(--inv);overflow-wrap:anywhere}
+.kv b small{font-size:clamp(12px,0.625vw,21px);color:var(--inv-2);margin-left:2px;font-weight:400}
+.kv b.is-warn{color:var(--warn)}
+.kv b.is-ok{color:var(--ok)}
+.steps{display:flex;flex-direction:column;gap:clamp(5px,0.2604vw,8.75px)}
+.step{display:grid;grid-template-columns:clamp(88px,4.5833vw,154px) minmax(0,1fr) clamp(40px,2.0833vw,70px);align-items:center;gap:clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2)}
+.step .bar{height:clamp(5px,0.2604vw,8.75px)}
+.step b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--inv);text-align:right;font-weight:600}
+.step.is-done .bar > i{background:var(--ok)}
+.step.is-now .bar > i{background:var(--brass-hi)}
+.step.is-now{color:var(--inv)}
+.mini-log{display:flex;flex-direction:column;gap:3px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--inv-2)}
+.mini-log li{display:flex;gap:clamp(8px,0.4167vw,14px);line-height:1.55}
+.mini-log .ts{color:var(--brass-hi);flex:none}
+.mini-log .tag{height:clamp(18px,0.9375vw,31.5px);padding:0 clamp(5px,0.2604vw,8.75px);font-size:clamp(12px,0.625vw,21px);margin-left:auto;flex:none}
+/* ---------- 提示 / toast ---------- */
+.viz-tip{position:fixed;z-index:130;left:0;top:0;pointer-events:none;opacity:0;transform:translateY(4px);max-width:min(clamp(280px,14.5833vw,490px),calc(100vw - clamp(16px,0.8333vw,28px)));
+  padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);background:color-mix(in srgb,var(--bg) 96%,transparent);border:1px solid var(--brass);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.6;color:var(--inv-2);transition:opacity var(--ak-dur-fast) linear,transform var(--ak-dur-fast) linear}
+.viz-tip.is-show{opacity:1;transform:none}
+.viz-tip b{display:block;font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);color:var(--brass-hi);letter-spacing:.04em}
+.viz-tip span{display:block}
+.toast{position:fixed;left:50%;bottom:clamp(20px,1.0417vw,35px);z-index:140;transform:translate(-50%,14px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);padding:clamp(10px,0.5208vw,17.5px) clamp(15px,0.7812vw,26.25px);
+  background:var(--bg);border:1px solid var(--brass);color:var(--inv);font-size:clamp(13px,0.6771vw,22.75px);max-width:calc(100vw - clamp(20px,1.0417vw,35px));transition:opacity var(--ak-dur-fast) linear,transform var(--ak-dur-base) var(--ak-ease-out)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.toast.is-warn{border-color:var(--warn)}
+.toast.is-warn .ico{color:var(--warn)}
+.toast .ico{color:var(--brass-hi)}
+/* ---------- 进场动效 ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.is-enter .enter{animation:riseIn 420ms var(--ak-ease-out) both;animation-delay:calc(var(--d,0) * 1ms)}
+/* 氛围开关 */
+body.ambient-off .beam,body.ambient-off .boot-beam,body.ambient-off .st-dot{animation-play-state:paused}
+body.ambient-off .viz-body::after{display:none}
+body.ambient-off .ak-bg__mask{background:linear-gradient(180deg,rgba(26,29,34,.84) 0%,rgba(26,29,34,.9) 40%,rgba(26,29,34,.95) 100%)}
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .wrap{min-height:0}
+  .console{grid-template-columns:minmax(0,1fr);grid-template-areas:"viz" "side" "right"}
+  .viz-body{aspect-ratio:1200/680}
+  .side{overflow:visible}
+  .right-col{grid-template-rows:none;grid-auto-rows:auto}
+  .right-col .panel-body{overflow:visible}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .viz-body{aspect-ratio:1/1.02}
+  .legend{display:none}
+  .tide-times .tt-lbl{font-size:clamp(12px,0.625vw,21px)}
+  .seg button{height:clamp(38px,1.9792vw,66.5px);padding:0 clamp(10px,0.5208vw,17.5px)}
+  .cmd{height:clamp(42px,2.1875vw,73.5px)}
+  .berth-item{padding:clamp(8px,0.4167vw,14px) clamp(8px,0.4167vw,14px) clamp(9px,0.4688vw,15.75px) clamp(9px,0.4688vw,15.75px)}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .exc-row .cmd{height:clamp(38px,1.9792vw,66.5px);padding:0 clamp(10px,0.5208vw,17.5px)}
+}
+@media (max-width:420px){
+  .title-line h1{font-size:clamp(22px,1.1458vw,38.5px)}
+  .title-code{border-left:0;padding-left:0}
+  .stat{padding:clamp(8px,0.4167vw,14px) clamp(8px,0.4167vw,14px) clamp(7px,0.3646vw,12.25px) clamp(12px,0.625vw,21px)}
+  .stat-num .v{font-size:clamp(32px,1.6667vw,56px)}
+  .stat-delta{font-size:clamp(12px,0.625vw,21px)}
+  .head-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,0.2604vw,8.75px)}
+  .head-actions .cmd{width:100%;padding:0 clamp(6px,0.3125vw,10.5px);font-size:clamp(12px,0.625vw,21px);white-space:nowrap}
+  .head-actions .cmd--primary{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){
+  .boot{display:none!important}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .beam{animation:none;transform:rotate(-22deg)}
+  .boot-beam{animation:none}
+  body.is-enter .enter{animation:none}
+}
+
+
+/* ===== P0 精修层 A：状态色语义 / 演示设置弹层 / 右栏信息顺序 / 数字等宽 ===== */
+:root{--ui-sel:var(--ak-gray-100);--ui-sel-2:var(--ak-blue-200);--ui-sel-soft:rgba(83,166,225,.15);--ui-ink-on-sel:var(--ak-ink-1000)}
+body{font-variant-numeric:tabular-nums}
+/* 演示设置：把「重播加载 / 氛围特效 / 设计说明」收进右上角弹层，不再与业务操作同级 */
+.demo-set{position:relative;display:inline-flex;align-items:center;flex:none}
+.demo-btn{display:inline-flex;align-items:center;gap:clamp(5px,.32vw,10px);height:clamp(30px,1.75vw,52px);padding:0 clamp(9px,.6vw,18px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}
+.demo-btn::after{content:"\25BE";font-size:.86em;opacity:.7}
+.demo-btn:hover,.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100);background:var(--ui-sel-soft)}
+.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100)}
+.demo-pop{position:absolute;right:0;top:calc(100% + clamp(6px,.4vw,12px));z-index:90;display:none;flex-direction:column;gap:clamp(9px,.65vw,18px);width:clamp(260px,17vw,460px);padding:clamp(11px,.85vw,22px) clamp(12px,.95vw,24px);background:color-mix(in srgb,var(--ak-ink-900) 96%,transparent);border:1px solid var(--ak-border-inverse);border-top:2px solid var(--ak-blue-200);box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:left;white-space:normal}
+.demo-set.is-open .demo-pop{display:flex}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);color:var(--ak-gray-300)}
+.demo-row .demo-k{white-space:nowrap}
+.demo-row .demo-ctl{height:clamp(26px,1.55vw,46px)!important;min-width:0;padding:0 clamp(8px,.5vw,16px)!important;font-size:clamp(12px,0.625vw,21px)!important;white-space:nowrap;flex:none}
+.demo-note-t{padding-top:clamp(6px,.45vw,13px);border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:clamp(10px,.55vw,17px);letter-spacing:.12em;color:var(--ak-gray-400)}
+.demo-note{display:block;margin:0;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);line-height:1.65;color:var(--ak-gray-400);text-align:left}
+/* 右栏：告警置顶 → 当前任务 → 日志（默认折叠，可展开） */
+.rc-flow{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;grid-template-columns:none!important;gap:1px!important}
+.rc-flow>.panel{flex:1 1 0!important;min-height:0!important}
+.rc-flow>.panel.rc-alerts{flex:0 1 auto!important;max-height:46%!important}
+.rc-flow>.panel.rc-log{flex:0 0 auto!important}
+.panel.rc-folded{flex:0 0 auto!important;height:auto!important;min-height:0!important}
+.panel.rc-folded>*:not(.panel-head):not(.ph):not(header){display:none!important}
+.rc-fold-btn{margin-left:auto;flex:none;height:clamp(22px,1.3vw,38px);padding:0 clamp(7px,.5vw,15px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(10px,.56vw,18px);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.rc-fold-btn:hover,.rc-fold-btn:focus-visible{border-color:var(--ak-blue-200);color:var(--ak-gray-100);outline:none}
+
+/* 选中 / 当前查看 = 高亮中性 + 冰蓝描边（与琥珀预警、红色异常、阵营主色分开） */
+
+.zone-btn.is-active{border-left-color:var(--ui-sel-2)!important;background:var(--ui-sel-soft)!important}
+.zone-btn.is-active .zone-name,.zone-btn.is-active .zone-count{color:var(--ui-sel)!important}
+.zone-btn.is-active .bar > i{background:var(--ui-sel-2)!important}
+.berth-item.is-active{background:var(--ui-sel-soft)!important;border-left-color:var(--ui-sel)!important}
+.berth-item.is-active .bar > i{background:var(--ui-sel-2)!important}
+.seg button[aria-pressed="true"]{background:var(--ui-sel)!important;color:var(--ui-ink-on-sel)!important}
+.tide-times button[aria-pressed="true"]{border-color:var(--ui-sel-2)!important;background:var(--ui-sel-soft)!important}
+.tide-times button[aria-pressed="true"] .tt-lbl{color:var(--ui-sel)!important}
+.tc-node.is-on{fill:var(--ui-sel)!important;stroke:var(--ui-sel)!important}
+.tc-lbl.is-on{fill:var(--ui-sel)!important}
+.harbor-svg .t-zone.is-on{fill:var(--ui-sel)!important}
+
+
+
+/* ===== P1 精修层：背景图压暗降饱和 · 辅助文字下限 12px ===== */
+.ak-bg__img{filter:saturate(.72) brightness(.68)}
+
+
+/* ===== bg-visibility：蒙版减淡 + 面板/主舞台半透明玻璃，让实景背景透出） ===== */
+.ak-bg__img{opacity:.92!important;filter:saturate(.86) contrast(1.02)!important}
+.ak-bg__mask{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.10) 3px 4px),radial-gradient(120% 80% at 50% 28%,rgba(26,29,34,.10) 0%,rgba(26,29,34,.24) 55%,rgba(26,29,34,.46) 100%),linear-gradient(180deg,rgba(26,29,34,.18),rgba(26,29,34,.34))!important}
+
+.panel{background:color-mix(in srgb,var(--panel) 84%,transparent)!important;backdrop-filter:blur(2px)}
+.viz-body{background:color-mix(in srgb,var(--bg) 54%,transparent)!important}
+
+
+
+/* 中央主舞台透景窗：港区岸线图面板降到 34% 不透明，海图水陆底色半透明，灯塔风暴实景透出 */
+section.panel.viz{background:color-mix(in srgb,var(--panel) 34%,transparent)!important}
+.viz-body{background:color-mix(in srgb,var(--bg) 20%,transparent)!important}
+.harbor-svg .sv-water{fill:color-mix(in srgb,var(--water) 64%,transparent)!important}
+.harbor-svg .sv-land-base{fill:color-mix(in srgb,var(--land) 58%,transparent)!important}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="iberia">
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8 8 0 1 1 1.8 8.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 3 20h18z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v5m0 2v.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-beacon" viewBox="0 0 24 24"><path d="M8 21h8l-1.4-9H9.4zM10 12V8h4v4M9 8l3-4 3 4M12 2v2M4 7l2 1M20 7l-2 1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<!-- 场景环境底图：iberia-02-storm-lighthouse.png（z-index:0，不拦截指针） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/伊比利亚/iberia-02-storm-lighthouse.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+
+<!-- ============ 加载动画：灯塔射束旋转 + 泊位逐格靠泊 ============ -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="港口航运调度台接入序列">
+  <div class="boot-stage" aria-hidden="true">
+    <svg class="boot-svg" viewBox="0 0 760 520" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="bootBeamA" gradientUnits="userSpaceOnUse" x1="560" y1="126" x2="90" y2="126">
+          <stop offset="0" stop-color="#D8B443" stop-opacity=".62"/>
+          <stop offset="1" stop-color="#D8B443" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <text class="b-title" x="30" y="38">COVA POINT // HARBOUR BOOT</text>
+      <text x="730" y="38" text-anchor="end">TIDE 0.9 m · WIND 6 NW</text>
+      <rect class="b-sea" x="0" y="300" width="760" height="220"/>
+      <line class="b-horizon" x1="0" y1="300" x2="760" y2="300"/>
+      <path d="M20 340 q30 -12 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="rgba(244,239,227,.14)" stroke-width="1"/>
+      <path d="M0 372 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="rgba(244,239,227,.1)" stroke-width="1"/>
+      <g class="boot-beam">
+        <path d="M560 126 L90 34 L90 218 Z" fill="url(#bootBeamA)"/>
+        <path d="M560 126 L760 70 L760 182 Z" fill="url(#bootBeamA)" opacity=".4"/>
+      </g>
+      <path class="b-rock" d="M486 300 L636 300 L664 330 L458 330 Z"/>
+      <path class="b-tower" d="M534 300 L548 148 L572 148 L586 300 Z"/>
+      <rect class="b-tower" x="536" y="140" width="48" height="8"/>
+      <rect class="b-glass" x="548" y="112" width="24" height="28"/>
+      <path class="b-tower" d="M542 112 L560 88 L578 112 Z"/>
+      <circle class="b-lamp" cx="560" cy="126" r="6"/>
+      <circle cx="560" cy="126" r="13" fill="none" stroke="#D8B443" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+      <text x="660" y="282" text-anchor="end">L-01 科瓦角主灯塔 · 12 s/转</text>
+      <g id="bootQuay">
+        <rect class="b-land" x="0" y="392" width="760" height="128"/>
+        <line x1="0" y1="392" x2="760" y2="392" stroke="#B68B37" stroke-width="2.5"/>
+        <text x="24" y="500">BERTH ASSIGNMENT · 1# — 8# · TIDE WINDOW 13:40</text>
+      </g>
+      <g id="bootBerths"></g>
+    </svg>
+  </div>
+  <div class="boot-panel">
+    <div class="boot-kicker">IBERIA // COVA HARBOUR BOOT / 港务调度台</div>
+    <div class="boot-title">港口<em>航运</em>调度</div>
+    <div class="boot-sub">灯塔射束自检 · 泊位逐格靠泊 · 潮汐窗口校验</div>
+    <div class="boot-count"><b id="bootCount">00</b><span>/ 8 泊位已靠泊</span></div>
+    <ol class="boot-steps" id="bootSteps" aria-hidden="true"></ol>
+    <div class="boot-bar"><div class="boot-track"><i id="bootFill"></i></div><span class="boot-pct" id="bootPct">0%</span></div>
+    <div class="boot-foot"><span id="bootPhase">正在校验潮汐窗口</span><button class="boot-skip" type="button" id="bootSkip">跳过加载 / ESC</button></div>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}</style></noscript>
+
+<div class="ak-page">
+
+<header class="topbar">
+  <button class="iconbtn" type="button" aria-label="返回" data-toast="返回上一页"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+  <button class="iconbtn" type="button" aria-label="首页" data-toast="返回港务首页"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></button>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 34h14l-2.4-15H15.4zM17 19v-6h6v6M15 13l5-7 5 7M20 4v2M7 11l4 2M33 11l-4 2M4 34q4-3 8 0t8 0 8 0 8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <div class="brand-txt"><b>科瓦角港务与灯塔管理局</b><span class="micro">COVA HARBOUR &amp; LIGHTHOUSE AUTHORITY</span></div>
+  </div>
+  <div class="top-status" id="topStatus" aria-live="polite">
+    <span class="st-dot" aria-hidden="true"></span><span>灯塔链路 <b>在线</b></span>
+    <span class="sep opt" aria-hidden="true">/</span><span class="opt">潮汐班 06:00–14:00</span>
+    <span class="sep opt" aria-hidden="true">/</span><span class="opt">上次同步 <b>10:24:00</b></span>
+    <span class="sep" aria-hidden="true">/</span><span>系统时间 <b id="clock">10:24:00</b></span>
+  </div>
+  <div class="top-right">
+    <button class="tbtn" type="button" id="btnReplayBoot" title="重播接入加载动画"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span class="lbl">重播加载</span></button>
+    <button class="tbtn tbtn--amb" type="button" id="btnAmbient" aria-pressed="true" title="开关灯塔射束旋转与扫描线氛围">氛围 开</button>
+    <button class="user-chip" type="button" aria-label="当前账号：值班调度员 09" data-toast="当前账号：值班调度员 09 · 潮汐班"><span class="avatar" aria-hidden="true">09</span><span class="uname">值班调度员</span></button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="pagehead enter" style="--d:0">
+    <div class="title-line">
+      <h1>港口航运调度台</h1>
+      <span class="title-code">COVA HARBOUR · I-09</span>
+      <span class="title-sub">BERTHING · TIDE WINDOW · LIGHTHOUSE STATUS</span>
+    </div>
+    <div class="head-actions">
+      <button class="cmd" type="button" id="btnExport"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出航行通告</button>
+      <button class="cmd" type="button" id="btnRefresh"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新数据</button>
+      <button class="cmd cmd--primary" type="button" id="btnOrder"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>下达引航令</button>
+    </div>
+  </div>
+
+  <section class="stats enter" style="--d:60" aria-label="关键指标">
+    <article class="stat stat--main" data-stat>
+      <div class="stat-top"><span class="stat-label">在港船舶</span><span class="micro">VESSELS IN PORT</span></div>
+      <div class="stat-num"><span class="v num-anim" data-final="27" data-decimals="0" aria-hidden="true">27</span><span class="sr-only">27</span><small>艘</small></div>
+      <div class="stat-delta"><span aria-hidden="true">▲</span>+3 艘<span class="vs">vs 昨日同期 · 锚泊 3 艘</span></div>
+    </article>
+    <article class="stat" data-stat>
+      <div class="stat-top"><span class="stat-label">今日吞吐</span><span class="micro">THROUGHPUT TODAY</span></div>
+      <div class="stat-num"><span class="v num-anim" data-final="18640" data-decimals="0" aria-hidden="true">18,640</span><span class="sr-only">18,640</span><small>t</small></div>
+      <div class="stat-delta"><span aria-hidden="true">▲</span>+4.2%<span class="vs">vs 昨日 · +752 t</span></div>
+    </article>
+    <article class="stat" data-stat>
+      <div class="stat-top"><span class="stat-label">灯塔在线</span><span class="micro">LIGHTHOUSES ONLINE</span></div>
+      <div class="stat-num"><span class="v num-anim" data-final="9" data-decimals="0" aria-hidden="true">9</span><span class="sr-only">9</span><small>/ 9 座</small></div>
+      <div class="stat-delta"><span aria-hidden="true">▲</span>100%<span class="vs">灯位正常 · 巡检 2 座</span></div>
+    </article>
+    <article class="stat stat--alert" data-stat>
+      <div class="stat-top"><span class="stat-label">助航告警</span><span class="micro">AID-TO-NAV ALERTS</span></div>
+      <div class="stat-num"><span class="v num-anim" data-final="2" data-decimals="0" aria-hidden="true">2</span><span class="sr-only">2</span><small>项</small></div>
+      <div class="stat-delta is-warn"><span aria-hidden="true">■</span>1 灯器电压低 · 1 浮标漂移</div>
+    </article>
+  </section>
+
+  <div class="console enter" style="--d:110">
+
+    <!-- ===== 左栏：泊区 / 泊位列表 ===== -->
+    <aside class="side" aria-label="泊区与泊位列表">
+      <div class="side-block">
+        <div class="side-h"><span class="micro">泊区 / BERTH ZONES</span><span class="micro">3 区</span></div>
+        <div role="group" aria-label="选择泊区">
+          <button class="zone-btn is-active" type="button" data-zone="east" aria-pressed="true">
+            <span class="zone-row"><span class="zone-name">东泊区<span>EAST QUAY · 1#–4#</span></span><span class="zone-count">3 / 4</span></span>
+            <span class="bar" aria-hidden="true"><i style="width:75%"></i></span>
+            <span class="zone-meta">在泊 3 · 空泊 1 · 靠泊占用 75%</span>
+          </button>
+          <button class="zone-btn" type="button" data-zone="west" aria-pressed="false">
+            <span class="zone-row"><span class="zone-name">西泊区<span>WEST QUAY · 5#–8#</span></span><span class="zone-count">4 / 4</span></span>
+            <span class="bar" aria-hidden="true"><i style="width:100%"></i></span>
+            <span class="zone-meta">在泊 3 · 待靠 1 · 靠泊占用 100%</span>
+          </button>
+          <button class="zone-btn" type="button" data-zone="light" aria-pressed="false">
+            <span class="zone-row"><span class="zone-name">灯塔区<span>LIGHTHOUSE &amp; APPROACH</span></span><span class="zone-count">5 / 6</span></span>
+            <span class="bar" aria-hidden="true"><i style="width:83%"></i></span>
+            <span class="zone-meta">灯位正常 5 · 告警 1 · 锚泊 3 艘</span>
+          </button>
+        </div>
+      </div>
+      <div class="side-block">
+        <div class="side-h"><span class="micro" id="listTitle">泊位 / BERTHS · 东泊区</span><span class="micro" id="listCount">4 个</span></div>
+        <div class="berth-list" id="berthList" role="group" aria-label="泊位列表"></div>
+      </div>
+      <div class="side-block side-foot">
+        <div class="row"><span>引航员值守</span><b>5 / 5 在岗</b></div>
+        <div class="row"><span>锚地锚泊</span><b>3 艘</b></div>
+        <div class="row"><span>潮汐班次</span><b>06:00 – 14:00</b></div>
+      </div>
+    </aside>
+
+    <!-- ===== 中央：港区泊位岸线图 ===== -->
+    <section class="panel viz" aria-labelledby="h-viz">
+      <div class="panel-head">
+        <div class="panel-title"><h2 id="h-viz">港区泊位岸线图</h2><span class="micro">BERTH SHORELINE PLAN · COVA POINT 1:2500</span></div>
+        <div class="panel-extra">
+          <div class="seg" id="zoneSeg" role="group" aria-label="切换泊区视图">
+            <button type="button" data-zone="east" aria-pressed="true">东泊区</button>
+            <button type="button" data-zone="west" aria-pressed="false">西泊区</button>
+            <button type="button" data-zone="light" aria-pressed="false">灯塔区</button>
+          </div>
+          <div class="legend" aria-label="图例">
+            <span><i class="sw-in" aria-hidden="true"></i>在港</span>
+            <span><i class="sw-out" aria-hidden="true"></i>离港</span>
+            <span><i class="sw-arr" aria-hidden="true"></i>待靠</span>
+            <span><i class="sw-free" aria-hidden="true"></i>空泊</span>
+            <span><i class="sw-beam" aria-hidden="true"></i>灯塔射束</span>
+          </div>
+        </div>
+      </div>
+      <div class="viz-body" id="vizBody">
+        <svg class="harbor-svg" id="harborSvg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="科瓦角港区泊位岸线平面图：1 至 8 号泊位、靠泊船舶、潮位刻度与灯塔射束">
+          <defs>
+            <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="1146" y1="336" x2="600" y2="336">
+              <stop offset="0" stop-color="#D8B443" stop-opacity=".52"/>
+              <stop offset=".55" stop-color="#D8B443" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#D8B443" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="hatchP" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(244,239,227,.07)" stroke-width="1"/>
+            </pattern>
+            <pattern id="gridP" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M60 0H0V60" fill="none" stroke="rgba(244,239,227,.05)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <!-- 水域 -->
+          <rect class="sv-water" x="0" y="0" width="1200" height="680"/>
+          <rect x="0" y="0" width="1200" height="680" fill="url(#gridP)"/>
+          <path class="sv-contour" d="M40 336 C 190 316, 330 356, 480 338 S 780 306, 930 332 S 1090 356, 1196 336"/>
+          <path class="sv-contour" d="M40 420 C 200 400, 350 442, 520 424 S 800 396, 960 420 S 1100 440, 1196 424"/>
+          <path class="sv-contour" d="M40 596 C 220 578, 420 612, 640 598 S 980 574, 1196 596"/>
+          <text class="sv-contour-lbl" x="1128" y="322" text-anchor="end">−6.0 m</text>
+          <text class="sv-contour-lbl" x="1128" y="408" text-anchor="end">−8.5 m</text>
+          <text class="sv-contour-lbl" x="620" y="586" text-anchor="middle">−10.2 m</text>
+          <!-- 陆地与码头后方堆场 -->
+          <g aria-hidden="true">
+            <rect class="sv-land-base" x="0" y="0" width="1200" height="150"/>
+            <rect x="0" y="0" width="1200" height="150" fill="url(#hatchP)"/>
+            <line class="sv-land-edge" x1="0" y1="1" x2="1200" y2="1"/>
+            <g class="sv-wh"><rect x="66" y="48" width="122" height="62"/><path d="M66 48h122"/><text x="127" y="86" text-anchor="middle">西仓 · 散货堆场</text></g>
+            <g class="sv-wh"><rect x="214" y="48" width="132" height="62"/><path d="M214 48h132"/><text x="280" y="86" text-anchor="middle">客运站</text></g>
+            <g class="sv-wh"><rect x="372" y="48" width="104" height="62"/><path d="M372 48h104"/><text x="424" y="86" text-anchor="middle">引航站</text></g>
+            <g class="sv-wh"><rect x="512" y="48" width="142" height="62"/><path d="M512 48h142"/><text x="583" y="86" text-anchor="middle">东仓 · 集装箱堆场</text></g>
+            <g class="sv-wh"><rect x="680" y="48" width="110" height="62"/><path d="M680 48h110"/><text x="735" y="86" text-anchor="middle">冷库</text></g>
+            <g class="sv-wh"><rect x="814" y="48" width="118" height="62"/><path d="M814 48h118"/><text x="873" y="86" text-anchor="middle">维修坞</text></g>
+            <text class="t-chart" x="24" y="30">COVA POINT // 港区泊位岸线平面 · 1:2500</text>
+            <g class="sv-compass" transform="translate(1150 72)">
+              <circle class="compass-ring" r="24"/>
+              <path class="compass-needle" d="M0 -22 L7 4 L0 -2 L-7 4 Z"/>
+              <path class="compass-ring" d="M-24 0h8M16 0h8M0 24v-8"/>
+              <text x="0" y="-30" text-anchor="middle" class="t-micro">N</text>
+            </g>
+            <text class="t-zone" id="zoneLblWest" x="274" y="134" text-anchor="middle">西泊区 · WEST QUAY · 5#–8#</text>
+            <text class="t-zone is-on" id="zoneLblEast" x="712" y="134" text-anchor="middle">东泊区 · EAST QUAY · 1#–4#</text>
+            <line class="sv-quay" x1="44" y1="150" x2="944" y2="150"/>
+          </g>
+          <!-- 防波堤 + 灯塔 -->
+          <g aria-hidden="true">
+            <line class="sv-mole" x1="948" y1="154" x2="1136" y2="330"/>
+            <path class="sv-mole-stone" d="M962 176l10-8M986 200l10-8M1010 224l10-8M1034 248l10-8M1058 272l10-8M1082 296l10-8M1106 320l10-8"/>
+            <line class="sv-mole" x1="1018" y1="672" x2="1108" y2="648"/>
+          </g>
+          <!-- 灯塔区助航设施（可点选） -->
+          <g class="sv-aid" id="lightGroup" data-aid="L-01" role="button" tabindex="0" aria-label="科瓦角主灯塔 L-01，正常，旋转 12 秒每转">
+            <g class="beam" aria-hidden="true"><path d="M1146 336 L600 254 L600 418 Z" fill="url(#beamGrad)"/></g>
+            <circle class="lh-ring aid-ring" cx="1146" cy="336" r="29" aria-hidden="true"/>
+            <circle class="lh-base" cx="1146" cy="336" r="19"/>
+            <circle class="lh-tower" cx="1146" cy="336" r="11"/>
+            <circle class="lh-lamp" cx="1146" cy="336" r="4.5"/>
+            <text x="1120" y="386" text-anchor="end" class="t-brass">科瓦角主灯塔 L-01</text>
+            <text x="1120" y="404" text-anchor="end" class="t-micro">12 s/转 · 射程 22 海里</text>
+          </g>
+          <g class="sv-aid" data-aid="L-02" role="button" tabindex="0" aria-label="东堤灯标 L-02，正常，定光红">
+            <circle class="aid-ring" cx="1046" cy="246" r="16" aria-hidden="true"/>
+            <circle class="lh-base" cx="1046" cy="246" r="8"/>
+            <circle class="aid-lamp" cx="1046" cy="246" r="4"/>
+            <text x="1024" y="232" text-anchor="end" class="t-micro">L-02 东堤灯标</text>
+          </g>
+          <g class="sv-aid" data-aid="L-03" role="button" tabindex="0" aria-label="西堤灯标 L-03，告警，灯器电压偏低">
+            <circle class="aid-ring" cx="1112" cy="646" r="16" aria-hidden="true"/>
+            <circle class="lh-base" cx="1112" cy="646" r="8"/>
+            <circle class="aid-lamp aid-lamp--warn" cx="1112" cy="646" r="4"/>
+            <text x="1090" y="670" text-anchor="end" class="t-micro">L-03 西堤灯标</text>
+          </g>
+          <!-- 进港航道与浮标 -->
+          <g aria-hidden="true">
+            <path class="sv-lane" d="M1046 674 L1104 566 L1062 470"/>
+            <path class="sv-lane-arrow" d="M1054 494 l-11 18 l22 0 z"/>
+            <text class="t-micro" x="1010" y="664" text-anchor="end">进港航道 · 设计水深 9.8 m</text>
+          </g>
+          <g class="sv-aid" data-aid="B-01" role="button" tabindex="0" aria-label="进港浮标 1 号 B-01，闪光绿，位置正常">
+            <circle class="aid-ring" cx="986" cy="612" r="18" aria-hidden="true"/>
+            <circle class="buoy-hit" cx="986" cy="612" r="18"/>
+            <path class="buoy-green" d="M986 602 l9 10 l-9 10 l-9 -10 z"/>
+            <text x="968" y="636" text-anchor="end" class="t-micro">B-01 浮标</text>
+          </g>
+          <g class="sv-aid" data-aid="B-02" role="button" tabindex="0" aria-label="进港浮标 2 号 B-02，闪光红，位置正常">
+            <circle class="aid-ring" cx="1122" cy="590" r="18" aria-hidden="true"/>
+            <circle class="buoy-hit" cx="1122" cy="590" r="18"/>
+            <path class="buoy-red" d="M1122 580 l9 10 l-9 10 l-9 -10 z"/>
+            <text x="1140" y="616" text-anchor="start" class="t-micro">B-02</text>
+          </g>
+          <!-- 锚地 -->
+          <g class="sv-aid" id="anchorGroup" data-aid="ANC-01" role="button" tabindex="0" aria-label="锚地 A，锚泊 3 艘">
+            <ellipse class="anchor-zone" cx="238" cy="438" rx="168" ry="66"/>
+            <ellipse class="aid-ring" cx="238" cy="438" rx="174" ry="72" aria-hidden="true"/>
+            <text x="238" y="396" text-anchor="middle" class="t-micro">锚地 A · 锚泊 3 艘 · −11.0 m</text>
+            <g class="mini-ship" aria-hidden="true">
+              <path d="M120 424 h44 l12 9 -12 9 h-44 z" transform="rotate(-7 148 433)"/>
+              <path d="M222 446 h44 l12 9 -12 9 h-44 z" transform="rotate(3 250 455)"/>
+              <path d="M316 422 h44 l12 9 -12 9 h-44 z" transform="rotate(-5 344 431)"/>
+            </g>
+          </g>
+          <!-- 泊位层（JS 绘制） -->
+          <g id="berthLayer"></g>
+          <!-- 潮位水尺 + 潮位线 -->
+          <g aria-hidden="true">
+            <rect class="sv-staff" x="10" y="240" width="16" height="400"/>
+            <path class="sv-tick" d="M26 640h16M26 540h16M26 440h16M26 340h16M26 240h16M26 590h10M26 490h10M26 390h10M26 290h10"/>
+            <text class="sv-tick-lbl" x="46" y="644">0</text>
+            <text class="sv-tick-lbl" x="46" y="544">1</text>
+            <text class="sv-tick-lbl" x="46" y="444">2</text>
+            <text class="sv-tick-lbl" x="46" y="344">3</text>
+            <text class="sv-tick-lbl" x="46" y="244">4</text>
+            <text class="t-micro" x="10" y="228">潮位 m</text>
+          </g>
+          <g id="tideMark" class="tide-mark" aria-hidden="true">
+            <line class="sv-tideline" x1="44" y1="640" x2="1196" y2="640"/>
+            <polygon class="sv-tidemarker" points="26,640 44,633 44,647"/>
+            <text id="tideLbl" class="t-tide" x="56" y="632">潮位 0.90 m · 落潮</text>
+          </g>
+          <!-- 比例尺 -->
+          <g aria-hidden="true">
+            <path class="scale-line" d="M560 656h200M560 650v12M660 652v8M760 650v12"/>
+            <text class="t-micro" x="560" y="674" text-anchor="middle">0</text>
+            <text class="t-micro" x="660" y="674" text-anchor="middle">100</text>
+            <text class="t-micro" x="760" y="674" text-anchor="middle">200 m</text>
+          </g>
+        </svg>
+      </div>
+      <div class="viz-strip">
+        <div class="viz-detail" id="vizDetail" aria-live="polite"></div>
+        <span class="viz-hint" aria-hidden="true">点泊位看船期 · 点潮汐节点调潮位</span>
+        <button class="cmd cmd--sm" type="button" id="btnDetailDrawer">查看船期</button>
+      </div>
+    </section>
+
+    <!-- ===== 右列：潮汐与灯塔 / 装卸作业 / 异常情报 ===== -->
+    <div class="right-col">
+
+      <section class="panel" aria-labelledby="h-tide">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-tide">潮汐与灯塔状态</h2><span class="micro">TIDE &amp; LIGHTHOUSE</span></div>
+          <span class="tag tag--warn" id="tideTag">落潮</span>
+        </div>
+        <div class="panel-body">
+          <div class="tide-now">
+            <div class="tide-val"><span class="v" id="tideNow">0.9</span><small>m · 港池理论最低潮面</small></div>
+            <div class="tide-meta"><span id="tideNote">落潮 · 距低潮 1h36m</span><span id="tideTimeLbl">时间轴 10:24 当前</span></div>
+          </div>
+          <div class="tide-curve"><svg id="tideCurve" viewBox="0 0 320 92" role="img" aria-label="24 小时潮位曲线，可切换 04:00 高潮、10:24 当前、12:00 低潮、16:20 次高潮"></svg></div>
+          <div class="tide-times" id="tideTimes" role="group" aria-label="潮汐时间轴切换"></div>
+          <div class="ukc" id="ukcBox">
+            <span>进港潮窗 · CS-710 圣科瓦号 吃水 10.4 m</span>
+            <b id="ukcVal">富余 0.7 m · 未达 1.7 m</b>
+          </div>
+          <div class="lh-rows">
+            <div class="lh-row"><span>主灯塔 L-01 · 旋转 12 s/转 · 射程 22 海里</span><b class="ok">正常</b></div>
+            <div class="lh-row"><span>灯器电压 · 备用电源就绪</span><b>24.2 V</b></div>
+            <div class="lh-row"><span>航道能见度 · 轻雾</span><b>6.2 海里</b></div>
+          </div>
+          <div class="log" id="tideLog" role="log" aria-live="polite" aria-label="潮汐与灯塔链路日志">
+            <div class="log-line"><span class="ts">10:24</span><span>潮位 0.90 m · 落潮 · 能见度 6.2 海里</span></div>
+            <div class="log-line"><span class="ts">10:22</span><span>L-01 主灯塔 12 s/转 · 射程 22 海里 · 正常</span></div>
+            <div class="log-line"><span class="ts">10:20</span><span>锚地 CS-710 待进港 · 需潮位 ≥ 1.70 m</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-cargo">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-cargo">装卸作业进度</h2><span class="micro">CARGO OPERATIONS</span></div>
+          <span class="micro" id="cargoAvg">均值 46%</span>
+        </div>
+        <div class="panel-body">
+          <div class="task">
+            <div class="task-top"><span>1# 圣徒箴言号 · 铁矿砂卸船</span><span class="num">18,100 / 24,800 t</span></div>
+            <div class="bar" aria-hidden="true"><i style="width:73%"></i></div>
+            <div class="task-sub"><span>泊位 1# · 在港</span><b>73%</b></div>
+          </div>
+          <div class="task">
+            <div class="task-top"><span>2# 白塔号 · 集装箱装卸</span><span class="num">198 / 412 TEU</span></div>
+            <div class="bar" aria-hidden="true"><i style="width:48%"></i></div>
+            <div class="task-sub"><span>泊位 2# · 在港</span><b>48%</b></div>
+          </div>
+          <div class="task">
+            <div class="task-top"><span>5# 潮汐信使号 · 客滚上下船</span><span class="num">248 / 386 人</span></div>
+            <div class="bar" aria-hidden="true"><i style="width:64%"></i></div>
+            <div class="task-sub"><span>泊位 5# · 在港</span><b>64%</b></div>
+          </div>
+          <div class="task is-wait">
+            <div class="task-top"><span>8# 提灯号 · 钢材待卸</span><span class="num">0 / 6,400 t</span></div>
+            <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+            <div class="task-sub"><span>泊位 8# · 待靠 11:35（延误 40 分）</span><b>待靠</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-exc">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-exc">异常情报</h2><span class="micro">ALERT INTEL</span></div>
+          <span class="tag tag--alert" id="excCount">3 项</span>
+        </div>
+        <div class="panel-body">
+          <div class="exc-list" id="excList">
+            <div class="exc-row is-high" data-exc="a1">
+              <span class="exc-time">10:18</span>
+              <span class="risk risk--high" aria-label="高优先级">高</span>
+              <div class="exc-main"><div class="exc-title">船期延误 · CS-715 提灯号</div><div class="exc-meta">进港航道 · 预计延误 40 分 · 待靠 8# 泊位</div></div>
+              <button class="cmd cmd--sm" type="button">处理</button>
+            </div>
+            <div class="exc-row is-high" data-exc="a2">
+              <span class="exc-time">09:52</span>
+              <span class="risk risk--high" aria-label="高优先级">高</span>
+              <div class="exc-main"><div class="exc-title">风暴预警 · 东防波堤外阵风 7 级</div><div class="exc-meta">18:00 前 · 客滚航线建议提前离泊</div></div>
+              <button class="cmd cmd--sm" type="button">处理</button>
+            </div>
+            <div class="exc-row" data-exc="a3">
+              <span class="exc-time">09:30</span>
+              <span class="risk" aria-label="一般">一般</span>
+              <div class="exc-main"><div class="exc-title">灯器电压低 · L-03 西堤灯标 21.6 V</div><div class="exc-meta">阈值 22.0 V · 已切换备用电池</div></div>
+              <button class="cmd cmd--sm" type="button">处理</button>
+            </div>
+          </div>
+          <p class="alert-empty" id="alertEmpty" hidden>当前 3 项异常已全部派单处理，暂无新增告警。请继续关注潮汐时间轴与风暴预警窗口。</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="foot-note enter" style="--d:180">
+    <span>演示页面 · 数据为演示用途虚构整理 · 科瓦角港务与灯塔管理局调度台</span>
+    <span>配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值；背景图：iberia-02-storm-lighthouse.png。本页为演示页面，机构、编号与数据均为演示内容。</span>
+  </div>
+</main>
+</div>
+
+<!-- ============ 抽屉：船期 / 助航设施详情 ============ -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="panel-title"><h2 id="drawerTitle">船期详情</h2><span class="micro" id="drawerMicro">BERTH SCHEDULE</span></div>
+    <div class="drawer-head-right">
+      <span class="micro" id="drawerSync">潮汐 10:24 · 0.9 m</span>
+      <button class="iconbtn" type="button" id="btnDrawerClose" aria-label="关闭详情"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="viz-tip" id="vizTip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var SVG_NS = document.querySelector('svg').namespaceURI;
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var mqNarrow = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
+  function isReduced() { return !!(reduceMotion && reduceMotion.matches); }
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function icon(id) {
+    var svg = svgEl('svg', { 'class': 'ico', 'aria-hidden': 'true' });
+    var use = svgEl('use'); use.setAttribute('href', '#' + id); svg.appendChild(use);
+    return svg;
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg, warn) {
+    toastEl.innerHTML = '';
+    toastEl.appendChild(icon(warn ? 'i-warn' : 'i-check'));
+    var sp = document.createElement('span'); sp.textContent = msg; toastEl.appendChild(sp);
+    toastEl.classList.toggle('is-warn', !!warn);
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2600);
+  }
+  $$('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { toast(b.getAttribute('data-toast')); }); });
+
+  /* ---------- 数据：泊位 / 船期 ---------- */
+  var BERTHS = {
+    1: { zone: 'east', name: '1# 泊位', ship: '圣徒箴言号', call: 'CS-712', type: '散货船', state: '在港', stateKey: 'in', berthed: '06:40', leave: '11:40 计划离泊', cargo: '铁矿砂 24,800 t', draft: 8.6, pilot: 'P-03 阿尔瓦', progress: 73, op: '铁矿砂卸船', opDone: '18,100 / 24,800 t', order: 'PL-1224-012', from: '北锚地',
+      steps: [['引航进港', 100], ['系缆靠泊', 100], ['联检放行', 100], ['装卸作业', 73], ['离泊准备', 0]],
+      logs: [['06:12', '引航员 P-03 阿尔瓦 登轮 · 北锚地'], ['06:40', '靠泊 1# 泊位 · 系缆完成'], ['07:05', '联检放行 · 开始卸船'], ['10:20', '卸船进度 73% · 2 号皮带机作业']] },
+    2: { zone: 'east', name: '2# 泊位', ship: '白塔号', call: 'CS-708', type: '集装箱船', state: '在港', stateKey: 'in', berthed: '07:10', leave: '12:20 计划离泊', cargo: '集装箱 412 TEU', draft: 9.2, pilot: 'P-01 马特奥', progress: 48, op: '集装箱装卸', opDone: '198 / 412 TEU', order: 'PL-1224-015', from: '北锚地',
+      steps: [['引航进港', 100], ['系缆靠泊', 100], ['联检放行', 100], ['装卸作业', 48], ['离泊准备', 0]],
+      logs: [['06:48', '引航员 P-01 马特奥 登轮 · 北锚地'], ['07:10', '靠泊 2# 泊位 · 桥吊 1 号就位'], ['07:40', '联检放行 · 开始装卸'], ['10:15', '装卸进度 48% · 198 / 412 TEU']] },
+    3: { zone: 'east', name: '3# 泊位', ship: '老灯塔号', call: 'CS-701', type: '散货船', state: '离港', stateKey: 'out', berthed: '05:50', leave: '11:20 计划离泊', cargo: '粮食 18,200 t', draft: 7.8, pilot: 'P-02 迭戈', progress: 100, op: '粮食装船', opDone: '18,200 / 18,200 t', order: 'PL-1224-008', from: '西锚地',
+      steps: [['引航进港', 100], ['系缆靠泊', 100], ['联检放行', 100], ['装卸作业', 100], ['离泊准备', 100]],
+      logs: [['05:32', '引航员 P-02 迭戈 登轮'], ['05:50', '靠泊 3# 泊位'], ['08:50', '装船完成 18,200 t'], ['10:05', '离泊准备完成 · 拖轮 2 艘就位']] },
+    4: { zone: 'east', name: '4# 泊位', ship: '空泊', state: '空泊', stateKey: 'free', progress: 0, next: { ship: '北望号', call: 'CS-724', type: '件杂货船', eta: '11:50', cargo: '设备 3,200 t', draft: 6.9, pilot: 'P-02 迭戈', from: '南锚地' } },
+    5: { zone: 'west', name: '5# 泊位', ship: '潮汐信使号', call: 'CS-719', type: '客滚船', state: '在港', stateKey: 'in', berthed: '06:55', leave: '12:10 计划离泊', cargo: '旅客 386 人 · 车辆 74 台', draft: 6.4, pilot: 'P-05 露西亚', progress: 64, op: '客滚上下船', opDone: '248 / 386 人', order: 'PL-1224-019', from: '东航道',
+      steps: [['引航进港', 100], ['系缆靠泊', 100], ['联检放行', 100], ['客滚上下船', 64], ['离泊准备', 0]],
+      logs: [['06:38', '引航员 P-05 露西亚 登轮 · 东航道'], ['06:55', '靠泊 5# 泊位 · 跳板搭设完成'], ['07:20', '联检放行 · 开始上下船'], ['10:18', '已上下船 248 / 386 人']] },
+    6: { zone: 'west', name: '6# 泊位', ship: '圣安东尼号', call: 'CS-720', type: '修造船', state: '在港', stateKey: 'in', berthed: '08:00', leave: '14:00 计划出坞', cargo: '船体检修中', draft: 5.4, pilot: '—', progress: 0, op: '船体检修', opDone: '0 / 1 项', order: 'PL-1224-021', from: '维修坞',
+      steps: [['引航进港', 100], ['进坞系固', 100], ['联检放行', 100], ['船体检修', 0], ['出坞准备', 0]],
+      logs: [['07:40', '维修坞 拖带进坞'], ['08:00', '进坞系固完成 · 搭设脚手架'], ['09:10', '船体测厚完成 · 等待备件']] },
+    7: { zone: 'west', name: '7# 泊位', ship: '盐风号', call: 'CS-713', type: '散货船', state: '离港', stateKey: 'out', berthed: '06:05', leave: '12:15 计划离泊', cargo: '水泥 12,600 t', draft: 8.1, pilot: 'P-04 伊莎贝尔', progress: 100, op: '水泥装船', opDone: '12,600 / 12,600 t', order: 'PL-1224-010', from: '西锚地',
+      steps: [['引航进港', 100], ['系缆靠泊', 100], ['联检放行', 100], ['装卸作业', 100], ['离泊准备', 100]],
+      logs: [['05:48', '引航员 P-04 伊莎贝尔 登轮'], ['06:05', '靠泊 7# 泊位'], ['09:30', '装船完成 12,600 t'], ['10:10', '离泊准备完成 · 待潮离泊']] },
+    8: { zone: 'west', name: '8# 泊位', ship: '提灯号', call: 'CS-715', type: '件杂货船', state: '进港', stateKey: 'arr', berthed: '预计 11:35', leave: '待靠 · 延误 40 分', cargo: '钢材 6,400 t', draft: 7.1, pilot: 'P-04 伊莎贝尔', progress: 0, op: '钢材待卸', opDone: '0 / 6,400 t', order: 'PL-1224-023', from: '南锚地',
+      steps: [['引航进港', 60], ['系缆靠泊', 0], ['联检放行', 0], ['装卸作业', 0], ['离泊准备', 0]],
+      logs: [['09:50', '引航员 P-04 伊莎贝尔 登轮 · 南锚地'], ['10:18', '进港航道临时管制 · 预计延误 40 分'], ['10:24', '待靠 8# 泊位 · 预计 11:35 靠泊']] }
+  };
+
+  /* ---------- 数据：助航设施 ---------- */
+  var AIDS = {
+    'L-01': { name: '科瓦角主灯塔', en: 'MAIN LIGHTHOUSE', state: '正常', stateKey: 'ok', meta: '旋转 12 s/转 · 射程 22 海里', bar: 100, barLbl: '灯器 24.2 V',
+      kv: [['编号', 'L-01'], ['类型', '主灯塔 · 旋转灯'], ['灯质', '白闪 12 s/转'], ['射程', '22 海里'], ['灯器电压', '24.2 V', 'is-ok'], ['上次巡检', '12-24 18:40'], ['下次巡检', '12-25 18:40'], ['值守方式', '自动 + 远程遥测']],
+      logs: [['10:22', '旋转 12 s/转 · 射程 22 海里 · 正常', 'ok'], ['08:00', '日检完成 · 灯器 24.2 V · 备用电源就绪', 'ok'], ['12-24 18:40', '夜间巡检完成 · 透镜清洁', 'ok']] },
+    'L-02': { name: '东堤灯标', en: 'EAST MOLE BEACON', state: '正常', stateKey: 'ok', meta: '定光红 · 射程 8 海里', bar: 96, barLbl: '灯器 23.8 V',
+      kv: [['编号', 'L-02'], ['类型', '防波堤灯标'], ['灯质', '定光红'], ['射程', '8 海里'], ['灯器电压', '23.8 V', 'is-ok'], ['上次巡检', '12-24 18:10'], ['下次巡检', '12-25 18:10'], ['位置', '东防波堤中段']],
+      logs: [['10:21', '定光红 · 射程 8 海里 · 正常', 'ok'], ['08:10', '日检完成 · 灯器 23.8 V', 'ok']] },
+    'L-03': { name: '西堤灯标', en: 'WEST MOLE BEACON', state: '告警', stateKey: 'warn', meta: '闪光白 · 电压 21.6 V 偏低', bar: 64, barLbl: '灯器 21.6 V',
+      kv: [['编号', 'L-03'], ['类型', '防波堤灯标'], ['灯质', '闪光白 6 s'], ['射程', '6 海里'], ['灯器电压', '21.6 V', 'is-warn'], ['上次巡检', '12-24 17:50'], ['下次巡检', '12-25 17:50'], ['位置', '南防波堤堤头']],
+      logs: [['09:30', '灯器电压 21.6 V 低于阈值 22.0 V · 已切换备用电池', 'warn'], ['10:10', '巡检已派单 · 预计 13:00 到场', 'warn']] },
+    'B-01': { name: '进港浮标 1 号', en: 'APPROACH BUOY 1', state: '正常', stateKey: 'ok', meta: '闪光绿 4 s · 位置正常', bar: 100, barLbl: '信号 100%',
+      kv: [['编号', 'B-01'], ['类型', '右侧标 · 闪光绿'], ['灯质', '绿闪 4 s'], ['位置', '进港航道西侧'], ['信号强度', '100%', 'is-ok'], ['上次巡检', '12-24 16:30'], ['下次巡检', '12-26 16:30'], ['偏移', '0.0 m']],
+      logs: [['10:19', '绿闪 4 s · 位置正常 · 信号 100%', 'ok'], ['12-24 16:30', '锚链检查完成 · 偏移 0.0 m', 'ok']] },
+    'B-02': { name: '进港浮标 2 号', en: 'APPROACH BUOY 2', state: '正常', stateKey: 'ok', meta: '闪光红 4 s · 位置正常', bar: 100, barLbl: '信号 100%',
+      kv: [['编号', 'B-02'], ['类型', '左侧标 · 闪光红'], ['灯质', '红闪 4 s'], ['位置', '进港航道东侧'], ['信号强度', '100%', 'is-ok'], ['上次巡检', '12-24 16:45'], ['下次巡检', '12-26 16:45'], ['偏移', '0.0 m']],
+      logs: [['10:19', '红闪 4 s · 位置正常 · 信号 100%', 'ok'], ['12-24 16:45', '锚链检查完成 · 偏移 0.0 m', 'ok']] },
+    'ANC-01': { name: '锚地 A', en: 'ANCHORAGE A', state: '正常', stateKey: 'ok', meta: '锚泊 3 艘 · 水深 −11.0 m', bar: 60, barLbl: '占用 3 / 5 锚位',
+      kv: [['编号', 'ANC-01'], ['锚位', '5 个 · 已用 3'], ['水深', '−11.0 m'], ['底质', '砂泥'], ['锚泊', 'CS-710 / CS-717 / CS-705'], ['待进港', 'CS-710 圣科瓦号 · 需潮位 ≥ 1.70 m'], ['值守', 'VHF 16 频道'], ['上次核对', '10:20']],
+      logs: [['10:20', 'CS-710 圣科瓦号 待进港 · 需潮位 ≥ 1.70 m', 'warn'], ['09:40', 'CS-717 海图号 锚泊稳定 · 吃水 9.6 m', 'ok'], ['08:15', 'CS-705 晨祷号 锚泊稳定 · 客滚 412 人', 'ok']] }
+  };
+
+  var ZONES = {
+    east: { name: '东泊区', listTitle: '泊位 / BERTHS · 东泊区', berths: [1, 2, 3, 4], crop: '488 0 712 680', def: { type: 'berth', id: 1 } },
+    west: { name: '西泊区', listTitle: '泊位 / BERTHS · 西泊区', berths: [5, 6, 7, 8], crop: '0 0 500 680', def: { type: 'berth', id: 5 } },
+    light: { name: '灯塔区', listTitle: '助航设施 / AIDS · 灯塔区', aids: ['L-01', 'L-02', 'L-03', 'B-01', 'B-02', 'ANC-01'], crop: '680 100 520 580', def: { type: 'aid', id: 'L-01' } }
+  };
+
+  var TIDES = [
+    { id: 'high1', t: 4, time: '04:00', label: '高潮', h: 3.8, state: '高潮', note: '已过 · 潮位回落中', tagCls: 'ok', log: '潮汐时间轴 → 04:00 高潮 3.80 m · 潮窗开放' },
+    { id: 'now', t: 10.4, time: '10:24', label: '当前', h: 0.9, state: '落潮', note: '落潮 · 距低潮 1h36m', tagCls: 'warn', log: '潮汐时间轴 → 10:24 当前 0.90 m · 落潮' },
+    { id: 'low1', t: 12, time: '12:00', label: '低潮', h: 0.6, state: '低潮', note: '低潮 · 13:40 后潮位 ≥ 1.70 m', tagCls: 'warn', log: '潮汐时间轴 → 12:00 低潮 0.60 m · 待进港船受限' },
+    { id: 'high2', t: 16.33, time: '16:20', label: '次高潮', h: 3.6, state: '高潮', note: '高潮 · 潮窗开放至 18:10', tagCls: 'ok', log: '潮汐时间轴 → 16:20 次高潮 3.60 m · 潮窗开放' }
+  ];
+  var TIDE_NODES = [[0, 2.2], [4, 3.8], [10.4, 0.9], [12, 0.6], [16.33, 3.6], [22.67, 0.5], [24, 2.2]];
+
+  var zone = 'east';
+  var selection = { type: 'berth', id: 1 };
+  var tide = TIDES[1];
+  var handledCount = 0;
+
+  /* ---------- 提示气泡 ---------- */
+  var tipEl = $('#vizTip');
+  function showTip(lines, el) {
+    tipEl.innerHTML = '';
+    lines.forEach(function (t, i) {
+      var n = document.createElement(i === 0 ? 'b' : 'span');
+      n.textContent = t; tipEl.appendChild(n);
+    });
+    tipEl.classList.add('is-show');
+    var r = el.getBoundingClientRect(), tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
+    var y = r.top - th - 8;
+    if (y < 8) y = r.bottom + 8;
+    tipEl.style.left = Math.round(x) + 'px'; tipEl.style.top = Math.round(y) + 'px';
+  }
+  function hideTip() { tipEl.classList.remove('is-show'); }
+  window.addEventListener('scroll', hideTip, true);
+  window.addEventListener('resize', hideTip);
+
+  /* ---------- 岸线图：泊位绘制 ---------- */
+  var BERTH_X = { 1: 500, 2: 608, 3: 716, 4: 824, 5: 60, 6: 168, 7: 276, 8: 384 };
+  var SLOT_W = 100, SLOT_Y = 150, SLOT_H = 130;
+  var berthEls = {};
+  function berthAria(n, b) {
+    if (b.stateKey === 'free') return n + '# 泊位，空泊，下一艘 ' + b.next.ship + ' 预计 ' + b.next.eta + ' 靠泊';
+    return n + '# 泊位，' + b.ship + '，' + b.type + '，' + b.state + '，' + b.cargo + '，装卸进度 ' + b.progress + '%';
+  }
+  function drawShip(g, x, b) {
+    var out = b.stateKey === 'out', sx = x + 8, sy = 180;
+    g.appendChild(svgEl('path', { d: 'M' + sx + ' ' + (sy + 4) + ' H' + (sx + 62) + ' L' + (sx + 84) + ' ' + (sy + 18) + ' L' + (sx + 62) + ' ' + (sy + 32) + ' H' + sx + ' Z', 'class': out ? 'hull-out' : 'hull-in' }));
+    var deckCls = out ? 'hull-deck hull-deck--out' : 'hull-deck';
+    g.appendChild(svgEl('rect', { x: sx + 4, y: sy + 8, width: 9, height: 20, 'class': deckCls }));
+    [18, 32, 46].forEach(function (dx) { g.appendChild(svgEl('rect', { x: sx + dx, y: sy + 9, width: 10, height: 18, 'class': deckCls })); });
+    if (out) {
+      g.appendChild(svgEl('path', { d: 'M' + (x + 96) + ' ' + (sy + 18) + ' h10', 'class': 'approach' }));
+      g.appendChild(svgEl('path', { d: 'M' + (x + 110) + ' ' + (sy + 18) + ' l-8 -5 v10 z', 'class': 'approach-head' }));
+    }
+    g.appendChild(svgEl('text', { x: x + 50, y: 236, 'text-anchor': 'middle', 'class': 't-name' }, b.ship));
+  }
+  function drawArriving(g, x, b) {
+    var sy = 300, sx = x + 8;
+    g.appendChild(svgEl('text', { x: x + 50, y: 200, 'text-anchor': 'middle', 'class': 't-brass' }, '待靠 ' + b.berthed.replace('预计 ', '')));
+    g.appendChild(svgEl('path', { d: 'M' + (x + 50) + ' ' + (sy - 6) + ' V' + (SLOT_Y + SLOT_H + 6), 'class': 'approach' }));
+    g.appendChild(svgEl('path', { d: 'M' + (x + 50) + ' ' + (SLOT_Y + SLOT_H + 2) + ' l-5 8 h10 z', 'class': 'approach-head' }));
+    g.appendChild(svgEl('path', { d: 'M' + sx + ' ' + (sy + 4) + ' H' + (sx + 62) + ' L' + (sx + 84) + ' ' + (sy + 18) + ' L' + (sx + 62) + ' ' + (sy + 32) + ' H' + sx + ' Z', 'class': 'hull-arr' }));
+    g.appendChild(svgEl('rect', { x: sx + 4, y: sy + 8, width: 9, height: 20, 'class': 'hull-deck' }));
+    [18, 32, 46].forEach(function (dx) { g.appendChild(svgEl('rect', { x: sx + dx, y: sy + 9, width: 10, height: 18, 'class': 'hull-deck' })); });
+    g.appendChild(svgEl('text', { x: x + 50, y: sy + 52, 'text-anchor': 'middle', 'class': 't-name' }, b.ship));
+  }
+  function drawEmpty(g, x, b) {
+    g.appendChild(svgEl('path', { d: 'M' + (x + 8) + ' 184 H' + (x + 70) + ' L' + (x + 92) + ' 198 L' + (x + 70) + ' 212 H' + (x + 8) + ' Z', 'class': 'hull-free' }));
+    g.appendChild(svgEl('text', { x: x + 50, y: 236, 'text-anchor': 'middle', 'class': 't-name' }, '空泊'));
+  }
+  function berthTipLines(n, b) {
+    if (b.stateKey === 'free') return ['空泊位 · ' + n + '#', '下一艘 ' + b.next.call + ' ' + b.next.ship + ' · ' + b.next.type, '预计 ' + b.next.eta + ' 靠泊 · ' + b.next.cargo, '吃水 ' + b.next.draft + ' m · 引航员 ' + b.next.pilot];
+    return [n + '# · ' + b.ship + ' · ' + b.type, b.state + ' · ' + b.cargo, '靠泊 ' + b.berthed + ' · ' + b.leave, '装卸 ' + b.progress + '% · 引航员 ' + b.pilot];
+  }
+  function renderBerths() {
+    var layer = $('#berthLayer'); layer.innerHTML = ''; berthEls = {};
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) {
+      var b = BERTHS[n], x = BERTH_X[n];
+      var g = svgEl('g', { 'class': 'berth', 'data-berth': n, tabindex: '0', role: 'button', 'aria-label': berthAria(n, b) });
+      g.appendChild(svgEl('rect', { x: x, y: SLOT_Y, width: SLOT_W, height: SLOT_H, 'class': 'berth-pocket' }));
+      g.appendChild(svgEl('line', { x1: x, y1: 150, x2: x + SLOT_W, y2: 150, 'class': 'berth-edge' }));
+      var stCls = b.stateKey === 'in' ? 'state-in' : b.stateKey === 'out' ? 'state-out' : b.stateKey === 'arr' ? 'state-arr' : 'state-free';
+      g.appendChild(svgEl('text', { x: x + 8, y: 172, 'class': 't-berth' }, n + '#'));
+      g.appendChild(svgEl('text', { x: x + 92, y: 168, 'text-anchor': 'end', 'class': 't-state ' + stCls }, b.state));
+      if (b.stateKey === 'in' || b.stateKey === 'out') drawShip(g, x, b);
+      else if (b.stateKey === 'arr') drawArriving(g, x, b);
+      else drawEmpty(g, x, b);
+      g.appendChild(svgEl('rect', { x: x + 10, y: 246, width: 80, height: 5, 'class': 'berth-bar-bg' }));
+      if (b.progress > 0) g.appendChild(svgEl('rect', { x: x + 10, y: 246, width: Math.round(80 * b.progress / 100), height: 5, 'class': 'berth-bar' + (b.stateKey === 'out' ? ' berth-bar--out' : '') }));
+      var pLbl = b.stateKey === 'free' ? '待分配 · 下艘 11:50' : (b.progress >= 100 ? '装卸完成 100%' : (b.progress === 0 ? (b.stateKey === 'arr' ? '待靠 · 未开工' : '检修中 · 未开工') : '装卸 ' + b.progress + '%'));
+      g.appendChild(svgEl('text', { x: x + 50, y: 268, 'text-anchor': 'middle', 'class': 't-micro' }, pLbl));
+      g.appendChild(svgEl('rect', { x: x - 4, y: 146, width: 108, height: 138, 'class': 'berth-sel-fill' }));
+      g.appendChild(svgEl('path', { d: 'M' + (x - 6) + ' 164V146H' + (x + 12) + ' M' + (x + 88) + ' 146H' + (x + 106) + 'V164 M' + (x - 6) + ' 262V280H' + (x + 12) + ' M' + (x + 88) + ' 280H' + (x + 106) + 'V262', 'class': 'berth-sel' }));
+      g.appendChild(svgEl('rect', { x: x, y: SLOT_Y, width: SLOT_W, height: SLOT_H, 'class': 'berth-hit' }));
+      g.addEventListener('click', function () { selectBerth(n, g, true); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectBerth(n, g, true); } });
+      g.addEventListener('mouseenter', function () { showTip(berthTipLines(n, b), g); });
+      g.addEventListener('mouseleave', hideTip);
+      g.addEventListener('focus', function () { showTip(berthTipLines(n, b), g); });
+      g.addEventListener('blur', hideTip);
+      layer.appendChild(g);
+      berthEls[n] = g;
+    });
+  }
+
+  /* ---------- 左栏列表 / 详情条 ---------- */
+  function stateTagCls(key) { return key === 'in' ? 'tag--in' : key === 'out' ? 'tag--out' : key === 'arr' ? 'tag--arr' : 'tag--free'; }
+  function renderList() {
+    var wrapEl = $('#berthList'); wrapEl.innerHTML = '';
+    var z = ZONES[zone];
+    $('#listTitle').textContent = z.listTitle;
+    if (z.berths) {
+      $('#listCount').textContent = z.berths.length + ' 个泊位';
+      z.berths.forEach(function (n) {
+        var b = BERTHS[n];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'berth-item' + (b.stateKey === 'free' ? ' is-free' : '') + (b.stateKey === 'arr' ? ' is-warn' : '');
+        btn.setAttribute('data-berth', n);
+        btn.setAttribute('aria-pressed', 'false');
+        var pct = b.stateKey === 'free' ? '空泊' : b.progress + '%';
+        var sub = b.stateKey === 'free' ? '待分配 · 下一艘 11:50 北望号' : (b.type + ' · ' + b.cargo + ' · ' + b.state);
+        btn.innerHTML = '<span class="bi-top"><span class="bi-code">' + n + '#</span><span class="bi-name">' + b.ship + '</span><span class="bi-pct">' + pct + '</span></span>' +
+          '<span class="bi-sub">' + sub + '</span>' +
+          '<span class="bar" aria-hidden="true"><i style="width:' + b.progress + '%"></i></span>';
+        btn.addEventListener('click', function () { selectBerth(n, btn, true); });
+        wrapEl.appendChild(btn);
+      });
+    } else {
+      $('#listCount').textContent = z.aids.length + ' 处';
+      z.aids.forEach(function (id) {
+        var a = AIDS[id];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'berth-item' + (a.stateKey === 'warn' ? ' is-warn' : '');
+        btn.setAttribute('data-aid', id);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.innerHTML = '<span class="bi-top"><span class="bi-code">' + id + '</span><span class="bi-name">' + a.name + '</span><span class="bi-pct">' + a.state + '</span></span>' +
+          '<span class="bi-sub">' + a.meta + '</span>' +
+          '<span class="bar" aria-hidden="true"><i style="width:' + a.bar + '%"></i></span>';
+        btn.addEventListener('click', function () { selectAid(id, btn, true); });
+        wrapEl.appendChild(btn);
+      });
+    }
+  }
+  function renderDetail() {
+    var el = $('#vizDetail'), btn = $('#btnDetailDrawer');
+    if (selection.type === 'berth') {
+      var b = BERTHS[selection.id];
+      if (b.stateKey === 'free') {
+        el.innerHTML = '<b>' + b.name + '</b><span class="sep">/</span><span>空泊位</span><span class="sep">/</span><span class="tag tag--free">空泊</span><span>下一艘 ' + b.next.eta + ' ' + b.next.ship + ' · ' + b.next.type + '</span><span class="sep">/</span><span>' + b.next.cargo + '</span><span class="sep">/</span><span>预计吃水 ' + b.next.draft + ' m</span><span class="sep">/</span><span>引航员 ' + b.next.pilot + '</span>';
+        btn.textContent = '查看船期';
+      } else {
+        el.innerHTML = '<b>' + b.name + '</b><span class="sep">/</span><span>' + b.ship + ' · ' + b.type + '</span><span class="sep">/</span><span class="tag ' + stateTagCls(b.stateKey) + '">' + b.state + '</span><span>' + b.cargo + '</span><span class="sep">/</span><span>吃水 ' + b.draft + ' m</span><span class="sep">/</span><span>引航员 ' + b.pilot + '</span>';
+        btn.textContent = '查看船期';
+      }
+    } else {
+      var a = AIDS[selection.id];
+      el.innerHTML = '<b>' + a.name + ' · ' + selection.id + '</b><span class="sep">/</span><span class="tag ' + (a.stateKey === 'ok' ? 'tag--ok' : 'tag--warn') + '">' + a.state + '</span><span>' + a.meta + '</span>';
+      btn.textContent = a.id === 'ANC-01' ? '查看锚地' : '查看灯位';
+    }
+  }
+  function updateSelection() {
+    Object.keys(berthEls).forEach(function (k) {
+      var n = +k, g = berthEls[k];
+      var inZone = zone !== 'light' && ZONES[zone].berths.indexOf(n) >= 0;
+      g.classList.toggle('is-dim', !inZone);
+      g.classList.toggle('is-sel', selection.type === 'berth' && selection.id === n);
+    });
+    $$('.sv-aid').forEach(function (g) {
+      g.classList.toggle('is-sel', selection.type === 'aid' && selection.id === g.getAttribute('data-aid'));
+    });
+    $$('#berthList .berth-item').forEach(function (b) {
+      var on = (selection.type === 'berth' && b.getAttribute('data-berth') == selection.id) || (selection.type === 'aid' && b.getAttribute('data-aid') === selection.id);
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderDetail();
+  }
+  function applyViewBox() {
+    var svg = $('#harborSvg');
+    if (mqNarrow && mqNarrow.matches) svg.setAttribute('viewBox', ZONES[zone].crop);
+    else svg.setAttribute('viewBox', '0 0 1200 680');
+    svg.setAttribute('aria-label', '科瓦角港区泊位岸线平面图 · ' + ZONES[zone].name + '：1 至 8 号泊位、靠泊船舶、潮位刻度与灯塔射束');
+  }
+  function setZoneUI(z) {
+    zone = z;
+    $$('.zone-btn').forEach(function (b) { var on = b.getAttribute('data-zone') === z; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    $$('#zoneSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-zone') === z ? 'true' : 'false'); });
+    $('#zoneLblEast').classList.toggle('is-on', z === 'east');
+    $('#zoneLblWest').classList.toggle('is-on', z === 'west');
+    applyViewBox();
+    renderList();
+  }
+  function setZone(z) {
+    setZoneUI(z);
+    var d = ZONES[z].def;
+    selection = { type: d.type, id: d.id };
+    updateSelection();
+    hideTip();
+  }
+  function selectBerth(n, trigger, openDr) {
+    var b = BERTHS[n];
+    if (b.zone !== zone) setZoneUI(b.zone);
+    selection = { type: 'berth', id: n };
+    updateSelection();
+    hideTip();
+    if (openDr) openDrawer(trigger, renderBerthDrawer);
+  }
+  function selectAid(id, trigger, openDr) {
+    if (zone !== 'light') setZoneUI('light');
+    selection = { type: 'aid', id: id };
+    updateSelection();
+    hideTip();
+    if (openDr) openDrawer(trigger, renderAidDrawer);
+  }
+  function openCurrent(trigger) {
+    if (selection.type === 'berth') openDrawer(trigger, renderBerthDrawer);
+    else openDrawer(trigger, renderAidDrawer);
+  }
+  $$('.zone-btn').forEach(function (b) { b.addEventListener('click', function () { setZone(b.getAttribute('data-zone')); }); });
+  $$('#zoneSeg button').forEach(function (b) { b.addEventListener('click', function () { setZone(b.getAttribute('data-zone')); }); });
+  $('#btnDetailDrawer').addEventListener('click', function () { openCurrent(this); });
+  $$('.sv-aid').forEach(function (g) {
+    var id = g.getAttribute('data-aid'), a = AIDS[id];
+    g.addEventListener('click', function () { selectAid(id, g, true); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAid(id, g, true); } });
+    g.addEventListener('mouseenter', function () { showTip([id + ' · ' + a.name, a.state + ' · ' + a.meta], g); });
+    g.addEventListener('mouseleave', hideTip);
+    g.addEventListener('focus', function () { showTip([id + ' · ' + a.name, a.state + ' · ' + a.meta], g); });
+    g.addEventListener('blur', hideTip);
+  });
+
+  /* ---------- 潮汐时间轴 ---------- */
+  function tideH(t) {
+    for (var i = 0; i < TIDE_NODES.length - 1; i++) {
+      if (t <= TIDE_NODES[i + 1][0]) {
+        var t0 = TIDE_NODES[i][0], t1 = TIDE_NODES[i + 1][0], h0 = TIDE_NODES[i][1], h1 = TIDE_NODES[i + 1][1];
+        var k = (t - t0) / (t1 - t0);
+        return h0 + (h1 - h0) * (1 - Math.cos(Math.PI * k)) / 2;
+      }
+    }
+    return TIDE_NODES[TIDE_NODES.length - 1][1];
+  }
+  function tidePos(t, h) { return { x: 8 + t / 24 * 304, y: 80 - h / 4.2 * 68 }; }
+  function renderTideCurve() {
+    var svg = $('#tideCurve'); svg.innerHTML = '';
+    var d = '', i;
+    for (i = 0; i <= 96; i++) {
+      var t = i * 0.25, p = tidePos(t, tideH(t));
+      d += (i ? ' L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+    }
+    svg.appendChild(svgEl('path', { d: d + ' L312 80 L8 80 Z', 'class': 'tc-area' }));
+    svg.appendChild(svgEl('line', { x1: 8, y1: 80, x2: 312, y2: 80, 'class': 'tc-axis' }));
+    svg.appendChild(svgEl('line', { x1: 8, y1: 12, x2: 312, y2: 12, 'class': 'tc-axis', opacity: '.4' }));
+    svg.appendChild(svgEl('path', { d: d, 'class': 'tc-line' }));
+    svg.appendChild(svgEl('text', { x: 8, y: 9, 'class': 'tc-txt' }, 'TIDE · 24H'));
+    svg.appendChild(svgEl('text', { x: 312, y: 9, 'text-anchor': 'end', 'class': 'tc-txt' }, '4.2 m'));
+    svg.appendChild(svgEl('text', { x: 8, y: 90, 'class': 'tc-txt' }, '00:00'));
+    svg.appendChild(svgEl('text', { x: 160, y: 90, 'text-anchor': 'middle', 'class': 'tc-txt' }, '12:00'));
+    svg.appendChild(svgEl('text', { x: 312, y: 90, 'text-anchor': 'end', 'class': 'tc-txt' }, '24:00'));
+    TIDES.forEach(function (td) {
+      var p = tidePos(td.t, td.h), on = td.id === tide.id;
+      if (on) svg.appendChild(svgEl('line', { x1: p.x, y1: p.y, x2: p.x, y2: 80, 'class': 'tc-guide' }));
+      svg.appendChild(svgEl('circle', { cx: p.x, cy: p.y, r: on ? 5 : 3.5, 'class': 'tc-node' + (on ? ' is-on' : '') }));
+      if (on) {
+        var right = p.x > 190;
+        var lx = right ? p.x - 9 : p.x + 9;
+        var ly = p.y < 30 ? p.y + 16 : p.y - 9;
+        svg.appendChild(svgEl('text', { x: lx, y: ly, 'text-anchor': right ? 'end' : 'start', 'class': 'tc-lbl is-on' }, td.time + ' · ' + td.h.toFixed(1) + ' m'));
+      }
+    });
+  }
+  function appendLog(text) {
+    var box = $('#tideLog');
+    var line = document.createElement('div'); line.className = 'log-line is-new';
+    var ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = '10:24';
+    var tx = document.createElement('span'); tx.textContent = text;
+    line.appendChild(ts); line.appendChild(tx);
+    box.insertBefore(line, box.firstChild);
+    while (box.children.length > 5) box.removeChild(box.lastChild);
+  }
+  function setTide(id, silent) {
+    var t = TIDES.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    tide = t;
+    $('#tideNow').textContent = t.h.toFixed(1);
+    $('#tideNote').textContent = t.note;
+    $('#tideTimeLbl').textContent = '时间轴 ' + t.time + ' ' + t.label;
+    var tag = $('#tideTag'); tag.textContent = t.state; tag.className = 'tag ' + (t.tagCls === 'ok' ? 'tag--ok' : 'tag--warn');
+    $('#tideMark').style.transform = 'translateY(' + (-(t.h * 100)).toFixed(1) + 'px)';
+    $('#tideLbl').textContent = '潮位 ' + t.h.toFixed(2) + ' m · ' + t.state;
+    var ukc = 10.2 + t.h - 10.4, ok = ukc >= 1.5;
+    $('#ukcVal').textContent = '富余 ' + ukc.toFixed(1) + ' m · ' + (ok ? '满足进港' : '未达 1.7 m');
+    var box = $('#ukcBox'); box.classList.toggle('is-warn', !ok); box.classList.toggle('is-ok', ok);
+    $$('#tideTimes button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tide') === id ? 'true' : 'false'); });
+    renderTideCurve();
+    $('#drawerSync').textContent = '潮汐 ' + t.time + ' · ' + t.h.toFixed(1) + ' m';
+    if (!silent) {
+      appendLog(t.log);
+      toast('潮汐时间轴 → ' + t.time + ' ' + t.label + ' · 潮位 ' + t.h.toFixed(2) + ' m');
+    }
+  }
+  (function buildTideTimes() {
+    var box = $('#tideTimes');
+    TIDES.forEach(function (td) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-tide', td.id); b.setAttribute('aria-pressed', td.id === tide.id ? 'true' : 'false');
+      b.innerHTML = '<span class="tt-time">' + td.time + '</span><span class="tt-lbl">' + td.label + ' ' + td.h.toFixed(1) + ' m</span>';
+      b.addEventListener('click', function () { setTide(td.id); });
+      box.appendChild(b);
+    });
+  })();
+
+  /* ---------- 异常情报 ---------- */
+  $$('#excList .exc-row').forEach(function (row) {
+    var btn = row.querySelector('button');
+    btn.addEventListener('click', function () {
+      if (row.classList.contains('is-handled')) return;
+      row.classList.add('is-handled');
+      btn.disabled = true; btn.textContent = '已处理';
+      handledCount += 1;
+      var left = 3 - handledCount;
+      var cnt = $('#excCount');
+      cnt.textContent = left > 0 ? left + ' 项' : '0 项';
+      cnt.className = 'tag ' + (left > 0 ? 'tag--alert' : 'tag--ok');
+      var title = row.querySelector('.exc-title').textContent;
+      appendLog('异常派单 · ' + title);
+      if (left === 0) $('#alertEmpty').hidden = false;
+      toast('已派单处理：' + title);
+    });
+  });
+
+  /* ---------- 抽屉：船期 / 助航设施 ---------- */
+  var drawer = $('#drawer'), drawerScrim = $('#drawerScrim'), lastFocusDrawer = null;
+  function trapTab(container, e) {
+    var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', container).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function onDrawerKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === 'Tab') trapTab(drawer, e);
+  }
+  function openDrawer(trigger, renderFn) {
+    lastFocusDrawer = trigger || document.activeElement;
+    renderFn();
+    drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden', 'false');
+    drawerScrim.classList.add('is-open');
+    document.addEventListener('keydown', onDrawerKey);
+    setTimeout(function () { $('#btnDrawerClose').focus(); }, 80);
+  }
+  function closeDrawer() {
+    if (!drawer.classList.contains('is-open')) return;
+    drawer.classList.remove('is-open'); drawer.setAttribute('aria-hidden', 'true');
+    drawerScrim.classList.remove('is-open');
+    document.removeEventListener('keydown', onDrawerKey);
+    if (lastFocusDrawer && typeof lastFocusDrawer.focus === 'function') lastFocusDrawer.focus();
+  }
+  $('#btnDrawerClose').addEventListener('click', closeDrawer);
+  drawerScrim.addEventListener('click', closeDrawer);
+  function stepRow(label, pct) {
+    var cls = pct >= 100 ? ' is-done' : (pct > 0 ? ' is-now' : '');
+    return '<div class="step' + cls + '"><span>' + label + '</span><span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span><b>' + pct + '%</b></div>';
+  }
+  function renderBerthDrawer() {
+    var n = selection.id, b = BERTHS[n], body = $('#drawerBody'), foot = $('#drawerFoot');
+    $('#drawerSync').textContent = '潮汐 ' + tide.time + ' · ' + tide.h.toFixed(1) + ' m';
+    if (b.stateKey === 'free') {
+      var nx = b.next, ukc0 = 10.2 + tide.h - nx.draft, ok0 = ukc0 >= 1.5;
+      $('#drawerTitle').textContent = '空泊位 · 船期预告';
+      $('#drawerMicro').textContent = 'BERTH ' + n + ' · NEXT VESSEL';
+      body.innerHTML = '<div class="dr-hero"><div><div class="dr-hero-id">' + n + ' 泊位 · 下一艘 ' + nx.call + '</div><div class="dr-hero-name">' + nx.ship + '</div><div class="dr-hero-sub">' + nx.type + ' · 预计 ' + nx.eta + ' 靠泊 · 来自' + nx.from + '</div></div><div class="dr-tags"><span class="tag tag--free">空泊</span><span class="tag">东泊区</span></div></div>' +
+        '<div class="dr-route"><b>' + nx.from + '</b><i>→</i><b>引航航道</b><i>→</i><b>' + n + ' 泊位</b><i>→</i><b>待卸货</b></div>' +
+        '<div class="dr-sec"><h3><span>船期预告 / NEXT SCHEDULE</span></h3><div class="kv">' +
+        '<div><span>呼号</span><b>' + nx.call + '</b></div>' +
+        '<div><span>泊位</span><b>' + n + ' 泊位 · 东泊区</b></div>' +
+        '<div><span>预计靠泊</span><b>' + nx.eta + '</b></div>' +
+        '<div><span>载重 / 货种</span><b>' + nx.cargo + '</b></div>' +
+        '<div><span>吃水</span><b>' + nx.draft + '<small>m</small></b></div>' +
+        '<div><span>引航员</span><b>' + nx.pilot + '</b></div>' +
+        '<div><span>潮汐富余水深</span><b class="' + (ok0 ? 'is-ok' : 'is-warn') + '">' + ukc0.toFixed(1) + '<small>m</small></b></div>' +
+        '<div><span>靠泊条件</span><b class="' + (ok0 ? 'is-ok' : 'is-warn') + '">' + (ok0 ? '满足 ≥ 1.5 m' : '未达 ≥ 1.5 m') + '</b></div>' +
+        '</div></div>' +
+        '<div class="dr-sec"><h3><span>空泊说明 / NOTE</span></h3><p class="alert-empty">该泊位当前为空，已排定下一艘船 ' + nx.ship + '（' + nx.call + '）预计 ' + nx.eta + ' 靠泊。空泊位无法下达引航令，请选择已排定泊位。</p></div>';
+      foot.innerHTML = '<button class="cmd cmd--primary" type="button" disabled title="空泊位待分配，暂不可下达引航令">下达引航令</button><button class="cmd" type="button" data-dr="notify">通知联检</button><span class="spacer"></span><button class="cmd" type="button" data-dr="close">关闭</button>';
+      return;
+    }
+    var ukc = 10.2 + tide.h - b.draft, ok = ukc >= 1.5;
+    var zoneName = b.zone === 'east' ? '东泊区' : '西泊区';
+    var routeEnd = b.stateKey === 'out' ? '计划离泊 ' + b.leave.replace(' 计划离泊', '') : (b.stateKey === 'arr' ? '待靠泊' : (b.progress === 0 ? '检修中' : '计划离泊 ' + b.leave.replace(' 计划离泊', '')));
+    $('#drawerTitle').textContent = '船期详情';
+    $('#drawerMicro').textContent = 'BERTH SCHEDULE · ' + b.call;
+    body.innerHTML = '<div class="dr-hero"><div><div class="dr-hero-id">' + b.call + ' · ' + b.type + '</div><div class="dr-hero-name">' + b.ship + '</div><div class="dr-hero-sub">靠泊 ' + b.berthed + ' · ' + b.leave + '</div></div><div class="dr-tags"><span class="tag ' + stateTagCls(b.stateKey) + '">' + b.state + '</span><span class="tag">' + b.name + ' · ' + zoneName + '</span></div></div>' +
+      '<div class="dr-route"><b>' + b.from + '</b><i>→</i><b>引航航道</b><i>→</i><b>' + b.name + '</b><i>→</i><b>' + routeEnd + '</b></div>' +
+      '<div class="dr-sec"><h3><span>船期与货物 / SCHEDULE &amp; CARGO</span></h3><div class="kv">' +
+      '<div><span>呼号</span><b>' + b.call + '</b></div>' +
+      '<div><span>泊位</span><b>' + b.name + ' · ' + zoneName + '</b></div>' +
+      '<div><span>靠泊时间</span><b>' + b.berthed + '</b></div>' +
+      '<div><span>载重 / 货种</span><b>' + b.cargo + '</b></div>' +
+      '<div><span>吃水</span><b>' + b.draft + '<small>m</small></b></div>' +
+      '<div><span>引航员</span><b>' + b.pilot + '</b></div>' +
+      '<div><span>潮汐富余水深</span><b class="' + (ok ? 'is-ok' : 'is-warn') + '">' + ukc.toFixed(1) + '<small>m</small></b></div>' +
+      '<div><span>调度令号</span><b>' + b.order + '</b></div>' +
+      '</div></div>' +
+      '<div class="dr-sec"><h3><span>靠泊作业 / BERTHING SEQUENCE</span><em>' + b.op + ' · ' + b.progress + '%</em></h3><div class="steps">' +
+      b.steps.map(function (s) { return stepRow(s[0], s[1]); }).join('') +
+      '</div></div>' +
+      '<div class="dr-sec"><h3><span>调度记录 / DISPATCH LOG</span><em>' + b.logs.length + ' 条</em></h3><ul class="mini-log">' +
+      b.logs.map(function (l) { return '<li><span class="ts">' + l[0] + '</span><span>' + l[1] + '</span></li>'; }).join('') +
+      '</ul></div>';
+    foot.innerHTML = '<button class="cmd cmd--primary" type="button" data-dr="order"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>下达引航令</button><button class="cmd" type="button" data-dr="notify">通知联检</button><span class="spacer"></span><button class="cmd" type="button" data-dr="close">关闭</button>';
+  }
+  function renderAidDrawer() {
+    var a = AIDS[selection.id], body = $('#drawerBody'), foot = $('#drawerFoot');
+    $('#drawerTitle').textContent = selection.id === 'ANC-01' ? '锚地详情' : '助航设施详情';
+    $('#drawerMicro').textContent = 'AID TO NAVIGATION · ' + selection.id;
+    $('#drawerSync').textContent = '潮汐 ' + tide.time + ' · ' + tide.h.toFixed(1) + ' m';
+    body.innerHTML = '<div class="dr-hero"><div><div class="dr-hero-id">' + selection.id + ' · ' + a.en + '</div><div class="dr-hero-name">' + a.name + '</div><div class="dr-hero-sub">' + a.meta + '</div></div><div class="dr-tags"><span class="tag ' + (a.stateKey === 'ok' ? 'tag--ok' : 'tag--warn') + '">' + a.state + '</span><span class="tag">灯塔区</span></div></div>' +
+      '<div class="dr-sec"><h3><span>设施参数 / SPECIFICATION</span><em>' + a.barLbl + '</em></h3><div class="kv">' +
+      a.kv.map(function (r) { return '<div><span>' + r[0] + '</span><b' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + r[1] + '</b></div>'; }).join('') +
+      '</div></div>' +
+      '<div class="dr-sec"><h3><span>灯位日志 / BEACON LOG</span><em>' + a.logs.length + ' 条</em></h3><ul class="mini-log">' +
+      a.logs.map(function (l) { return '<li><span class="ts">' + l[0] + '</span><span>' + l[1] + '</span><span class="tag ' + (l[2] === 'ok' ? 'tag--ok' : 'tag--warn') + '">' + (l[2] === 'ok' ? '正常' : '关注') + '</span></li>'; }).join('') +
+      '</ul></div>';
+    foot.innerHTML = '<button class="cmd cmd--primary" type="button" data-dr="inspect"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>记录巡检</button><button class="cmd" type="button" data-dr="notify">通知联检</button><span class="spacer"></span><button class="cmd" type="button" data-dr="close">关闭</button>';
+  }
+  $('#drawerFoot').addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== this && !(t.getAttribute && t.getAttribute('data-dr'))) t = t.parentNode;
+    if (!t || t === this) return;
+    var act = t.getAttribute('data-dr');
+    if (act === 'close') { closeDrawer(); return; }
+    if (act === 'order') {
+      if (selection.type !== 'berth') return;
+      var b = BERTHS[selection.id];
+      if (b.stateKey === 'free') { toast('空泊位无法下达引航令：请先选择已排定泊位。', true); return; }
+      appendLog('引航令 ' + b.order + ' 已下达 · ' + b.name + ' ' + b.ship);
+      toast('引航令 ' + b.order + ' 已下达 · ' + b.name + ' · ' + b.ship);
+      closeDrawer();
+    } else if (act === 'notify') {
+      toast('已通知联检单位 · ' + (selection.type === 'berth' ? BERTHS[selection.id].name : selection.id));
+    } else if (act === 'inspect') {
+      appendLog('巡检记录已写入 · ' + selection.id);
+      toast('巡检记录已写入 · ' + selection.id);
+      closeDrawer();
+    }
+  });
+
+  /* ---------- 顶部操作 ---------- */
+  $('#btnOrder').addEventListener('click', function () {
+    if (selection.type !== 'berth') { toast('引航令仅适用于泊位船舶：请先在岸线图或左栏选择已排定泊位。', true); return; }
+    var b = BERTHS[selection.id];
+    if (b.stateKey === 'free') { toast('空泊位无法下达引航令：' + b.name + ' 待分配，请选择已排定泊位。', true); return; }
+    appendLog('引航令 ' + b.order + ' 已下达 · ' + b.name + ' ' + b.ship);
+    toast('引航令 ' + b.order + ' 已下达 · ' + b.name + ' · ' + b.ship);
+  });
+  $('#btnExport').addEventListener('click', function () { toast('航行通告已生成 · 2026-12-25 潮汐班 · I-09'); });
+  var refreshing = false;
+  $('#btnRefresh').addEventListener('click', function () {
+    if (refreshing) return;
+    refreshing = true;
+    var btn = this, html = btn.innerHTML;
+    btn.disabled = true; btn.textContent = '同步中…';
+    setTimeout(function () {
+      refreshing = false; btn.disabled = false; btn.innerHTML = html;
+      $$('[data-stat]').forEach(function (s) { s.classList.remove('is-flash'); void s.offsetWidth; s.classList.add('is-flash'); });
+      appendLog('港区数据已同步 · 在港 27 艘 · 锚泊 3 艘');
+      toast('港区数据已同步 · 10:24 · 在港 27 艘');
+    }, 700);
+  });
+
+  /* ---------- 氛围开关 / 时钟 ---------- */
+  var btnAmb = $('#btnAmbient');
+  btnAmb.addEventListener('click', function () {
+    var off = document.body.classList.toggle('ambient-off');
+    btnAmb.setAttribute('aria-pressed', off ? 'false' : 'true');
+    btnAmb.textContent = off ? '氛围 关' : '氛围 开';
+  });
+  function updateClock() {
+    var d = new Date();
+    $('#clock').textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  /* ---------- 加载动画：灯塔射束旋转 + 泊位逐格靠泊 ---------- */
+  var bootEl = $('#boot'), bootTimers = [], bootDone = false, bootSlots = [], bootRaf = 0, bootStartTs = 0, BOOT_MS = 1560;
+  var BOOT_STEPS = [
+    { at: 0, name: '校验潮汐窗口', phase: '正在校验潮汐窗口' },
+    { at: 260, name: '排定在港泊位', phase: '排定在港泊位 · 1#–8#' },
+    { at: 560, name: '核对引航员值守', phase: '核对引航员值守 · 5 / 5 在岗' },
+    { at: 840, name: '灯塔射束自检', phase: '灯塔射束自检 · L-01 12 s/转' },
+    { at: 1080, name: '装载船舶动态', phase: '装载船舶动态 · 27 艘在港' },
+    { at: 1320, name: '调度台就绪', phase: '调度台就绪' }
+  ];
+  (function buildBoot() {
+    var steps = $('#bootSteps');
+    BOOT_STEPS.forEach(function (s, i) {
+      var li = document.createElement('li');
+      var tx = document.createElement('span'); tx.textContent = pad2(i + 1) + ' ' + s.name;
+      var em = document.createElement('em'); em.textContent = 'STANDBY';
+      li.appendChild(tx); li.appendChild(em); steps.appendChild(li);
+    });
+    var g = $('#bootBerths');
+    for (var i = 0; i < 8; i++) {
+      var x = 24 + i * 90;
+      var grp = svgEl('g', { 'class': 'boot-berth' });
+      grp.appendChild(svgEl('rect', { x: x, y: 430, width: 80, height: 34, 'class': 'boot-slot' }));
+      grp.appendChild(svgEl('text', { x: x + 40, y: 422, 'text-anchor': 'middle', 'class': 'boot-slot-lbl' }, (i + 1) + '#'));
+      grp.appendChild(svgEl('path', { d: 'M' + (x + 10) + ' 438 h46 l12 11 -12 11 h-46 z', 'class': 'boot-ship' }));
+      g.appendChild(grp); bootSlots.push(grp);
+    }
+  })();
+  function bootFrame(ts) {
+    if (bootDone) return;
+    if (!bootStartTs) bootStartTs = ts;
+    var p = Math.min(1, (ts - bootStartTs) / BOOT_MS);
+    $('#bootFill').style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    $('#bootPct').textContent = Math.round(p * 100) + '%';
+    if (p < 1) bootRaf = requestAnimationFrame(bootFrame);
+  }
+  var enterTimer = 0, countTimer = 0, countToken = 0;
+  function runCountUp(instant) {
+    var token = ++countToken;
+    $$('.num-anim').forEach(function (el) {
+      var target = parseFloat(el.getAttribute('data-final'));
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      function fmt(v) {
+        if (dec) return v.toFixed(dec);
+        return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+      if (instant) { el.textContent = fmt(target); return; }
+      var start = null, dur = 320;
+      el.textContent = fmt(0);
+      function step(ts) {
+        if (token !== countToken) return;
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur);
+        var e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(target * e);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function playPageEnter() {
+    if (isReduced()) { runCountUp(true); return; }
+    document.body.classList.add('is-enter');
+    runCountUp(false);
+    clearTimeout(countTimer); countTimer = setTimeout(function () { runCountUp(true); }, 460);
+    clearTimeout(enterTimer); enterTimer = setTimeout(function () { document.body.classList.remove('is-enter'); }, 950);
+  }
+  function finishBoot(instant) {
+    if (bootDone) return;
+    bootDone = true;
+    bootTimers.forEach(clearTimeout); bootTimers = [];
+    cancelAnimationFrame(bootRaf);
+    bootSlots.forEach(function (g) { g.classList.add('is-docked'); });
+    $$('#bootSteps li').forEach(function (li) { li.className = 'is-done'; var em = li.querySelector('em'); if (em) em.textContent = 'OK'; });
+    $('#bootCount').textContent = '08';
+    $('#bootPhase').textContent = '调度台就绪';
+    $('#bootFill').style.transform = 'scaleX(1)';
+    $('#bootPct').textContent = '100%';
+    bootEl.classList.add('is-out');
+    var hide = function () {
+      bootEl.hidden = true; bootEl.classList.remove('is-out');
+      playPageEnter();
+    };
+    if (instant || isReduced()) hide();
+    else bootTimers.push(setTimeout(hide, 480));
+  }
+  function startBoot() {
+    bootDone = false;
+    bootTimers.forEach(clearTimeout); bootTimers = [];
+    cancelAnimationFrame(bootRaf);
+    bootEl.hidden = false; bootEl.classList.remove('is-out');
+    bootSlots.forEach(function (g) { g.classList.remove('is-docked'); });
+    $$('#bootSteps li').forEach(function (li) { li.className = ''; var em = li.querySelector('em'); if (em) em.textContent = 'STANDBY'; });
+    $('#bootCount').textContent = '00';
+    $('#bootPhase').textContent = '正在校验潮汐窗口';
+    $('#bootFill').style.transform = 'scaleX(0)';
+    $('#bootPct').textContent = '0%';
+    if (isReduced()) { finishBoot(true); return; }
+    bootStartTs = 0; bootRaf = requestAnimationFrame(bootFrame);
+    for (var i = 0; i < 8; i++) {
+      (function (n) {
+        bootTimers.push(setTimeout(function () {
+          if (bootDone) return;
+          bootSlots[n].classList.add('is-docked');
+          var done = n + 1;
+          $('#bootCount').textContent = (done < 10 ? '0' : '') + done;
+        }, 90 + n * 150));
+      })(i);
+    }
+    BOOT_STEPS.forEach(function (s, idx) {
+      bootTimers.push(setTimeout(function () {
+        if (bootDone) return;
+        $('#bootPhase').textContent = s.phase;
+        $$('#bootSteps li').forEach(function (li, i) {
+          li.className = i < idx ? 'is-done' : i === idx ? 'is-on' : '';
+          var em = li.querySelector('em');
+          if (em) em.textContent = i < idx ? 'OK' : i === idx ? 'ACTIVE' : 'STANDBY';
+        });
+      }, s.at + 20));
+    });
+    bootTimers.push(setTimeout(function () { finishBoot(false); }, BOOT_MS + 40));
+  }
+  bootEl.addEventListener('pointerdown', function () { if (!bootDone) finishBoot(false); });
+  $('#bootSkip').addEventListener('click', function (e) { e.stopPropagation(); if (!bootDone) finishBoot(false); });
+  document.addEventListener('keydown', function () { if (!bootEl.hidden && !bootDone) finishBoot(false); });
+  $('#btnReplayBoot').addEventListener('click', function () { startBoot(); });
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function () {
+      if (!reduceMotion.matches) return;
+      if (!bootEl.hidden) finishBoot(true);
+      document.body.classList.remove('is-enter');
+      runCountUp(true);
+    });
+  }
+  if (mqNarrow.addEventListener) mqNarrow.addEventListener('change', function () { applyViewBox(); });
+  else if (mqNarrow.addListener) mqNarrow.addListener(function () { applyViewBox(); });
+
+  /* ---------- 初始化 ---------- */
+  renderBerths();
+  setTide('now', true);
+  setZone('east');
+  updateClock();
+  setInterval(updateClock, 1000);
+  if (/(?:^|[?&])skipintro(?:=|&|$)/.test(location.search)) finishBoot(true);
+  else startBoot();
+})();
+</script>
+
+<script id="ak-ui-p0">
+/* ===== P0 精修层 B：右栏重排 + 日志折叠 + 演示设置弹层（渐进增强，无依赖） ===== */
+(function () {
+  var CFG = { rc: ".right-col" };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function kids(el, sel) {
+    var out = [], i, c;
+    for (i = 0; i < el.children.length; i++) { c = el.children[i]; if (c.matches && c.matches(sel)) out.push(c); }
+    return out;
+  }
+
+  /* 1) 右栏：告警置顶 → 当前任务 → 日志（默认折叠） */
+  (function () {
+    var rc = CFG.rc ? $(CFG.rc) : null;
+    if (!rc) return;
+    var panels = kids(rc, ".panel");
+    if (panels.length < 2) return;
+    var alerts = [], logs = [], tasks = [];
+    panels.forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (/异常|告警/.test(title)) { alerts.push(p); p.classList.add("rc-alerts"); }
+      else if (/日志/.test(title)) { logs.push(p); p.classList.add("rc-log"); }
+      else { tasks.push(p); }
+    });
+    if (!alerts.length && !logs.length) return;
+    alerts.concat(tasks, logs).forEach(function (p) { rc.appendChild(p); });
+    rc.classList.add("rc-flow");
+    /* 日志默认折叠：右栏的 + 其他栏（如左栏底部）的日志面板一并处理 */
+    $$(".panel").forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (!/日志|签章校验/.test(title) || p.classList.contains("rc-folded")) return;
+      var head = p.querySelector(":scope > .panel-head, :scope > .ph, :scope > header");
+      if (!head) return;
+      p.classList.add("rc-folded");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rc-fold-btn"; btn.textContent = "展开日志";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var folded = p.classList.toggle("rc-folded");
+        btn.setAttribute("aria-expanded", String(!folded));
+        btn.textContent = folded ? "展开日志" : "收起日志";
+      });
+      head.appendChild(btn);
+    });
+  })();
+
+  /* 2) 演示设置弹层：氛围 / 重播加载 / 设计说明 */
+  (function () {
+    var replay = $("#btnReplayBoot");
+    var amb = $("#btnAmbient") || $("#btnAmb");
+    if (!replay && !amb) return;
+    var host = (replay || amb).parentElement;
+    var wrap = document.createElement("div"); wrap.className = "demo-set";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "demo-btn"; btn.textContent = "演示设置";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    var pop = document.createElement("div"); pop.className = "demo-pop"; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "演示设置");
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    host.insertBefore(wrap, replay || amb);
+    function addRow(k, el) {
+      var r = document.createElement("div"); r.className = "demo-row";
+      var s = document.createElement("span"); s.className = "demo-k"; s.textContent = k;
+      r.appendChild(s); if (el) { el.classList.add("demo-ctl"); r.appendChild(el); }
+      pop.appendChild(r);
+    }
+    if (amb) addRow("氛围特效", amb);
+    if (replay) addRow("开场序列", replay);
+    var note = null, spans = $$("span");
+    for (var i = 0; i < spans.length; i++) {
+      var par = spans[i].parentElement;
+      var pc = par ? (par.className || "") + " " + par.tagName : "";
+      if (/foot/i.test(pc) && /PV 帧实测|证据标注/.test(spans[i].textContent || "")) { note = spans[i]; break; }
+    }
+    if (note) {
+      note.classList.add("demo-note");
+      var t = document.createElement("div"); t.className = "demo-note-t"; t.textContent = "设计说明 / 证据标注";
+      pop.appendChild(t); pop.appendChild(note);
+    }
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+})();
+</script>
+</body>
+</html>

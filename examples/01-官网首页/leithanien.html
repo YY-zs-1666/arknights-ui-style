@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/莱塔尼亚/leithanien-01-opera-house.webp">
+<title>莱塔尼亚皇家音乐学院暨歌剧院 · 声起于谱，殿成于音</title>
+<meta name="description" content="莱塔尼亚皇家音乐学院暨歌剧院官网首页：声乐歌剧、器乐演奏、舞台制作与乐谱出版，含演出季、培养体系、乐谱书目与票务预约。演示页面，非官方设定。">
+<style>
+/* ============================================================
+   莱塔尼亚 · 皇家音乐学院暨歌剧院 · 官网首页（showcase-home · 浅色）
+   暖纸 + 香槟金 + 深红细部；古典衬线展示字；单文件无外链
+   阵营 token 块复制自 assets/factions.css [data-ak-faction="leithanien"]
+   配色证据：PV 帧实测（非实机 UI）；动效时长：推断值
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;
+  --ak-orange-500:#F79A00;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;
+}
+/* ---------- Layer 2 阵营皮肤：莱塔尼亚（factions.css 同源块） ---------- */
+[data-ak-faction="leithanien"]{
+  --ak-bg-page:#EEE8DB;--ak-bg-page-dark:#12100E;
+  --ak-bg-panel:#F7F2E7;--ak-bg-panel-dark:#1B1815;
+  --ak-bg-glass:rgba(18,16,14,.8);
+  --ak-text-primary:#1E1A16;--ak-text-secondary:#6F665B;
+  --ak-text-inverse:#F1EBDD;--ak-text-inverse-muted:#C1B7A5;
+  --ak-border-hairline:rgba(30,26,22,.16);--ak-border-inverse:rgba(241,235,221,.2);
+  --ak-accent:#B38C52;--ak-accent-strong:#8A6A35;--ak-accent-deep:#685026;--ak-accent-soft:rgba(201,170,108,.18);
+  --ak-accent-contrast:#14110E;
+  --ak-font-display:var(--ak-font-serif);
+}
+/* ---------- 页面语义（声明在阵营节点上，var() 在声明元素处完成替换） ---------- */
+body[data-ak-faction="leithanien"]{
+  --bg:var(--ak-bg-page);--panel:var(--ak-bg-panel);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);--ink-3:var(--ak-gray-500);
+  --inv:var(--ak-text-inverse);--inv-2:var(--ak-text-inverse-muted);
+  --acc:var(--ak-accent);--acc-strong:var(--ak-accent-strong);--acc-deep:var(--ak-accent-deep);--acc-soft:var(--ak-accent-soft);--acc-contrast:var(--ak-accent-contrast);
+  --brass:var(--ak-gold-600);--brass-hi:var(--ak-gold-500);--brass-deep:var(--ak-gold-700);--brass-ink:var(--ak-gold-700);
+  --wine:var(--ak-red-700);--wine-hi:var(--ak-red-600);
+  --ok:var(--ak-green-600);--danger:var(--ak-red-600);--warn:var(--ak-orange-500);
+  --line:var(--ak-border-hairline);--line-soft:rgba(30,26,22,.09);--line-strong:rgba(30,26,22,.3);
+  --nav-h:64px;--pad:clamp(16px,3vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 70% 46% at 84% -6%,rgba(179,140,82,.12),transparent 62%),
+    linear-gradient(90deg,rgba(30,26,22,.028) 1px,transparent 1px),
+    linear-gradient(rgba(30,26,22,.024) 1px,transparent 1px);
+  background-size:auto,72px 72px,72px 72px;
+  font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+em{font-style:normal}
+svg{display:block}
+:focus-visible{outline:2px solid var(--acc-strong);outline-offset:3px}
+::selection{background:var(--brass-hi);color:var(--ak-ink-1000)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* ---------- 背景图层（B 模式 · 已有背景图：歌剧院外景，仅首屏 hero 透出） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--ak-bg-page)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,232,219,.97) 0%,rgba(238,232,219,.96) 50%,rgba(238,232,219,.8) 68%,rgba(238,232,219,.4) 100%)}
+main{position:relative;z-index:1}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.micro{font-family:var(--ak-font-condensed);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.wrap{width:min(1280px,calc(100% - clamp(32px,6vw,96px)));margin:0 auto}
+.ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-strong);font-weight:700}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:1px solid transparent;border-radius:0;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--acc);color:var(--acc-contrast)}
+.btn--primary:hover{background:var(--acc-strong);color:var(--ak-text-inverse)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--inv)}
+.btn--sm{min-height:36px;padding:0 16px;font-size:13px}
+.btn[disabled]{background:var(--ak-gray-300);color:var(--ak-gray-500);border-color:transparent;cursor:not-allowed}
+.iconbtn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--ink);cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap)}
+.iconbtn:hover{border-color:var(--acc-strong);background:var(--acc-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn svg{width:20px;height:20px}
+
+/* ---------- 滚动进度发丝线 ---------- */
+.scroll-prog{position:fixed;top:0;left:0;right:0;z-index:70;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;pointer-events:none;will-change:transform}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:24px;padding:0 var(--pad);
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar.is-scrolled{box-shadow:0 2px 0 rgba(30,26,22,.08)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:var(--wine);color:var(--ak-gold-400);box-shadow:inset 0 0 0 1px rgba(216,180,67,.45),0 2px 0 rgba(11,11,13,.18)}
+.brand-mark svg{width:24px;height:24px}
+.brand-name{font-family:var(--ak-font-display);font-size:18px;font-weight:800;white-space:nowrap;line-height:1.1;letter-spacing:.03em}
+.brand-sub{display:block;margin-top:3px;letter-spacing:.16em}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 14px;font-size:14px;font-weight:600;color:var(--ink-2);transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--acc-strong);transform:scaleX(0);transform-origin:left;transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.top-actions{display:flex;align-items:center;gap:8px}
+@media (max-width:1020px){.nav{display:none}}
+@media (max-width:640px){.brand-sub{display:none}.topbar{gap:12px}}
+
+/* ---------- 区块骨架 ---------- */
+.section{position:relative;padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line);background-color:var(--bg);background-image:linear-gradient(90deg,rgba(30,26,22,.028) 1px,transparent 1px),linear-gradient(rgba(30,26,22,.024) 1px,transparent 1px);background-size:72px 72px}
+.section--alt{background-color:var(--panel);background-image:linear-gradient(90deg,rgba(30,26,22,.022) 1px,transparent 1px),linear-gradient(rgba(30,26,22,.02) 1px,transparent 1px)}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:end;margin-bottom:clamp(24px,4vw,48px)}
+.sec-no{font-family:var(--ak-font-display);font-size:clamp(40px,5vw,64px);font-weight:800;line-height:.9;color:var(--acc-strong);letter-spacing:.02em}
+.sec-title{font-family:var(--ak-font-display);font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.18;letter-spacing:.02em;margin-top:8px;text-wrap:balance}
+.sec-title em{color:var(--acc-strong)}
+.sec-desc{max-width:44ch;font-size:14px;color:var(--ink-2);line-height:1.75}
+.sec-aside{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em;text-align:right;white-space:nowrap}
+@media (max-width:860px){.sec-head{grid-template-columns:auto 1fr}.sec-desc{grid-column:1/-1}.sec-aside{display:none}}
+
+/* ---------- 页脚（深色反衬区） ---------- */
+.footer{position:relative;z-index:1;background-color:var(--ak-bg-page-dark);color:var(--inv);padding:clamp(40px,5vw,64px) 0 28px;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(241,235,221,.05) 1px,transparent 1px),linear-gradient(rgba(241,235,221,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.footer .wrap{position:relative}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.footer h3{font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--inv-2);font-weight:700;margin-bottom:14px}
+.footer p,.footer li{font-size:13px;color:var(--inv-2);line-height:1.85}
+.footer li b{color:var(--inv);font-weight:600}
+.footer-brand{font-family:var(--ak-font-display);font-size:22px;font-weight:800;letter-spacing:.05em;line-height:1.25}
+.footer-brand span{display:block;margin-top:6px;font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.18em;color:var(--inv-2);font-weight:600}
+.footer-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);padding-top:18px;border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--inv-2)}
+.footer-note{margin-top:14px;font-size:11px;color:var(--inv-2);line-height:1.7;max-width:96ch}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---------- 弹窗 ---------- */
+.scrim{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,16,14,.64)}
+.dlg{position:relative;width:min(640px,100%);max-height:min(88vh,820px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--ink);box-shadow:6px 6px 0 rgba(30,26,22,.28),0 32px 90px rgba(11,11,13,.25)}
+.scrim.is-opening{animation:fadeIn 200ms linear both}
+.scrim.is-opening .dlg{animation:dlgPower var(--ak-dur-dialog-in) var(--ak-ease-mech) both}
+.scrim.is-closing{animation:fadeOut 160ms linear both}
+.scrim.is-closing .dlg{animation:dlgShut var(--ak-dur-dialog-out) var(--ak-ease-mech) both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes dlgPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes dlgShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 16px;border-bottom:1px solid var(--line);background:var(--ak-bg-panel)}
+.dlg-kicker{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.12em;color:var(--acc-strong)}
+.dlg-title{font-family:var(--ak-font-display);font-size:24px;font-weight:800;line-height:1.25;margin-top:6px;letter-spacing:.03em}
+.dlg-body{padding:20px 24px 24px}
+.dlg-close{width:40px;height:40px;flex:none;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.dlg-close:hover{border-color:var(--acc-strong);background:var(--acc-soft)}
+.dlg-close svg{width:18px;height:18px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.kv dt{color:var(--ink-2)}
+.kv dd{font-family:var(--ak-font-mono);font-size:12px;text-align:right}
+.dlg-lead{margin-top:16px;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.dlg-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+@media (max-width:560px){.kv{grid-template-columns:1fr}}
+
+/* ---------- 入场 / 滚动揭示 / 提示 ---------- */
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity var(--ak-dur-slow) var(--ak-ease-out),transform var(--ak-dur-slow) var(--ak-ease-out)}
+.js .reveal.is-in{opacity:1;transform:none}
+body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes introIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:28px;z-index:190;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ink);color:var(--inv);font-weight:600;font-size:13px;letter-spacing:.04em;box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
+.toast::before{content:"";width:6px;height:6px;background:var(--acc);flex:none}
+.toast.is-show{visibility:visible;animation:wipeIn 280ms var(--ak-ease-mech)}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media (max-width:720px){
+  .ak-bg__img{display:none}
+  .ak-bg__mask{background:var(--ak-bg-page)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .boot{display:none!important}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  body.is-ready .intro{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+/* ============ 加载动画：五线谱绘出 · 音符落位 · 琴键下压 · 幕布合拢（莱塔尼亚独立变体） ============ */
+.boot{position:fixed;inset:0;z-index:200;color:var(--ink);overflow:hidden;background-color:var(--bg);
+  background-image:radial-gradient(ellipse 62% 52% at 50% 44%,rgba(179,140,82,.12),transparent 66%),linear-gradient(90deg,rgba(30,26,22,.045) 1px,transparent 1px),linear-gradient(rgba(30,26,22,.04) 1px,transparent 1px);
+  background-size:auto,48px 48px,48px 48px}
+.boot-inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:clamp(16px,2vw,32px) var(--pad);transition:opacity 140ms linear}
+.boot-cur{position:absolute;left:0;right:0;height:50.5%;z-index:3;pointer-events:none;
+  background-color:var(--wine);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,rgba(255,255,255,.06) 2px 26px,rgba(0,0,0,.12) 26px 28px);
+  transition:transform 420ms var(--ak-ease-mech)}
+.boot-cur.t{top:0;transform:translateY(-101%);border-bottom:2px solid var(--ak-gold-500)}
+.boot-cur.b{bottom:0;transform:translateY(101%);border-top:2px solid var(--ak-gold-500)}
+.boot.is-exit .boot-cur{transform:translateY(0)}
+.boot.is-exit .boot-inner{opacity:0}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.6vw,12px);letter-spacing:.16em;color:var(--ink-3);border-bottom:1px solid var(--line-soft);padding-bottom:10px;text-transform:uppercase}
+.boot-top b{color:var(--acc-strong);font-weight:600}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,84px);padding:clamp(8px,1.5vh,18px) 0}
+.boot-score{flex:none;width:clamp(230px,30vw,380px);max-height:58vh}
+.boot-score svg{width:100%;height:auto;overflow:visible}
+.boot-line{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 160ms linear}
+.boot-note{opacity:0;transform:translateY(12px);transition:opacity 160ms linear,transform 220ms var(--ak-ease-mech)}
+.boot-note.is-in{opacity:1;transform:none}
+.boot-key{transition:transform 120ms var(--ak-ease-mech),fill 120ms linear}
+.boot-key.is-down{transform:translateY(5px);fill:var(--acc-soft)}
+.boot-copy{min-width:0;max-width:clamp(300px,42vw,580px)}
+.boot-kicker{font-family:var(--ak-font-mono);font-size:clamp(10px,.66vw,13px);letter-spacing:.18em;color:var(--acc-strong)}
+.boot-title{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,3.8vw,56px);line-height:1.15;margin-top:6px;letter-spacing:.05em;white-space:nowrap}
+.boot-title em{color:var(--acc-strong)}
+.boot-en{font-family:var(--ak-font-condensed);font-size:clamp(10px,.8vw,13px);letter-spacing:.24em;color:var(--ink-2);margin-top:8px}
+.boot-readout{display:flex;align-items:baseline;gap:10px;margin-top:clamp(14px,2.4vh,28px);padding-bottom:clamp(8px,1.4vh,14px);border-bottom:1px solid var(--line-soft)}
+.boot-readout b{font-family:var(--ak-font-display);font-size:clamp(40px,5vw,72px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.boot-readout span{font-family:var(--ak-font-mono);font-size:clamp(11px,.8vw,14px);color:var(--ink-2);letter-spacing:.08em}
+.boot-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(8px,1.4vh,14px);font-size:13px;color:var(--ink-2)}
+.boot-meta b{font-family:var(--ak-font-mono);font-weight:600;color:var(--acc-strong);font-size:15px}
+.boot-bar{height:3px;margin-top:8px;background:rgba(30,26,22,.14);overflow:hidden}
+.boot-bar i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.boot-note-tip{margin-top:12px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
+.boot-skip{position:absolute;bottom:clamp(20px,3vh,36px);right:var(--pad);z-index:5;min-height:36px;padding:0 16px;background:transparent;border:1px solid var(--line);color:var(--ink-2);font-size:12px;letter-spacing:.08em}
+.boot-skip:hover{border-color:var(--acc-strong);color:var(--acc-strong)}
+@media (max-width:860px){.boot-main{flex-direction:column;gap:14px}.boot-score{width:min(56vw,260px)}.boot-readout b{font-size:clamp(32px,9vw,48px)}}
+
+/* ============ Hero ============ */
+.hero{position:relative;padding-top:calc(var(--nav-h) + clamp(40px,6vw,72px));padding-bottom:clamp(40px,6vw,72px);min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 52% at 78% 40%,rgba(179,140,82,.16),transparent 62%),radial-gradient(ellipse 42% 40% at 10% 88%,rgba(110,36,28,.08),transparent 60%);pointer-events:none}
+.hero-staff{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(90px,11vw,170px);color:var(--acc-strong);opacity:.1;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-family:var(--ak-font-display);font-size:clamp(44px,6.2vw,78px);font-weight:800;line-height:1.16;letter-spacing:.04em;margin-top:18px;text-wrap:balance}
+.hero h1 em{position:relative;color:var(--acc-strong);white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.1em;background:var(--acc);opacity:.4}
+.hero-lead{max-width:54ch;margin-top:22px;font-size:16px;line-height:1.85;color:var(--ink-2)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line-strong)}
+.hero-stat{padding:14px 16px 0 0;border-right:1px solid var(--line)}
+.hero-stat:last-child{border-right:0}
+.hero-stat b{display:flex;align-items:baseline;gap:4px;font-family:var(--ak-font-display);font-size:clamp(26px,2.8vw,36px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.hero-stat b i{font-family:var(--ak-font-mono);font-size:11px;font-style:normal;font-weight:500;color:var(--ink-2);letter-spacing:.06em}
+.hero-stat > span{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.hero-visual{position:relative}
+.hero-visual > svg{width:100%;height:auto}
+.hv-plate{fill:var(--panel);stroke:var(--line-strong);stroke-width:1}
+.hv-wave{transform-box:view-box;transform-origin:280px 250px;animation:hvDrift 9s ease-in-out infinite}
+@keyframes hvDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero-vertical{position:absolute;right:-6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-display);font-size:13px;letter-spacing:.4em;color:var(--ink)}
+.hero-caption{display:block;width:fit-content;margin:10px auto 0;padding:4px 10px;background:var(--bg);text-align:center;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;color:var(--ink-2)}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:520px;margin:0 auto}.hero-vertical{display:none}}
+@media (max-width:620px){.hero-stats{grid-template-columns:1fr 1fr}.hero-stat:nth-child(2){border-right:0}.hero-stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:14px}}
+
+/* ============ 01 院系与制作 ============ */
+.fac-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fac-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px 20px 20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);transition:transform var(--ak-dur-base) var(--ak-ease-snap),border-color var(--ak-dur-base) var(--ak-ease-snap)}
+.fac-card:hover{transform:translateY(-3px);border-color:var(--acc-strong)}
+.fac-top{display:flex;align-items:center;justify-content:space-between}
+.fac-disc{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--bg);border:2px solid var(--acc-strong);color:var(--acc-deep)}
+.fac-disc svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
+.fac-no{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em}
+.fac-card h3{font-family:var(--ak-font-display);font-size:21px;font-weight:800;line-height:1.25;letter-spacing:.04em}
+.fac-card .micro{display:block;margin-top:2px}
+.fac-card p{font-size:13px;line-height:1.8;color:var(--ink-2);flex:1}
+.fac-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-2)}
+.fac-meta b{font-family:var(--ak-font-display);font-size:17px;color:var(--acc-strong);font-weight:800}
+@media (max-width:1080px){.fac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fac-grid{grid-template-columns:1fr}}
+
+/* ============ 02 演出季（筛选 + 卡片 + 弹窗） ============ */
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;background:transparent;border:1px solid var(--line);border-radius:0;font-size:13px;font-weight:600;color:var(--ink-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.chip:hover{border-color:var(--acc-strong);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-contrast)}
+.search{position:relative;margin-left:auto;min-width:min(260px,100%);flex:0 1 300px}
+.search input{width:100%;height:36px;padding:0 36px 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:0;font-size:13px}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{border-color:var(--acc-strong);outline:none;box-shadow:inset 0 0 0 1px var(--acc-strong)}
+.search svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-3);fill:none;stroke-width:2;pointer-events:none}
+.result-bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2);flex-wrap:wrap;margin-bottom:16px}
+.result-bar b{font-family:var(--ak-font-mono);color:var(--ink);font-weight:700}
+.ev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ev-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;text-align:left;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);color:var(--ink);box-shadow:var(--ak-shadow-hard);transition:transform var(--ak-dur-base) var(--ak-ease-snap),border-color var(--ak-dur-base) var(--ak-ease-snap)}
+.ev-card:hover{transform:translateY(-3px);border-color:var(--acc-strong)}
+.ev-card.is-come{animation:cardCome 320ms var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * 46ms)}
+@keyframes cardCome{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ev-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ev-code{font-family:var(--ak-font-mono);font-size:11px;color:var(--acc-strong);letter-spacing:.06em}
+.ev-date{font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.ev-title{display:block;font-family:var(--ak-font-display);font-size:20px;font-weight:800;line-height:1.3;letter-spacing:.03em}
+.ev-title span{display:block;margin-top:3px}
+.ev-sub{font-size:12px;color:var(--ink-2);line-height:1.6}
+.ev-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.ev-left{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-2)}
+.ev-more{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3)}
+.ev-card:hover .ev-more{color:var(--acc-strong)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:var(--ak-radius-pill);font-size:11px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill--ok{background:rgba(63,143,92,.14);color:var(--ak-green-700)}
+.pill--work{background:rgba(141,115,34,.16);color:var(--ak-gold-700)}
+.pill--off{background:rgba(123,129,138,.18);color:var(--ak-gray-600)}
+.pill--wine{background:rgba(159,63,53,.14);color:var(--ak-red-700)}
+.empty{padding:36px 20px;text-align:center;border:1px dashed var(--line-strong);background:var(--panel)}
+.empty b{display:block;font-family:var(--ak-font-display);font-size:19px;font-weight:800;letter-spacing:.04em}
+.empty p{margin:6px auto 0;max-width:44ch;font-size:13px;color:var(--ink-2)}
+.empty .btn{margin-top:14px}
+@media (max-width:1000px){.ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.ev-grid{grid-template-columns:1fr}.search{margin-left:0;flex:1 1 100%}}
+
+/* ============ 03 培养体系（页签 + 五线谱） ============ */
+.path-tabs{display:flex;border-bottom:1px solid var(--line-strong);overflow-x:auto}
+.path-tab{position:relative;flex:1 1 0;min-width:140px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px 13px;background:transparent;border:0;border-right:1px solid var(--line);color:var(--ink-2);text-align:left;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.path-tab:last-child{border-right:0}
+.path-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc-strong);transform:scaleX(0);transform-origin:left;transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.path-tab:hover{background:var(--acc-soft);color:var(--ink)}
+.path-tab[aria-selected="true"]{background:var(--panel);color:var(--ink)}
+.path-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.path-tab .p-no{font-family:var(--ak-font-mono);font-size:11px;color:var(--acc-strong)}
+.path-tab .p-name{font-family:var(--ak-font-display);font-size:18px;font-weight:800;letter-spacing:.04em;line-height:1.25}
+.path-tab .p-dur{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3)}
+.path-panel{margin-top:20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);padding:clamp(16px,2.2vw,28px)}
+.path-panel.is-swap{animation:swapIn 240ms var(--ak-ease-out)}
+@keyframes swapIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.path-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,2.6vw,32px);align-items:center}
+.path-fig{background:var(--bg);border:1px solid var(--line);padding:8px}
+.path-fig svg{width:100%;height:auto}
+.pnote{opacity:.38;transition:opacity 240ms var(--ak-ease-out)}
+.pnote.is-on{opacity:1}
+.pnote ellipse{fill:var(--ink-2);transition:fill 240ms var(--ak-ease-out)}
+.pnote.is-on ellipse{fill:var(--acc-strong)}
+.pnote .pnote-ring{opacity:0;transition:opacity 240ms var(--ak-ease-out)}
+.pnote.is-on .pnote-ring{opacity:1}
+.path-info h3{font-family:var(--ak-font-display);font-size:24px;font-weight:800;letter-spacing:.04em;line-height:1.25}
+.path-info .micro{display:block;margin-top:3px}
+.path-info p{margin-top:10px;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.path-specs{margin-top:14px;border-top:1px solid var(--line)}
+.path-specs div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.path-specs dt{color:var(--ink-2)}
+.path-specs dd{font-family:var(--ak-font-mono);font-size:12px}
+@media (max-width:860px){.path-body{grid-template-columns:1fr}}
+
+/* ============ 04 乐谱出版 ============ */
+.press{border-top:1px solid var(--line-strong)}
+.press-row{display:grid;grid-template-columns:84px minmax(0,1.5fr) minmax(0,1fr) 130px 100px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.press-row:hover{background:var(--acc-soft)}
+.press-year{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong)}
+.press-title b{display:block;font-family:var(--ak-font-display);font-size:18px;font-weight:800;letter-spacing:.04em}
+.press-title span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.press-author{font-size:13px;color:var(--ink-2)}
+.press-format{font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-2)}
+.press-tag{justify-self:end}
+@media (max-width:860px){.press-row{grid-template-columns:70px minmax(0,1fr) 110px}.press-author,.press-format{display:none}}
+@media (max-width:560px){.press-row{grid-template-columns:64px minmax(0,1fr)}.press-tag{display:none}}
+
+/* ============ 05 票务预约 ============ */
+.book{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px);align-items:start}
+.form{background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);padding:clamp(18px,2.4vw,28px)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field--full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+.field label i{font-style:normal;color:var(--danger);margin-left:3px}
+.field input,.field select,.field textarea{width:100%;min-height:40px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:0;font-size:14px;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc-strong);outline:none;box-shadow:inset 0 0 0 1px var(--acc-strong)}
+.field.is-error input,.field.is-error select,.field.is-error textarea{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.field-err{min-height:16px;font-size:11px;color:var(--danger);line-height:1.4}
+.tier{display:flex;gap:8px;flex-wrap:wrap}
+.tier button{min-height:40px;padding:0 14px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.tier button:hover{border-color:var(--acc-strong);color:var(--ink)}
+.tier button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-contrast)}
+.tier button b{font-family:var(--ak-font-mono);font-weight:700;margin-left:4px}
+.form-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.form-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+.receipt{margin-top:18px;padding:18px;border:1px solid var(--ok);background:rgba(63,143,92,.08)}
+.receipt-head{display:flex;align-items:center;gap:8px;font-family:var(--ak-font-display);font-size:19px;font-weight:800;letter-spacing:.04em}
+.receipt-head::before{content:"";width:8px;height:8px;background:var(--ok)}
+.receipt p{margin-top:6px;font-size:13px;color:var(--ink-2);line-height:1.75}
+.receipt .kv{margin-top:12px}
+.book-side{display:flex;flex-direction:column;gap:16px}
+.side-card{padding:20px;background:var(--panel);border:1px solid var(--line)}
+.side-card h3{font-family:var(--ak-font-display);font-size:19px;font-weight:800;letter-spacing:.04em}
+.side-card p{margin-top:8px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.side-list{margin-top:12px;border-top:1px solid var(--line)}
+.side-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.side-list b{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong);font-weight:600}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+@media (max-width:560px){.f-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-ak-faction="leithanien" class="js">
+<!-- ============ 背景图层：歌剧院外景（B 模式已有背景图，仅首屏 hero 透出，正文区块为实底） ============ -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/莱塔尼亚/leithanien-01-opera-house.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+<!-- ============ 加载遮罩：五线谱绘出 · 音符落位 · 琴键下压 · 幕布合拢 ============ -->
+<div class="boot" id="boot" role="status" aria-label="总谱载入中">
+  <div class="boot-inner">
+    <button class="boot-skip" id="bootSkip" type="button">跳过载入</button>
+    <div class="boot-top" aria-hidden="true">
+      <span>LEITHANIEN CONSERVATORY &amp; OPERA HOUSE</span>
+      <span>SEASON 2027 / <b>OPERA "EMBER"</b> / A4=440Hz</span>
+      <span>BOOT SEQUENCE 04</span>
+    </div>
+    <div class="boot-main">
+      <div class="boot-score" aria-hidden="true">
+        <svg viewBox="0 0 360 360">
+          <circle cx="180" cy="180" r="160" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+          <circle cx="180" cy="180" r="138" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 7"/>
+          <g class="boot-staff">
+            <line class="boot-line" x1="30" y1="78" x2="330" y2="78" stroke="var(--ink)" stroke-width="1.4"/>
+            <line class="boot-line" x1="30" y1="92" x2="330" y2="92" stroke="var(--ink)" stroke-width="1.4"/>
+            <line class="boot-line" x1="30" y1="106" x2="330" y2="106" stroke="var(--ink)" stroke-width="1.4"/>
+            <line class="boot-line" x1="30" y1="120" x2="330" y2="120" stroke="var(--ink)" stroke-width="1.4"/>
+            <line class="boot-line" x1="30" y1="134" x2="330" y2="134" stroke="var(--ink)" stroke-width="1.4"/>
+          </g>
+          <path d="M54 78 C44 92 44 112 54 126 C64 140 64 156 56 168" fill="none" stroke="var(--acc-strong)" stroke-width="2"/>
+          <circle cx="56" cy="172" r="4" fill="var(--acc-strong)"/>
+          <g transform="translate(96 120)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g transform="translate(132 106)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g transform="translate(168 92)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g transform="translate(204 120)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g transform="translate(240 106)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g transform="translate(276 92)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g transform="translate(120 134)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g transform="translate(288 120)"><g class="boot-note"><ellipse rx="8.5" ry="6" transform="rotate(-20)" fill="var(--acc-strong)"/><path d="M8 -2V-30" stroke="var(--ink)" stroke-width="1.8"/></g></g>
+          <g>
+            <rect class="boot-key" data-k="0" x="64" y="252" width="34" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect class="boot-key" data-k="1" x="98" y="252" width="34" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect class="boot-key" data-k="2" x="132" y="252" width="34" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect class="boot-key" data-k="3" x="166" y="252" width="34" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect class="boot-key" data-k="4" x="200" y="252" width="34" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect class="boot-key" data-k="5" x="234" y="252" width="34" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect class="boot-key" data-k="6" x="268" y="252" width="34" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="88" y="252" width="18" height="28" fill="var(--ink)"/>
+            <rect x="122" y="252" width="18" height="28" fill="var(--ink)"/>
+            <rect x="190" y="252" width="18" height="28" fill="var(--ink)"/>
+            <rect x="224" y="252" width="18" height="28" fill="var(--ink)"/>
+            <rect x="258" y="252" width="18" height="28" fill="var(--ink)"/>
+          </g>
+          <text x="180" y="38" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.2em" fill="var(--ink-2)">A4 = 440 Hz · ALLEGRO</text>
+          <text x="180" y="330" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.18em" fill="var(--ink-3)">STAFF · 8 MEASURES</text>
+        </svg>
+      </div>
+      <div class="boot-copy">
+        <div class="boot-kicker">LEITHANIEN CONSERVATORY &amp; OPERA HOUSE</div>
+        <div class="boot-title">莱塔尼亚<em>音乐学院</em></div>
+        <div class="boot-en">SEASON 2027 · OPERA "EMBER" · FULL SCORE IN 8 MEASURES</div>
+        <div class="boot-readout"><b id="bootBarNo">0 / 8</b><span>小节 已抄录</span></div>
+        <div class="boot-meta"><span id="bootPhase">校准音高 A4=440Hz</span><b id="bootPct">0%</b></div>
+        <div class="boot-bar" id="bootBarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="载入进度"><i id="bootBar"></i></div>
+        <div class="boot-note-tip" aria-hidden="true">点击任意处或按 Esc 跳过</div>
+      </div>
+    </div>
+  </div>
+  <div class="boot-cur t" aria-hidden="true"></div>
+  <div class="boot-cur b" aria-hidden="true"></div>
+</div>
+
+<!-- ============ 图标符号 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14M5 12h14M5 16h14"/><circle cx="10" cy="16" r="2.4" fill="currentColor" stroke="none"/><path d="M12.4 16V6"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="ico-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="ico-voice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8"/></symbol>
+    <symbol id="ico-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12"/><path d="M9 6v12M15 6v12M6 6v7M12 6v7M18 6v7"/></symbol>
+    <symbol id="ico-stage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18v16H3zM3 8c4 4 7 4 9 0s5-4 9 0M3 16c4-4 7-4 9 0s5 4 9 0"/></symbol>
+    <symbol id="ico-score" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 11h8M8 14h8M8 17h5"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="莱塔尼亚皇家音乐学院暨歌剧院 首页">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-mark"/></svg></span>
+    <span class="brand-name">莱塔尼亚皇家音乐学院暨歌剧院<span class="brand-sub micro">LEITHANIEN CONSERVATORY &amp; OPERA HOUSE</span></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#top">总览</a>
+    <a href="#faculties">院系制作</a>
+    <a href="#season">演出季</a>
+    <a href="#pathway">培养体系</a>
+    <a href="#tickets">票务预约</a>
+  </nav>
+  <div class="top-actions">
+    <button class="iconbtn" id="replayBoot" type="button" aria-label="重播载入动画" title="重播载入动画"><svg aria-hidden="true"><use href="#ico-replay"/></svg></button>
+    <a class="btn btn--primary btn--sm" href="#tickets">票务预约</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ Hero ============ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <svg class="hero-staff" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C240 20 480 100 720 60 C960 20 1200 100 1440 60 V66 C1200 106 960 26 720 66 C480 106 240 26 0 66 Z" fill="currentColor"/>
+    <path d="M0 96 C240 56 480 136 720 96 C960 56 1200 136 1440 96 V102 C1200 142 960 62 720 102 C480 142 240 62 0 102 Z" fill="currentColor"/>
+    <path d="M0 132 C240 92 480 172 720 132 C960 92 1200 172 1440 132 V138 C1200 178 960 98 720 138 C480 178 240 98 0 138 Z" fill="currentColor"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow intro" style="--i:0">LEITHANIEN CONSERVATORY &amp; OPERA HOUSE · 学院与演出季</div>
+      <h1 id="heroTitle" class="intro" style="--i:1">声起于谱，<br><em>殿成于音</em></h1>
+      <p class="hero-lead intro" style="--i:2">莱塔尼亚皇家音乐学院暨歌剧院设声乐歌剧、器乐演奏、舞台制作与乐谱出版四部，每年呈现一个完整演出季，并在主歌剧院与室内乐厅举办公开排演、大师班与乐谱首发。</p>
+      <div class="hero-cta intro" style="--i:3">
+        <a class="btn btn--primary" href="#season">查看演出季</a>
+        <a class="btn btn--ghost" href="#pathway">了解培养体系</a>
+      </div>
+      <div class="hero-stats intro" style="--i:4" role="list" aria-label="学院与演出季关键读数">
+        <div class="hero-stat" role="listitem"><b><span data-count="128">128</span><i>场</i></b><span>演出季场次</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="1460">1,460</span><i>名</i></b><span>在校学生</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="64">64</span><i>位</i></b><span>驻院艺术家</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="320">320</span><i>种</i></b><span>出版乐谱</span></div>
+      </div>
+    </div>
+    <div class="hero-visual intro" style="--i:2">
+      <svg viewBox="0 0 560 560" role="img" aria-label="五线谱、音符、哥特拱窗与琴键线描主视觉">
+        <defs><clipPath id="hvClip"><circle cx="280" cy="280" r="200"/></clipPath></defs>
+        <circle class="hv-plate" cx="280" cy="280" r="236"/>
+        <circle cx="280" cy="280" r="212" fill="none" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="2 8" opacity=".85"/>
+        <g clip-path="url(#hvClip)">
+          <g stroke="var(--ink)" stroke-width="1" opacity=".1"><path d="M80 120H480M80 180H480M80 240H480M80 300H480M80 360H480M80 420H480"/><path d="M120 80V480M180 80V480M240 80V480M300 80V480M360 80V480M420 80V480"/></g>
+          <!-- 哥特拱窗 -->
+          <g>
+            <path d="M206 392 V196 Q206 132 280 96 Q354 132 354 196 V392 Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.2"/>
+            <path d="M226 392 V200 Q226 148 280 118 Q334 148 334 200 V392" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".55"/>
+            <path d="M280 118 V392" stroke="var(--ink)" stroke-width="1.4" opacity=".55"/>
+            <circle cx="280" cy="186" r="30" fill="var(--bg)" stroke="var(--acc-strong)" stroke-width="1.6"/>
+            <path d="M280 156V216M250 186H310M259 165l42 42M301 165l-42 42" stroke="var(--acc-strong)" stroke-width="1" opacity=".7"/>
+            <path d="M246 236 Q280 214 314 236" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".5"/>
+          </g>
+          <!-- 两侧高塔 -->
+          <g fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".55">
+            <path d="M134 392V186L150 142L166 186V392M150 142V120"/>
+            <path d="M394 392V186L410 142L426 186V392M410 142V120"/>
+            <path d="M138 220H162M138 270H162M398 220H422M398 270H422"/>
+          </g>
+          <!-- 五线谱声波 -->
+          <g class="hv-wave">
+            <g fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".6">
+              <path d="M92 300 C180 272 280 328 372 300 S452 284 468 296"/>
+              <path d="M92 316 C180 288 280 344 372 316 S452 300 468 312"/>
+              <path d="M92 332 C180 304 280 360 372 332 S452 316 468 328"/>
+              <path d="M92 348 C180 320 280 376 372 348 S452 332 468 344"/>
+              <path d="M92 364 C180 336 280 392 372 364 S452 348 468 360"/>
+            </g>
+            <g>
+              <ellipse cx="168" cy="316" rx="10" ry="7" transform="rotate(-20 168 316)" fill="var(--acc-strong)"/>
+              <path d="M177 313V278" stroke="var(--ink)" stroke-width="2"/>
+              <ellipse cx="260" cy="348" rx="10" ry="7" transform="rotate(-20 260 348)" fill="var(--acc-strong)"/>
+              <path d="M269 345V310" stroke="var(--ink)" stroke-width="2"/>
+              <ellipse cx="344" cy="316" rx="10" ry="7" transform="rotate(-20 344 316)" fill="var(--acc-strong)"/>
+              <path d="M353 313V278" stroke="var(--ink)" stroke-width="2"/>
+              <path d="M177 278 C190 286 190 298 184 306" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+              <path d="M353 278 C366 286 366 298 360 306" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            </g>
+          </g>
+          <!-- 琴键 -->
+          <g>
+            <rect x="112" y="404" width="336" height="58" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+            <g stroke="var(--ink)" stroke-width="1.2"><path d="M160 404v58M208 404v58M256 404v58M304 404v58M352 404v58M400 404v58"/></g>
+            <g fill="var(--ink)"><rect x="146" y="404" width="24" height="34"/><rect x="194" y="404" width="24" height="34"/><rect x="290" y="404" width="24" height="34"/><rect x="338" y="404" width="24" height="34"/><rect x="386" y="404" width="24" height="34"/></g>
+          </g>
+          <text x="112" y="108" style="font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.2em" fill="var(--ink-2)">SEASON 2027 · OPERA "EMBER"</text>
+        </g>
+        <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".45"><path d="M52 280H88M472 280H508M280 52V88M280 472V508"/><path d="M64 64L86 86M496 64L474 86M64 496L86 474M496 496L474 474"/></g>
+        <rect x="420" y="62" width="60" height="44" fill="none" stroke="var(--brass)" stroke-width="1.4"/>
+        <text x="450" y="90" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.1em" fill="var(--brass-deep)">FIG.01</text>
+        <text x="80" y="90" style="font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.2em" fill="var(--ink-2)">A4 = 440 Hz</text>
+      </svg>
+      <span class="hero-vertical" aria-hidden="true">声起于谱 · 殿成于音</span>
+      <span class="hero-caption">主视觉：五线谱、哥特拱窗与琴键线描（原创 SVG 重绘）</span>
+    </div>
+  </div>
+</section>
+<!-- ============ 01 院系与制作 ============ -->
+<section class="section section--alt" id="faculties" aria-labelledby="facTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">01</div>
+      <div>
+        <div class="eyebrow">FACULTIES &amp; PRODUCTIONS</div>
+        <h2 class="sec-title" id="facTitle">教学、排练、制作与出版，<em>同在一座院</em></h2>
+      </div>
+      <p class="sec-desc">四部围绕每个演出季的剧目协同运转：课堂进入排练厅，排练厅通向舞台，舞台上的校订总谱由出版部完成。</p>
+    </div>
+    <div class="fac-grid">
+      <article class="fac-card reveal">
+        <div class="fac-top"><span class="fac-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-voice"/></svg></span><span class="fac-no">F-01</span></div>
+        <div><h3>声乐歌剧</h3><span class="micro">VOCAL &amp; OPERA</span></div>
+        <p>覆盖预科至驻院四个阶段，配声乐主科、艺术指导与语言正音三类课程，每学年完整排演 4 部歌剧。</p>
+        <div class="fac-meta"><span>学年排演歌剧</span><b>4 部</b></div>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-top"><span class="fac-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-keys"/></svg></span><span class="fac-no">F-02</span></div>
+        <div><h3>器乐演奏</h3><span class="micro">INSTRUMENTAL</span></div>
+        <p>设钢琴、弦乐、管乐、打击乐与早期乐器共 14 个主修方向，每学期安排不少于 6 次公开演奏课。</p>
+        <div class="fac-meta"><span>主修方向</span><b>14 个</b></div>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-top"><span class="fac-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-stage"/></svg></span><span class="fac-no">F-03</span></div>
+        <div><h3>舞台制作</h3><span class="micro">STAGE PRODUCTION</span></div>
+        <p>涵盖舞台设计、灯光、服装与指挥助理四个方向，9 个制作组轮值支撑演出季的全部剧目与音乐会。</p>
+        <div class="fac-meta"><span>制作团队</span><b>9 组</b></div>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-top"><span class="fac-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-score"/></svg></span><span class="fac-no">F-04</span></div>
+        <div><h3>乐谱出版</h3><span class="micro">SCORES &amp; PRESS</span></div>
+        <p>出版校订版乐谱、演出总谱与学术文集，所有版本标注底本来源与校订者，年出版 320 种。</p>
+        <div class="fac-meta"><span>年出版乐谱</span><b>320 种</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 演出季 ============ -->
+<section class="section" id="season" aria-labelledby="seasonTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">02</div>
+      <div>
+        <div class="eyebrow">SEASON PROGRAMME</div>
+        <h2 class="sec-title" id="seasonTitle">2027 演出季，<em>已开票场次</em></h2>
+      </div>
+      <p class="sec-desc">演出季自 2026 年 12 月 31 日启幕，涵盖歌剧、交响、室内乐与大师班四类；点击任意场次可查看曲目、时长与余票。</p>
+    </div>
+    <div class="filters reveal">
+      <div class="chips" id="evChips" role="group" aria-label="按类型筛选演出">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">全部类型</button>
+        <button class="chip" type="button" data-cat="opera" aria-pressed="false">歌剧</button>
+        <button class="chip" type="button" data-cat="symphony" aria-pressed="false">交响</button>
+        <button class="chip" type="button" data-cat="chamber" aria-pressed="false">室内乐</button>
+        <button class="chip" type="button" data-cat="masterclass" aria-pressed="false">大师班</button>
+      </div>
+      <label class="search"><span class="sr-only">搜索演出名称或编号</span><input id="evQuery" type="search" placeholder="搜索演出或编号" autocomplete="off"><svg aria-hidden="true"><use href="#ico-search"/></svg></label>
+    </div>
+    <div class="result-bar"><span id="evCount" aria-live="polite">显示 7 / 7 场演出</span><span class="mono">SEASON 2027 · 开票中</span></div>
+    <div class="ev-grid" id="evGrid" aria-label="演出季场次列表"></div>
+    <div class="empty" id="evEmpty" hidden>
+      <b>没有符合条件的演出</b>
+      <p>当前类型与关键词下没有开票场次。请更换类型或清空关键词后重试。</p>
+      <button class="btn btn--ghost btn--sm" id="evClear" type="button">清空筛选</button>
+    </div>
+  </div>
+</section>
+<!-- ============ 03 培养体系 ============ -->
+<section class="section section--alt" id="pathway" aria-labelledby="pathTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">03</div>
+      <div>
+        <div class="eyebrow">ACADEMIC PATHWAY</div>
+        <h2 class="sec-title" id="pathTitle">四个阶段，<em>一条完整的训练线</em></h2>
+      </div>
+      <p class="sec-desc">从预科到驻院，每个阶段都有明确的主修要求与公开演出节点；点击页签可查看学制、考核与师生配置。</p>
+    </div>
+    <div class="reveal">
+      <div class="path-tabs" role="tablist" aria-label="培养阶段">
+        <button class="path-tab" id="atab-0" role="tab" aria-selected="true" aria-controls="apane-0" data-stage="0" type="button"><span class="p-no">01</span><span class="p-name">预科</span><span class="p-dur">2 年</span></button>
+        <button class="path-tab" id="atab-1" role="tab" aria-selected="false" aria-controls="apane-1" data-stage="1" type="button" tabindex="-1"><span class="p-no">02</span><span class="p-name">本科</span><span class="p-dur">4 年</span></button>
+        <button class="path-tab" id="atab-2" role="tab" aria-selected="false" aria-controls="apane-2" data-stage="2" type="button" tabindex="-1"><span class="p-no">03</span><span class="p-name">研究生</span><span class="p-dur">2 年</span></button>
+        <button class="path-tab" id="atab-3" role="tab" aria-selected="false" aria-controls="apane-3" data-stage="3" type="button" tabindex="-1"><span class="p-no">04</span><span class="p-name">驻院艺术家</span><span class="p-dur">1 学年</span></button>
+      </div>
+      <div class="path-panel" id="pathPanel">
+        <div class="path-body">
+          <div class="path-fig">
+            <svg viewBox="0 0 560 200" role="img" aria-label="培养阶段五线谱示意：预科、本科、研究生、驻院艺术家四个节点">
+              <rect x="0" y="0" width="560" height="200" fill="var(--panel)"/>
+              <g fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".5">
+                <path d="M40 64H520M40 80H520M40 96H520M40 112H520M40 128H520"/>
+              </g>
+              <g stroke="var(--ink)" stroke-width="1" opacity=".35"><path d="M96 58V134M196 58V134M296 58V134M396 58V134M496 58V134"/></g>
+              <path d="M58 64 C48 78 48 94 58 108 C68 122 68 136 60 146" fill="none" stroke="var(--acc-strong)" stroke-width="2"/>
+              <circle cx="60" cy="150" r="4" fill="var(--acc-strong)"/>
+              <g class="pnote is-on" data-note="0" transform="translate(140 96)"><circle class="pnote-ring" r="22" fill="none" stroke="var(--acc-strong)" stroke-width="1" stroke-dasharray="2 4"/><ellipse rx="10" ry="7" transform="rotate(-20)"/><path d="M10 -3V-36" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="0" y="72" text-anchor="middle" style="font-family:var(--ak-font-display);font-size:13px;font-weight:700" fill="var(--ink)">预科</text></g>
+              <g class="pnote" data-note="1" transform="translate(240 80)"><circle class="pnote-ring" r="22" fill="none" stroke="var(--acc-strong)" stroke-width="1" stroke-dasharray="2 4"/><ellipse rx="10" ry="7" transform="rotate(-20)"/><path d="M10 -3V-36" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="0" y="88" text-anchor="middle" style="font-family:var(--ak-font-display);font-size:13px;font-weight:700" fill="var(--ink)">本科</text></g>
+              <g class="pnote" data-note="2" transform="translate(340 112)"><circle class="pnote-ring" r="22" fill="none" stroke="var(--acc-strong)" stroke-width="1" stroke-dasharray="2 4"/><ellipse rx="10" ry="7" transform="rotate(-20)"/><path d="M10 -3V-36" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="0" y="56" text-anchor="middle" style="font-family:var(--ak-font-display);font-size:13px;font-weight:700" fill="var(--ink)">研究生</text></g>
+              <g class="pnote" data-note="3" transform="translate(440 72)"><circle class="pnote-ring" r="22" fill="none" stroke="var(--acc-strong)" stroke-width="1" stroke-dasharray="2 4"/><ellipse rx="10" ry="7" transform="rotate(-20)"/><path d="M10 -3V-36" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="0" y="96" text-anchor="middle" style="font-family:var(--ak-font-display);font-size:13px;font-weight:700" fill="var(--ink)">驻院艺术家</text></g>
+              <text x="40" y="30" style="font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.16em" fill="var(--ink-2)">ACADEMIC PATHWAY · 4 STAGES</text>
+              <text x="520" y="30" text-anchor="end" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--acc-strong)">1,460 STUDENTS</text>
+              <text x="520" y="176" text-anchor="end" style="font-family:var(--ak-font-mono);font-size:9px" fill="var(--ink-3)">A4 = 440 Hz</text>
+            </svg>
+          </div>
+          <div class="path-info" id="pathInfo">
+            <div class="path-pane" id="apane-0" role="tabpanel" aria-labelledby="atab-0">
+              <h3>预科</h3><span class="micro">FOUNDATION · 2 YEARS</span>
+              <p>面向 14–17 岁学生，主修视唱练耳、和声基础与一门器乐；每学期末举办公开汇报，升学需通过两轮考核。</p>
+              <dl class="path-specs"><div><dt>学制</dt><dd>2 年</dd></div><div><dt>主修</dt><dd>1 门器乐</dd></div><div><dt>周课时</dt><dd>18 节</dd></div><div><dt>升学考核</dt><dd>2 轮</dd></div></dl>
+            </div>
+            <div class="path-pane" id="apane-1" role="tabpanel" aria-labelledby="atab-1" hidden>
+              <h3>本科</h3><span class="micro">BACHELOR · 4 YEARS</span>
+              <p>设声乐、器乐、作曲与舞台制作四个方向，三年级起进入排练与制作项目，毕业需完成一场公开演出。</p>
+              <dl class="path-specs"><div><dt>学制</dt><dd>4 年</dd></div><div><dt>方向</dt><dd>4 个</dd></div><div><dt>毕业演出</dt><dd>1 场</dd></div><div><dt>师生比</dt><dd>1 : 6</dd></div></dl>
+            </div>
+            <div class="path-pane" id="apane-2" role="tabpanel" aria-labelledby="atab-2" hidden>
+              <h3>研究生</h3><span class="micro">MASTER · 2 YEARS</span>
+              <p>以独奏、歌剧角色或指挥方向为主，实行双导师制（主科导师 + 艺术指导），需完成一场完整音乐会与一篇论文。</p>
+              <dl class="path-specs"><div><dt>学制</dt><dd>2 年</dd></div><div><dt>导师配置</dt><dd>双导师制</dd></div><div><dt>音乐会</dt><dd>1 场</dd></div><div><dt>论文</dt><dd>1 篇</dd></div></dl>
+            </div>
+            <div class="path-pane" id="apane-3" role="tabpanel" aria-labelledby="atab-3" hidden>
+              <h3>驻院艺术家</h3><span class="micro">ARTIST IN RESIDENCE · 1 YEAR</span>
+              <p>每年遴选 8 位驻院艺术家，参与演出季制作、开设工作坊并指导在读学生，任期内演出不少于 6 场。</p>
+              <dl class="path-specs"><div><dt>每年遴选</dt><dd>8 位</dd></div><div><dt>任期</dt><dd>1 学年</dd></div><div><dt>工作坊</dt><dd>4 场</dd></div><div><dt>任期内演出</dt><dd>不少于 6 场</dd></div></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 乐谱出版 ============ -->
+<section class="section" id="press" aria-labelledby="pressTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">04</div>
+      <div>
+        <div class="eyebrow">SCORES &amp; PRESS</div>
+        <h2 class="sec-title" id="pressTitle">乐谱出版，<em>近期书目</em></h2>
+      </div>
+      <p class="sec-desc">出版部每年推出校订版乐谱、演出总谱与教材共 320 种，所有版本标注底本来源与校订者，演出季期间在剧院前厅发售。</p>
+    </div>
+    <div class="press reveal">
+      <div class="press-row">
+        <span class="press-year">2026 / 12</span>
+        <span class="press-title"><b>《余烬》歌剧总谱（校订版）</b><span>OPERA "EMBER" · FULL SCORE</span></span>
+        <span class="press-author">阿德勒·魏斯 曲 · 出版部 校</span>
+        <span class="press-format">8 开 · 412 页</span>
+        <span class="press-tag pill pill--wine">新刊</span>
+      </div>
+      <div class="press-row">
+        <span class="press-year">2026 / 11</span>
+        <span class="press-title"><b>《冬夜与钟声》交响总谱</b><span>WINTER NIGHT &amp; BELLS · SYMPHONY</span></span>
+        <span class="press-author">马蒂亚斯·霍恩 曲</span>
+        <span class="press-format">16 开 · 186 页</span>
+        <span class="press-tag pill pill--wine">新刊</span>
+      </div>
+      <div class="press-row">
+        <span class="press-year">2026 / 09</span>
+        <span class="press-title"><b>《钢琴五重奏·室内乐系列 07》</b><span>CHAMBER SERIES NO.07</span></span>
+        <span class="press-author">学院室内乐团 编</span>
+        <span class="press-format">16 开 · 96 页</span>
+        <span class="press-tag pill pill--ok">在售</span>
+      </div>
+      <div class="press-row">
+        <span class="press-year">2025 / 08</span>
+        <span class="press-title"><b>《视唱练耳教程（第三版）》</b><span>SIGHT-SINGING &amp; EAR TRAINING</span></span>
+        <span class="press-author">预科部 编</span>
+        <span class="press-format">16 开 · 220 页</span>
+        <span class="press-tag pill pill--off">重印</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 票务预约 ============ -->
+<section class="section section--alt" id="tickets" aria-labelledby="tickTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">05</div>
+      <div>
+        <div class="eyebrow">TICKET BOOKING</div>
+        <h2 class="sec-title" id="tickTitle">票务预约，<em>按场次选座</em></h2>
+      </div>
+      <p class="sec-desc">每单限购 4 张，开演前 60 分钟凭订单号在票务厅取票；售罄场次与余票不足的订单将在提交时拦截。</p>
+    </div>
+    <div class="book">
+      <form class="form reveal" id="bookForm" novalidate>
+        <div class="f-grid">
+          <div class="field field--full">
+            <label for="bEvent">演出场次<i>*</i></label>
+            <select id="bEvent" name="event">
+              <option value="">请选择演出场次</option>
+              <option value="LTH-2601">LTH-2601 · 歌剧《余烬》 · 2026-12-31 19:30 · 主歌剧院</option>
+              <option value="LTH-2602">LTH-2602 · 新年交响音乐会 · 2027-01-01 19:30 · 主歌剧院（售罄）</option>
+              <option value="LTH-2603">LTH-2603 · 室内乐之夜：钢琴五重奏 · 2027-01-09 19:30 · 室内乐厅</option>
+              <option value="LTH-2604">LTH-2604 · 大师班：弦乐声部排练公开 · 2027-01-16 15:00 · 排练厅</option>
+              <option value="LTH-2605">LTH-2605 · 歌剧《余烬》加场 · 2027-01-23 19:30 · 主歌剧院</option>
+              <option value="LTH-2606">LTH-2606 · 交响：冬夜与钟声 · 2027-02-06 19:30 · 主歌剧院</option>
+              <option value="LTH-2607">LTH-2607 · 室内乐：早期乐器专场 · 2027-02-20 19:30 · 室内乐厅</option>
+            </select>
+            <span class="field-err" id="eEvent"></span>
+          </div>
+          <div class="field">
+            <label for="bName">姓名<i>*</i></label>
+            <input id="bName" name="name" type="text" placeholder="购票人姓名" autocomplete="name">
+            <span class="field-err" id="eName"></span>
+          </div>
+          <div class="field">
+            <label for="bPhone">联系手机<i>*</i></label>
+            <input id="bPhone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号">
+            <span class="field-err" id="ePhone"></span>
+          </div>
+          <div class="field field--full">
+            <label id="tierLabel">票档<i>*</i></label>
+            <div class="tier" role="group" aria-labelledby="tierLabel">
+              <button type="button" data-tier="A" aria-pressed="true">甲等<b>380</b></button>
+              <button type="button" data-tier="B" aria-pressed="false">乙等<b>240</b></button>
+              <button type="button" data-tier="C" aria-pressed="false">丙等<b>120</b></button>
+            </div>
+            <span class="field-err" id="eTier"></span>
+          </div>
+          <div class="field">
+            <label for="bCount">张数<i>*</i></label>
+            <input id="bCount" name="count" type="number" min="1" max="4" value="2">
+            <span class="field-err" id="eCount"></span>
+          </div>
+          <div class="field">
+            <label for="bNote">取票备注</label>
+            <input id="bNote" name="note" type="text" placeholder="选填，如无障碍席位需求">
+            <span class="field-err" id="eNote"></span>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn--primary" id="bookSubmit" type="submit">提交订单</button>
+          <span class="form-hint">开演前 60 分钟凭订单号在票务厅取票；每单限购 4 张。</span>
+        </div>
+        <div class="receipt" id="bookReceipt" hidden>
+          <div class="receipt-head">订单已受理</div>
+          <p id="rcLead">请保存订单号，开演前 60 分钟在票务厅取票。</p>
+          <dl class="kv" id="rcKv"></dl>
+          <div class="dlg-foot"><button class="btn btn--ghost btn--sm" id="rcAgain" type="button">再订一单</button></div>
+        </div>
+      </form>
+      <aside class="book-side reveal" aria-label="票务信息与观演须知">
+        <div class="side-card">
+          <h3>票务信息</h3>
+          <ul class="side-list">
+            <li><span>票务厅售票（周二至周日）</span><b>10:00–18:00</b></li>
+            <li><span>开演前取票</span><b>提前 60 分钟</b></li>
+            <li><span>学生票（凭学生证）</span><b>5 折</b></li>
+            <li><span>迟到观众入场</span><b>曲间引导</b></li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>观演须知</h3>
+          <p>1.2 米以下儿童谢绝入场；演出中请勿摄影摄像与录音；乐章之间请勿鼓掌，待全曲结束后再致意。</p>
+          <ul class="side-list">
+            <li><span>主歌剧院座位</span><b>480 席</b></li>
+            <li><span>室内乐厅座位</span><b>180 席</b></li>
+            <li><span>票务咨询电话</span><b>030-6520-0128</b></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">莱塔尼亚皇家音乐学院暨歌剧院<span>LEITHANIEN CONSERVATORY &amp; OPERA HOUSE</span></div>
+        <p style="margin-top:14px">声乐歌剧 · 器乐演奏 · 舞台制作 · 乐谱出版</p>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>地址：莱塔尼亚 环城大道 12 号 主歌剧院</li>
+          <li>电话：030-6520-0128</li>
+          <li>邮箱：tickets@leithanien-opera.example</li>
+        </ul>
+      </div>
+      <div>
+        <h3>场馆信息</h3>
+        <ul>
+          <li><b>主歌剧院</b> 480 席 · 歌剧与交响</li>
+          <li><b>室内乐厅</b> 180 席 · 室内乐与大师班</li>
+          <li><b>演出季</b> 每年 9 月至次年 7 月</li>
+        </ul>
+      </div>
+      <div>
+        <h3>备案与许可</h3>
+        <ul>
+          <li>学院备案：LTH-CONS-2026-012</li>
+          <li>演出许可：LTH-PERF-2026-128</li>
+          <li>乐谱出版登记：LTH-ISMN-320</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar"><span>LEITHANIEN CONSERVATORY &amp; OPERA HOUSE · DEMO SITE</span><span>2026-12 / REV.06</span></div>
+    <p class="footer-note">证据标注：配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值。本页为演示页面，机构名称、演出与数据均为演示内容，非官方设定。</p>
+  </div>
+</footer>
+
+<!-- ============ 场次详情弹窗 ============ -->
+<div class="scrim" id="evScrim" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="evDlgTitle">
+    <div class="dlg-head">
+      <div><div class="dlg-kicker" id="evDlgCode">LTH-2601 / 歌剧</div><div class="dlg-title" id="evDlgTitle">演出名称</div></div>
+      <button class="dlg-close" id="evDlgClose" type="button" aria-label="关闭场次详情"><svg aria-hidden="true"><use href="#ico-close"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <dl class="kv" id="evDlgKv"></dl>
+      <p class="dlg-lead" id="evDlgLead"></p>
+      <div class="dlg-foot">
+        <button class="btn btn--primary btn--sm" id="evDlgBook" type="button">预订该场次</button>
+        <button class="btn btn--ghost btn--sm" id="evDlgOk" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function reduced(){ return mq.matches; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(n, dec){
+    var s = dec ? Number(n).toFixed(dec) : Math.round(n).toString();
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  /* ---------- 数字滚动（仅真实读数） ---------- */
+  function countUp(el){
+    if (el._done) return;
+    el._done = true;
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var finalText = el.textContent;
+    if (reduced() || isNaN(target)) { el.textContent = finalText; return; }
+    var t0 = 0, dur = 900;
+    function step(now){
+      if (!t0) t0 = now;
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(target * e, dec);
+      if (t < 1) requestAnimationFrame(step); else el.textContent = finalText;
+    }
+    requestAnimationFrame(step);
+  }
+  function countAll(scope){ $$('[data-count]', scope || document).forEach(countUp); }
+
+  /* ---------- 提示条 ---------- */
+  var toastEl = $('#toast'), toastTimer = 0;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.remove('is-show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- 加载动画：五线谱绘出 · 音符落位 · 琴键下压 · 幕布合拢 ---------- */
+  var boot = $('#boot'), bootBar = $('#bootBar'), bootPct = $('#bootPct'), bootPhase = $('#bootPhase'), bootBarNo = $('#bootBarNo');
+  var lines = $$('.boot-line'), bnotes = $$('.boot-note'), keys = $$('.boot-key');
+  var NOTE_AT = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8];
+  var PHASES = [[0, '校准音高 A4=440Hz'], [0.28, '抄写总谱'], [0.56, '排练声部'], [0.8, '启幕']];
+  var BOOT_MS = 1500, bootRaf = 0, bootStart = 0, bootDone = false, bootTimer = 0;
+  function paintBoot(p){
+    p = Math.max(0, Math.min(1, p));
+    bootBar.style.transform = 'scaleX(' + p + ')';
+    var pct = Math.round(p * 100);
+    bootPct.textContent = pct + '%';
+    $('#bootBarTrack').setAttribute('aria-valuenow', String(pct));
+    bootBarNo.textContent = Math.round(p * 8) + ' / 8';
+    lines.forEach(function(ln){ ln.style.strokeDashoffset = (300 * (1 - p)).toFixed(1); });
+    bnotes.forEach(function(n, i){ n.classList.toggle('is-in', p >= NOTE_AT[i]); });
+    keys.forEach(function(k, i){ k.classList.toggle('is-down', p >= 0.2 + i * 0.09); });
+    for (var i = 0; i < PHASES.length; i++) { if (p >= PHASES[i][0]) bootPhase.textContent = PHASES[i][1]; }
+  }
+  function bootFrame(now){
+    if (bootDone) return;
+    var t = Math.min(1, (now - bootStart) / BOOT_MS);
+    paintBoot(1 - Math.pow(1 - t, 1.5));
+    if (t < 1) bootRaf = requestAnimationFrame(bootFrame); else finishBoot(false);
+  }
+  function finishBoot(skip){
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    if (skip) paintBoot(1);
+    boot.classList.add('is-exit');
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function(){
+      boot.hidden = true;
+      boot.classList.remove('is-exit');
+      document.body.classList.add('is-ready');
+      countAll($('.hero-stats'));
+    }, reduced() ? 0 : 440);
+  }
+  function startBoot(){
+    if (reduced()) { boot.hidden = true; bootDone = true; document.body.classList.add('is-ready'); countAll($('.hero-stats')); return; }
+    clearTimeout(bootTimer); cancelAnimationFrame(bootRaf);
+    bootDone = false; boot.hidden = false; boot.classList.remove('is-exit');
+    document.body.classList.remove('is-ready');
+    paintBoot(0);
+    bootStart = performance.now();
+    bootRaf = requestAnimationFrame(bootFrame);
+  }
+  $('#bootSkip').addEventListener('click', function(e){ e.stopPropagation(); finishBoot(true); });
+  boot.addEventListener('click', function(){ finishBoot(true); });
+  document.addEventListener('keydown', function(e){ if (!boot.hidden && !bootDone) { e.preventDefault(); finishBoot(true); } });
+  $('#replayBoot').addEventListener('click', startBoot);
+  if (reduced() || location.search.indexOf('skipintro') > -1) {
+    boot.hidden = true; bootDone = true; document.body.classList.add('is-ready'); countAll($('.hero-stats'));
+  } else { startBoot(); }
+
+  /* ---------- 滚动揭示 ---------- */
+  var revealEls = $$('.reveal');
+  if (reduced() || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var revealIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        revealIo.unobserve(en.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ revealIo.observe(el); });
+  }
+
+  /* ---------- 滚动进度 + 顶栏 + 导航当前项 ---------- */
+  var scrollProg = $('#scrollProg'), topbar = $('#topbar');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    scrollProg.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    topbar.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var navLinks = $$('.nav a'), secMap = {};
+  navLinks.forEach(function(a){ secMap[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){ a.removeAttribute('aria-current'); });
+        var link = secMap[en.target.id];
+        if (link) link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', 'faculties', 'season', 'pathway', 'tickets'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) navIo.observe(el);
+    });
+  }
+
+  /* ---------- 03 培养体系页签 ---------- */
+  var aTabs = $$('.path-tab'), aPanes = $$('.path-pane'), pnotes = $$('.pnote'), pathPanel = $('#pathPanel');
+  function selectStage(i, focus){
+    aTabs.forEach(function(t, k){
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    aPanes.forEach(function(p, k){ p.hidden = k !== i; });
+    pnotes.forEach(function(n){ n.classList.toggle('is-on', Number(n.getAttribute('data-note')) === i); });
+    if (!reduced()) {
+      pathPanel.classList.remove('is-swap');
+      void pathPanel.offsetWidth;
+      pathPanel.classList.add('is-swap');
+    }
+  }
+  aTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectStage(i, false); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % aTabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + aTabs.length) % aTabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = aTabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectStage(n, true); }
+    });
+  });
+  /* ---------- 02 演出季数据（演示数据） ---------- */
+  var CAT = { opera: '歌剧', symphony: '交响', chamber: '室内乐', masterclass: '大师班' };
+  var EV = [
+    { id: 'LTH-2601', title: '歌剧《余烬》', sub: '三幕歌剧 · 阿德勒·魏斯', cat: 'opera', date: '2026-12-31', time: '19:30', venue: '主歌剧院', seats: 480, left: 36, price: '120–380', dur: '2 小时 45 分（含中场）', program: '序曲 / 第一幕：灰烬之庭 / 第二幕：钟楼对唱 / 第三幕：余烬重燃', note: '2027 演出季开幕制作，由驻院艺术家与学院乐团联合呈现，舞台采用可旋转钟楼布景。' },
+    { id: 'LTH-2602', title: '新年交响音乐会', sub: '交响 · 学院交响乐团', cat: 'symphony', date: '2027-01-01', time: '19:30', venue: '主歌剧院', seats: 480, left: 0, price: '180–480', dur: '1 小时 50 分', program: '《冬夜序曲》 / 钢琴协奏曲第二号 / 《新年钟声》组曲', note: '新年专场已全部售罄，可关注演出季加场信息；现场将设站席转播。' },
+    { id: 'LTH-2603', title: '室内乐之夜：钢琴五重奏', sub: '室内乐 · 学院室内乐团', cat: 'chamber', date: '2027-01-09', time: '19:30', venue: '室内乐厅', seats: 180, left: 42, price: '80–240', dur: '1 小时 35 分', program: '钢琴五重奏·室内乐系列 07 / 弦乐四重奏《晨祷》 / 钢琴独奏《钟》', note: '室内乐厅无扩声演出，观众席距舞台不超过 12 米；演出后设演后谈。' },
+    { id: 'LTH-2604', title: '大师班：弦乐声部排练公开', sub: '大师班 · 公开排练', cat: 'masterclass', date: '2027-01-16', time: '15:00', venue: '排练厅', seats: 80, left: 28, price: '60', dur: '2 小时', program: '贝多芬弦乐四重奏 Op.131 片段 / 声部平衡与弓法示范 / 学生现场演奏与点评', note: '面向音乐专业学生与爱好者开放观摩，不设中场；请提前 15 分钟入场。' },
+    { id: 'LTH-2605', title: '歌剧《余烬》加场', sub: '三幕歌剧 · 加演场', cat: 'opera', date: '2027-01-23', time: '19:30', venue: '主歌剧院', seats: 480, left: 88, price: '120–380', dur: '2 小时 45 分（含中场）', program: '序曲 / 第一幕：灰烬之庭 / 第二幕：钟楼对唱 / 第三幕：余烬重燃', note: '应观众要求加演一场，主演阵容调整详见开演前两周公告。' },
+    { id: 'LTH-2606', title: '交响：冬夜与钟声', sub: '交响 · 学院交响乐团', cat: 'symphony', date: '2027-02-06', time: '19:30', venue: '主歌剧院', seats: 480, left: 124, price: '180–480', dur: '1 小时 55 分', program: '《冬夜与钟声》交响曲（委约首演）/ 大提琴协奏曲 / 管弦乐《雪线》', note: '本场含一部委约新作世界首演，作曲家在演前 30 分钟于前厅进行导赏。' },
+    { id: 'LTH-2607', title: '室内乐：早期乐器专场', sub: '室内乐 · 早期乐器组', cat: 'chamber', date: '2027-02-20', time: '19:30', venue: '室内乐厅', seats: 180, left: 56, price: '80–240', dur: '1 小时 40 分', program: '巴洛克三重奏鸣曲两首 / 维奥尔琴独奏 / 羽管键琴组曲', note: '使用学院收藏的 18 世纪键盘乐器与复制弓弦乐器演奏，音高为 A=415Hz。' }
+  ];
+  function evStatus(ev){
+    if (ev.left === 0) return { label: '售罄', cls: 'off' };
+    if (ev.left <= 40) return { label: '余票紧张', cls: 'wine' };
+    return { label: '在售', cls: 'ok' };
+  }
+  var evGrid = $('#evGrid'), evEmpty = $('#evEmpty'), evCount = $('#evCount'), evQuery = $('#evQuery');
+  var evState = { cat: 'all', q: '' };
+  function renderEv(){
+    var q = evState.q.trim().toLowerCase();
+    var list = EV.filter(function(ev){
+      if (evState.cat !== 'all' && ev.cat !== evState.cat) return false;
+      if (q && (ev.id + ' ' + ev.title + ' ' + ev.sub + ' ' + ev.venue + ' ' + CAT[ev.cat]).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    evCount.textContent = '显示 ' + list.length + ' / ' + EV.length + ' 场演出';
+    evEmpty.hidden = list.length > 0;
+    evGrid.hidden = list.length === 0;
+    evGrid.innerHTML = list.map(function(ev, i){
+      var st = evStatus(ev);
+      return '<button class="ev-card' + (reduced() ? '' : ' is-come') + '" type="button" style="--i:' + i + '" data-id="' + ev.id + '" aria-label="' + esc(ev.id + ' ' + ev.title + '，' + ev.date + ' ' + ev.time + '，' + ev.venue + '，' + st.label + '，查看场次详情') + '">' +
+        '<span class="ev-top"><span class="ev-code">' + ev.id + '</span><span class="ev-date">' + ev.date + ' ' + ev.time + '</span></span>' +
+        '<span class="ev-title">' + esc(ev.title) + '<span class="micro">' + CAT[ev.cat] + ' · ' + esc(ev.venue) + '</span></span>' +
+        '<span class="ev-sub">' + esc(ev.sub) + '</span>' +
+        '<span class="ev-foot"><span class="ev-left">' + (ev.left > 0 ? '余票 ' + ev.left + ' / ' + ev.seats : '余票 0 / ' + ev.seats) + '</span><span class="pill pill--' + st.cls + '">' + st.label + '</span></span>' +
+      '</button>';
+    }).join('');
+  }
+  $$('#evChips .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      evState.cat = c.getAttribute('data-cat');
+      $$('#evChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      renderEv();
+    });
+  });
+  evQuery.addEventListener('input', function(){ evState.q = evQuery.value; renderEv(); });
+  $('#evClear').addEventListener('click', function(){
+    evState.cat = 'all'; evState.q = ''; evQuery.value = '';
+    $$('#evChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
+    renderEv();
+  });
+
+  /* ---------- 场次详情弹窗 ---------- */
+  var evScrim = $('#evScrim'), evDlgKv = $('#evDlgKv'), evDlgCode = $('#evDlgCode'), evDlgTitle = $('#evDlgTitle'), evDlgLead = $('#evDlgLead');
+  var lastFocus = null, dlgTimer = 0, curEv = null;
+  function openEv(id){
+    var ev = EV.filter(function(x){ return x.id === id; })[0];
+    if (!ev) return;
+    curEv = ev;
+    var st = evStatus(ev);
+    evDlgCode.textContent = ev.id + ' / ' + CAT[ev.cat];
+    evDlgTitle.textContent = ev.title;
+    evDlgKv.innerHTML =
+      '<div><dt>场次编号</dt><dd>' + ev.id + '</dd></div>' +
+      '<div><dt>类型</dt><dd>' + CAT[ev.cat] + '</dd></div>' +
+      '<div><dt>日期</dt><dd>' + ev.date + '</dd></div>' +
+      '<div><dt>开演时间</dt><dd>' + ev.time + '</dd></div>' +
+      '<div><dt>场地</dt><dd>' + esc(ev.venue) + '</dd></div>' +
+      '<div><dt>时长</dt><dd>' + esc(ev.dur) + '</dd></div>' +
+      '<div><dt>票价</dt><dd>' + ev.price + ' 元</dd></div>' +
+      '<div><dt>余票</dt><dd>' + ev.left + ' / ' + ev.seats + '</dd></div>' +
+      '<div><dt>状态</dt><dd>' + st.label + '</dd></div>' +
+      '<div><dt>演出</dt><dd>' + esc(ev.sub) + '</dd></div>';
+    evDlgLead.textContent = '曲目：' + ev.program + '。' + ev.note;
+    lastFocus = document.activeElement;
+    clearTimeout(dlgTimer);
+    evScrim.hidden = false;
+    evScrim.classList.remove('is-closing');
+    evScrim.classList.add('is-opening');
+    $('#evDlgClose').focus();
+  }
+  function closeEv(){
+    if (evScrim.hidden) return;
+    evScrim.classList.remove('is-opening');
+    evScrim.classList.add('is-closing');
+    clearTimeout(dlgTimer);
+    dlgTimer = setTimeout(function(){
+      evScrim.hidden = true;
+      evScrim.classList.remove('is-closing');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }, reduced() ? 0 : 180);
+  }
+  evGrid.addEventListener('click', function(e){
+    var card = e.target.closest ? e.target.closest('.ev-card') : null;
+    if (card) openEv(card.getAttribute('data-id'));
+  });
+  $('#evDlgClose').addEventListener('click', closeEv);
+  $('#evDlgOk').addEventListener('click', closeEv);
+  evScrim.addEventListener('click', function(e){ if (e.target === evScrim) closeEv(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !evScrim.hidden) closeEv(); });
+
+  /* ---------- 05 票务预约表单 ---------- */
+  var bookForm = $('#bookForm'), bEvent = $('#bEvent'), bCount = $('#bCount'), bNote = $('#bNote'), bookReceipt = $('#bookReceipt');
+  var tier = 'A', TIER = { A: { name: '甲等', price: 380 }, B: { name: '乙等', price: 240 }, C: { name: '丙等', price: 120 } };
+  var tierBtns = $$('.tier button');
+  tierBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      tier = b.getAttribute('data-tier');
+      tierBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  function goBook(id, note){
+    if (id) bEvent.value = id;
+    if (note) bNote.value = note;
+    var tickets = $('#tickets');
+    if (tickets && tickets.scrollIntoView) tickets.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function(){ $('#bName').focus({ preventScroll: true }); }, reduced() ? 60 : 620);
+  }
+  $('#evDlgBook').addEventListener('click', function(){
+    var id = curEv ? curEv.id : '';
+    var soldOut = curEv && curEv.left === 0;
+    closeEv();
+    goBook(id, soldOut ? '' : '场次：' + (curEv ? curEv.title : ''));
+    if (soldOut) toast('该场次已售罄，请改选其他场次');
+  });
+  function setErr(id, errId, msg){
+    var f = document.getElementById(id);
+    var wrap = f.closest('.field');
+    wrap.classList.toggle('is-error', !!msg);
+    f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById(errId).textContent = msg || '';
+    return !msg;
+  }
+  function validate(){
+    var ok = true;
+    var ev = EV.filter(function(x){ return x.id === bEvent.value; })[0];
+    if (!ev) {
+      ok = setErr('bEvent', 'eEvent', '请选择演出场次') && ok;
+    } else if (ev.left === 0) {
+      ok = setErr('bEvent', 'eEvent', '该场次已售罄，请选择其他场次') && ok;
+    } else setErr('bEvent', 'eEvent', '');
+    var name = $('#bName').value.trim();
+    if (name.length < 2) { ok = setErr('bName', 'eName', '请填写购票人姓名（至少 2 个字）') && ok; } else setErr('bName', 'eName', '');
+    var phone = $('#bPhone').value.trim();
+    if (!/^1\d{10}$/.test(phone)) { ok = setErr('bPhone', 'ePhone', '请填写 11 位手机号') && ok; } else setErr('bPhone', 'ePhone', '');
+    var cnt = parseInt(bCount.value, 10);
+    if (isNaN(cnt) || cnt < 1 || cnt > 4) {
+      ok = setErr('bCount', 'eCount', '每单限购 1–4 张') && ok;
+    } else if (ev && ev.left > 0 && cnt > ev.left) {
+      ok = setErr('bCount', 'eCount', '该场次余票不足，剩余 ' + ev.left + ' 张') && ok;
+    } else setErr('bCount', 'eCount', '');
+    return ok;
+  }
+  bookForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validate()) {
+      var firstErr = $('.field.is-error input, .field.is-error select', bookForm);
+      if (firstErr) firstErr.focus();
+      toast('订单有 ' + $$('.field.is-error', bookForm).length + ' 处待补正');
+      return;
+    }
+    var ev = EV.filter(function(x){ return x.id === bEvent.value; })[0];
+    var cnt = parseInt(bCount.value, 10);
+    var t = TIER[tier];
+    var total = t.price * cnt;
+    var no = 'LTH-TK-' + ev.id.slice(4) + '-' + (cnt < 10 ? '0' + cnt : cnt);
+    $('#rcKv').innerHTML =
+      '<div><dt>订单号</dt><dd>' + no + '</dd></div>' +
+      '<div><dt>演出</dt><dd>' + esc(ev.title) + '</dd></div>' +
+      '<div><dt>日期时间</dt><dd>' + ev.date + ' ' + ev.time + '</dd></div>' +
+      '<div><dt>场地</dt><dd>' + esc(ev.venue) + '</dd></div>' +
+      '<div><dt>票档</dt><dd>' + t.name + ' · ' + t.price + ' 元</dd></div>' +
+      '<div><dt>张数</dt><dd>' + cnt + ' 张</dd></div>' +
+      '<div><dt>合计金额</dt><dd>' + total + ' 元</dd></div>' +
+      '<div><dt>取票方式</dt><dd>开演前 60 分钟凭订单号</dd></div>';
+    $('#rcLead').textContent = '订单已受理，请在 ' + ev.date + ' ' + ev.time + ' 开演前 60 分钟到票务厅凭订单号取票。';
+    bookReceipt.hidden = false;
+    $('#bookSubmit').disabled = true;
+    $('#bookSubmit').textContent = '已提交';
+    toast('订单 ' + no + ' 已受理');
+    bookReceipt.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  $('#rcAgain').addEventListener('click', function(){
+    bookForm.reset();
+    tier = 'A';
+    tierBtns.forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-tier') === 'A' ? 'true' : 'false'); });
+    bookReceipt.hidden = true;
+    $('#bookSubmit').disabled = false;
+    $('#bookSubmit').textContent = '提交订单';
+    $$('.field', bookForm).forEach(function(f){ f.classList.remove('is-error'); });
+    $$('.field-err', bookForm).forEach(function(el){ el.textContent = ''; });
+    $('#bEvent').focus();
+  });
+
+  renderEv();
+})();
+</script>
+</body>
+</html>

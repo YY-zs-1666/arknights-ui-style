@@ -1,0 +1,1756 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/阿戈尔/aegir-02-submersible-dock.webp">
+<title>渊枢 AQ-3200 · 深海剖面潜标 | 澜镜海洋 · 阿戈尔深海观测</title>
+<meta name="description" content="澜镜海洋 · 阿戈尔深海观测：渊枢 AQ-3200 深海剖面潜标——-3200 m 工作深度、±0.01 °C 温度精度、0.1–1 m 剖面分层、240 天单次布放，声呐脉冲定位与自主释放回收。">
+<style>
+/* ============================================================
+   澜镜海洋 · 渊枢 AQ-3200 深海剖面潜标 · 产品落地页
+   阵营：阿戈尔 aegir（海雾白 + 深青 + 旧金，PV 帧实测）
+   强度：system ｜ 页面类型：展示 · 落地页 showcase-landing
+   无 WebGL / 无 3D；产品视觉为手写 SVG，图标为 24 网格线框 SVG
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-ochre-500:#AD8756;
+  --ak-red-500:#B3372E;--ak-green-500:#4EAC72;--ak-orange-500:#F79A00;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-topbar-h:48px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1);--ak-ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-mark:280ms;--ak-dur-mark-edge:300ms;--ak-dur-press:100ms;
+  --ak-dur-mark-read:420ms;--ak-dur-mark-read-delay:420ms;--ak-dur-reveal:500ms;--ak-dur-scramble:600ms;
+  --ak-dur-toast-in:280ms;--ak-dur-toast-out:160ms;--ak-dur-toast-hold:2000ms;
+  --ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;--ak-dur-notice:280ms;
+  --ak-dur-row:320ms;--ak-dur-row-step:38ms;
+}
+[data-ak-faction="aegir"]{
+  --ak-bg-page:#E8EEEC;--ak-bg-page-dark:#0B1414;
+  --ak-bg-panel:#F5F9F7;--ak-bg-panel-dark:#142020;
+  --ak-bg-glass:rgba(11,20,20,.8);
+  --ak-text-primary:#14201F;--ak-text-secondary:#5F7372;
+  --ak-text-inverse:#EDF4F2;--ak-text-inverse-muted:#AEC2BE;
+  --ak-border-hairline:rgba(20,32,31,.16);--ak-border-inverse:rgba(237,244,242,.2);
+  --ak-accent:#2E7F84;--ak-accent-strong:#1F6065;--ak-accent-deep:#16484C;
+  --ak-accent-soft:rgba(60,113,127,.16);--ak-accent-contrast:#FFFFFF;
+  --ak-font-display:var(--ak-font-sans);
+}
+body[data-ak-faction="aegir"]{
+  --bg:var(--ak-bg-page);--paper:var(--ak-bg-panel);--paper-hi:var(--ak-paper-0);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);
+  --accent:var(--ak-accent);--accent-strong:var(--ak-accent-strong);--accent-deep:var(--ak-accent-deep);--accent-soft:var(--ak-accent-soft);
+  --accent-contrast:var(--ak-accent-contrast);
+  --gold:var(--ak-gold-500);--gold-deep:var(--ak-gold-600);
+  --dark:var(--ak-bg-page-dark);--dark-2:var(--ak-bg-panel-dark);
+  --inv:var(--ak-text-inverse);--inv-2:var(--ak-text-inverse-muted);
+  --line:var(--ak-border-hairline);--line-2:rgba(20,32,31,.32);
+  --line-inv:var(--ak-border-inverse);--line-inv-2:rgba(237,244,242,.34);
+  --ok:var(--ak-green-500);--warn:var(--ak-red-500);
+  --pad:clamp(18px,4.6vw,88px);--nav-h:clamp(52px,4.4vw,74px);
+  --ease:var(--ak-ease-out);--mech:var(--ak-ease-mech);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--ak-font-sans);font-size:clamp(13px,.82vw,17px);line-height:1.72;letter-spacing:.02em;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-contrast)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex:none}
+.wrap{width:100%;padding-left:var(--pad);padding-right:var(--pad)}
+.mono{font-family:var(--ak-font-mono);letter-spacing:.12em}
+em{font-style:normal;color:var(--accent)}
+
+/* ================= 加载动画：声呐脉冲 · 深度标尺下潜 ================= */
+.boot{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1vw,20px);padding:clamp(18px,2vw,42px) var(--pad);background-color:var(--dark);background-image:radial-gradient(ellipse 90% 70% at 22% 50%, rgba(46,127,132,.34), transparent 62%),linear-gradient(90deg, rgba(237,244,242,.05) 1px, transparent 1px),linear-gradient(rgba(237,244,242,.04) 1px, transparent 1px);background-size:auto,clamp(44px,3.2vw,76px) clamp(44px,3.2vw,76px),clamp(44px,3.2vw,76px) clamp(44px,3.2vw,76px);color:var(--inv);overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path 520ms var(--mech),opacity 260ms linear 200ms}
+.boot.is-done{clip-path:inset(100% 0 0 0);opacity:.92}
+.boot.is-gone{display:none}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,14px);letter-spacing:.16em;color:var(--inv-2);border-bottom:1px solid var(--line-inv);padding-bottom:clamp(8px,.6vw,12px);text-transform:uppercase}
+.boot-top b{color:var(--gold);letter-spacing:.1em}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(22px,4vw,92px);padding:clamp(8px,1vw,18px) 0}
+.boot-visual{flex:none;width:clamp(200px,23vw,400px);max-height:68vh}
+.boot-visual svg{width:100%;height:auto;display:block;overflow:visible}
+.boot-ring{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.14;transform-box:fill-box;transform-origin:center}
+.boot-ring.is-on{animation:sonarPing 1.6s var(--ease) infinite}
+.boot-ring.is-on:nth-of-type(2){animation-delay:.4s}
+.boot-ring.is-on:nth-of-type(3){animation-delay:.8s}
+@keyframes sonarPing{0%{opacity:.9;transform:scale(.86)}100%{opacity:0;transform:scale(1.16)}}
+.boot-sweep{transform-box:view-box;transform-origin:50% 50%;animation:bootSweep 3.4s linear infinite}
+@keyframes bootSweep{to{transform:rotate(360deg)}}
+.boot-core{transform-box:fill-box;transform-origin:center;transition:transform 240ms var(--ease)}
+.boot-core.is-on{transform:scale(1.08)}
+.boot-bub{opacity:0;transition:opacity 300ms linear,transform 420ms var(--ease);transform:translateY(8px)}
+.boot-bub.is-on{opacity:.85;transform:none}
+.boot-copy{min-width:0;max-width:clamp(300px,42vw,700px)}
+.boot-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,16px);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.boot-kicker::before{content:"";width:9px;height:9px;background:var(--accent);flex:none}
+.boot-title{font-family:var(--ak-font-sans);font-weight:800;font-size:clamp(40px,5.2vw,116px);line-height:1.04;letter-spacing:.02em;margin-top:clamp(4px,.5vw,10px);white-space:nowrap}
+.boot-title span{color:var(--gold)}
+.boot-sub{margin-top:clamp(6px,.5vw,12px);font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,14px);letter-spacing:.16em;color:var(--inv-2)}
+.boot-phase{margin-top:clamp(14px,1.4vw,28px);font-family:var(--ak-font-mono);font-size:clamp(11px,.68vw,17px);letter-spacing:.14em;color:var(--inv)}
+.boot-phase b{color:var(--gold);font-weight:600}
+.boot-depth{margin-top:clamp(8px,.8vw,16px);display:flex;align-items:baseline;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,16px);letter-spacing:.14em;color:var(--inv-2)}
+.boot-depth b{font-weight:700;font-size:clamp(26px,2.4vw,52px);color:var(--accent);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.boot-depth i{font-style:normal;font-size:.62em;color:var(--gold)}
+.boot-tide{margin-top:clamp(6px,.6vw,14px);display:flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,13px);letter-spacing:.12em;color:var(--inv-2)}
+.boot-tide b{font-weight:700;font-size:clamp(12px,.9vw,19px);color:var(--inv);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.boot-tide i{flex:1;height:6px;background:var(--line-inv);position:relative}
+.boot-tide i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 9px);transform-origin:left;transform:scaleX(var(--ep,0));transition:transform 120ms linear}
+.boot-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,13px);letter-spacing:.12em;color:var(--inv-2);border-top:1px solid var(--line-inv);padding-top:clamp(8px,.6vw,12px)}
+.boot-pct{margin-left:auto;font-weight:700;font-size:clamp(20px,1.7vw,40px);color:var(--gold);font-variant-numeric:tabular-nums}
+.boot .btn--ghost{border-color:var(--line-inv-2);color:var(--inv)}
+.boot .btn--ghost:hover{background:var(--inv);color:var(--dark)}
+
+/* ================= 背景层：潜航器母港（hero 首屏环境图，z-index:0，不拦截交互） ================= */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(100deg,rgba(232,238,236,.975) 0%,rgba(232,238,236,.96) 52%,rgba(232,238,236,.82) 78%,rgba(232,238,236,.5) 100%)}
+main,footer.foot{position:relative;z-index:1}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+
+/* ================= 顶栏 ================= */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:clamp(10px,1.6vw,28px);padding:0 var(--pad);background:rgba(232,238,236,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:background-color 220ms linear,border-color 220ms linear}
+.top.is-scrolled{background:rgba(245,249,247,.96);border-bottom-color:var(--line-2)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-seal{width:clamp(30px,2.1vw,42px);height:clamp(30px,2.1vw,42px);display:block}
+.brand-tx{display:flex;flex-direction:column;line-height:1.15}
+.brand-tx b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(14px,.92vw,21px);letter-spacing:.08em;white-space:nowrap}
+.brand-tx span{font-family:var(--ak-font-mono);font-size:clamp(6px,.36vw,10px);letter-spacing:.18em;color:var(--ink-2);white-space:nowrap}
+.top-nav{margin-left:clamp(10px,2vw,44px);display:flex;align-items:center;gap:clamp(10px,1.5vw,30px)}
+.top-nav a{position:relative;font-size:clamp(11px,.66vw,15px);font-weight:600;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;padding:12px 0;transition:color 160ms linear}
+.top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease)}
+.top-nav a:hover,.top-nav a.is-active{color:var(--ink)}
+.top-nav a:hover::after,.top-nav a.is-active::after{transform:scaleX(1)}
+.top-cta{margin-left:auto;display:flex;align-items:center;gap:clamp(6px,.6vw,12px)}
+.top-cta .btn{min-height:44px}
+.top-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;opacity:.9}
+
+/* ================= 按钮 / 标签 ================= */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:clamp(38px,2.5vw,52px);min-height:44px;padding:0 clamp(16px,1.5vw,30px);border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:clamp(11px,.68vw,15px);font-weight:700;letter-spacing:.08em;white-space:nowrap;transition:background-color 180ms var(--ease),color 180ms var(--ease),border-color 180ms var(--ease),transform 100ms var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.btn--accent{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-contrast)}
+.btn--accent:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:var(--accent-contrast)}
+.btn--ghost{border-color:var(--line-2);color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn--inv{border-color:var(--line-inv-2);color:var(--inv)}
+.btn--inv:hover{background:var(--inv);border-color:var(--inv);color:var(--dark)}
+.btn--sm{height:clamp(32px,2vw,40px);min-height:44px;padding:0 clamp(10px,.9vw,18px);font-size:clamp(10px,.58vw,13px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid var(--line-2);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+
+/* ================= 首屏 ================= */
+.hero{position:relative;min-height:100vh;padding-top:calc(var(--nav-h) + clamp(18px,3.4vh,48px));padding-bottom:clamp(28px,4vh,56px);display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(14px,2.2vw,44px);align-items:center;overflow:hidden;scroll-margin-top:var(--nav-h)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 78% 46%, rgba(46,127,132,.16), transparent 46%),linear-gradient(90deg, rgba(20,32,31,.05) 1px, transparent 1px),linear-gradient(rgba(20,32,31,.03) 1px, transparent 1px);background-size:auto,clamp(52px,4vw,92px) clamp(52px,4vw,92px),clamp(52px,4vw,92px) clamp(52px,4vw,92px);mask-image:linear-gradient(to bottom, transparent, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 82%, transparent)}
+.hero-ghost{position:absolute;right:clamp(2px,2.2vw,46px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(120px,17vw,340px);line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(20,32,31,.12);pointer-events:none;user-select:none}
+.hero-copy{position:relative;z-index:2;padding-left:var(--pad);min-width:0}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,14px);letter-spacing:.18em;color:var(--accent-strong);text-transform:uppercase}
+.hero-kicker::before{content:"";width:clamp(18px,2.2vw,40px);height:2px;background:var(--accent)}
+.hero h1{margin-top:clamp(10px,1.2vw,22px);font-family:var(--ak-font-display);font-weight:800;line-height:1.04;letter-spacing:.01em;font-size:clamp(40px,5.8vw,116px)}
+.hero h1 .h1-en{display:block;font-family:var(--ak-font-mono);font-weight:700;font-size:clamp(13px,1.05vw,22px);letter-spacing:.3em;color:var(--accent-deep);margin-top:clamp(6px,.6vw,12px)}
+.hero h1 .h1-sub{display:block;font-size:clamp(20px,2.2vw,46px);margin-top:clamp(6px,.6vw,12px);letter-spacing:.05em}
+.hero h1 .ak-mk--tight::before{top:.3em;bottom:.18em;left:-.06em;right:-.06em}
+.hero-lead{margin-top:clamp(12px,1.4vw,26px);max-width:38em;color:var(--ink);font-size:clamp(13px,.86vw,18px);line-height:1.85}
+.hero-lead b{font-weight:700;box-shadow:inset 0 -.42em 0 var(--accent-soft)}
+.hero-cta{margin-top:clamp(16px,1.8vw,32px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,.8vw,14px)}
+.hero-stats{margin-top:clamp(20px,2.2vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
+.hero-stats>div{padding:clamp(10px,1vw,18px) clamp(8px,.8vw,16px);border-left:1px solid var(--line)}
+.hero-stats>div:first-child{border-left:0;padding-left:0}
+.hero-stats b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,2vw,40px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.hero-stats b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.5em;color:var(--gold-deep);margin-left:2px}
+.hero-stats>div>span{display:block;margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
+.telemetry{margin-top:clamp(12px,1.2vw,22px);border:1px solid var(--line-2);background:var(--paper);display:flex;flex-wrap:wrap;align-items:stretch}
+.telemetry-head{display:flex;align-items:center;gap:8px;padding:clamp(8px,.7vw,12px) clamp(10px,.9vw,16px);border-right:1px solid var(--line);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
+.telemetry-head b{color:var(--ink);font-weight:700}
+.telemetry-state{display:inline-flex;align-items:center;gap:5px;margin-left:4px;color:var(--accent-strong);font-weight:700}
+.telemetry-state::before{content:"";width:6px;height:6px;background:var(--ok);flex:none}
+.telemetry-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.telemetry-grid>div{padding:clamp(8px,.7vw,12px) clamp(8px,.8vw,14px);border-left:1px solid var(--line)}
+.telemetry-grid>div:first-child{border-left:0}
+.telemetry-grid b{display:block;font-family:var(--ak-font-mono);font-weight:700;font-size:clamp(13px,.95vw,20px);line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.telemetry-grid span{display:block;margin-top:2px;font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,10px);letter-spacing:.1em;color:var(--ink-2);white-space:nowrap}
+.hero-stage{position:relative;z-index:2;align-self:stretch;min-height:clamp(360px,64vh,740px);margin-right:var(--pad);display:grid;place-items:center}
+.hero-svg{width:100%;height:100%;max-height:clamp(360px,68vh,700px);display:block;overflow:visible}
+.hero-svg .pulse{transform-box:fill-box;transform-origin:center;animation:heroPing 3.2s var(--ease) infinite}
+.hero-svg .pulse:nth-of-type(2){animation-delay:1.1s}
+.hero-svg .pulse:nth-of-type(3){animation-delay:2.2s}
+@keyframes heroPing{0%{opacity:.8;transform:scale(.82)}100%{opacity:0;transform:scale(1.2)}}
+.hero-svg .drift{animation:heroDrift 6s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.stage-corner{position:absolute;width:clamp(18px,1.6vw,30px);height:clamp(18px,1.6vw,30px);border:0 solid var(--accent);pointer-events:none}
+.stage-corner--tl{left:0;top:0;border-left-width:2px;border-top-width:2px}
+.stage-corner--tr{right:0;top:0;border-right-width:2px;border-top-width:2px}
+.stage-corner--bl{left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}
+.stage-corner--br{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+.stage-code{position:absolute;left:clamp(10px,.9vw,18px);top:clamp(10px,.9vw,18px);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.16em;color:var(--ink-2);pointer-events:none}
+.stage-hint{position:absolute;left:50%;bottom:clamp(8px,.8vw,16px);transform:translateX(-50%);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.14em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.stage-tag{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;background:rgba(245,249,247,.92);border:1px solid var(--accent);font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,12px);letter-spacing:.1em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.stage-tag::before{content:"";width:6px;height:6px;background:var(--accent);flex:none}
+.stage-tag--a{left:2%;top:14%}
+.stage-tag--b{right:0;top:34%}
+.stage-tag--c{left:4%;bottom:14%}
+.stage-stamp{position:absolute;right:clamp(6px,.6vw,14px);bottom:clamp(28px,3vw,52px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 7px;border:2px solid var(--gold-deep);color:var(--gold-deep);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(10px,.72vw,16px);line-height:1.15;letter-spacing:.1em;writing-mode:vertical-rl;background:rgba(245,249,247,.88);pointer-events:none}
+
+/* ================= 通用分区 ================= */
+.sec{position:relative;padding:clamp(56px,7.4vw,128px) 0;scroll-margin-top:var(--nav-h);background:var(--bg)}
+.sec-head{margin-bottom:clamp(24px,3vw,56px)}
+.sec-head .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,14px);letter-spacing:.18em;color:var(--accent-strong);text-transform:uppercase}
+.sec-head .kicker::before{content:"";width:8px;height:8px;background:var(--accent);flex:none}
+.sec-head h2{margin-top:clamp(8px,.8vw,14px);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,3.4vw,66px);line-height:1.14;letter-spacing:.01em}
+.sec-head p.lead{margin-top:clamp(8px,.8vw,16px);max-width:44em;color:var(--ink-2);font-size:clamp(13px,.82vw,17px)}
+.sec--dark{background-color:var(--dark);background-image:radial-gradient(ellipse 70% 60% at 84% 20%, rgba(46,127,132,.28), transparent 60%),linear-gradient(90deg, rgba(237,244,242,.04) 1px, transparent 1px),linear-gradient(rgba(237,244,242,.03) 1px, transparent 1px);background-size:auto,clamp(52px,4vw,92px) clamp(52px,4vw,92px),clamp(52px,4vw,92px) clamp(52px,4vw,92px);color:var(--inv)}
+.sec--dark .sec-head h2{color:var(--inv)}
+.sec--dark .sec-head .kicker{color:var(--gold)}
+.sec--dark .sec-head .kicker::before{background:var(--gold)}
+.sec--dark .sec-head p.lead{color:var(--inv-2)}
+.sec--dark em{color:var(--gold)}
+.rule-gold{display:flex;align-items:center;gap:8px;height:10px;margin-bottom:clamp(14px,1.4vw,26px)}
+.rule-gold::before{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.rule-gold i{width:8px;height:8px;background:var(--gold);flex:none}
+.rule-gold::after{content:"";width:clamp(28px,3vw,64px);height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 8px);flex:none}
+
+/* ================= 三大特性 ================= */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.feat{position:relative;padding:clamp(18px,2vw,36px);border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);min-width:0;transition:background-color 220ms linear}
+.feat:hover{background:rgba(46,127,132,.12)}
+.feat-no{position:absolute;right:clamp(12px,1.2vw,22px);top:clamp(10px,1vw,18px);font-family:var(--ak-font-display);font-weight:800;font-size:clamp(34px,3.4vw,64px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(182,139,55,.6)}
+.feat-ico{width:clamp(46px,3.8vw,74px);height:clamp(46px,3.8vw,74px);display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);margin-bottom:clamp(12px,1.2vw,22px)}
+.feat-ico svg{width:70%;height:70%}
+.feat h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.7vw,32px);letter-spacing:.04em}
+.feat .feat-en{margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,12px);letter-spacing:.16em;color:var(--gold)}
+.feat p{margin-top:clamp(8px,.8vw,14px);color:var(--inv-2);font-size:clamp(12px,.8vw,16px);line-height:1.85}
+.feat-kv{margin-top:clamp(10px,1vw,18px);display:flex;flex-wrap:wrap;gap:6px}
+.feat-kv span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid var(--line-inv);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--inv-2)}
+
+/* ================= 结构分层 ================= */
+.struct-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(18px,2.4vw,52px);align-items:stretch}
+.struct-view{position:relative;aspect-ratio:4/3;align-self:start;border:1px solid var(--line-2);background:radial-gradient(ellipse 78% 78% at 50% 50%, var(--paper-hi), var(--paper) 74%);overflow:hidden}
+.struct-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.struct-svg .lay{transition:opacity 260ms linear}
+.struct-svg .lay.is-dim{opacity:.22}
+.struct-svg .lay.is-hi .lay-line{stroke:var(--accent-strong)}
+.struct-svg .lay-line{transition:stroke 220ms linear}
+.layer-spot{position:absolute;border:2px solid var(--accent);background:rgba(46,127,132,.07);box-shadow:0 0 0 9999px rgba(232,238,236,.62);transition:top 260ms var(--ease),left 260ms var(--ease),width 260ms var(--ease),height 260ms var(--ease),opacity 220ms linear;pointer-events:none;opacity:0}
+.layer-spot.is-on{opacity:1}
+.layer-spot::before,.layer-spot::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--accent-strong)}
+.layer-spot::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.layer-spot::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.struct-ctl{position:absolute;left:clamp(10px,.9vw,18px);right:clamp(10px,.9vw,18px);bottom:clamp(10px,.9vw,18px);display:flex;align-items:center;gap:12px;pointer-events:none}
+.struct-ctl>*{pointer-events:auto}
+.struct-ctl .stage-hint{position:static;transform:none;margin-left:auto}
+.struct-panel{display:flex;flex-direction:column;min-width:0}
+.layer-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.layer-tab{display:flex;align-items:center;gap:10px;min-height:56px;padding:clamp(8px,.8vw,14px) clamp(10px,.9vw,16px);border:1px solid var(--line-2);background:transparent;text-align:left;transition:background-color 180ms linear,border-color 180ms linear,color 180ms linear,transform 400ms var(--mech)}
+.layer-tab small{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--ink);color:var(--paper);font-family:var(--ak-font-mono);font-weight:700;font-size:11px;transition:background-color 180ms linear,color 180ms linear}
+.layer-tab b{display:block;font-family:var(--ak-font-display);font-size:clamp(13px,.86vw,18px);letter-spacing:.04em;line-height:1.3}
+.layer-tab span{display:block;font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,11px);letter-spacing:.12em;color:var(--ink-2);line-height:1.4}
+.layer-tab:hover{border-color:var(--ink)}
+.layer-tab.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.layer-tab.is-active small{background:var(--accent);color:var(--accent-contrast)}
+.layer-tab.is-active span{color:var(--inv-2)}
+.layer-tab:last-child:nth-child(odd){grid-column:1/-1}
+.layer-detail{margin-top:clamp(14px,1.4vw,24px);padding:clamp(16px,1.6vw,30px);border:1px solid var(--line-2);background:var(--paper);flex:1;display:flex;flex-direction:column;min-height:clamp(280px,32vw,420px)}
+.layer-detail .ld-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.14em;color:var(--accent-strong)}
+.layer-detail h3{margin-top:10px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,1.9vw,34px);letter-spacing:.03em}
+.layer-detail p{margin-top:10px;color:var(--ink-2);font-size:clamp(12px,.82vw,16px);line-height:1.85}
+.layer-detail .ld-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.layer-detail .ld-metrics{margin-top:auto;padding-top:clamp(12px,1.2vw,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.layer-detail .ld-metrics>div{padding:clamp(8px,.8vw,14px) 10px;border-left:1px solid var(--line)}
+.layer-detail .ld-metrics>div:first-child{border-left:0;padding-left:0}
+.layer-detail .ld-metrics b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(16px,1.5vw,28px);line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.layer-detail .ld-metrics span{display:block;margin-top:2px;font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,11px);letter-spacing:.1em;color:var(--ink-2)}
+
+/* ================= 型号配置 ================= */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,26px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(18px,1.8vw,34px);border:1px solid var(--line-2);background:var(--paper);transition:border-color 200ms linear,transform 240ms var(--ease),box-shadow 240ms var(--ease)}
+.plan:hover{transform:translateY(-4px);box-shadow:0 14px 0 -10px rgba(20,32,31,.16)}
+.plan.is-selected{border-color:var(--accent);background:var(--paper-hi);box-shadow:0 0 0 2px var(--accent),0 16px 0 -10px rgba(46,127,132,.38)}
+.plan-flag{position:absolute;right:-1px;top:-1px;z-index:2;padding:5px 12px;background:var(--accent-strong);color:var(--accent-contrast);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em}
+.plan-media{position:relative;margin:calc(clamp(18px,1.8vw,34px) * -1) calc(clamp(18px,1.8vw,34px) * -1) clamp(12px,1.2vw,20px);aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 80% 80% at 50% 50%, var(--paper-hi), var(--paper) 76%);display:grid;place-items:center}
+.plan-media svg{width:88%;height:88%;display:block}
+.plan-code{font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,13px);letter-spacing:.16em;color:var(--accent-deep)}
+.plan h3{margin-top:8px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,2vw,38px);letter-spacing:.02em;line-height:1.16}
+.plan h3 small{display:block;font-family:var(--ak-font-mono);font-weight:500;font-size:clamp(9px,.54vw,12px);letter-spacing:.16em;color:var(--ink-2);margin-top:4px}
+.plan-desc{margin-top:clamp(8px,.8vw,14px);color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.8;min-height:3.6em}
+.plan-price{margin-top:clamp(10px,1vw,18px);padding:clamp(10px,.9vw,16px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan-price b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,2vw,36px);color:var(--accent-strong);font-variant-numeric:tabular-nums}
+.plan-price span{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.1em;color:var(--ink-2);margin-left:6px}
+.plan-list{margin-top:clamp(10px,1vw,18px);display:grid;gap:8px;flex:1}
+.plan-list li{display:flex;align-items:flex-start;gap:8px;font-size:clamp(12px,.78vw,15px);line-height:1.55}
+.plan-list li svg{flex:none;margin-top:.32em;color:var(--accent)}
+.plan-cta{margin-top:clamp(14px,1.4vw,24px);width:100%}
+.plan-note{margin-top:clamp(14px,1.4vw,22px);font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.08em;color:var(--ink-2)}
+
+/* ================= 应用场景 ================= */
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.scene{position:relative;padding:clamp(16px,1.7vw,30px);border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);min-width:0;transition:background-color 200ms linear}
+.scene:hover{background:rgba(46,127,132,.12)}
+.scene-no{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.16em;color:var(--gold)}
+.scene h3{margin-top:10px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.5vw,28px);letter-spacing:.04em}
+.scene p{margin-top:8px;color:var(--inv-2);font-size:clamp(12px,.78vw,15px);line-height:1.8;min-height:5.4em}
+.scene-meta{margin-top:clamp(10px,1vw,18px);padding-top:10px;border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.scene-meta b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.6vw,30px);color:var(--gold);font-variant-numeric:tabular-nums}
+.scene-meta b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.5em;color:var(--inv-2);margin-left:2px}
+.scene-meta span{font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,11px);letter-spacing:.1em;color:var(--inv-2);white-space:nowrap}
+.scene-line{margin-top:6px;height:3px;background:rgba(237,244,242,.14);position:relative;overflow:hidden}
+.scene-line i{position:absolute;left:0;top:0;bottom:0;width:var(--w,40%);background:linear-gradient(90deg,var(--accent),var(--gold))}
+
+/* ================= 规格参数 ================= */
+.spec-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,2.6vw,56px);align-items:start}
+.spec-aside .spec-stamp{margin-top:clamp(14px,1.4vw,24px);display:inline-flex;flex-direction:column;gap:6px;padding:clamp(12px,1.1vw,20px);border:1px solid var(--accent);background:var(--paper)}
+.spec-aside .spec-stamp b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(16px,1.3vw,24px);letter-spacing:.06em}
+.spec-aside .spec-stamp span{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.14em;color:var(--ink-2)}
+.spec-aside p{margin-top:14px;color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.85;max-width:26em}
+.kit-title{margin-top:clamp(16px,1.6vw,26px);font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,12px);letter-spacing:.16em;color:var(--accent-strong)}
+.kit-list{margin-top:6px}
+.kit-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:clamp(12px,.78vw,15px)}
+.kit-list li span{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.08em;color:var(--ink-2);white-space:nowrap}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table caption{text-align:left;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.16em;color:var(--accent-strong);padding-bottom:10px}
+.spec-table th,.spec-table td{text-align:left;padding:clamp(8px,.78vw,14px) clamp(8px,.8vw,16px);border-bottom:1px solid var(--line);vertical-align:baseline}
+.spec-table th{width:34%;font-weight:600;color:var(--ink-2);font-size:clamp(12px,.78vw,15px);white-space:nowrap}
+.spec-table td{font-family:var(--ak-font-mono);font-size:clamp(12px,.78vw,15px);color:var(--ink);letter-spacing:.02em}
+.spec-table tr:hover td,.spec-table tr:hover th{background:rgba(46,127,132,.07)}
+.spec-table td b{font-family:var(--ak-font-display);font-weight:800;color:var(--accent-strong)}
+
+/* ================= FAQ ================= */
+.faq{display:grid;gap:0;border-top:1px solid var(--line-2)}
+.faq-item{border-bottom:1px solid var(--line-2)}
+.faq-q{width:100%;min-height:56px;display:flex;align-items:center;gap:clamp(10px,1vw,18px);padding:clamp(13px,1.2vw,22px) 0;background:transparent;border:0;text-align:left;font-family:var(--ak-font-display);font-weight:700;font-size:clamp(14px,1.06vw,21px);letter-spacing:.03em;color:var(--ink)}
+.faq-q .faq-idx{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.12em;color:var(--accent-strong);width:2.4em}
+.faq-q .faq-sign{margin-left:auto;flex:none;width:clamp(20px,1.5vw,28px);height:clamp(20px,1.5vw,28px);display:grid;place-items:center;border:1px solid var(--line-2);position:relative}
+.faq-q .faq-sign::before,.faq-q .faq-sign::after{content:"";position:absolute;background:var(--ink);transition:transform 240ms var(--ease)}
+.faq-q .faq-sign::before{width:10px;height:1.5px}
+.faq-q .faq-sign::after{width:1.5px;height:10px}
+.faq-item.is-open .faq-sign{background:var(--accent-strong);border-color:var(--accent-strong)}
+.faq-item.is-open .faq-sign::before,.faq-item.is-open .faq-sign::after{background:var(--accent-contrast)}
+.faq-item.is-open .faq-sign::after{transform:scaleY(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--ease)}
+.faq-item.is-open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 0 clamp(14px,1.4vw,24px) calc(2.4em + clamp(10px,1vw,18px));color:var(--ink-2);font-size:clamp(12px,.82vw,16px);line-height:1.9;max-width:52em}
+
+/* ================= 预约勘测 ================= */
+.brief-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3vw,64px);align-items:start}
+.brief-info .brief-points{margin-top:clamp(16px,1.6vw,28px);display:grid;gap:0;border-top:1px solid var(--line-inv)}
+.brief-points li{display:flex;align-items:baseline;gap:14px;padding:clamp(10px,.9vw,16px) 0;border-bottom:1px solid var(--line-inv);color:var(--inv-2);font-size:clamp(12px,.82vw,16px)}
+.brief-points li b{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.14em;color:var(--gold)}
+.brief-actions{margin-top:clamp(16px,1.6vw,28px);display:flex;flex-wrap:wrap;gap:10px}
+.form-card{background:var(--paper);color:var(--ink);border:1px solid var(--accent);padding:clamp(18px,2vw,38px);position:relative}
+.form-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--accent-strong) 0 16px,var(--gold) 16px 32px)}
+.form-card h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.5vw,28px);letter-spacing:.04em;margin-bottom:clamp(10px,1vw,18px)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:clamp(10px,1vw,16px);min-width:0}
+.field label{font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,12px);letter-spacing:.12em;color:var(--ink-2)}
+.field label b{color:var(--accent-strong);margin-left:2px}
+.field input,.field select,.field textarea{width:100%;height:clamp(40px,2.5vw,48px);min-height:44px;padding:0 12px;border:1px solid var(--line-2);background:var(--paper-hi);font-size:clamp(12px,.8vw,15px);color:var(--ink);appearance:none}
+.field textarea{height:auto;min-height:clamp(80px,6vw,110px);padding:10px 12px;resize:vertical;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent-strong);box-shadow:0 0 0 2px var(--accent-soft)}
+.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:var(--warn);background:rgba(179,55,46,.06)}
+.field .err{display:none;font-size:clamp(10px,.62vw,13px);color:var(--warn);font-family:var(--ak-font-mono);letter-spacing:.02em}
+.field.is-invalid .err{display:block}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.form-foot small{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.08em;color:var(--ink-2)}
+.form-done{padding:clamp(8px,1vw,18px) 0}
+.form-done .done-seal{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:var(--accent-strong);color:var(--accent-contrast);font-family:var(--ak-font-display);font-weight:800;font-size:26px;box-shadow:inset 0 0 0 2px var(--accent-strong),inset 0 0 0 3px var(--paper)}
+.form-done h4{margin-top:14px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.4vw,26px)}
+.form-done p{margin-top:8px;color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.8}
+.form-done .done-code{display:inline-block;margin-top:12px;padding:6px 10px;border:1px dashed var(--accent);font-family:var(--ak-font-mono);font-size:clamp(11px,.72vw,14px);letter-spacing:.12em;color:var(--accent-deep)}
+.form-done .btn{margin-top:16px}
+
+/* ================= 页脚 ================= */
+.foot{background:var(--dark);color:var(--inv-2);padding:clamp(28px,3vw,52px) 0 clamp(18px,1.8vw,30px);border-top:4px solid var(--gold)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,1.6vw,28px)}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand b{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(15px,1.05vw,22px);letter-spacing:.08em;color:var(--inv)}
+.foot-brand span{display:block;font-family:var(--ak-font-mono);font-size:clamp(7px,.4vw,10px);letter-spacing:.16em}
+.foot-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,24px);font-size:clamp(11px,.66vw,14px)}
+.foot-nav a:hover{color:var(--gold)}
+.foot-bot{margin-top:clamp(18px,1.8vw,30px);padding-top:clamp(12px,1vw,18px);border-top:1px solid var(--line-inv);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.08em}
+
+/* ================= 对话框 ================= */
+.dlg{width:min(92vw,560px);padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;gap:12px}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dlg-kicker{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,11px);letter-spacing:.16em;color:var(--accent-strong)}
+.dlg h3{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(20px,1.7vw,28px);letter-spacing:.03em;margin-top:4px}
+.dlg-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-2);background:transparent;color:var(--ink);transition:background-color 150ms linear,color 150ms linear}
+.dlg-close:hover{background:var(--ink);color:var(--paper)}
+.dlg-body p{font-size:clamp(12px,.82vw,15px);line-height:1.85;color:var(--ink-2)}
+.dlg-body ul{margin-top:10px;border-top:1px solid var(--line);display:grid}
+.dlg-body li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:clamp(12px,.78vw,14px);line-height:1.6}
+.dlg-body li b{flex:none;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--accent-strong);padding-top:3px}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px}
+
+/* ================= 入场揭示 / 取景 ================= */
+[data-reveal]{opacity:0;transform:translateY(10px);transition:opacity 420ms var(--ease),transform 420ms var(--ease);transition-delay:calc(var(--d,0) * 70ms)}
+[data-reveal].is-in{opacity:1;transform:none}
+body.is-static [data-reveal]{opacity:1;transform:none;transition:none}
+body.is-static .boot{display:none}
+body.is-solo main>section:not(.is-solo){display:none!important}
+body.is-solo .foot{display:none!important}
+
+/* ================= 可复用动效套件（assets/motion.css 内联） ================= */
+.ak-mk-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:.7em 1.4em;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-weight:700;letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer;--mk:var(--accent);--mk-fg:var(--accent-contrast);transition:color 120ms var(--mech),border-color 180ms var(--mech),box-shadow 180ms var(--mech),transform 100ms var(--mech)}
+.ak-mk-btn::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:-12%;right:-24%;background:linear-gradient(90deg,var(--mk) calc(100% - 22px),color-mix(in srgb,var(--mk) 38%,transparent) 100%);transform:translateX(-118%) skewX(-14deg);transform-origin:left center;transition:transform var(--ak-dur-mark,280ms) var(--mech);pointer-events:none;will-change:transform}
+.ak-mk-btn::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(var(--mk-fg),var(--mk-fg)) left / 3px 100% no-repeat;opacity:0;pointer-events:none}
+.ak-mk-btn:is(:hover,:focus-visible){color:var(--mk-fg);transition:color 120ms var(--mech) 80ms,border-color 180ms var(--mech),box-shadow 180ms var(--mech),transform var(--ak-dur-press,100ms) var(--mech)}
+.ak-mk-btn:is(:hover,:focus-visible)::before{transform:translateX(0) skewX(-14deg);transition:transform var(--ak-dur-mark,280ms) var(--mech)}
+.ak-mk-btn:hover:not([disabled])::after{animation:akEdge var(--ak-dur-mark-edge,300ms) var(--mech)}
+.ak-mk-btn:active:not([disabled]){transform:translateY(1px) scale(.985)}
+.ak-mk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ak-mk-btn[disabled]::before{display:none}
+.ak-mk-btn--primary{--mk:var(--paper-hi);--mk-fg:var(--ink);background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-contrast)}
+.ak-mk-btn--primary:is(:hover,:focus-visible){color:var(--ink)}
+.ak-mk-btn.is-done::before{animation:akDone 600ms var(--mech)}
+@keyframes akEdge{0%{transform:none;opacity:1}90%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes akDone{0%{transform:translateX(-118%) skewX(-14deg)}45%,60%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(118%) skewX(-14deg)}}
+.ak-mk{position:relative;z-index:0;color:var(--ink);font-style:normal}
+.ak-mk::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.12em;bottom:.08em;background:linear-gradient(90deg,var(--mk,var(--accent)) 0%,var(--mk,var(--accent)) calc(100% - 16px),color-mix(in srgb,var(--mk,var(--accent)) 58%,transparent) 100%);transform:skewX(-9deg) scaleX(1);transform-origin:left center;pointer-events:none;will-change:transform}
+.ak-mk--tight::before{top:.34em;bottom:.2em;left:-.1em;right:-.08em}
+.ak-mk.is-reading::before{animation:akMarkRead var(--ak-dur-mark-read,420ms) var(--mech) var(--ak-dur-mark-read-delay,420ms) both}
+@keyframes akMarkRead{from{transform:skewX(-9deg) scaleX(0)}to{transform:skewX(-9deg) scaleX(1)}}
+.ak-scramble{display:inline-block;min-width:var(--sc-ch,2ch);font-variant-numeric:tabular-nums;transition:color 200ms var(--mech)}
+.ak-scramble.is-scramble{color:var(--accent)}
+.ak-reveal-in{animation:akCircleIn var(--rv-d,500ms) var(--mech) both;will-change:clip-path}
+@keyframes akCircleIn{from{clip-path:circle(0px at var(--rv-x,50%) var(--rv-y,50%))}to{clip-path:circle(var(--rv-r,150%) at var(--rv-x,50%) var(--rv-y,50%))}}
+.ak-toast{position:fixed;left:50%;bottom:28px;z-index:140;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ink);color:var(--paper);font-size:clamp(12px,.78vw,15px);font-weight:600;letter-spacing:.03em;border-left:3px solid var(--accent);box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
+.ak-toast.is-show{visibility:visible;animation:akWipeIn var(--ak-dur-toast-in,280ms) var(--mech)}
+.ak-toast.is-closing{animation:akWipeOut var(--ak-dur-toast-out,160ms) var(--mech) both}
+@keyframes akWipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes akWipeOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+.ak-dialog-scrim{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,20,20,.78)}
+.ak-dialog{position:relative;background:var(--paper-hi);color:var(--ink);border:1px solid var(--ink);box-shadow:6px 6px 0 var(--ink),0 32px 90px rgba(11,11,13,.35)}
+.ak-dialog-scrim.is-opening{animation:akFadeIn 200ms linear both}
+.ak-dialog-scrim.is-opening .ak-dialog{animation:akPower var(--ak-dur-dialog-in,280ms) var(--mech) both}
+.ak-dialog-scrim.is-closing{animation:akFadeOut 160ms linear both}
+.ak-dialog-scrim.is-closing .ak-dialog{animation:akShut var(--ak-dur-dialog-out,180ms) var(--mech) both}
+@keyframes akFadeIn{from{opacity:0}}
+@keyframes akFadeOut{to{opacity:0}}
+@keyframes akPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes akShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.ak-notice{display:flex;align-items:baseline;gap:6px;margin:0 0 12px;padding:4px 8px;border:1px solid var(--ink);background:var(--paper-hi);color:var(--ink);font-size:.86em;line-height:1.5}
+.ak-notice::before{content:"注意";flex:none;padding:0 .5em;background:var(--warn);color:var(--paper-hi);font-size:.78em;font-weight:700;line-height:1.6}
+.ak-notice:not([hidden]){animation:akWipeIn var(--ak-dur-notice,280ms) var(--mech) both}
+.ak-rows{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.ak-rows>*{position:relative;padding:10px 0;border-bottom:1px solid var(--line)}
+.ak-rows>*::before{content:"";position:absolute;left:-9px;top:5px;bottom:5px;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform 200ms var(--ak-ease-snap)}
+.ak-rows>*>*{transition:transform 250ms var(--ak-ease-snap)}
+.ak-rows>*:hover::before{transform:none}
+.ak-rows>*:hover>*{transform:translateX(6px)}
+.ak-rows.is-stagger>*{animation:akCome var(--ak-dur-row,320ms) var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step,38ms))}
+@keyframes akCome{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 -2% 0 0)}}
+
+/* ================= 响应式 ================= */
+@media (max-width:1100px){
+  .top-nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--nav-h) + 28px)}
+  .hero-copy{padding-left:var(--pad);padding-right:var(--pad)}
+  .hero-stage{min-height:clamp(320px,56vw,560px);margin:0 var(--pad)}
+  .hero-ghost{display:none}
+  .feats{grid-template-columns:1fr}
+  .struct-grid{grid-template-columns:1fr}
+  .struct-view{max-width:640px;width:100%}
+  .plans{grid-template-columns:1fr}
+  .scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec-grid{grid-template-columns:1fr}
+  .brief-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats>div:nth-child(3){border-left:0;padding-left:0}
+  .hero-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .telemetry{flex-direction:column}
+  .telemetry-head{border-right:0;border-bottom:1px solid var(--line)}
+  .telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .telemetry-grid>div:nth-child(3){border-left:0}
+  .telemetry-grid>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stage-tag{display:none}
+  .scenes{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .layer-tabs{grid-template-columns:1fr}
+  .layer-tab:last-child:nth-child(odd){grid-column:auto}
+  .layer-detail .ld-metrics{grid-template-columns:1fr}
+  .layer-detail .ld-metrics>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .layer-detail .ld-metrics>div:first-child{border-top:0}
+  .boot-main{flex-direction:column;justify-content:center;gap:14px}
+  .boot-visual{width:clamp(150px,38vw,220px)}
+  .boot-copy{max-width:100%}
+  .boot-title{font-size:clamp(34px,9vw,56px)}
+  .foot-nav{margin-left:0}
+  .struct-ctl .stage-hint{display:none}
+  .replay-tx{display:none}
+}
+@media (max-width:520px){
+  .brand-tx span{display:none}
+  .top-cta{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .boot{display:none}
+  .ak-mk.is-reading::before{animation:none;transform:skewX(-9deg) scaleX(1)}
+  .ak-reveal-in{animation:none;clip-path:none}
+  .ak-toast.is-show,.ak-toast.is-closing,.ak-dialog-scrim.is-opening,.ak-dialog-scrim.is-closing,.ak-dialog-scrim.is-opening .ak-dialog,.ak-dialog-scrim.is-closing .ak-dialog{animation:none}
+}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="aegir">
+<!-- 背景层：潜航器母港（hero 首屏环境图，装饰性，不拦截交互） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/阿戈尔/aegir-02-submersible-dock.webp" alt="">
+  <div class="ak-bg__mask"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="aq-seal" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M24 7 V41 M7 24 H41" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+      <path d="M12 31 C16 23 21 23 24 28 C27 33 32 33 36 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+      <circle cx="24" cy="24" r="3.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="aq-i-check" viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="aq-i-arrow" viewBox="0 0 24 24"><path d="M4 12 H20 M13 5 L20 12 L13 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="aq-i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10 H20.5 M8 3 V6.5 M16 3 V6.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="aq-i-replay" viewBox="0 0 24 24"><path d="M4 12 A8 8 0 1 0 6.6 6.2 M4 4 V8.6 H8.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="aq-i-doc" viewBox="0 0 24 24"><path d="M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19 M9 13 H16 M9 17 H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+    <symbol id="aq-i-layers" viewBox="0 0 24 24"><path d="M12 3 L21 8 L12 13 L3 8 Z M3 12 L12 17 L21 12 M3 16 L12 21 L21 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/></symbol>
+    <symbol id="aq-i-wave" viewBox="0 0 24 24"><path d="M2 9 C5 5 8 5 11 9 C14 13 17 13 22 8 M2 15 C5 11 8 11 11 15 C14 19 17 19 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="aq-i-gauge" viewBox="0 0 24 24"><path d="M4 17 A9 9 0 1 1 20 17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 15 L16.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/><circle cx="12" cy="16" r="2" fill="currentColor"/><path d="M5 20 H19" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="aq-i-buoy" viewBox="0 0 24 24"><path d="M12 3 V7 M6 10 H18 L20 18 H4 Z M12 7 V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/><path d="M8 14 H16" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="3" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="aq-i-close" viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="渊枢 AQ-3200 声呐脉冲加载动画">
+  <div class="boot-top">
+    <span><b>澜镜海洋 · 阿戈尔深海观测</b> // LANCING OCEANIC</span>
+    <span>渊枢 AQ-3200 · 声呐脉冲序列</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-visual" aria-hidden="true">
+      <svg viewBox="0 0 440 440">
+        <g stroke="#EDF4F2" stroke-width="1" opacity=".1">
+          <path d="M0 110 H440 M0 220 H440 M0 330 H440 M110 0 V440 M220 0 V440 M330 0 V440"/>
+        </g>
+        <path d="M0 74 C60 62 100 86 160 74 C220 62 260 86 320 74 C370 64 410 80 440 72 V0 H0 Z" fill="#2E7F84" opacity=".18"/>
+        <circle class="boot-ring" cx="220" cy="220" r="52"/>
+        <circle class="boot-ring" cx="220" cy="220" r="100"/>
+        <circle class="boot-ring" cx="220" cy="220" r="148"/>
+        <circle class="boot-ring" cx="220" cy="220" r="196"/>
+        <circle cx="220" cy="220" r="196" fill="none" stroke="#B68B37" stroke-width="1" stroke-dasharray="4 8" opacity=".6"/>
+        <path d="M220 24 V34 M220 406 V416 M24 220 H34 M406 220 H416" stroke="#B68B37" stroke-width="2"/>
+        <g class="boot-sweep">
+          <path d="M220 220 L220 24 A196 196 0 0 1 359 83 Z" fill="#2E7F84" opacity=".22"/>
+          <path d="M220 220 L220 24" stroke="#B68B37" stroke-width="2"/>
+        </g>
+        <g class="boot-core" id="bootCore">
+          <circle cx="220" cy="220" r="30" fill="#0B1414" stroke="#2E7F84" stroke-width="2"/>
+          <circle cx="220" cy="220" r="14" fill="none" stroke="#B68B37" stroke-width="2"/>
+          <circle cx="220" cy="220" r="4" fill="#EDF4F2"/>
+          <path d="M190 220 H200 M240 220 H250 M220 190 V200 M220 240 V250" stroke="#EDF4F2" stroke-width="1.4"/>
+        </g>
+        <g fill="none" stroke="#B68B37" stroke-width="1.4">
+          <circle class="boot-bub" data-bub="0" cx="118" cy="318" r="5"/>
+          <circle class="boot-bub" data-bub="1" cx="322" cy="140" r="4"/>
+          <circle class="boot-bub" data-bub="2" cx="340" cy="316" r="6"/>
+          <circle class="boot-bub" data-bub="3" cx="102" cy="128" r="4"/>
+          <circle class="boot-bub" data-bub="4" cx="262" cy="368" r="3"/>
+        </g>
+        <g font-family="Consolas, monospace" font-size="10" fill="#AEC2BE" letter-spacing="1">
+          <text x="404" y="112">N</text><text x="404" y="336">S</text><text x="38" y="224">W</text><text x="380" y="224">E</text>
+        </g>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <div class="boot-kicker">澜镜海洋 · 阿戈尔深海观测</div>
+      <div class="boot-title">渊枢 <span>AQ-3200</span></div>
+      <div class="boot-sub">深海剖面潜标 · 声呐脉冲与下潜序列</div>
+      <div class="boot-phase"><b id="bootPhase">校准声呐换能器</b></div>
+      <div class="boot-depth"><b id="bootDepth">0</b><i>m</i><span>下潜深度 · 目标 -3200 m</span></div>
+      <div class="boot-tide">潮汐刻度 <b id="bootTide">0.0</b> m<i id="bootTrack" role="progressbar" aria-label="声呐脉冲加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></i><span>0–4.2 m</span></div>
+    </div>
+  </div>
+  <div class="boot-foot">
+    <span>点击任意处 / 按任意键 可立即完成加载</span>
+    <button class="btn btn--ghost btn--sm" type="button" id="btnBootSkip">跳过开场</button>
+    <span class="boot-pct" id="bootPct" aria-hidden="true">00%</span>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+
+<header class="top" id="top">
+  <a class="brand" href="#top-hero" aria-label="澜镜海洋 · 阿戈尔深海观测 首页">
+    <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="2" y="2" width="44" height="44" fill="#14201F"/>
+      <rect x="6.5" y="6.5" width="35" height="35" fill="none" stroke="#2E7F84" stroke-width="2"/>
+      <use href="#aq-seal" x="9" y="9" width="30" height="30" color="#EDF4F2"/>
+    </svg>
+    <span class="brand-tx"><b>澜镜海洋 · 阿戈尔</b><span>LANCING OCEANIC INSTRUMENTS</span></span>
+  </a>
+  <nav class="top-nav" id="topNav" aria-label="页面导航">
+    <a href="#features">核心特性</a>
+    <a href="#structure">结构分层</a>
+    <a href="#configs">型号配置</a>
+    <a href="#scenes">应用场景</a>
+    <a href="#specs">规格参数</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <div class="top-cta">
+    <button class="btn btn--ghost btn--sm" type="button" id="btnReplay" aria-label="重播加载动画"><svg class="ico" aria-hidden="true"><use href="#aq-i-replay"/></svg><span class="replay-tx">重播加载</span></button>
+    <a class="btn btn--accent btn--sm" href="#trial"><svg class="ico" aria-hidden="true"><use href="#aq-i-cal"/></svg>预约勘测</a>
+  </div>
+  <span class="top-progress" id="topProgress" aria-hidden="true"></span>
+</header>
+
+<main>
+  <section class="hero" id="top-hero" aria-label="渊枢 AQ-3200 产品首屏">
+    <span class="hero-ghost" aria-hidden="true">渊枢</span>
+    <div class="hero-copy">
+      <span class="hero-kicker" data-reveal>澜镜海洋 · 深海观测装备 / LANCING OCEANIC</span>
+      <h1 data-reveal style="--d:1">渊枢 AQ-3200<span class="h1-sub">深海<em class="ak-mk ak-mk--tight">剖面</em>潜标</span><span class="h1-en">YUANSHU AQ-3200 · DEEP-SEA PROFILING MOORING</span></h1>
+      <p class="hero-lead" data-reveal style="--d:2">在 <b>-3200 m</b> 的深水里，按 <b>0.1–1 m</b> 分层，把温度、盐度与流速的每一条剖面送回海面。渊枢 AQ-3200 把浮力体、剖面单元、声学释放器与 480 kg 锚系做成一根可自主升降的潜标，单次布放值守 <b>240 天</b>。</p>
+      <div class="hero-cta" data-reveal style="--d:3">
+        <a class="ak-mk-btn ak-mk-btn--primary" href="#trial"><svg class="ico" aria-hidden="true"><use href="#aq-i-cal"/></svg>预约勘测</a>
+        <a class="btn btn--ghost" href="#structure"><svg class="ico" aria-hidden="true"><use href="#aq-i-layers"/></svg>查看结构分层</a>
+      </div>
+      <div class="hero-stats" data-reveal style="--d:4" aria-label="产品关键读数（演示数据）">
+        <div><b><span class="ak-scramble" data-final="-3200">-3200</span><i>m</i></b><span>工作深度</span></div>
+        <div><b><span class="ak-scramble" data-final="±0.01">±0.01</span><i>°C</i></b><span>温度精度</span></div>
+        <div><b><span class="ak-scramble" data-final="0.1">0.1</span><i>m</i></b><span>剖面分层</span></div>
+        <div><b><span class="ak-scramble" data-final="240">240</span><i>天</i></b><span>单次布放</span></div>
+      </div>
+      <div class="telemetry" data-reveal style="--d:5" aria-label="潜标剖面状态（演示数据）">
+        <div class="telemetry-head"><b>潜标 AQ-3200</b> · 剖面状态<span class="telemetry-state">在线</span></div>
+        <div class="telemetry-grid">
+          <div><b>-1,284 m</b><span>当前深度</span></div>
+          <div><b>2.4 °C</b><span>水温</span></div>
+          <div><b>34.62 PSU</b><span>盐度</span></div>
+          <div><b>86 %</b><span>电池</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stage" data-reveal style="--d:2">
+      <svg class="hero-svg" viewBox="0 0 520 560" role="img" aria-label="渊枢 AQ-3200 深海剖面潜标示意图：海面浮力体、剖面单元沿系缆升降、声学释放器与锚系配重，左侧为 0 至 3200 米深度标尺">
+        <defs>
+          <linearGradient id="aqSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2E7F84" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#2E7F84" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="aqBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1F6065"/>
+            <stop offset=".55" stop-color="#2E7F84"/>
+            <stop offset="1" stop-color="#16484C"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="56" width="520" height="504" fill="url(#aqSea)"/>
+        <g stroke="#14201F" stroke-width="1" opacity=".12">
+          <path d="M0 116 H520 M0 176 H520 M0 236 H520 M0 296 H520 M0 356 H520 M0 416 H520 M0 476 H520"/>
+        </g>
+        <path d="M0 58 C46 50 82 66 128 58 C174 50 210 66 256 58 C302 50 338 66 384 58 C430 50 466 66 520 58" fill="none" stroke="#2E7F84" stroke-width="2"/>
+        <g font-family="Consolas, monospace" font-size="11" fill="#5F7372" letter-spacing="1">
+          <text x="16" y="60">0 m</text>
+          <text x="16" y="120">400</text>
+          <text x="16" y="180">800</text>
+          <text x="16" y="240">1200</text>
+          <text x="16" y="300">1600</text>
+          <text x="16" y="360">2000</text>
+          <text x="16" y="420">2400</text>
+          <text x="16" y="480">2800</text>
+          <text x="16" y="540">3200 m</text>
+        </g>
+        <path d="M76 56 V536" stroke="#14201F" stroke-width="1.4"/>
+        <path d="M76 56 H84 M76 116 H84 M76 176 H84 M76 236 H84 M76 296 H84 M76 356 H84 M76 416 H84 M76 476 H84 M76 536 H84" stroke="#14201F" stroke-width="1.4"/>
+        <path d="M76 236 H90" stroke="#2E7F84" stroke-width="3"/>
+        <path d="M300 92 V494" stroke="#16484C" stroke-width="2.4" stroke-dasharray="10 4"/>
+        <g class="drift">
+          <ellipse cx="300" cy="82" rx="48" ry="17" fill="#F5F9F7" stroke="#14201F" stroke-width="2.4"/>
+          <path d="M262 82 H338 M300 65 V99" stroke="#2E7F84" stroke-width="1.4" opacity=".7"/>
+          <path d="M300 65 V44" stroke="#14201F" stroke-width="2.4"/>
+          <circle cx="300" cy="40" r="5" fill="#B68B37"/>
+          <path d="M270 98 L282 112 H318 L330 98" fill="none" stroke="#16484C" stroke-width="2"/>
+        </g>
+        <g>
+          <circle class="pulse" cx="300" cy="260" r="60" fill="none" stroke="#2E7F84" stroke-width="1.4" opacity=".7"/>
+          <circle class="pulse" cx="300" cy="260" r="88" fill="none" stroke="#2E7F84" stroke-width="1.2" opacity=".55"/>
+          <circle class="pulse" cx="300" cy="260" r="116" fill="none" stroke="#2E7F84" stroke-width="1" opacity=".4"/>
+          <path d="M300 260 L300 148" stroke="#B68B37" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <path d="M300 260 L404 196" stroke="#B68B37" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <path d="M256 260 C256 238 276 228 300 228 C324 228 344 238 344 260 C344 282 324 292 300 292 C276 292 256 282 256 260 Z" fill="url(#aqBody)" stroke="#14201F" stroke-width="2.4"/>
+          <path d="M272 260 H328 M300 228 V292" stroke="#EDF4F2" stroke-width="1.2" opacity=".55"/>
+          <circle cx="300" cy="260" r="11" fill="#F5F9F7" stroke="#14201F" stroke-width="2"/>
+          <circle cx="300" cy="260" r="3.6" fill="#B68B37"/>
+          <path d="M256 248 L238 240 V280 L256 272 M344 248 L362 240 V280 L344 272" fill="#16484C" stroke="#14201F" stroke-width="2"/>
+          <path d="M300 292 V304" stroke="#14201F" stroke-width="2.4"/>
+          <rect x="292" y="304" width="16" height="10" fill="#B68B37" stroke="#14201F" stroke-width="2"/>
+        </g>
+        <g>
+          <path d="M278 494 H322 L330 520 H270 Z" fill="#16484C" stroke="#14201F" stroke-width="2.4"/>
+          <path d="M284 506 H316" stroke="#EDF4F2" stroke-width="1.4" opacity=".6"/>
+          <path d="M270 520 H330" stroke="#14201F" stroke-width="3"/>
+          <path d="M300 304 V356 M300 356 L284 344 M300 356 L316 344" fill="none" stroke="#B68B37" stroke-width="1.4" opacity=".8"/>
+        </g>
+        <g fill="none" stroke="#2E7F84" stroke-width="1.6" opacity=".8">
+          <path d="M420 180 H470 M458 174 L470 180 L458 186"/>
+          <path d="M420 400 H470 M458 394 L470 400 L458 406"/>
+          <path d="M420 440 H470 M458 434 L470 440 L458 446"/>
+        </g>
+        <g font-family="Consolas, monospace" font-size="10" fill="#14201F" letter-spacing="1">
+          <text x="408" y="168">表层流</text>
+          <text x="408" y="388">深层流</text>
+        </g>
+      </svg>
+      <span class="stage-corner stage-corner--tl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--tr" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--bl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--br" aria-hidden="true"></span>
+      <span class="stage-code">AQ-3200 / MOORING PROFILE</span>
+      <span class="stage-tag stage-tag--a">浮力体 · 玻璃微珠</span>
+      <span class="stage-tag stage-tag--b">剖面单元 · 0.1 m 分层</span>
+      <span class="stage-tag stage-tag--c">声学释放器 · 480 kg 锚系</span>
+      <span class="stage-stamp">澜镜海洋</span>
+      <span class="stage-hint">结构示意 · 演示数据</span>
+    </div>
+  </section>
+  <section class="sec sec--dark" id="features" aria-label="核心特性">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">01 / CORE FEATURES</span>
+        <h2>三套系统，<em>一条剖面</em></h2>
+        <p class="lead">耐压浮力、剖面观测与自主释放共用同一根系缆与同一套能源。它不是三台仪器串在绳上，而是一根可以按深度分层、按周期升降的潜标。</p>
+      </header>
+      <div class="feats">
+        <article class="feat" data-reveal>
+          <span class="feat-no" aria-hidden="true">壹</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#aq-i-gauge"/></svg></div>
+          <h3>耐压与浮力</h3>
+          <span class="feat-en">PRESSURE &amp; BUOYANCY</span>
+          <p>TC4 钛合金耐压壳体壁厚 9 mm，外覆玻璃微珠复合浮力材；-3200 m 工作压力下净浮力 12 kg 可调，单点系泊在 1.2 kn 流速下漂移不超过 3 % 水深。</p>
+          <div class="feat-kv"><span>钛合金 TC4</span><span>玻璃微珠</span><span>-3200 m</span><span>净浮力 12 kg</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:1">
+          <span class="feat-no" aria-hidden="true">贰</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#aq-i-wave"/></svg></div>
+          <h3>剖面观测</h3>
+          <span class="feat-en">PROFILING SENSOR</span>
+          <p>剖面单元沿系缆以 0.2 m/s 升降，温盐深三参数每 0.1 m 采样一次；3200 m 单程约 4.4 h，每 6 h 完成一次往返剖面，数据在单元内校验后经浮力体回传。</p>
+          <div class="feat-kv"><span>温盐深</span><span>0.1 m 采样</span><span>0.2 m/s 升降</span><span>4.4 h 单程</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:2">
+          <span class="feat-no" aria-hidden="true">叁</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#aq-i-buoy"/></svg></div>
+          <h3>自主释放</h3>
+          <span class="feat-en">ACOUSTIC RELEASE</span>
+          <p>双频声学释放器接收甲板单元指令后脱钩，32 kg 净浮力带剖面单元以 1.2 m/s 上浮；失联 72 h 后按预设时间自动释放，回收后 6 h 内可换电复装。</p>
+          <div class="feat-kv"><span>双频声学</span><span>32 kg 净浮力</span><span>72 h 超时自放</span><span>上浮 1.2 m/s</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="structure" aria-label="结构分层交互">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">02 / MOORING ARCHITECTURE</span>
+        <h2>五层分解，<em class="ak-mk">一根潜标</em></h2>
+        <p class="lead">点击任一结构页签，示意图会高亮对应模块并给出说明与参数；「五层总览」恢复完整分解图。</p>
+      </header>
+      <div class="struct-grid">
+        <div class="struct-view" id="structView" data-reveal>
+          <svg class="struct-svg" viewBox="0 0 480 360" role="img" aria-label="渊枢 AQ-3200 五层分解示意图：浮力体与天线、剖面单元、传感与采样、能源与声学释放器、锚系配重自上而下分离">
+            <g stroke="#14201F" stroke-width="1" opacity=".1">
+              <path d="M60 40 H420 M60 120 H420 M60 200 H420 M60 280 H420 M120 20 V340 M240 20 V340 M360 20 V340"/>
+            </g>
+            <path d="M240 24 V340" stroke="#2E7F84" stroke-width="1" stroke-dasharray="4 6" opacity=".55"/>
+            <g font-family="Consolas, monospace" font-size="11" fill="#5F7372" letter-spacing="1">
+              <text x="86" y="62">L1</text><text x="86" y="138">L2</text><text x="86" y="212">L3</text><text x="86" y="282">L4</text><text x="86" y="336">L5</text>
+            </g>
+            <g class="lay" data-lay="0">
+              <path class="lay-line" d="M172 78 C172 54 196 40 240 40 C284 40 308 54 308 78 C308 88 296 92 240 92 C184 92 172 88 172 78 Z" fill="#F5F9F7" stroke="#14201F" stroke-width="2.4"/>
+              <path class="lay-line" d="M190 66 H290 M240 40 V92" fill="none" stroke="#2E7F84" stroke-width="1.4"/>
+              <path d="M240 40 V22" stroke="#14201F" stroke-width="2.4"/>
+              <circle cx="240" cy="19" r="5" fill="#B68B37" stroke="#14201F" stroke-width="1.6"/>
+              <path d="M206 92 L216 104 H264 L274 92" fill="none" stroke="#16484C" stroke-width="2"/>
+            </g>
+            <g class="lay" data-lay="1">
+              <path class="lay-line" d="M160 132 C160 114 186 106 240 106 C294 106 320 114 320 132 C320 150 294 158 240 158 C186 158 160 150 160 132 Z" fill="#2E7F84" stroke="#14201F" stroke-width="2.4"/>
+              <path d="M176 132 H304 M240 106 V158" fill="none" stroke="#EDF4F2" stroke-width="1.2" opacity=".6"/>
+              <circle cx="240" cy="132" r="11" fill="#F5F9F7" stroke="#14201F" stroke-width="2"/>
+              <circle cx="240" cy="132" r="3.6" fill="#B68B37"/>
+              <path d="M160 120 L140 112 V152 L160 144 M320 120 L340 112 V152 L320 144" fill="#16484C" stroke="#14201F" stroke-width="2"/>
+            </g>
+            <g class="lay" data-lay="2">
+              <rect class="lay-line" x="176" y="182" width="128" height="46" fill="#F5F9F7" stroke="#14201F" stroke-width="2.4"/>
+              <circle cx="200" cy="205" r="11" fill="none" stroke="#2E7F84" stroke-width="2"/>
+              <circle cx="200" cy="205" r="4" fill="#B68B37"/>
+              <rect x="220" y="192" width="24" height="26" fill="#16484C" stroke="#14201F" stroke-width="1.6"/>
+              <rect x="252" y="190" width="12" height="30" fill="none" stroke="#14201F" stroke-width="1.6"/>
+              <rect x="270" y="190" width="12" height="30" fill="none" stroke="#14201F" stroke-width="1.6"/>
+              <rect x="288" y="190" width="12" height="30" fill="none" stroke="#14201F" stroke-width="1.6"/>
+            </g>
+            <g class="lay" data-lay="3">
+              <rect class="lay-line" x="170" y="250" width="78" height="44" fill="#16484C" stroke="#14201F" stroke-width="2.4"/>
+              <path d="M183 250 V294 M196 250 V294 M209 250 V294 M222 250 V294 M235 250 V294" stroke="#EDF4F2" stroke-width="1.2" opacity=".5"/>
+              <rect class="lay-line" x="262" y="254" width="52" height="36" fill="#F5F9F7" stroke="#14201F" stroke-width="2.4"/>
+              <path d="M274 262 H302 M274 272 H302 M274 282 H302" stroke="#2E7F84" stroke-width="1.4"/>
+              <path d="M262 272 H246" stroke="#14201F" stroke-width="2.4"/>
+            </g>
+            <g class="lay" data-lay="4">
+              <path class="lay-line" d="M160 314 H320 L332 340 H148 Z" fill="#14201F" stroke="#14201F" stroke-width="2.4"/>
+              <path d="M176 322 H304 M170 331 H310" stroke="#EDF4F2" stroke-width="1.2" opacity=".45"/>
+              <path d="M240 294 V314" stroke="#14201F" stroke-width="2.4"/>
+              <path d="M240 300 L228 294 M240 300 L252 294" stroke="#14201F" stroke-width="2"/>
+            </g>
+            <g fill="none" stroke="#B68B37" stroke-width="1.4">
+              <path d="M352 96 V100 M352 100 L347 95 M352 100 L357 95"/>
+              <path d="M352 162 V176 M352 176 L347 171 M352 176 L357 171"/>
+              <path d="M352 236 V246 M352 246 L347 241 M352 246 L357 241"/>
+              <path d="M352 298 V310 M352 310 L347 305 M352 310 L357 305"/>
+            </g>
+          </svg>
+          <span class="layer-spot" id="layerSpot" aria-hidden="true"></span>
+          <span class="stage-code">AQ-3200 / EXPLODED VIEW</span>
+          <div class="struct-ctl">
+            <button class="btn btn--sm" type="button" id="btnOverview" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#aq-i-layers"/></svg>五层总览</button>
+            <span class="stage-hint">点击页签切换结构模块</span>
+          </div>
+        </div>
+        <div class="struct-panel" data-reveal style="--d:1">
+          <div class="layer-tabs" id="layerTabs" role="tablist" aria-label="潜标结构分层"></div>
+          <div class="layer-detail" id="layerDetail" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="configs" aria-label="型号配置">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">03 / CONFIGURATIONS</span>
+        <h2>三种配置，<em class="ak-mk">按海区而配</em></h2>
+        <p class="lead">同一套系泊与剖面架构，按陆架观测、海流剖面与全海深任务调整壳体、传感器与释放器配置；选定配置后可直接带入下方勘测预约单。</p>
+      </header>
+      <div class="plans" id="planGrid"></div>
+      <p class="plan-note">* 以上价格、配置与读数均为演示数据，非官方设定。</p>
+    </div>
+  </section>
+  <section class="sec sec--dark" id="scenes" aria-label="应用场景">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">04 / DEPLOYMENT</span>
+        <h2>四种海区，<em>一条系缆</em></h2>
+        <p class="lead">从陆架到海沟，渊枢 AQ-3200 以同一套系泊接口换装壳体与传感器，两人一艇 40 分钟完成布放，回收后 6 小时内换电复装。</p>
+      </header>
+      <div class="scenes">
+        <article class="scene" data-reveal>
+          <span class="scene-no">SCENE 01</span>
+          <h3>陆架剖面观测网</h3>
+          <p>沿 200 m 等深线每 40 km 布设一根潜标，八根组网，每 6 h 回传一次温盐深剖面，支撑陆架环流与渔场环境监测。</p>
+          <div class="scene-meta"><b>8<i>根</i></b><span>组网规模 · 适配度 100%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 100%" style="--w:100%"><i></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:1">
+          <span class="scene-no">SCENE 02</span>
+          <h3>深海边界层研究</h3>
+          <p>0.1 m 分层采样与 ±0.01 °C 温度精度，用于观测 2000 m 以下底层水团的温盐细结构，单次布放连续记录 240 天。</p>
+          <div class="scene-meta"><b>0.1<i>m</i></b><span>垂直分层 · 适配度 92%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 92%" style="--w:92%"><i></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:2">
+          <span class="scene-no">SCENE 03</span>
+          <h3>海流与内波监测</h3>
+          <p>选配 AQ-3200C 后，剖面单元搭载 300 kHz 声学多普勒流速剖面仪，同步给出 0–120 m 水层流速与流向。</p>
+          <div class="scene-meta"><b>300<i>kHz</i></b><span>流速剖面 · 适配度 84%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 84%" style="--w:84%"><i></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:3">
+          <span class="scene-no">SCENE 04</span>
+          <h3>海底观测网接入</h3>
+          <p>经水密接插件接入海底观测网，剖面单元改由岸基供电与回传，潜标作为剖面升降平台与锚系节点长期驻留。</p>
+          <div class="scene-meta"><b>10<i>年</i></b><span>设计驻留 · 适配度 72%</span></div>
+          <div class="scene-line" role="img" aria-label="场景适配度 72%" style="--w:72%"><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs" aria-label="规格参数">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">05 / SPECIFICATIONS</span>
+        <h2>规格参数，<em class="ak-mk">一表看清</em></h2>
+      </header>
+      <div class="spec-grid">
+        <aside class="spec-aside" data-reveal>
+          <div class="rule-gold" aria-hidden="true"><i></i></div>
+          <div class="spec-stamp">
+            <b>渊枢 AQ-3200</b>
+            <span>YUANSHU / TYPE-3200 STANDARD</span>
+            <span>编号 LO-AQ3200-2026 · 澜镜海洋</span>
+          </div>
+          <p>标准配置（AQ-3200 标准剖面型）参数。海流剖面型与全海深型在壳体壁厚、传感器与释放器上有所调整，可在预约勘测时索取完整技术手册。</p>
+          <div class="kit-title">交付清单 / DELIVERY KIT</div>
+          <ul class="ak-rows kit-list" id="kitList">
+            <li style="--i:0"><span>浮力体与信标天线</span><span>×1</span></li>
+            <li style="--i:1"><span>剖面单元与温盐深探头</span><span>×1</span></li>
+            <li style="--i:2"><span>双频声学释放器</span><span>×1</span></li>
+            <li style="--i:3"><span>锚系配重 480 kg</span><span>×1</span></li>
+            <li style="--i:4"><span>甲板控制单元与换能器</span><span>×1</span></li>
+            <li style="--i:5"><span>备件与校准工具包</span><span>×1</span></li>
+          </ul>
+        </aside>
+        <div data-reveal style="--d:1">
+          <table class="spec-table">
+            <caption>AQ-3200 标准剖面型 · 结构参数表（演示数据）</caption>
+            <tbody>
+              <tr><th scope="row">设备型号</th><td><b>AQ-3200</b> / LO-AQ3200-2026</td></tr>
+              <tr><th scope="row">工作深度</th><td>-3200 m（全海深型 -6000 m）</td></tr>
+              <tr><th scope="row">耐压壳体</th><td>TC4 钛合金 · 壁厚 9 mm</td></tr>
+              <tr><th scope="row">浮力材料</th><td>玻璃微珠复合浮力材 · 净浮力 12 kg</td></tr>
+              <tr><th scope="row">剖面分层</th><td>0.1 m（可设 0.1 / 0.5 / 1 m）</td></tr>
+              <tr><th scope="row">升降速度</th><td>0.2 m/s（可设 0.1–0.4 m/s）</td></tr>
+              <tr><th scope="row">单程剖面</th><td>4.4 h（3200 m）</td></tr>
+              <tr><th scope="row">观测参数</th><td>温度 / 盐度 / 压力 / 溶解氧</td></tr>
+              <tr><th scope="row">温度精度</th><td>±0.01 °C（-2 ~ 40 °C）</td></tr>
+              <tr><th scope="row">盐度精度</th><td>±0.005 PSU</td></tr>
+              <tr><th scope="row">溶解氧</th><td>0–12 mg/L · ±0.05 mg/L</td></tr>
+              <tr><th scope="row">声学释放</th><td>双频 · 作用距离 8 km</td></tr>
+              <tr><th scope="row">超时自放</th><td>失联 72 h 自动释放</td></tr>
+              <tr><th scope="row">上浮速度</th><td>1.2 m/s（净浮力 32 kg）</td></tr>
+              <tr><th scope="row">数据回传</th><td>铱星 + 北斗短报文（每 6 h）</td></tr>
+              <tr><th scope="row">本地存储</th><td>32 GB · 240 天剖面缓存</td></tr>
+              <tr><th scope="row">电池组</th><td>1.6 kWh 一次锂电 · 240 天</td></tr>
+              <tr><th scope="row">整备重量</th><td>98 kg（不含锚系配重）</td></tr>
+              <tr><th scope="row">布放时间</th><td>40 min（2 人 1 艇）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-label="常见问题">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">06 / FAQ</span>
+        <h2>常见问题，<em class="ak-mk">先问后布</em></h2>
+      </header>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.01</span><span>潜标在 3200 m 深处如何保持直立？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>浮力体提供 12 kg 净浮力，锚系配重 480 kg 落在海底，系缆始终处于张紧状态；剖面单元沿系缆升降，重心在浮心之下 0.6 m，1.2 kn 流速下倾角不超过 8°。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.02</span><span>剖面数据如何回传，没有卫星信号怎么办？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>剖面单元每次回到浅层后，经铱星与北斗短报文每 6 h 回传一次压缩剖面；无卫星覆盖时写入 32 GB 本地存储，可缓存 240 天，回收后有线导出并自动补齐时间戳。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.03</span><span>声学释放器失灵时如何回收？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>释放器具备双频与超时自放两重机制：甲板单元发出释放指令后 30 s 内脱钩；若 72 h 内未收到任何指令，按预设时间自动释放，剖面单元以 1.2 m/s 上浮并由信标天线发出定位信号。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.04</span><span>±0.01 °C 的温度精度是什么条件下的数值？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>指实验室标定后、-2 ~ 40 °C 量程内的典型值，年漂移小于 0.002 °C；现场验收以随箱标准温度计比对，每 12 个月建议返厂复标一次。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.05</span><span>三种配置如何选择？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>2000 m 以内常规温盐深观测选 AQ-3200 标准剖面型；需要流速剖面选 AQ-3200C 海流剖面型；海沟与深渊观测选 AQ-6000 全海深型。三型共用同一套甲板控制单元与数据格式。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="trial" aria-label="预约勘测">
+    <div class="wrap">
+      <div class="brief-grid">
+        <div class="brief-info" data-reveal>
+          <header class="sec-head">
+            <span class="kicker">07 / REQUEST A SURVEY</span>
+            <h2>预约勘测，<em>深海见</em></h2>
+            <p class="lead">提交预约后，澜镜海洋将以回执编号确认，并按所选配置安排海试演示、布放方案与交付排期说明。</p>
+          </header>
+          <ul class="brief-points">
+            <li><b>STEP 01</b><span>确认海区、水深与观测目标</span></li>
+            <li><b>STEP 02</b><span>选定配置与传感器组合</span></li>
+            <li><b>STEP 03</b><span>出具布放方案与交付排期（演示）</span></li>
+          </ul>
+          <div class="brief-actions">
+            <button class="btn btn--inv" type="button" id="btnWhitepaper"><svg class="ico" aria-hidden="true"><use href="#aq-i-doc"/></svg>查看技术手册摘要</button>
+          </div>
+        </div>
+        <div class="form-card" data-reveal style="--d:1">
+          <form id="trialForm" novalidate>
+            <h3>勘测预约单</h3>
+            <p class="ak-notice" id="formNotice" hidden>请先补全标记为 * 的必填项</p>
+            <div class="form-row">
+              <div class="field" id="fieldName">
+                <label for="fName">姓名<b>*</b></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="如：陈工" required aria-required="true" aria-describedby="errName">
+                <p class="err" id="errName">请填写姓名（至少 2 个字符）</p>
+              </div>
+              <div class="field" id="fieldOrg">
+                <label for="fOrg">机构<b>*</b></label>
+                <input id="fOrg" name="org" type="text" autocomplete="organization" placeholder="如：东海海洋观测中心" required aria-required="true" aria-describedby="errOrg">
+                <p class="err" id="errOrg">请填写机构名称（至少 2 个字符）</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" id="fieldContact">
+                <label for="fContact">联系方式<b>*</b></label>
+                <input id="fContact" name="contact" type="text" autocomplete="email" placeholder="手机号或邮箱" required aria-required="true" aria-describedby="errContact">
+                <p class="err" id="errContact">请填写有效的手机号或邮箱</p>
+              </div>
+              <div class="field" id="fieldModel">
+                <label for="fModel">意向配置<b>*</b></label>
+                <select id="fModel" name="model" required aria-required="true" aria-describedby="errModel"></select>
+                <p class="err" id="errModel">请选择意向配置</p>
+              </div>
+            </div>
+            <div class="field" id="fieldSite">
+              <label for="fSite">海区与布放条件</label>
+              <textarea id="fSite" name="site" placeholder="目标海区、水深、潜标数量、期望海试时间等（选填）"></textarea>
+            </div>
+            <div class="form-foot">
+              <button class="ak-mk-btn ak-mk-btn--primary" type="submit" id="btnSubmit"><svg class="ico" aria-hidden="true"><use href="#aq-i-arrow"/></svg>提交预约</button>
+              <small>* 必填 · 演示页面，不会真实发送</small>
+            </div>
+          </form>
+          <div class="form-done" id="formDone" hidden>
+            <span class="done-seal" aria-hidden="true">潜</span>
+            <h4>预约已登记</h4>
+            <p id="doneSummary">已收到你的勘测预约。</p>
+            <span class="done-code" id="doneCode">LO-AQ3200-20261224-0000</span>
+            <div><button class="btn btn--sm" type="button" id="btnAgain">再填一单</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" fill="#142020"/>
+          <rect x="6.5" y="6.5" width="35" height="35" fill="none" stroke="#2E7F84" stroke-width="2"/>
+          <use href="#aq-seal" x="9" y="9" width="30" height="30" color="#EDF4F2"/>
+        </svg>
+        <div><b>澜镜海洋 · 阿戈尔深海观测</b><span>LANCING OCEANIC INSTRUMENTS / YUANSHU AQ-3200</span></div>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="#features">核心特性</a>
+        <a href="#structure">结构分层</a>
+        <a href="#configs">型号配置</a>
+        <a href="#scenes">应用场景</a>
+        <a href="#specs">规格参数</a>
+        <a href="#faq">常见问题</a>
+        <a href="#trial">预约勘测</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 澜镜海洋 · 阿戈尔深海观测 · 界面演示</span>
+      <span>证据标注：配色依据阿戈尔阵营 PV 帧实测（非实机 UI）；动效时长为推断值。</span>
+      <span>演示页面，非官方设定，产品与数据为虚构演示用途 ｜ 背景图：aegir-02-submersible-dock.png（阿戈尔素材库 · 潜航器母港），用于首屏环境层</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ak-dialog-scrim" id="dlg" hidden>
+  <div class="ak-dialog dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" tabindex="-1">
+    <div class="dlg-head">
+      <div>
+        <span class="dlg-kicker">TECHNICAL MANUAL / 演示</span>
+        <h3 id="dlgTitle">渊枢 AQ-3200 技术手册摘要</h3>
+      </div>
+      <button class="dlg-close" type="button" id="dlgClose" aria-label="关闭技术手册摘要"><svg class="ico" aria-hidden="true"><use href="#aq-i-close"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <p>摘要覆盖标准剖面型的浮力、剖面、释放与锚系四部分，完整版在预约勘测后由交付工程师随布放方案提供（演示内容）。</p>
+      <ul>
+        <li><b>01</b><span>浮力：玻璃微珠浮力材配比、12 kg 净浮力计算与 1.2 kn 流速下的漂移估算。</span></li>
+        <li><b>02</b><span>剖面：0.1 m 分层采样时序、0.2 m/s 升降控制与 4.4 h 单程能耗。</span></li>
+        <li><b>03</b><span>释放：双频声学指令协议、8 km 作用距离与 72 h 超时自放逻辑。</span></li>
+        <li><b>04</b><span>锚系：480 kg 配重选型、海底底质适配与 40 分钟布放流程。</span></li>
+      </ul>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn--sm" type="button" id="dlgOk">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="ak-toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  /* ================= 可复用动效套件（assets/motion.js 内联） ================= */
+  (function (global) {
+    var reduce = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function randGlyph(ch) {
+      if (/\d/.test(ch)) return String(Math.floor(Math.random() * 10));
+      if (/[A-Za-z]/.test(ch)) return String.fromCharCode((ch < 'a' ? 65 : 97) + Math.floor(Math.random() * 26));
+      return ch;
+    }
+    function scramble(el, final, opts) {
+      opts = opts || {};
+      var ms = opts.ms == null ? 600 : opts.ms;
+      var delay = opts.delay || 0;
+      var cls = opts.cls === undefined ? 'is-scramble' : opts.cls;
+      var token = (el._akScr = (el._akScr || 0) + 1);
+      if (cls) el.classList.remove(cls);
+      if (reduce.matches) { el.textContent = final; return; }
+      var len = final.length, startAt = null;
+      el.setAttribute('aria-label', final);
+      if (cls) el.classList.add(cls);
+      function finish() {
+        el.textContent = final;
+        el.removeAttribute('aria-label');
+        if (cls) el.classList.remove(cls);
+        el._akScr = token + 1;
+      }
+      function frame(ts) {
+        if (el._akScr !== token) return;
+        if (startAt === null) startAt = ts + delay;
+        var t = ts < startAt ? 0 : Math.min(1, (ts - startAt) / ms);
+        var locked = Math.floor(t * len);
+        var out = final.slice(0, locked);
+        for (var i = locked; i < len; i++) out += randGlyph(final.charAt(i));
+        if (out !== el.textContent) el.textContent = out;
+        if (t < 1) { requestAnimationFrame(frame); return; }
+        finish();
+      }
+      requestAnimationFrame(frame);
+      setTimeout(function () { if (el._akScr === token) finish(); }, delay + ms + 120);
+    }
+    function scrambleAll(root, opts) {
+      opts = opts || {};
+      root = root || document;
+      var els = Array.prototype.slice.call(root.querySelectorAll(opts.selector || '[data-final]'));
+      var gap = els.length > 1 ? Math.min(40, 180 / (els.length - 1)) : 0;
+      els.forEach(function (el, i) {
+        var f = el.getAttribute('data-final');
+        if (f == null) f = el.textContent.trim();
+        el.style.setProperty('--sc-ch', f.length + 'ch');
+        if (!reduce.matches) el.textContent = f.split('').map(randGlyph).join('');
+        scramble(el, f, { ms: opts.ms == null ? 600 : opts.ms, delay: i * gap, cls: opts.cls });
+      });
+    }
+    function reveal(els, origin, opts) {
+      opts = opts || {};
+      if (!els) return;
+      if (!els.length) els = [els];
+      if (reduce.matches) return;
+      var dur = opts.duration || 500;
+      Array.prototype.forEach.call(els, function (el) {
+        if (!el) return;
+        var rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var ox = origin && origin.x != null ? origin.x : rect.left;
+        var oy = origin && origin.y != null ? origin.y : rect.top;
+        var cx = clamp(ox, rect.left, rect.right) - rect.left;
+        var cy = clamp(oy, rect.top, rect.bottom) - rect.top;
+        var rad = Math.max(Math.hypot(cx, cy), Math.hypot(rect.width - cx, cy), Math.hypot(cx, rect.height - cy), Math.hypot(rect.width - cx, rect.height - cy));
+        el.style.setProperty('--rv-x', cx.toFixed(1) + 'px');
+        el.style.setProperty('--rv-y', cy.toFixed(1) + 'px');
+        el.style.setProperty('--rv-r', Math.ceil(rad + 6) + 'px');
+        el.style.setProperty('--rv-d', dur + 'ms');
+        el.classList.remove('ak-reveal-in');
+        void el.offsetWidth;
+        el.classList.add('ak-reveal-in');
+        var clean = function () { el.classList.remove('ak-reveal-in'); el.removeEventListener('animationend', clean); };
+        el.addEventListener('animationend', clean);
+        setTimeout(clean, dur + 80);
+      });
+    }
+    function toast(el, opts) {
+      if (!el) return;
+      opts = opts || {};
+      var hold = opts.hold == null ? 2000 : opts.hold;
+      clearTimeout(el._akToastIn); clearTimeout(el._akToastOut);
+      el.classList.remove('is-show', 'is-closing');
+      void el.offsetWidth;
+      el.classList.add('is-show');
+      el._akToastIn = setTimeout(function () {
+        el.classList.add('is-closing');
+        el._akToastOut = setTimeout(function () { el.classList.remove('is-show', 'is-closing'); }, 160);
+      }, hold);
+    }
+    function openDialog(scrim) {
+      if (!scrim) return;
+      clearTimeout(scrim._akDialogTimer);
+      scrim.classList.remove('is-closing');
+      scrim.hidden = false;
+      if (reduce.matches) return;
+      scrim.classList.remove('is-opening');
+      void scrim.offsetWidth;
+      scrim.classList.add('is-opening');
+      scrim._akDialogTimer = setTimeout(function () { scrim.classList.remove('is-opening'); }, 300);
+    }
+    function closeDialog(scrim, done) {
+      if (!scrim || scrim.hidden || scrim.classList.contains('is-closing')) return;
+      clearTimeout(scrim._akDialogTimer);
+      scrim.classList.remove('is-opening');
+      var restore = function () {
+        scrim.hidden = true;
+        scrim.classList.remove('is-closing');
+        if (typeof done === 'function') done();
+      };
+      if (reduce.matches) { restore(); return; }
+      scrim.classList.add('is-closing');
+      scrim._akDialogTimer = setTimeout(restore, 190);
+    }
+    function markReading(root, selector) {
+      root = root || document;
+      var els = root.querySelectorAll(selector || '.ak-mk');
+      Array.prototype.forEach.call(els, function (el) {
+        el.classList.remove('is-reading');
+        void el.offsetWidth;
+        el.classList.add('is-reading');
+      });
+    }
+    global.AKMotion = { reduce: reduce, scramble: scramble, scrambleAll: scrambleAll, reveal: reveal, toast: toast, openDialog: openDialog, closeDialog: closeDialog, markReading: markReading };
+  })(window);
+
+  /* ================= 页面逻辑 ================= */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var params = new URLSearchParams(location.search);
+  var skipIntro = params.has('skipintro') || reduceMotion.matches;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#aq-i-check"/></svg><span>' + esc(msg) + '</span>';
+    AKMotion.toast(el, { hold: 2000 });
+  }
+
+  /* ================= 加载动画：声呐脉冲 · 深度标尺下潜 ================= */
+  var boot = $('#boot');
+  var bootPct = $('#bootPct'), bootPhase = $('#bootPhase'), bootDepth = $('#bootDepth'), bootTide = $('#bootTide'), bootTrack = $('#bootTrack'), bootCore = $('#bootCore');
+  var bootRings = $$('.boot-ring'), bootBubs = $$('.boot-bub');
+  var bootDone = false, bootRaf = 0, bootStart = 0, bootFallback = 0, bootHideTimer = 0;
+  var BOOT_MS = 1500;
+  var BOOT_PHASES = [[0, '校准声呐换能器'], [0.2, '检查浮力体配平'], [0.42, '剖面单元下潜'], [0.62, '建立声学释放链路'], [0.82, '剖面数据链路就绪']];
+
+  function bootApply(p) {
+    var pct = Math.round(p * 100);
+    if (bootPct) bootPct.textContent = (pct < 10 ? '0' : '') + pct + '%';
+    if (bootTrack) {
+      bootTrack.setAttribute('aria-valuenow', String(pct));
+      bootTrack.style.setProperty('--ep', p.toFixed(3));
+    }
+    if (bootDepth) bootDepth.textContent = Math.round(3200 * p).toLocaleString('en-US');
+    if (bootTide) bootTide.textContent = (4.2 * p).toFixed(1);
+    bootRings.forEach(function (el, i) { el.classList.toggle('is-on', p > i * 0.26 + 0.04); });
+    bootBubs.forEach(function (el, i) { el.classList.toggle('is-on', p > (i + 1) / 6); });
+    if (bootCore) bootCore.classList.toggle('is-on', p > 0.5);
+    var ph = BOOT_PHASES[0][1];
+    for (var k = 0; k < BOOT_PHASES.length; k++) if (p >= BOOT_PHASES[k][0]) ph = BOOT_PHASES[k][1];
+    if (bootPhase) bootPhase.textContent = ph;
+  }
+  var heroMotionDone = false, revealStarted = false;
+  function runHeroMotion(force) {
+    if (heroMotionDone && !force) return;
+    heroMotionDone = true;
+    var box = $('.hero-stats');
+    if (box) AKMotion.scrambleAll(box, { selector: '.ak-scramble' });
+    if (!reduceMotion.matches) AKMotion.markReading(document, '.hero h1 .ak-mk');
+  }
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    clearInterval(bootFallback);
+    clearTimeout(bootHideTimer);
+    bootApply(1);
+    if (boot) {
+      boot.classList.add('is-done');
+      bootHideTimer = setTimeout(function () { if (boot) boot.classList.add('is-gone'); }, 560);
+    }
+    runHeroMotion(false);
+    startReveal();
+  }
+  function bootLoop() {
+    bootStart = performance.now();
+    function step(now) {
+      if (bootDone) return;
+      var p = Math.min(1, (now - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p < 1) { bootRaf = requestAnimationFrame(step); }
+      else { setTimeout(finishBoot, 140); }
+    }
+    bootRaf = requestAnimationFrame(step);
+    bootFallback = setInterval(function () {
+      if (bootDone) { clearInterval(bootFallback); return; }
+      var p = Math.min(1, (performance.now() - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p >= 1) finishBoot();
+    }, 60);
+  }
+  function runBoot() {
+    if (!boot) return;
+    if (skipIntro || reduceMotion.matches) {
+      boot.classList.add('is-gone');
+      document.body.classList.add('is-static');
+      runHeroMotion(false);
+      startReveal();
+      return;
+    }
+    bootDone = false;
+    boot.classList.remove('is-done', 'is-gone');
+    bootApply(0);
+    bootLoop();
+  }
+  if (boot) {
+    boot.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#btnBootSkip')) return;
+      finishBoot();
+    });
+    var skipBtn = $('#btnBootSkip');
+    if (skipBtn) skipBtn.addEventListener('click', function (e) { e.stopPropagation(); finishBoot(); });
+    document.addEventListener('keydown', function () {
+      if (!bootDone && boot && !boot.classList.contains('is-gone')) finishBoot();
+    });
+  }
+  var btnReplay = $('#btnReplay');
+  if (btnReplay) {
+    btnReplay.addEventListener('click', function () {
+      if (!boot) return;
+      if (reduceMotion.matches) { toast('当前为减少动态效果模式，已跳过加载动画'); return; }
+      skipIntro = false;
+      document.body.classList.remove('is-static');
+      heroMotionDone = false;
+      revealStarted = false;
+      if (revealIO) revealIO.disconnect();
+      $$('[data-reveal]').forEach(function (el) { el.classList.remove('is-in'); });
+      $$('.section-marked').forEach(function (el) { el.classList.remove('section-marked'); });
+      window.scrollTo(0, 0);
+      boot.classList.remove('is-gone', 'is-done');
+      bootApply(0);
+      bootLoop();
+    });
+  }
+
+  /* ================= 入场揭示 ================= */
+  var revealEls = $$('[data-reveal]');
+  var revealIO = null;
+  function markSection(sec) {
+    if (!sec || sec.classList.contains('section-marked')) return;
+    sec.classList.add('section-marked');
+    if (reduceMotion.matches) return;
+    AKMotion.markReading(sec, '.sec-head .ak-mk');
+    if (sec.id === 'specs') {
+      var kit = $('#kitList');
+      if (kit) {
+        kit.classList.add('is-stagger');
+        setTimeout(function () { kit.classList.remove('is-stagger'); }, 1100);
+      }
+    }
+  }
+  function revealAll() {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    $$('main > section').forEach(markSection);
+  }
+  function startReveal() {
+    if (revealStarted) return;
+    revealStarted = true;
+    if (skipIntro || reduceMotion.matches) { revealAll(); return; }
+    if ('IntersectionObserver' in window) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-in');
+          var sec = en.target.closest('section');
+          if (sec) markSection(sec);
+          revealIO.unobserve(en.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { revealIO.observe(el); });
+    } else {
+      revealAll();
+    }
+  }
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches) {
+        finishBoot();
+        revealAll();
+        var bootEl = $('#boot');
+        if (bootEl) bootEl.classList.add('is-gone');
+        document.body.classList.add('is-static');
+      }
+    });
+  }
+
+  /* ================= 顶栏：滚动状态 / 进度 / 当前分区 ================= */
+  var top = $('#top'), topProgress = $('#topProgress');
+  var navLinks = $$('#topNav a');
+  var navSections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (top) top.classList.toggle('is-scrolled', y > 12);
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var p = docH > 0 ? Math.min(1, y / docH) : 0;
+    if (topProgress) topProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var cur = -1;
+    for (var i = 0; i < navSections.length; i++) {
+      if (navSections[i] && navSections[i].getBoundingClientRect().top <= window.innerHeight * 0.38) cur = i;
+    }
+    navLinks.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+
+  /* ================= 结构分层：五层模块切换 ================= */
+  var LAYERS = [
+    { name: '浮力体与信标天线', en: 'BUOYANCY & BEACON', code: 'L-01', region: { t: 5.6, l: 31.3, w: 37.5, h: 20 },
+      desc: '玻璃微珠复合浮力体提供 12 kg 净浮力，顶部信标天线在潜标上浮后发出定位信号；浮力体下方以万向节连接系缆，1.2 kn 流速下倾角不超过 8°。',
+      tags: ['玻璃微珠', '净浮力 12 kg', '信标天线', '万向节'],
+      metrics: [['12 kg', '净浮力'], ['8 km', '信标作用距离'], ['8°', '最大倾角']] },
+    { name: '剖面单元', en: 'PROFILING UNIT', code: 'L-02', region: { t: 27.2, l: 30.8, w: 42.5, h: 19.4 },
+      desc: '剖面单元是整根潜标的运动部件：内部集成驱动轮组、控制板与 32 GB 存储，沿系缆以 0.2 m/s 升降，每 6 h 完成一次 3200 m 往返剖面，单程 4.4 h。',
+      tags: ['0.2 m/s 升降', '0.1 m 分层', '32 GB 存储', '4.4 h 单程'],
+      metrics: [['0.1 m', '分层间隔'], ['0.2 m/s', '升降速度'], ['240 天', '缓存时长']] },
+    { name: '传感与采样', en: 'SENSORS & SAMPLING', code: 'L-03', region: { t: 49.4, l: 32.5, w: 35, h: 16.1 },
+      desc: '温盐深探头与溶解氧传感器置于单元下方的导流罩内，采样泵以恒定流量流经传感器；选配 6 只 1.7 L 采水瓶，可在指定深度触发闭合。',
+      tags: ['温盐深', '溶解氧', '采样泵', '6 只采水瓶'],
+      metrics: [['±0.01 °C', '温度精度'], ['±0.005 PSU', '盐度精度'], ['±0.05 mg/L', '溶解氧']] },
+    { name: '能源与声学释放器', en: 'POWER & ACOUSTIC RELEASE', code: 'L-04', region: { t: 68.3, l: 32.9, w: 34.2, h: 16.1 },
+      desc: '1.6 kWh 一次锂电组在 -2 °C 海水中可支撑 240 天剖面作业；双频声学释放器位于单元下方，接收甲板单元指令后 30 s 内脱钩，失联 72 h 按预设时间自动释放。',
+      tags: ['1.6 kWh', '双频声学', '8 km 作用距离', '72 h 超时自放'],
+      metrics: [['1.6 kWh', '电池容量'], ['8 km', '释放作用距离'], ['72 h', '超时自放']] },
+    { name: '锚系配重', en: 'ANCHOR & MOORING', code: 'L-05', region: { t: 86.1, l: 29.2, w: 41.7, h: 10 },
+      desc: '480 kg 铸铁配重落在海底，底部链节与释放器挂钩相连；脱钩后配重留在原地，剖面单元与浮力体以 32 kg 净浮力上浮回收，整根潜标 40 分钟完成布放。',
+      tags: ['480 kg 配重', '铸铁锚块', '40 min 布放', '32 kg 上浮'],
+      metrics: [['480 kg', '锚系配重'], ['32 kg', '回收净浮力'], ['40 min', '布放时间']] }
+  ];
+  var OVERVIEW = {
+    name: '五层分解总览', en: 'FIVE MODULES / OVERVIEW', code: 'L-00',
+    desc: '渊枢 AQ-3200 由浮力体与信标天线、剖面单元、传感与采样、能源与声学释放器、锚系配重五层模块组成：各层以统一系缆接口与水密接插件连接，可拆解运输、甲板复装。点击上方任一结构页签，查看该模块的说明与参数。',
+    tags: ['五层分解', '40 分钟布放', '240 天续航', '0.1 m 分层'],
+    metrics: [['5 层', '模块结构'], ['98 kg', '整机重量'], ['240 天', '单次布放']]
+  };
+  var activeLayer = -1;
+  function renderLayerTabs() {
+    var box = $('#layerTabs');
+    if (!box) return;
+    box.innerHTML = LAYERS.map(function (l, i) {
+      var on = i === activeLayer;
+      return '<button class="layer-tab ak-tab-expand' + (on ? ' is-active' : '') + '" type="button" role="tab" id="layerTab-' + i + '" aria-controls="layerDetail" aria-selected="' + on + '" data-layer="' + i + '">' +
+        '<small>0' + (i + 1) + '</small>' +
+        '<div><b>' + l.name + '</b><span>' + l.en + '</span></div></button>';
+    }).join('');
+  }
+  function renderLayerDetail() {
+    var box = $('#layerDetail');
+    if (!box) return;
+    var l = activeLayer >= 0 ? LAYERS[activeLayer] : OVERVIEW;
+    if (activeLayer >= 0) box.setAttribute('aria-labelledby', 'layerTab-' + activeLayer);
+    else box.removeAttribute('aria-labelledby');
+    box.innerHTML = '<div class="ld-top"><span>' + l.code + ' / MODULE</span><span>' + l.en + '</span></div>' +
+      '<h3>' + l.name + '</h3>' +
+      '<p>' + l.desc + '</p>' +
+      '<div class="ld-tags">' + l.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="ld-metrics">' + l.metrics.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div>';
+  }
+  function applyStruct(origin) {
+    var spot = $('#layerSpot');
+    if (spot) {
+      if (activeLayer >= 0) {
+        var r = LAYERS[activeLayer].region;
+        spot.style.top = r.t + '%';
+        spot.style.left = r.l + '%';
+        spot.style.width = r.w + '%';
+        spot.style.height = r.h + '%';
+        spot.classList.add('is-on');
+      } else {
+        spot.classList.remove('is-on');
+      }
+    }
+    $$('.struct-svg .lay').forEach(function (g, i) {
+      g.classList.toggle('is-dim', activeLayer >= 0 && i !== activeLayer);
+      g.classList.toggle('is-hi', activeLayer >= 0 && i === activeLayer);
+    });
+    var btn = $('#btnOverview');
+    if (btn) btn.setAttribute('aria-pressed', activeLayer < 0 ? 'true' : 'false');
+    renderLayerTabs();
+    renderLayerDetail();
+    if (origin) AKMotion.reveal($('#layerDetail'), origin);
+  }
+  var layerTabsEl = $('#layerTabs');
+  if (layerTabsEl) {
+    layerTabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-layer]');
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-layer'), 10);
+      if (i === activeLayer) return;
+      activeLayer = i;
+      applyStruct({ x: e.clientX, y: e.clientY });
+      var nb = layerTabsEl.querySelector('[data-layer="' + i + '"]');
+      if (nb) nb.focus();
+    });
+  }
+  var btnOverview = $('#btnOverview');
+  if (btnOverview) {
+    btnOverview.addEventListener('click', function () {
+      if (activeLayer === -1) return;
+      activeLayer = -1;
+      applyStruct(null);
+    });
+  }
+  applyStruct(null);
+
+  /* ================= 型号配置 ================= */
+  var PLAN_SVG = {
+    a: '<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 26 H200" stroke="#2E7F84" stroke-width="2"/><ellipse cx="100" cy="38" rx="30" ry="10" fill="#F5F9F7" stroke="#14201F" stroke-width="2.4"/><path d="M100 48 V122" stroke="#16484C" stroke-width="2" stroke-dasharray="7 4"/><circle cx="100" cy="84" r="26" fill="none" stroke="#2E7F84" stroke-width="1.4" opacity=".5"/><path d="M78 84 C78 73 88 68 100 68 C112 68 122 73 122 84 C122 95 112 100 100 100 C88 100 78 95 78 84 Z" fill="#2E7F84" stroke="#14201F" stroke-width="2.4"/><circle cx="100" cy="84" r="4" fill="#B68B37"/><path d="M86 122 H114 L120 136 H80 Z" fill="#14201F"/></svg>',
+    b: '<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 26 H200" stroke="#2E7F84" stroke-width="2"/><ellipse cx="100" cy="38" rx="30" ry="10" fill="#F5F9F7" stroke="#14201F" stroke-width="2.4"/><path d="M100 48 V122" stroke="#16484C" stroke-width="2" stroke-dasharray="7 4"/><path d="M78 84 C78 73 88 68 100 68 C112 68 122 73 122 84 C122 95 112 100 100 100 C88 100 78 95 78 84 Z" fill="#2E7F84" stroke="#14201F" stroke-width="2.4"/><circle cx="100" cy="84" r="4" fill="#B68B37"/><path d="M122 78 L166 58 M122 90 L166 110 M122 84 L170 84" stroke="#B68B37" stroke-width="1.8" stroke-dasharray="5 3"/><path d="M160 60 L168 56 L164 66 M160 108 L168 112 L164 102 M164 80 L172 84 L164 88" fill="none" stroke="#B68B37" stroke-width="1.8"/><path d="M86 122 H114 L120 136 H80 Z" fill="#14201F"/></svg>',
+    c: '<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 22 H200" stroke="#2E7F84" stroke-width="2"/><ellipse cx="100" cy="34" rx="32" ry="11" fill="#F5F9F7" stroke="#14201F" stroke-width="2.8"/><path d="M100 45 V118" stroke="#16484C" stroke-width="2" stroke-dasharray="7 4"/><circle cx="100" cy="82" r="40" fill="none" stroke="#2E7F84" stroke-width="1.2" opacity=".4"/><circle cx="100" cy="82" r="31" fill="none" stroke="#2E7F84" stroke-width="1.2" opacity=".6"/><path d="M74 82 C74 69 86 63 100 63 C114 63 126 69 126 82 C126 95 114 101 100 101 C86 101 74 95 74 82 Z" fill="#16484C" stroke="#14201F" stroke-width="2.8"/><circle cx="100" cy="82" r="4" fill="#B68B37"/><path d="M76 118 H124 L134 138 H66 Z" fill="#14201F"/><path d="M84 126 H116" stroke="#EDF4F2" stroke-width="1.4"/></svg>'
+  };
+  var PLANS = [
+    { code: 'AQ-3200', name: '标准剖面型', sub: 'STANDARD PROFILER', flag: '最常用', label: 'AQ-3200 标准剖面型', svg: PLAN_SVG.a,
+      desc: '陆架与陆坡常规观测：0.1 m 分层温盐深、-3200 m 工作深度与 240 天单次布放。',
+      price: '68.5', unit: '万元 / 套（演示）',
+      features: ['工作深度 -3200 m · 净浮力 12 kg', '温盐深 + 溶解氧 四参数', '每 6 h 回传 · 240 天续航', '2 人 1 艇 40 min 布放'] },
+    { code: 'AQ-3200C', name: '海流剖面型', sub: 'CURRENT PROFILING', flag: '流速观测', label: 'AQ-3200C 海流剖面型', svg: PLAN_SVG.b,
+      desc: '在标准型基础上加装 300 kHz 声学多普勒流速剖面仪，同步给出 0–120 m 流速与流向。',
+      price: '84.2', unit: '万元 / 套（演示）',
+      features: ['300 kHz ADCP · 0–120 m 流速剖面', '0.1 m 分层温盐深 + 溶解氧', '每 6 h 回传 · 240 天续航', '整备重量 106 kg · 40 min 布放'] },
+    { code: 'AQ-6000', name: '全海深型', sub: 'FULL OCEAN DEPTH', flag: '深渊观测', label: 'AQ-6000 全海深型', svg: PLAN_SVG.c,
+      desc: '钛合金壳体加厚至 14 mm，工作深度 -6000 m，配 680 kg 锚系与 48 kg 回收净浮力。',
+      price: '126.0', unit: '万元 / 套（演示）',
+      features: ['工作深度 -6000 m · 壁厚 14 mm', '0.1 m 分层温盐深 + 溶解氧', '每 8 h 回传 · 300 天续航', '680 kg 锚系 · 48 kg 回收净浮力'] }
+  ];
+  var selectedPlan = 0;
+  function renderPlans() {
+    var grid = $('#planGrid');
+    if (!grid) return;
+    grid.innerHTML = PLANS.map(function (p, i) {
+      var sel = i === selectedPlan;
+      return '<article class="plan' + (sel ? ' is-selected' : '') + '" data-plan="' + i + '">' +
+        (p.flag ? '<span class="plan-flag">' + p.flag + '</span>' : '') +
+        '<div class="plan-media">' + p.svg + '</div>' +
+        '<span class="plan-code">' + p.code + ' / ' + p.sub + '</span>' +
+        '<h3>' + p.name + '</h3>' +
+        '<p class="plan-desc">' + p.desc + '</p>' +
+        '<div class="plan-price"><b>' + p.price + '</b><span>' + p.unit + '</span></div>' +
+        '<ul class="plan-list">' + p.features.map(function (f) {
+          return '<li><svg class="ico" aria-hidden="true"><use href="#aq-i-check"/></svg><span>' + f + '</span></li>';
+        }).join('') + '</ul>' +
+        '<button class="btn plan-cta' + (sel ? ' btn--accent' : '') + '" type="button" data-pick="' + i + '" aria-pressed="' + sel + '">' + (sel ? '已选此配置' : '选用此配置') + '</button>' +
+        '</article>';
+    }).join('');
+  }
+  function renderPlanOptions() {
+    var sel = $('#fModel');
+    if (!sel) return;
+    sel.innerHTML = PLANS.map(function (p, i) {
+      return '<option value="' + i + '">' + p.label + '</option>';
+    }).join('');
+    sel.value = String(selectedPlan);
+  }
+  function selectPlan(i, silent) {
+    if (i < 0 || i >= PLANS.length) return;
+    selectedPlan = i;
+    renderPlans();
+    var sel = $('#fModel');
+    if (sel) sel.value = String(i);
+    if (!silent) toast('已选 ' + PLANS[i].label + '，可在下方预约勘测');
+  }
+  var planGrid = $('#planGrid');
+  if (planGrid) {
+    planGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      var idx = parseInt(b.getAttribute('data-pick'), 10);
+      selectPlan(idx, false);
+      var nb = planGrid.querySelector('[data-pick="' + idx + '"]');
+      if (nb) nb.focus();
+    });
+  }
+  renderPlans();
+  renderPlanOptions();
+
+  /* ================= FAQ（单开手风琴） ================= */
+  $$('.faq-item').forEach(function (item) {
+    var btn = $('.faq-q', item);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var willOpen = !item.classList.contains('is-open');
+      $$('.faq-item').forEach(function (other) {
+        other.classList.remove('is-open');
+        var q = $('.faq-q', other);
+        if (q) q.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ================= 勘测预约表单 ================= */
+  var form = $('#trialForm'), formDone = $('#formDone'), formNotice = $('#formNotice');
+  var FIELD_MAP = { fName: 'fieldName', fOrg: 'fieldOrg', fContact: 'fieldContact', fModel: 'fieldModel' };
+  function setFieldState(fieldId, bad) {
+    var f = $('#' + fieldId);
+    if (!f) return;
+    f.classList.toggle('is-invalid', bad);
+    var input = f.querySelector('input, select, textarea');
+    if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  function validContact(v) {
+    if (/^1[3-9]\d{9}$/.test(v)) return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function showNotice(msg) {
+    if (!formNotice) return;
+    if (msg) formNotice.textContent = msg;
+    formNotice.hidden = true;
+    void formNotice.offsetWidth;
+    formNotice.hidden = false;
+  }
+  Object.keys(FIELD_MAP).forEach(function (id) {
+    var el = $('#' + id);
+    if (!el) return;
+    var handler = function () {
+      setFieldState(FIELD_MAP[id], false);
+      if (formNotice) formNotice.hidden = true;
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#fName').value.trim();
+      var org = $('#fOrg').value.trim();
+      var contact = $('#fContact').value.trim();
+      var modelVal = $('#fModel').value;
+      var badName = name.length < 2;
+      var badOrg = org.length < 2;
+      var badContact = !validContact(contact);
+      var badModel = modelVal === '' || isNaN(parseInt(modelVal, 10));
+      setFieldState('fieldName', badName);
+      setFieldState('fieldOrg', badOrg);
+      setFieldState('fieldContact', badContact);
+      setFieldState('fieldModel', badModel);
+      if (badName || badOrg || badContact || badModel) {
+        showNotice('请先补全标记为 * 的必填项，再提交预约');
+        var first = badName ? $('#fName') : badOrg ? $('#fOrg') : badContact ? $('#fContact') : $('#fModel');
+        if (first) first.focus();
+        toast('请先补全标记为 * 的必填项');
+        return;
+      }
+      var p = PLANS[parseInt(modelVal, 10)] || PLANS[0];
+      var code = 'LO-AQ3200-20261224-' + String(Math.floor(Math.random() * 9000) + 1000);
+      $('#doneSummary').textContent = name + '（' + org + '），已登记「' + p.label + '」勘测预约，回执编号如下：';
+      $('#doneCode').textContent = code;
+      if (formNotice) formNotice.hidden = true;
+      form.hidden = true;
+      if (formDone) formDone.hidden = false;
+      toast('预约已登记 · ' + p.label);
+    });
+  }
+  var btnAgain = $('#btnAgain');
+  if (btnAgain) {
+    btnAgain.addEventListener('click', function () {
+      if (form) {
+        form.reset();
+        ['fieldName', 'fieldOrg', 'fieldContact', 'fieldModel'].forEach(function (id) { setFieldState(id, false); });
+        if (formNotice) formNotice.hidden = true;
+        renderPlanOptions();
+        form.hidden = false;
+      }
+      if (formDone) formDone.hidden = true;
+      var n = $('#fName');
+      if (n) n.focus();
+    });
+  }
+
+  /* ================= 技术手册摘要对话框 ================= */
+  var dlg = $('#dlg'), dlgLastFocus = null;
+  function openDlg() {
+    if (!dlg) return;
+    dlgLastFocus = document.activeElement;
+    AKMotion.openDialog(dlg);
+    var c = $('#dlgClose');
+    setTimeout(function () { if (c) c.focus(); }, 30);
+  }
+  function closeDlg() {
+    if (!dlg) return;
+    AKMotion.closeDialog(dlg, function () {
+      if (dlgLastFocus && dlgLastFocus.focus) dlgLastFocus.focus();
+    });
+  }
+  var btnWhitepaper = $('#btnWhitepaper');
+  if (btnWhitepaper) btnWhitepaper.addEventListener('click', openDlg);
+  var dlgClose = $('#dlgClose'), dlgOk = $('#dlgOk');
+  if (dlgClose) dlgClose.addEventListener('click', closeDlg);
+  if (dlgOk) dlgOk.addEventListener('click', closeDlg);
+  if (dlg) {
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeDlg(); return; }
+      if (e.key !== 'Tab') return;
+      var f = $$('button,[href],input,select,textarea', dlg).filter(function (el) { return !el.disabled && el.offsetWidth > 0; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ================= 启动 ================= */
+  var solo = params.get('solo');
+  if (solo) {
+    document.body.classList.add('is-solo');
+    $$('main > section').forEach(function (s) { s.classList.toggle('is-solo', s.id === solo); });
+  }
+  var goId = params.get('go');
+  if (goId) {
+    setTimeout(function () {
+      var t = document.getElementById(goId);
+      if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 140);
+  }
+  if (params.has('bootstill')) { bootApply(0.72); }
+  else { runBoot(); }
+})();
+</script>
+</body>
+</html>

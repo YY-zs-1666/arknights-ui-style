@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大炎历史博物馆 · 观物知礼</title>
+<meta name="description" content="大炎历史博物馆官网首页：朝代脉络、馆藏珍品、常设展厅与参观预约。">
+<style>
+/* ============ Tokens (Arknights UI Style · Yan faction) ============ */
+:root{
+  --ak-ink-1000:#0B0B0D; --ak-ink-900:#131114; --ak-ink-800:#1D1E20; --ak-ink-700:#2D2C2F; --ak-ink-500:#4B4443;
+  --ak-gray-600:#565961; --ak-gray-500:#7B818A; --ak-gray-400:#9599A1; --ak-gray-300:#C0C2C6; --ak-gray-200:#D8D8D6; --ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2; --ak-paper-0:#FDFDFD;
+  --ak-gold-700:#6B5618; --ak-gold-600:#8D7322; --ak-gold-500:#B68B37; --ak-gold-400:#D8B443;
+  --ak-red-700:#6E241C; --ak-red-600:#9F3F35; --ak-red-500:#B3372E;
+  --ak-green-700:#2E6B45; --ak-green-600:#3F8F5C; --ak-green-500:#4EAC72;
+  --ak-orange-500:#F79A00;
+  /* Yan semantic layer (PV frame sampled) */
+  --ak-bg-page:#EDE6D8; --ak-bg-page-dark:#141210; --ak-bg-panel:#F7F2E6; --ak-bg-panel-dark:#1D1916;
+  --ak-text-primary:#1F1B17; --ak-text-secondary:#6E6558; --ak-text-inverse:#F3EDE0; --ak-text-inverse-muted:#C2B9A8;
+  --ak-border-hairline:rgba(31,27,23,.16); --ak-border-inverse:rgba(243,237,224,.2);
+  --ak-accent:#B5542C; --ak-accent-strong:#8E3F1E; --ak-accent-deep:#6D2F15; --ak-accent-soft:rgba(187,92,45,.16); --ak-accent-contrast:#FFFFFF;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-serif);
+  --ak-radius-none:0px; --ak-radius-circle:50%; --ak-radius-pill:999px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18); --ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-dur-fast:150ms; --ak-dur-base:220ms; --ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1); --ak-ease-out:cubic-bezier(0.16,1,0.3,1); --ak-ease-mech:cubic-bezier(0.7,0,0.2,1);
+  /* Page aliases */
+  --yan-paper:var(--ak-bg-page); --yan-panel:var(--ak-bg-panel); --yan-ink:var(--ak-text-primary);
+  --yan-muted:var(--ak-text-secondary); --yan-accent:var(--ak-accent); --yan-line:var(--ak-border-hairline);
+  --yan-soft:var(--ak-accent-soft);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background-color:var(--yan-paper);color:var(--yan-ink);
+  font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+  background-image:radial-gradient(rgba(31,27,23,.05) 1px,transparent 1.2px);
+  background-size:5px 5px;
+}
+h1,h2,h3,h4{margin:0;font-family:var(--ak-font-display);font-weight:800;line-height:1.18;letter-spacing:-.01em}
+p{margin:0}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--ak-accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1280px,calc(100% - clamp(32px,6vw,96px)));margin:0 auto}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.micro{font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--yan-muted);font-weight:600}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ak-accent);font-weight:700}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--ak-accent)}
+
+/* ============ Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 24px;border:1px solid transparent;border-radius:0;
+  font-size:14px;font-weight:700;letter-spacing:.02em;cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap);
+}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--ak-accent);color:var(--ak-accent-contrast)}
+.btn--primary:hover{background:var(--ak-accent-strong)}
+.btn--ghost{background:transparent;color:var(--ak-text-primary);border-color:var(--ak-text-primary)}
+.btn--ghost:hover{background:var(--ak-text-primary);color:var(--ak-text-inverse)}
+.btn--sm{min-height:36px;padding:0 16px;font-size:13px}
+.btn[disabled]{background:var(--ak-gray-300);color:var(--ak-gray-500);border-color:transparent;cursor:not-allowed}
+.iconbtn{
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;border:1px solid var(--ak-border-hairline);border-radius:0;color:var(--ak-text-primary);cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap);
+}
+.iconbtn:hover{border-color:var(--ak-accent);background:var(--ak-accent-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn svg{width:20px;height:20px}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ak-accent);border-bottom:1px solid transparent;transition:border-color var(--ak-dur-fast)}
+.link-arrow:hover{border-color:var(--ak-accent)}
+.link-arrow svg{width:16px;height:16px}
+
+/* ============ Topbar ============ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:60;height:64px;
+  display:flex;align-items:center;gap:24px;padding:0 clamp(16px,3vw,48px);
+  background:color-mix(in srgb,var(--ak-bg-page) 90%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--ak-border-hairline);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:var(--ak-accent);
+  color:var(--ak-accent-contrast);font-family:var(--ak-font-serif);font-size:22px;font-weight:900;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 2px 0 rgba(11,11,13,.18);
+}
+.brand-name{font-family:var(--ak-font-display);font-size:18px;font-weight:800;white-space:nowrap;line-height:1.1}
+.brand-sub{display:block;margin-top:2px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  position:relative;display:inline-flex;align-items:center;height:44px;padding:0 14px;font-size:14px;font-weight:600;color:var(--ak-text-secondary);
+  transition:color var(--ak-dur-fast) var(--ak-ease-snap);
+}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--ak-accent);transform:scaleX(0);transform-origin:left;transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--ak-text-primary)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.top-actions{display:flex;align-items:center;gap:8px}
+@media (max-width:1020px){.nav{display:none}}
+@media (max-width:640px){.brand-sub{display:none}.topbar{gap:12px}.top-actions .btn{padding:0 14px}}
+
+/* ============ Boot (independent variant: scroll + seals) ============ */
+.boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--ak-bg-page);overflow:hidden}
+.boot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(31,27,23,.06) 1px,transparent 1.2px);background-size:5px 5px;pointer-events:none}
+.boot-scroll{position:relative;display:flex;align-items:center;width:min(720px,84vw);height:220px}
+.boot-rod{position:relative;width:18px;height:100%;flex:0 0 18px;background:linear-gradient(90deg,var(--ak-ink-700),var(--ak-ink-500) 45%,var(--ak-ink-700));box-shadow:0 2px 0 rgba(11,11,13,.18)}
+.boot-rod::before,.boot-rod::after{content:"";position:absolute;left:-5px;width:28px;height:12px;background:var(--ak-ink-700);border:1px solid var(--ak-ink-500)}
+.boot-rod::before{top:-6px}.boot-rod::after{bottom:-6px}
+.boot-sheet{position:relative;flex:1;height:176px;min-width:0;overflow:hidden;transform:scaleX(.04);transform-origin:center;background:var(--ak-bg-panel);border-top:1px solid var(--ak-text-primary);border-bottom:1px solid var(--ak-text-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;will-change:transform}
+.boot-sheet::before{content:"";position:absolute;left:0;right:0;top:18px;bottom:18px;border-top:1px solid var(--ak-border-hairline);border-bottom:1px solid var(--ak-border-hairline);pointer-events:none}
+.boot-ink{position:absolute;left:0;right:0;bottom:0;width:100%;height:70px;color:var(--ak-text-primary);opacity:.1;pointer-events:none}
+.boot-title{font-family:var(--ak-font-display);font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.boot-en{font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.26em;color:var(--ak-text-secondary);white-space:nowrap}
+.boot-seals{position:absolute;right:16px;bottom:14px;display:flex;gap:8px}
+.boot-seal{width:34px;height:34px;display:grid;place-items:center;border:2px solid var(--ak-accent);color:var(--ak-accent);font-family:var(--ak-font-serif);font-size:13px;font-weight:900;opacity:.22;transform:scale(1.5)}
+.boot-seal.is-on{animation:sealDrop 240ms var(--ak-ease-mech) both}
+@keyframes sealDrop{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:scale(1)}}
+.boot-meta{display:flex;align-items:center;justify-content:space-between;width:min(720px,84vw);font-size:12px;color:var(--ak-text-secondary)}
+.boot-meta b{font-family:var(--ak-font-mono);font-weight:600;color:var(--ak-accent);font-size:14px;font-variant-numeric:tabular-nums}
+.boot-bar{width:min(720px,84vw);height:3px;background:rgba(31,27,23,.14);overflow:hidden}
+.boot-bar i{display:block;height:100%;background:var(--ak-accent);transform:scaleX(0);transform-origin:left}
+.boot-skip{position:absolute;top:20px;right:clamp(16px,3vw,40px);min-height:36px;padding:0 16px;background:transparent;border:1px solid var(--ak-border-hairline);color:var(--ak-text-secondary);font-size:12px;letter-spacing:.08em;cursor:pointer}
+.boot-skip:hover{border-color:var(--ak-accent);color:var(--ak-accent)}
+.boot.is-exit{animation:bootRoll 420ms var(--ak-ease-mech) forwards}
+@keyframes bootRoll{to{clip-path:inset(0 0 100% 0);opacity:.4}}
+.boot-note{font-family:var(--ak-font-mono);font-size:11px;color:var(--ak-text-secondary);letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.boot{display:none!important}}
+
+/* ============ Intro / reveal ============ */
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity var(--ak-dur-slow) var(--ak-ease-out),transform var(--ak-dur-slow) var(--ak-ease-out)}
+.js .reveal.is-in{opacity:1;transform:none}
+body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes introIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}body.is-ready .intro{animation:none}}
+</style>
+<style>
+/* ============ Hero ============ */
+.hero{position:relative;padding-top:calc(64px + clamp(40px,6vw,80px));padding-bottom:clamp(40px,6vw,80px);min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 76% 40%,rgba(31,27,23,.10),transparent 62%),radial-gradient(ellipse 40% 40% at 12% 88%,rgba(181,84,44,.10),transparent 60%);pointer-events:none}
+.hero-wash{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(120px,16vw,240px);color:var(--ak-text-primary);opacity:.07;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5.1vw,74px);line-height:1.12;margin:18px 0 22px;text-wrap:balance}
+.hero h1 em{position:relative;font-style:normal;color:var(--ak-accent);white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.1em;background:var(--ak-accent);opacity:.35}
+.hero-lead{max-width:34em;font-size:clamp(15px,1.15vw,17px);color:var(--ak-text-secondary);line-height:1.75}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--ak-border-hairline);border-bottom:1px solid var(--ak-border-hairline)}
+.hero-stat{padding:16px 16px 14px 0;position:relative}
+.hero-stat + .hero-stat{padding-left:16px;border-left:1px solid var(--ak-border-hairline)}
+.hero-stat b{display:block;font-family:var(--ak-font-display);font-size:clamp(22px,2.1vw,32px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.hero-stat b i{font-style:normal;font-size:.5em;font-weight:600;color:var(--ak-accent);margin-left:2px}
+.hero-stat > span{display:block;margin-top:4px;font-size:12px;color:var(--ak-text-secondary)}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(320px,42vw,520px)}
+.hero-visual svg{width:100%;max-width:560px;height:auto;overflow:visible}
+.hero-visual .hv-ink{color:var(--ak-text-primary)}
+.hero-visual .hv-accent{color:var(--ak-accent)}
+.hero-visual .hv-plate{fill:color-mix(in srgb,var(--ak-bg-panel) 82%,var(--ak-bg-page));stroke:var(--ak-text-primary);stroke-width:1.2}
+.hero-visual .hv-dots{fill:var(--ak-text-secondary);opacity:.55}
+.hero-vertical{position:absolute;top:8px;right:0;writing-mode:vertical-rl;font-family:var(--ak-font-display);font-size:14px;letter-spacing:.5em;color:var(--ak-text-secondary)}
+.hero-seal{position:absolute;left:4%;bottom:6%;width:62px;height:62px;display:grid;place-items:center;border:2px solid var(--ak-accent);color:var(--ak-accent);font-family:var(--ak-font-serif);font-size:15px;font-weight:900;line-height:1.1;text-align:center;background:color-mix(in srgb,var(--ak-bg-page) 80%,transparent);box-shadow:0 2px 0 rgba(11,11,13,.12)}
+.hero-caption{position:absolute;left:0;bottom:0;font-size:11px;color:var(--ak-text-secondary);letter-spacing:.04em}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-visual{order:-1;min-height:0}.hero-visual svg{max-width:400px}.hero-vertical{display:none}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stat:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--ak-border-hairline)}.hero-stat:nth-child(4){border-top:1px solid var(--ak-border-hairline)}}
+
+/* ============ Sections ============ */
+.section{position:relative;padding:clamp(64px,7.5vw,112px) 0}
+.section--alt{background:color-mix(in srgb,var(--ak-bg-page) 72%,var(--ak-bg-panel))}
+.section--alt::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ak-border-hairline)}
+.section--alt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ak-border-hairline)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--ak-border-hairline);margin-bottom:clamp(24px,3vw,40px);position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--ak-accent)}
+.sec-title{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sec-no{font-family:var(--ak-font-mono);font-size:13px;color:var(--ak-accent);font-weight:600;letter-spacing:.06em}
+.sec-head h2{font-size:clamp(26px,3vw,38px);text-wrap:balance}
+.sec-head .sec-en{margin-top:6px}
+.sec-desc{max-width:34em;font-size:13px;color:var(--ak-text-secondary);text-align:right}
+@media (max-width:760px){.sec-head{flex-direction:column;align-items:flex-start;gap:10px}.sec-desc{text-align:left}}
+
+/* ============ Timeline ============ */
+.tl-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-bottom:28px}
+.tl-track::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--ak-border-hairline)}
+.tl-node{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 8px 14px 0;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--ak-text-secondary);cursor:pointer;text-align:left;transition:color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.tl-node .dot{width:13px;height:13px;background:var(--ak-bg-page);border:1px solid var(--ak-text-secondary);position:relative;z-index:1;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-fast) var(--ak-ease-snap)}
+.tl-node:hover{color:var(--ak-text-primary)}
+.tl-node:hover .dot{border-color:var(--ak-accent)}
+.tl-node[aria-selected="true"]{color:var(--ak-text-primary);border-bottom-color:var(--ak-accent)}
+.tl-node[aria-selected="true"] .dot{background:var(--ak-accent);border-color:var(--ak-accent);transform:scale(1.15)}
+.tl-node b{font-family:var(--ak-font-display);font-size:clamp(16px,1.5vw,20px);font-weight:800;margin-top:6px}
+.tl-node span{font-family:var(--ak-font-mono);font-size:11px;color:var(--ak-text-secondary)}
+.tl-node .tl-en{font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.tl-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);background:var(--ak-bg-panel);border:1px solid var(--ak-border-hairline);box-shadow:var(--ak-shadow-hard);padding:clamp(20px,3vw,36px);position:relative}
+.tl-panel::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--ak-accent)}
+.tl-panel.is-swap .tl-main,.tl-panel.is-swap .tl-facts{animation:swapIn 220ms var(--ak-ease-out) both}
+@keyframes swapIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tl-main h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:6px}
+.tl-years{font-family:var(--ak-font-mono);font-size:13px;color:var(--ak-accent);letter-spacing:.04em}
+.tl-main p{margin-top:14px;color:var(--ak-text-secondary);max-width:40em}
+.tl-facts{display:grid;gap:0;border-top:1px solid var(--ak-border-hairline)}
+.tl-fact{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ak-border-hairline);font-size:14px}
+.tl-fact dt{font-size:12px;color:var(--ak-text-secondary)}
+.tl-fact dd{margin:0;font-weight:600}
+@media (max-width:860px){.tl-track{grid-template-columns:repeat(6,minmax(120px,1fr));overflow-x:auto;padding-bottom:6px}.tl-panel{grid-template-columns:1fr}}
+
+/* ============ Collection ============ */
+.seg{position:relative;display:inline-flex;border:1px solid var(--ak-border-hairline);background:var(--ak-bg-panel);padding:0;margin-bottom:24px}
+.seg button{position:relative;z-index:1;flex:1 1 0;min-width:76px;min-height:44px;padding:0 16px;background:transparent;border:0;font-size:13px;font-weight:600;color:var(--ak-text-secondary);cursor:pointer;transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button[aria-selected="true"]{color:var(--ak-accent-contrast)}
+.seg button:hover{color:var(--ak-text-primary)}
+.seg button[aria-selected="true"]:hover{color:var(--ak-accent-contrast)}
+.seg-thumb{position:absolute;top:0;left:0;bottom:0;width:calc(100% / var(--seg-n,5));background:var(--ak-accent);transform:translateX(calc(var(--seg-i,0) * 100%));transition:transform var(--ak-dur-base) var(--ak-ease-snap);pointer-events:none}
+.seg.is-switching .seg-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:segSweep 280ms var(--ak-ease-mech) both}
+@keyframes segSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.col-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.col-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--ak-bg-panel);border:1px solid var(--ak-border-hairline);border-radius:0;box-shadow:var(--ak-shadow-hard);text-align:left;cursor:pointer;color:inherit;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-fast) var(--ak-ease-snap),background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.col-card:hover{border-color:var(--ak-accent);transform:translateX(-2px)}
+.col-card:active{transform:translateY(1px)}
+.col-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.plate{position:relative;width:88px;height:88px;flex:0 0 88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ak-bg-panel) 88%,#FFFFFF),color-mix(in srgb,var(--ak-bg-page) 78%,var(--ak-text-secondary)) 78%);border:2px solid var(--ak-gray-400)}
+.plate svg{width:56px;height:56px;color:var(--ak-text-primary)}
+.plate--l1{border-color:var(--ak-accent)}
+.plate--l2{border-color:var(--ak-gold-500)}
+.plate--l3{border-color:var(--ak-gray-400)}
+.col-code{font-family:var(--ak-font-mono);font-size:11px;color:var(--ak-text-secondary);letter-spacing:.04em;text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 9px;border-radius:var(--ak-radius-pill);font-size:11px;font-weight:600;line-height:1.4;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge--on{background:color-mix(in srgb,var(--ak-green-500) 16%,transparent);color:var(--ak-green-700)}
+.badge--restore{background:color-mix(in srgb,var(--ak-orange-500) 16%,transparent);color:var(--ak-gold-700)}
+.badge--store{background:rgba(31,27,23,.08);color:var(--ak-text-secondary)}
+.col-card h3{font-size:20px;line-height:1.3}
+.col-meta{font-size:12px;color:var(--ak-text-secondary)}
+.col-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--ak-border-hairline);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ak-text-secondary)}
+.col-foot svg{width:16px;height:16px;color:var(--ak-accent)}
+.col-empty{padding:32px;border:1px dashed var(--ak-border-hairline);color:var(--ak-text-secondary);font-size:14px}
+@media (max-width:1080px){.col-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.col-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.col-grid{grid-template-columns:1fr}.seg{display:flex;width:100%}.seg button{min-width:0;padding:0 6px;font-size:12px}}
+
+/* ============ Modal ============ */
+.modal-scrim{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:var(--ak-bg-scrim)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--ak-bg-panel);border:1px solid var(--ak-text-primary);box-shadow:0 8px 0 rgba(11,11,13,.28)}
+@keyframes modalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 0 24px;min-height:56px;background:var(--ak-bg-panel-dark);color:var(--ak-text-inverse)}
+.modal-head h3{font-size:18px;font-weight:700}
+.modal-head .iconbtn{color:var(--ak-text-inverse);border-color:var(--ak-border-inverse)}
+.modal-head .iconbtn:hover{background:rgba(255,255,255,.08);border-color:var(--ak-accent)}
+.modal-body{padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,3vw,36px)}
+.modal-plate{width:200px;height:200px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ak-bg-panel) 88%,#FFFFFF),color-mix(in srgb,var(--ak-bg-page) 78%,var(--ak-text-secondary)) 78%);border:2px solid var(--ak-accent)}
+.modal-plate svg{width:124px;height:124px;color:var(--ak-text-primary)}
+.modal-fields{margin:0;border-top:1px solid var(--ak-border-hairline)}
+.modal-fields div{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--ak-border-hairline);font-size:14px}
+.modal-fields dt{font-size:12px;color:var(--ak-text-secondary)}
+.modal-fields dd{margin:0;font-weight:600}
+.modal-desc{margin-top:14px;font-size:14px;color:var(--ak-text-secondary);line-height:1.7}
+@media (max-width:680px){.modal-body{grid-template-columns:1fr;justify-items:center}.modal-plate{width:160px;height:160px}.modal-plate svg{width:100px;height:100px}.modal-fields{width:100%}}
+
+/* ============ Galleries ============ */
+.gal-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,32px);align-items:start}
+.map-panel{background:var(--ak-bg-panel);border:1px solid var(--ak-border-hairline);box-shadow:var(--ak-shadow-hard);padding:clamp(16px,2vw,24px)}
+.map-panel svg{display:block;width:100%;height:auto}
+.map-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hall-shape{cursor:pointer}
+.hall-shape rect{fill:color-mix(in srgb,var(--ak-bg-panel) 62%,var(--ak-bg-page));stroke:var(--ak-border-hairline);stroke-width:1;transition:fill var(--ak-dur-fast),stroke var(--ak-dur-fast)}
+.hall-shape:hover rect{stroke:var(--ak-accent)}
+.hall-shape.is-active rect{fill:var(--ak-accent-soft);stroke:var(--ak-accent);stroke-width:2}
+.hall-shape:focus-visible{outline:none}
+.hall-shape:focus-visible rect{stroke:var(--ak-accent);stroke-width:2.5}
+.map-code{font-family:var(--ak-font-mono);font-size:10px;fill:var(--ak-text-secondary);letter-spacing:.08em}
+.map-name{font-family:var(--ak-font-serif);font-size:14px;font-weight:700;fill:var(--ak-text-primary)}
+.hall-shape.is-active .map-name{fill:var(--ak-accent)}
+.map-note{font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.16em;fill:var(--ak-text-secondary)}
+.map-detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--ak-border-hairline);font-size:13px;color:var(--ak-text-secondary);min-height:3.4em}
+.map-detail b{color:var(--ak-text-primary);font-size:14px}
+.hall-list{display:grid;gap:0;border-top:1px solid var(--ak-border-hairline)}
+.hall-row{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:16px 12px 16px 16px;background:transparent;border:0;border-bottom:1px solid var(--ak-border-hairline);border-left:3px solid transparent;text-align:left;cursor:pointer;color:inherit;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.hall-row:hover{background:color-mix(in srgb,var(--ak-bg-panel) 70%,transparent)}
+.hall-row.is-active{border-left-color:var(--ak-accent);background:var(--ak-accent-soft)}
+.hall-row .h-name{font-family:var(--ak-font-display);font-size:17px;font-weight:800}
+.hall-row .h-sub{font-size:12px;color:var(--ak-text-secondary);margin-top:2px}
+.hall-row .h-meta{font-family:var(--ak-font-mono);font-size:12px;color:var(--ak-text-secondary);text-align:right;white-space:nowrap}
+@media (max-width:900px){.gal-grid{grid-template-columns:1fr}}
+
+/* ============ Visit ============ */
+.visit-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,4vw,48px);align-items:start}
+.info-list{border-top:1px solid var(--ak-border-hairline)}
+.info-row{display:grid;grid-template-columns:32px 88px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--ak-border-hairline);font-size:14px}
+.info-row svg{width:20px;height:20px;color:var(--ak-accent);margin-top:2px}
+.info-row dt{font-size:12px;color:var(--ak-text-secondary);padding-top:1px}
+.info-row dd{margin:0;font-weight:600}
+.ticket-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin-top:10px;border:1px solid var(--ak-border-hairline);background:var(--ak-bg-panel);font-size:14px}
+.ticket-row b{font-family:var(--ak-font-mono);color:var(--ak-accent);font-size:15px}
+.quota{margin-top:20px;padding:16px;border:1px solid var(--ak-border-hairline);background:var(--ak-bg-panel)}
+.quota-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.quota-head b{font-size:13px}
+.quota-row{display:grid;grid-template-columns:52px 1fr 88px;gap:10px;align-items:center;font-size:12px;color:var(--ak-text-secondary)}
+.quota-row + .quota-row{margin-top:10px}
+.quota-bar{height:4px;background:rgba(31,27,23,.12);overflow:hidden}
+.quota-bar i{display:block;height:100%;background:var(--ak-accent);transform-origin:left}
+.quota-row b{font-family:var(--ak-font-mono);text-align:right;color:var(--ak-text-primary);font-weight:600}
+.form-panel{background:var(--ak-bg-panel);border:1px solid var(--ak-border-hairline);box-shadow:var(--ak-shadow-hard);padding:clamp(20px,3vw,32px);position:relative}
+.form-panel::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:repeating-linear-gradient(-45deg,var(--ak-accent) 0 6px,transparent 6px 12px);opacity:.75}
+.form-panel h3{font-size:22px;margin-bottom:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field--full{grid-column:1 / -1}
+.field label{font-size:12px;font-weight:600;color:var(--ak-text-secondary);letter-spacing:.02em}
+.field label i{font-style:normal;color:var(--ak-accent);margin-left:2px}
+.field input,.field select{width:100%;min-height:44px;padding:0 12px;background:var(--ak-bg-page);border:1px solid var(--ak-border-hairline);border-radius:0;color:var(--ak-text-primary);font-family:inherit;font-size:14px;transition:border-color var(--ak-dur-fast),background-color var(--ak-dur-fast)}
+.field input:hover,.field select:hover{border-color:var(--ak-text-secondary)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--ak-accent);box-shadow:inset 0 0 0 1px var(--ak-accent);background:var(--ak-bg-panel)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--ak-accent);box-shadow:inset 0 0 0 1px var(--ak-accent)}
+.field-err{font-size:12px;color:var(--ak-accent);line-height:1.4;display:flex;align-items:center;gap:6px}
+.field-err::before{content:"";width:8px;height:8px;background:var(--ak-accent);flex:0 0 8px}
+.form-actions{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.form-note{font-size:12px;color:var(--ak-text-secondary)}
+.form-success{padding:8px 0 0;animation:swapIn 260ms var(--ak-ease-out) both}
+.success-mark{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--ak-green-600);color:var(--ak-green-700);margin-bottom:14px}
+.success-mark svg{width:26px;height:26px}
+.form-success h4{font-family:var(--ak-font-display);font-size:24px;margin-bottom:6px}
+.success-no{font-family:var(--ak-font-mono);font-size:13px;color:var(--ak-accent);letter-spacing:.04em;margin-bottom:14px}
+.success-list{border-top:1px solid var(--ak-border-hairline);margin-bottom:16px}
+.success-list div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--ak-border-hairline);font-size:14px}
+.success-list span{color:var(--ak-text-secondary)}
+@media (max-width:900px){.visit-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.form-grid{grid-template-columns:1fr}.info-row{grid-template-columns:28px 72px 1fr}}
+
+/* ============ Footer ============ */
+.footer{background:var(--ak-bg-page-dark);color:var(--ak-text-inverse);padding:clamp(48px,6vw,72px) 0 28px;position:relative}
+.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,var(--ak-accent) 0 24px,transparent 24px 36px)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.7fr));gap:32px;padding-bottom:32px;border-bottom:1px solid var(--ak-border-inverse)}
+.footer h4{font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ak-text-inverse-muted);margin-bottom:14px;font-weight:600}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer-brand .brand-mark{background:var(--ak-accent);color:var(--ak-accent-contrast)}
+.footer-brand b{font-family:var(--ak-font-display);font-size:20px}
+.footer p{font-size:13px;color:var(--ak-text-inverse-muted);line-height:1.8;max-width:34em}
+.footer li{font-size:13px;color:var(--ak-text-inverse-muted);padding:4px 0}
+.footer li a:hover{color:var(--ak-text-inverse);border-bottom:1px solid var(--ak-accent)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:12px;color:var(--ak-text-inverse-muted)}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* ============ Toast ============ */
+.toast{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);z-index:120;display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--ak-bg-panel-dark);color:var(--ak-text-inverse);border-left:3px solid var(--ak-accent);box-shadow:0 2px 0 rgba(11,11,13,.28);font-size:13px;max-width:min(360px,calc(100vw - 32px))}
+.toast svg{width:18px;height:18px;color:var(--ak-accent);flex:0 0 18px}
+.toast.is-in{animation:toastIn 280ms var(--ak-ease-mech) both}
+.toast.is-out{animation:toastOut 160ms var(--ak-ease-mech) both}
+@keyframes toastIn{from{opacity:0;transform:translateX(-18px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes toastOut{from{opacity:1;transform:none;clip-path:inset(0 0 0 0)}to{opacity:0;transform:translateX(18px);clip-path:inset(0 0 0 100%)}}
+@media (prefers-reduced-motion:reduce){.toast.is-in,.toast.is-out{animation:none}.tl-panel.is-swap .tl-main,.tl-panel.is-swap .tl-facts,.form-success{animation:none}.seg-thumb{transition:none}.col-card:hover{transform:none}}
+</style>
+<style>
+/* ============ Motion suite (ported from skill assets/motion.css) ============ */
+/* 马克笔按钮：擦入 280ms mech + 亮边 300ms mech + 按下 100ms */
+.ak-mk-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:1px solid var(--ak-text-primary);background:transparent;color:var(--ak-text-primary);font-size:14px;font-weight:700;letter-spacing:.04em;text-decoration:none;white-space:nowrap;cursor:pointer;--mk:var(--ak-accent);--mk-fg:var(--ak-accent-contrast);transition:color 120ms var(--ak-ease-mech),border-color 180ms var(--ak-ease-mech),box-shadow 180ms var(--ak-ease-mech),transform 100ms var(--ak-ease-mech)}
+.ak-mk-btn::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:-12%;right:-24%;background:linear-gradient(90deg,var(--mk) calc(100% - 22px),color-mix(in srgb,var(--mk) 38%,transparent) 100%);transform:translateX(-118%) skewX(-14deg);transform-origin:left center;transition:transform 280ms var(--ak-ease-mech);pointer-events:none;will-change:transform}
+.ak-mk-btn::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(var(--mk-fg),var(--mk-fg)) left / 3px 100% no-repeat;opacity:0;pointer-events:none}
+.ak-mk-btn:is(:hover,:focus-visible){color:var(--mk-fg);transition:color 120ms var(--ak-ease-mech) 80ms,border-color 180ms var(--ak-ease-mech),box-shadow 180ms var(--ak-ease-mech),transform 100ms var(--ak-ease-mech)}
+.ak-mk-btn:is(:hover,:focus-visible)::before{transform:translateX(0) skewX(-14deg)}
+.ak-mk-btn:hover:not([disabled])::after{animation:akEdge 300ms var(--ak-ease-mech)}
+.ak-mk-btn:active:not([disabled]){transform:translateY(1px) scale(.985)}
+.ak-mk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ak-mk-btn[disabled]::before{display:none}
+.ak-mk-btn--primary{--mk:var(--ak-paper-0);--mk-fg:var(--ak-text-primary);background:var(--ak-accent);border-color:var(--ak-accent);color:var(--ak-accent-contrast)}
+.ak-mk-btn--sm{min-height:36px;padding:0 16px;font-size:13px}
+.ak-mk-btn.is-done::before{animation:akDone 600ms var(--ak-ease-mech)}
+@keyframes akEdge{0%{transform:none;opacity:1}90%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes akDone{0%{transform:translateX(-118%) skewX(-14deg)}45%,60%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(118%) skewX(-14deg)}}
+
+/* 马克笔阅读高亮：延迟 420ms + 420ms mech 自左向右扫过 */
+.ak-mk{position:relative;z-index:0;font-style:normal;color:var(--ak-text-primary)}
+.ak-mk::before{content:"";position:absolute;z-index:-1;left:-.08em;right:-.08em;top:.34em;bottom:.12em;background:linear-gradient(90deg,var(--ak-accent) 0%,var(--ak-accent) calc(100% - 16px),color-mix(in srgb,var(--ak-accent) 58%,transparent) 100%);transform:skewX(-9deg) scaleX(1);transform-origin:left center;pointer-events:none;will-change:transform}
+.ak-mk.is-reading::before{animation:akMarkRead 420ms var(--ak-ease-mech) 420ms both}
+@keyframes akMarkRead{from{transform:skewX(-9deg) scaleX(0)}to{transform:skewX(-9deg) scaleX(1)}}
+.hero h1 em.ak-mk{color:var(--ak-text-primary)}
+.hero h1 em.ak-mk::after{display:none}
+
+/* 乱码后落定（600ms 线性逐位锁定） */
+.ak-scramble{display:inline-block;min-width:var(--sc-ch,2ch);font-variant-numeric:tabular-nums;transition:color 200ms var(--ak-ease-mech)}
+.ak-scramble.is-scramble{color:var(--ak-accent)}
+.hero-stat .stat-num{display:inline-block;margin-top:0;font-size:inherit;color:inherit}
+
+/* 点击切换圆形扩散揭开：500ms mech */
+.ak-reveal-in{animation:akCircleIn var(--rv-d,500ms) var(--ak-ease-mech) both;will-change:clip-path}
+@keyframes akCircleIn{from{clip-path:circle(0px at var(--rv-x,50%) var(--rv-y,50%))}to{clip-path:circle(var(--rv-r,150%) at var(--rv-x,50%) var(--rv-y,50%))}}
+
+/* 对话框：通电 280ms mech / 关上 180ms mech；遮罩 200 / 160ms */
+.modal-scrim.is-opening{animation:akFadeIn 200ms linear both}
+.modal-scrim.is-opening .modal{animation:akPower 280ms var(--ak-ease-mech) both}
+.modal-scrim.is-closing{animation:akFadeOut 160ms linear both}
+.modal-scrim.is-closing .modal{animation:akShut 180ms var(--ak-ease-mech) both}
+@keyframes akFadeIn{from{opacity:0}}
+@keyframes akFadeOut{to{opacity:0}}
+@keyframes akPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes akShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+
+/* 列表逐行亮起：320ms snap，每行晚 38ms */
+.is-stagger > *{animation:akCome 320ms var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * 38ms)}
+@keyframes akCome{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 -2% 0 0)}}
+
+/* 页签伸开：悬停上移 2px 400ms mech */
+.ak-tab-expand{transition:background-color 180ms var(--ak-ease-snap),color 180ms var(--ak-ease-snap),border-color 180ms var(--ak-ease-snap),transform 400ms var(--ak-ease-mech)}
+.ak-tab-expand:hover{transform:translateY(-2px)}
+
+/* 提示条：擦入 280ms mech → 停 2s → 擦出 160ms mech */
+.toast{visibility:hidden}
+.toast.is-show{visibility:visible;animation:akWipeIn 280ms var(--ak-ease-mech) both}
+.toast.is-closing{animation:akWipeOut 160ms var(--ak-ease-mech) both}
+@keyframes akWipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes akWipeOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+
+/* 展厅详情文字切换 */
+.map-detail.is-swap{animation:swapIn 220ms var(--ak-ease-out) both}
+
+@media (prefers-reduced-motion:reduce){
+  .ak-mk-btn,.ak-mk-btn::before,.ak-mk-btn::after,.ak-mk::before,.ak-scramble,.ak-reveal-in,.toast,.modal-scrim,.modal,.is-stagger > *,.ak-tab-expand{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .ak-mk.is-reading::before{animation:none;transform:skewX(-9deg) scaleX(1)}
+  .ak-reveal-in{animation:none;clip-path:none}
+  .is-stagger > *{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+<noscript><style>.boot{display:none!important}.js .reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+<!-- ============ Boot: 卷轴展开 + 朱印落定（独立变体） ============ -->
+<div class="boot" id="boot" aria-label="馆藏导览载入中">
+  <button class="boot-skip" id="bootSkip" type="button">跳过载入</button>
+  <div class="boot-scroll" aria-hidden="true">
+    <span class="boot-rod"></span>
+    <div class="boot-sheet" id="bootSheet">
+      <svg class="boot-ink" viewBox="0 0 720 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 86 L70 58 L120 72 L190 34 L250 66 L310 46 L370 78 L430 30 L490 62 L560 42 L630 70 L720 50 L720 90 L0 90 Z" fill="currentColor"/>
+      </svg>
+      <div class="boot-title">大炎历史博物馆</div>
+      <div class="boot-en">YAN HISTORICAL MUSEUM</div>
+      <div class="boot-seals">
+        <span class="boot-seal" data-seal="0">目录</span>
+        <span class="boot-seal" data-seal="1">展陈</span>
+        <span class="boot-seal" data-seal="2">启门</span>
+      </div>
+    </div>
+    <span class="boot-rod"></span>
+  </div>
+  <div class="boot-meta">
+    <span id="bootPhase">校验馆藏目录</span>
+    <b id="bootPct">0%</b>
+  </div>
+  <div class="boot-bar" id="bootBarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="载入进度"><i id="bootBar"></i></div>
+  <div class="boot-note" aria-hidden="true">点击任意处或按 Esc 跳过</div>
+</div>
+
+<!-- ============ SVG sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-ding" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 30 V20 H48 V30 M72 30 V20 H86 V30"/>
+        <path d="M22 30 H98"/>
+        <path d="M28 30 C28 60 40 78 60 78 C80 78 92 60 92 30"/>
+        <path d="M34 44 H86"/>
+        <path d="M40 77 L36 102 M60 78 V102 M80 77 L84 102"/>
+        <path d="M46 54 H54 M66 54 H74 M60 60 V68"/>
+        <path d="M30 38 H90" opacity=".45"/>
+      </g>
+    </symbol>
+    <symbol id="ico-bi" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4">
+        <circle cx="60" cy="60" r="42"/>
+        <circle cx="60" cy="60" r="16"/>
+        <circle cx="60" cy="60" r="29" stroke-dasharray="2 7" stroke-width="3"/>
+        <circle cx="60" cy="60" r="36" opacity=".5"/>
+      </g>
+      <g fill="currentColor" opacity=".65">
+        <circle cx="60" cy="21" r="1.8"/><circle cx="99" cy="60" r="1.8"/><circle cx="60" cy="99" r="1.8"/><circle cx="21" cy="60" r="1.8"/>
+      </g>
+    </symbol>
+    <symbol id="ico-vase" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M52 16 H68 M54 16 V30 M66 16 V30"/>
+        <path d="M54 30 C36 38 32 54 36 68 C40 84 48 96 50 104 H70 C72 96 80 84 84 68 C88 54 84 38 66 30"/>
+        <path d="M44 56 C54 48 66 64 76 56"/>
+        <path d="M45 70 C55 62 66 78 75 70"/>
+        <path d="M46 104 H74"/>
+        <path d="M60 40 V48 M52 84 V94 M68 84 V94"/>
+      </g>
+    </symbol>
+    <symbol id="ico-slips" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <rect x="26" y="22" width="12" height="76"/><rect x="42" y="22" width="12" height="76"/><rect x="58" y="22" width="12" height="76"/><rect x="74" y="22" width="12" height="76"/><rect x="90" y="22" width="10" height="76"/>
+        <path d="M22 38 H100 M22 82 H100"/>
+        <path d="M30 48 V68 M46 50 V70 M62 48 V68 M78 50 V70 M94 48 V68" opacity=".55"/>
+      </g>
+    </symbol>
+    <symbol id="ico-mirror" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4">
+        <circle cx="60" cy="60" r="43"/>
+        <circle cx="60" cy="60" r="31"/>
+        <circle cx="60" cy="60" r="9"/>
+        <path d="M60 17 V29 M60 91 V103 M17 60 H29 M91 60 H103"/>
+        <path d="M38 38 C46 30 60 28 72 32 M82 82 C74 90 60 92 48 88" stroke-linecap="round"/>
+        <path d="M44 60 C44 50 52 44 60 44 M76 60 C76 70 68 76 60 76" opacity=".5" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="ico-figurine" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="31" r="12"/>
+        <circle cx="60" cy="16" r="5"/>
+        <path d="M48 46 C40 62 38 84 40 104 H80 C82 84 80 62 72 46"/>
+        <path d="M46 64 C54 72 66 72 74 64"/>
+        <path d="M60 72 V104"/>
+        <path d="M52 50 H68" opacity=".6"/>
+      </g>
+    </symbol>
+    <symbol id="ico-seal" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+        <rect x="30" y="46" width="60" height="42"/>
+        <path d="M42 46 V34 H78 V46"/>
+        <path d="M50 34 C54 24 66 24 70 34"/>
+        <path d="M48 58 H72 M48 76 H72 M60 58 V76 M52 67 H68" opacity=".6"/>
+      </g>
+    </symbol>
+    <symbol id="ico-scroll" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <rect x="12" y="36" width="9" height="48"/><rect x="99" y="36" width="9" height="48"/>
+        <rect x="21" y="40" width="78" height="40"/>
+        <path d="M32 52 H58 M32 60 H68 M32 68 H50 M70 50 C76 54 74 64 68 68 M76 50 V68"/>
+        <path d="M12 30 V90 M108 30 V90" opacity=".4"/>
+      </g>
+    </symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24">
+      <path d="M5 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24">
+      <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="ico-replay" viewBox="0 0 24 24">
+      <path d="M5 12 A7 7 0 1 1 7.2 17 M5 7 V12 H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="ico-clock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7 V12 L15 14"/></g>
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21 C12 21 19 14.5 19 9.5 A7 7 0 0 0 5 9.5 C5 14.5 12 21 12 21 Z"/><circle cx="12" cy="9.5" r="2.4"/></g>
+    </symbol>
+    <symbol id="ico-ticket" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7 H20 V10 A2 2 0 0 0 20 14 V17 H4 V14 A2 2 0 0 0 4 10 Z"/><path d="M14 7 V17" stroke-dasharray="2 2"/></g>
+    </symbol>
+    <symbol id="ico-phone" viewBox="0 0 24 24">
+      <path d="M6 4 H10 L12 9 L9 11 C10 14 12 16 15 17 L17 14 L20 16 V20 C20 21 19 21 18 21 C10 20 4 14 3 6 C3 5 4 4 6 4 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24">
+      <path d="M4 12 L10 18 L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ Topbar ============ -->
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="大炎历史博物馆 首页">
+    <span class="brand-mark" aria-hidden="true">炎</span>
+    <span class="brand-name">大炎历史博物馆<span class="brand-sub micro">YAN HISTORICAL MUSEUM</span></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#top">总览</a>
+    <a href="#dynasty">朝代脉络</a>
+    <a href="#collection">馆藏珍品</a>
+    <a href="#galleries">常设展厅</a>
+    <a href="#visit">参观预约</a>
+  </nav>
+  <div class="top-actions">
+    <button class="iconbtn" id="replayBoot" type="button" aria-label="重播载入动画" title="重播载入动画"><svg aria-hidden="true"><use href="#ico-replay"/></svg></button>
+    <a class="ak-mk-btn ak-mk-btn--primary ak-mk-btn--sm" href="#visit">预约参观</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ Hero ============ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <svg class="hero-wash" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 200 L120 140 L210 178 L320 96 L430 162 L560 120 L680 186 L800 80 L920 156 L1040 110 L1160 170 L1280 104 L1380 150 L1440 126 L1440 240 L0 240 Z" fill="currentColor"/>
+    <path d="M0 226 L180 190 L340 214 L520 176 L700 220 L880 182 L1060 218 L1240 184 L1440 210 L1440 240 L0 240 Z" fill="currentColor" opacity=".6"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow intro" style="--i:0">YAN HISTORICAL MUSEUM · 常设陈列</div>
+      <h1 id="heroTitle" class="intro" style="--i:1">观物知礼，<br>见<em class="ak-mk">器</em>如见时代</h1>
+      <p class="hero-lead intro" style="--i:2">从青铜礼器到玉璧印绶，从简牍墨迹到窑火青花。大炎历史博物馆以六条朝代脉络、六个常设展厅，呈现器物背后的礼制、工艺与日常。</p>
+      <div class="hero-cta intro" style="--i:3">
+        <a class="ak-mk-btn ak-mk-btn--primary" href="#visit">预约参观</a>
+        <a class="ak-mk-btn" href="#collection">浏览馆藏</a>
+      </div>
+      <div class="hero-stats intro" style="--i:4" role="list" aria-label="馆藏概览">
+        <div class="hero-stat" role="listitem"><b><span class="stat-num ak-scramble" data-final="12,480">12,480</span><i>件</i></b><span>馆藏文物总数</span></div>
+        <div class="hero-stat" role="listitem"><b><span class="stat-num ak-scramble" data-final="6">6</span><i>个</i></b><span>常设展厅</span></div>
+        <div class="hero-stat" role="listitem"><b><span class="stat-num ak-scramble" data-final="前 2070">前 2070</span></b><span>展陈年代上限</span></div>
+        <div class="hero-stat" role="listitem"><b><span class="stat-num ak-scramble" data-final="4">4</span><i>场</i></b><span>年度特展</span></div>
+      </div>
+    </div>
+    <div class="hero-visual intro" style="--i:2" aria-hidden="true">
+      <svg viewBox="0 0 560 560" role="img" aria-label="玉璧与龙纹线描主视觉">
+        <circle class="hv-plate" cx="280" cy="280" r="228"/>
+        <circle class="hv-plate" cx="280" cy="280" r="196" fill="none" stroke-dasharray="2 10" stroke-width="3"/>
+        <circle cx="280" cy="280" r="150" fill="none" stroke="currentColor" class="hv-ink" stroke-width="1.2" opacity=".7"/>
+        <circle cx="280" cy="280" r="74" fill="none" stroke="currentColor" class="hv-ink" stroke-width="1.2" opacity=".7"/>
+        <g fill="currentColor" class="hv-dots">
+          <circle cx="280" cy="118" r="3"/><circle cx="394.6" cy="162.6" r="3"/><circle cx="442" cy="280" r="3"/><circle cx="394.6" cy="397.4" r="3"/>
+          <circle cx="280" cy="442" r="3"/><circle cx="165.4" cy="397.4" r="3"/><circle cx="118" cy="280" r="3"/><circle cx="165.4" cy="162.6" r="3"/>
+        </g>
+        <g fill="none" stroke="currentColor" class="hv-accent" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M170 322 C196 286 236 292 248 318 C258 340 236 362 214 350 C198 341 202 318 218 314 C238 309 252 330 268 340"/>
+          <path d="M390 238 C364 274 324 268 312 242 C302 220 324 198 346 210 C362 219 358 242 342 246 C322 251 308 230 292 220"/>
+          <path d="M212 214 C232 190 258 184 280 196 M348 346 C328 370 302 376 280 364"/>
+          <path d="M246 154 C262 142 280 138 298 140 M314 406 C298 418 280 422 262 420"/>
+        </g>
+        <g fill="none" stroke="currentColor" class="hv-ink" stroke-width="1" opacity=".45">
+          <path d="M60 280 H96 M464 280 H500 M280 60 V96 M280 464 V500"/>
+          <path d="M74 74 L96 96 M486 74 L464 96 M74 486 L96 464 M486 486 L464 464"/>
+        </g>
+        <rect x="238" y="238" width="84" height="84" fill="none" stroke="currentColor" class="hv-accent" stroke-width="1.6"/>
+        <text x="280" y="292" text-anchor="middle" font-family="Noto Serif SC, Source Han Serif SC, Songti SC, SimSun, serif" font-size="42" font-weight="900" fill="currentColor" class="hv-accent">炎</text>
+      </svg>
+      <span class="hero-vertical" aria-hidden="true">观物 · 知礼 · 明序</span>
+      <span class="hero-seal" aria-hidden="true">馆藏<br>珍品</span>
+      <span class="hero-caption">主视觉：玉璧与云龙纹线描（原创 SVG 重绘）</span>
+    </div>
+  </div>
+</section>
+<!-- ============ 01 朝代脉络 ============ -->
+<section class="section section--alt" id="dynasty" aria-labelledby="dynTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-title"><span class="sec-no">01</span><h2 id="dynTitle">朝代脉络</h2></div>
+        <div class="sec-en micro">DYNASTY TIMELINE</div>
+      </div>
+      <p class="sec-desc">按六个时期梳理展陈顺序。点击任一节点，查看该时期的展览重点、代表器物与所在展厅。</p>
+    </div>
+    <div class="reveal">
+      <div class="tl-track" id="tlTrack" role="tablist" aria-label="朝代时间轴"></div>
+      <div class="tl-panel" id="tlPanel" role="tabpanel" aria-live="polite">
+        <div class="tl-main">
+          <h3 id="tlName"></h3>
+          <div class="tl-years mono" id="tlYears"></div>
+          <p id="tlDesc"></p>
+        </div>
+        <dl class="tl-facts">
+          <div class="tl-fact"><dt>关键词</dt><dd id="tlKw"></dd></div>
+          <div class="tl-fact"><dt>代表器物</dt><dd id="tlRelic"></dd></div>
+          <div class="tl-fact"><dt>展出展厅</dt><dd id="tlHall"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 馆藏珍品 ============ -->
+<section class="section" id="collection" aria-labelledby="colTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-title"><span class="sec-no">02</span><h2 id="colTitle">馆藏珍品</h2></div>
+        <div class="sec-en micro">COLLECTION HIGHLIGHTS</div>
+      </div>
+      <p class="sec-desc">按材质浏览八件代表性藏品。点击卡片查看编号、年代、尺寸、入藏信息与展陈状态。</p>
+    </div>
+    <div class="reveal">
+      <div class="seg" id="colSeg" role="tablist" aria-label="按材质筛选馆藏" style="--seg-n:5;--seg-i:0">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-cat="all">全部</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="bronze">青铜</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="jade">玉器</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="ceramic">陶瓷</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="calligraphy">书画</button>
+      </div>
+      <div class="col-grid" id="colGrid"></div>
+      <noscript><p class="col-empty">馆藏列表需要启用 JavaScript 才能显示。您也可以直接前往博物馆现场查看常设展。</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 常设展厅 ============ -->
+<section class="section section--alt" id="galleries" aria-labelledby="galTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-title"><span class="sec-no">03</span><h2 id="galTitle">常设展厅</h2></div>
+        <div class="sec-en micro">PERMANENT GALLERIES</div>
+      </div>
+      <p class="sec-desc">馆内共设六座常设展厅，分布于 1F 与 2F。点击平面图或右侧列表，查看展厅位置、面积与开放状态。</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="map-panel">
+        <div class="map-title"><span class="micro">FLOOR PLAN · 1F / 2F</span><span class="micro">NOT TO SCALE</span></div>
+        <svg viewBox="0 0 560 430" role="group" aria-label="展厅平面图">
+          <text class="map-note" x="24" y="62">1F</text>
+          <text class="map-note" x="24" y="242">2F</text>
+          <line x1="24" y1="200" x2="540" y2="200" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 6"/>
+          <g class="hall-shape" data-hall="h1" tabindex="0" role="button" aria-label="序厅 · 文明曙光，1F">
+            <rect x="60" y="40" width="140" height="130"/><text class="map-code" x="72" y="60">H-01</text><text class="map-name" x="72" y="92">序厅</text><text class="map-name" x="72" y="114" font-size="11">文明曙光</text>
+          </g>
+          <g class="hall-shape" data-hall="h2" tabindex="0" role="button" aria-label="第一展厅 · 青铜礼制，1F">
+            <rect x="212" y="40" width="180" height="130"/><text class="map-code" x="224" y="60">H-02</text><text class="map-name" x="224" y="92">第一展厅</text><text class="map-name" x="224" y="114" font-size="11">青铜礼制</text>
+          </g>
+          <g class="hall-shape" data-hall="h3" tabindex="0" role="button" aria-label="第二展厅 · 玉与礼器，1F">
+            <rect x="404" y="40" width="136" height="130"/><text class="map-code" x="416" y="60">H-03</text><text class="map-name" x="416" y="92">第二展厅</text><text class="map-name" x="416" y="114" font-size="11">玉与礼器</text>
+          </g>
+          <g class="hall-shape" data-hall="h4" tabindex="0" role="button" aria-label="第三展厅 · 翰墨丹青，2F">
+            <rect x="60" y="222" width="180" height="130"/><text class="map-code" x="72" y="242">H-04</text><text class="map-name" x="72" y="274">第三展厅</text><text class="map-name" x="72" y="296" font-size="11">翰墨丹青</text>
+          </g>
+          <g class="hall-shape" data-hall="h5" tabindex="0" role="button" aria-label="第四展厅 · 窑火千年，2F，维护中">
+            <rect x="252" y="222" width="140" height="130"/><text class="map-code" x="264" y="242">H-05</text><text class="map-name" x="264" y="274">第四展厅</text><text class="map-name" x="264" y="296" font-size="11">窑火千年</text>
+          </g>
+          <g class="hall-shape" data-hall="h6" tabindex="0" role="button" aria-label="尾厅 · 今日大炎，2F">
+            <rect x="404" y="222" width="136" height="130"/><text class="map-code" x="416" y="242">H-06</text><text class="map-name" x="416" y="274">尾厅</text><text class="map-name" x="416" y="296" font-size="11">今日大炎</text>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1">
+            <path d="M60 180 H540 M60 362 H540"/>
+            <path d="M278 180 V200 M278 200 V222 M278 362 V382 M278 382 V404"/>
+            <path d="M500 40 V30 H520 V40"/>
+          </g>
+          <text class="map-note" x="60" y="382">入口 · ENTRANCE</text>
+          <text class="map-note" x="60" y="404">参观动线：1F 序厅 → 第一展厅 → 第二展厅 → 经中庭扶梯至 2F</text>
+        </svg>
+        <div class="map-detail" id="mapDetail"></div>
+      </div>
+      <div class="hall-list" id="hallList" aria-label="展厅列表"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 参观预约 ============ -->
+<section class="section" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-title"><span class="sec-no">04</span><h2 id="visitTitle">参观预约</h2></div>
+        <div class="sec-en micro">PLAN YOUR VISIT</div>
+      </div>
+      <p class="sec-desc">常设展免费开放，需提前预约。每日分上午、下午两个时段，请按预约时段入馆。</p>
+    </div>
+    <div class="visit-grid reveal">
+      <div>
+        <dl class="info-list">
+          <div class="info-row"><svg aria-hidden="true"><use href="#ico-clock"/></svg><dt>开放时间</dt><dd>周二至周日 09:00 — 17:00（16:30 停止入馆）</dd></div>
+          <div class="info-row"><svg aria-hidden="true"><use href="#ico-clock"/></svg><dt>闭馆日</dt><dd>每周一闭馆，法定节假日另行公告</dd></div>
+          <div class="info-row"><svg aria-hidden="true"><use href="#ico-pin"/></svg><dt>馆址</dt><dd>百灶市明德路 1 号 · 大炎历史博物馆</dd></div>
+          <div class="info-row"><svg aria-hidden="true"><use href="#ico-phone"/></svg><dt>咨询电话</dt><dd>0123-4567 8900（服务时间 09:00 — 17:00）</dd></div>
+        </dl>
+        <div class="ticket-row"><span>常设展 · 全部展厅</span><b>免费</b></div>
+        <div class="ticket-row"><span>特展 ·「青铜礼制」专题</span><b>¥60 / 人</b></div>
+        <div class="quota">
+          <div class="quota-head"><b>今日余票</b><span class="micro">DEMO DATA</span></div>
+          <div class="quota-row"><span>上午</span><div class="quota-bar"><i style="width:53%"></i></div><b><span class="q-num ak-scramble" data-final="320 / 600">320 / 600</span></b></div>
+          <div class="quota-row"><span>下午</span><div class="quota-bar"><i style="width:30%"></i></div><b><span class="q-num ak-scramble" data-final="180 / 600">180 / 600</span></b></div>
+        </div>
+      </div>
+      <div class="form-panel">
+        <form id="reserveForm" novalidate aria-labelledby="formTitle">
+          <h3 id="formTitle">填写预约信息</h3>
+          <p class="form-note">带 <i style="color:var(--ak-accent);font-style:normal">*</i> 为必填项。提交后将生成预约编号。</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fDate">参观日期<i>*</i></label>
+              <input id="fDate" name="date" type="date" aria-describedby="errDate" required>
+              <p class="field-err" id="errDate" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fSlot">入馆时段<i>*</i></label>
+              <select id="fSlot" name="slot" aria-describedby="errSlot" required>
+                <option value="上午 09:00 — 12:00">上午 09:00 — 12:00</option>
+                <option value="下午 12:00 — 16:30">下午 12:00 — 16:30</option>
+              </select>
+              <p class="field-err" id="errSlot" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fTicket">票种<i>*</i></label>
+              <select id="fTicket" name="ticket" aria-describedby="errTicket" required>
+                <option value="常设展（免费）">常设展（免费）</option>
+                <option value="特展「青铜礼制」 ¥60">特展「青铜礼制」 ¥60</option>
+              </select>
+              <p class="field-err" id="errTicket" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fCount">参观人数<i>*</i></label>
+              <input id="fCount" name="count" type="number" min="1" max="5" step="1" value="1" inputmode="numeric" aria-describedby="errCount" required>
+              <p class="field-err" id="errCount" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fName">姓名<i>*</i></label>
+              <input id="fName" name="name" type="text" autocomplete="name" placeholder="请输入真实姓名" aria-describedby="errName" required>
+              <p class="field-err" id="errName" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fPhone">手机号<i>*</i></label>
+              <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="11 位手机号" aria-describedby="errPhone" required>
+              <p class="field-err" id="errPhone" role="alert" hidden></p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="ak-mk-btn ak-mk-btn--primary" type="submit" id="submitBtn">提交预约</button>
+            <span class="form-note">演示页面，不会向任何服务器发送数据。</span>
+          </div>
+        </form>
+        <div class="form-success" id="formSuccess" hidden aria-live="polite">
+          <div class="success-mark" aria-hidden="true"><svg><use href="#ico-check"/></svg></div>
+          <h4>预约已提交</h4>
+          <div class="success-no mono" id="successNo"></div>
+          <div class="success-list">
+            <div><span>参观日期</span><b id="okDate"></b></div>
+            <div><span>入馆时段</span><b id="okSlot"></b></div>
+            <div><span>票种</span><b id="okTicket"></b></div>
+            <div><span>参观人数</span><b id="okCount"></b></div>
+            <div><span>预约人</span><b id="okName"></b></div>
+          </div>
+          <p class="form-note">请于预约时段携带有效证件入馆。如需改期，请至少提前 2 小时致电咨询电话。</p>
+          <div class="form-actions"><button class="ak-mk-btn ak-mk-btn--sm" type="button" id="againBtn">再约一次</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">炎</span><b>大炎历史博物馆</b></div>
+        <p>以器物为线索，呈现礼制、工艺与日常。本页面为明日方舟大炎美术风格下的界面演示，馆藏、票务与预约数据均为示例。</p>
+      </div>
+      <div>
+        <h4>参观</h4>
+        <ul>
+          <li><a href="#visit">预约参观</a></li>
+          <li><a href="#galleries">展厅平面图</a></li>
+          <li><a href="#visit">开放时间</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>探索</h4>
+        <ul>
+          <li><a href="#dynasty">朝代脉络</a></li>
+          <li><a href="#collection">馆藏珍品</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>百灶市明德路 1 号</li>
+          <li>0123-4567 8900</li>
+          <li>09:00 — 17:00（周一闭馆）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 大炎历史博物馆 · 界面演示</span>
+      <span class="mono">配色：大炎 PV 帧实测（墨黑 · 旧纸 · 赭红）｜动效时长为推断值</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Toast ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg aria-hidden="true"><use href="#ico-check"/></svg>
+  <span id="toastText">预约已提交</span>
+</div>
+<!-- ============ Modal ============ -->
+<div class="modal-scrim" id="modalScrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">藏品详情</h3>
+      <button class="iconbtn" id="modalClose" type="button" aria-label="关闭藏品详情"><svg aria-hidden="true"><use href="#ico-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function reduced(){ return mq.matches; }
+
+  /* ---------- Motion suite（移植自 skill assets/motion.js） ---------- */
+  var AKMotion = (function(){
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+    function randGlyph(ch){
+      if (/\d/.test(ch)) return String(Math.floor(Math.random() * 10));
+      if (/[A-Za-z]/.test(ch)) return String.fromCharCode((ch < 'a' ? 65 : 97) + Math.floor(Math.random() * 26));
+      return ch;
+    }
+    function scramble(el, final, opts){
+      opts = opts || {};
+      var ms = opts.ms == null ? 600 : opts.ms, delay = opts.delay || 0, cls = opts.cls === undefined ? 'is-scramble' : opts.cls;
+      var token = (el._akScr = (el._akScr || 0) + 1);
+      if (cls) el.classList.remove(cls);
+      if (reduced()) { el.textContent = final; return; }
+      var len = final.length, startAt = null;
+      el.setAttribute('aria-label', final);
+      if (cls) el.classList.add(cls);
+      function finish(){ el.textContent = final; el.removeAttribute('aria-label'); if (cls) el.classList.remove(cls); el._akScr = token + 1; }
+      function frame(ts){
+        if (el._akScr !== token) return;
+        if (startAt === null) startAt = ts + delay;
+        var t = ts < startAt ? 0 : Math.min(1, (ts - startAt) / ms);
+        var locked = Math.floor(t * len);
+        var out = final.slice(0, locked);
+        for (var i = locked; i < len; i++) out += randGlyph(final.charAt(i));
+        if (out !== el.textContent) el.textContent = out;
+        if (t < 1) { requestAnimationFrame(frame); return; }
+        finish();
+      }
+      requestAnimationFrame(frame);
+      setTimeout(function(){ if (el._akScr === token) finish(); }, delay + ms + 120);
+    }
+    function scrambleAll(root, opts){
+      opts = opts || {};
+      root = root || document;
+      var els = $$(opts.selector || '[data-final]', root);
+      var gap = els.length > 1 ? Math.min(40, 180 / (els.length - 1)) : 0;
+      els.forEach(function(el, i){
+        var f = el.getAttribute('data-final');
+        if (f == null) f = el.textContent.trim();
+        el.style.setProperty('--sc-ch', f.length + 'ch');
+        if (!reduced()) el.textContent = f.split('').map(randGlyph).join('');
+        scramble(el, f, { ms: opts.ms == null ? 600 : opts.ms, delay: i * gap, cls: opts.cls });
+      });
+    }
+    function reveal(els, origin, opts){
+      opts = opts || {};
+      if (!els) return;
+      if (!els.length) els = [els];
+      if (reduced()) return;
+      var dur = opts.duration || 500;
+      Array.prototype.forEach.call(els, function(el){
+        if (!el) return;
+        var rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var ox = origin && origin.x != null ? origin.x : rect.left;
+        var oy = origin && origin.y != null ? origin.y : rect.top;
+        var cx = clamp(ox, rect.left, rect.right) - rect.left;
+        var cy = clamp(oy, rect.top, rect.bottom) - rect.top;
+        var rad = Math.max(Math.hypot(cx, cy), Math.hypot(rect.width - cx, cy), Math.hypot(cx, rect.height - cy), Math.hypot(rect.width - cx, rect.height - cy));
+        el.style.setProperty('--rv-x', cx.toFixed(1) + 'px');
+        el.style.setProperty('--rv-y', cy.toFixed(1) + 'px');
+        el.style.setProperty('--rv-r', Math.ceil(rad + 6) + 'px');
+        el.style.setProperty('--rv-d', dur + 'ms');
+        el.classList.remove('ak-reveal-in');
+        void el.offsetWidth;
+        el.classList.add('ak-reveal-in');
+        var clean = function(){ el.classList.remove('ak-reveal-in'); el.removeEventListener('animationend', clean); };
+        el.addEventListener('animationend', clean);
+        setTimeout(clean, dur + 80);
+      });
+    }
+    function toast(el, opts){
+      if (!el) return;
+      opts = opts || {};
+      var hold = opts.hold == null ? 2000 : opts.hold;
+      clearTimeout(el._akToastIn); clearTimeout(el._akToastOut);
+      el.classList.remove('is-show', 'is-closing');
+      void el.offsetWidth;
+      el.classList.add('is-show');
+      if (reduced()) { el._akToastIn = setTimeout(function(){ el.classList.remove('is-show'); }, hold); return; }
+      el._akToastIn = setTimeout(function(){
+        el.classList.add('is-closing');
+        el._akToastOut = setTimeout(function(){ el.classList.remove('is-show', 'is-closing'); }, 160);
+      }, hold);
+    }
+    function openDialog(scrim){
+      if (!scrim) return;
+      clearTimeout(scrim._akDialogTimer);
+      scrim.classList.remove('is-closing');
+      scrim.hidden = false;
+      if (reduced()) return;
+      scrim.classList.remove('is-opening');
+      void scrim.offsetWidth;
+      scrim.classList.add('is-opening');
+      scrim._akDialogTimer = setTimeout(function(){ scrim.classList.remove('is-opening'); }, 300);
+    }
+    function closeDialog(scrim, done){
+      if (!scrim || scrim.hidden || scrim.classList.contains('is-closing')) return;
+      clearTimeout(scrim._akDialogTimer);
+      scrim.classList.remove('is-opening');
+      var restore = function(){ scrim.hidden = true; scrim.classList.remove('is-closing'); if (typeof done === 'function') done(); };
+      if (reduced()) { restore(); return; }
+      scrim.classList.add('is-closing');
+      scrim._akDialogTimer = setTimeout(restore, 190);
+    }
+    function markReading(root, selector){
+      root = root || document;
+      $$(selector || '.ak-mk', root).forEach(function(el){
+        el.classList.remove('is-reading');
+        void el.offsetWidth;
+        el.classList.add('is-reading');
+      });
+    }
+    function stagger(container, holdMs){
+      if (!container || reduced()) return;
+      var kids = Array.prototype.slice.call(container.children);
+      if (!kids.length) return;
+      kids.forEach(function(el, i){ el.style.setProperty('--i', String(i)); });
+      container.classList.remove('is-stagger');
+      void container.offsetWidth;
+      container.classList.add('is-stagger');
+      var total = (kids.length - 1) * 38 + 360;
+      clearTimeout(container._akStagTimer);
+      container._akStagTimer = setTimeout(function(){
+        container.classList.remove('is-stagger');
+        kids.forEach(function(el){ el.style.removeProperty('--i'); });
+      }, total);
+    }
+    return { scramble: scramble, scrambleAll: scrambleAll, reveal: reveal, toast: toast, openDialog: openDialog, closeDialog: closeDialog, markReading: markReading, stagger: stagger };
+  })();
+
+  function playHeroMotion(){
+    AKMotion.markReading(document, '.hero h1 .ak-mk');
+    AKMotion.scrambleAll($('.hero-stats'), { selector: '.stat-num' });
+  }
+
+  /* ---------- Boot: 卷轴展开 + 朱印落定 ---------- */
+  var boot = $('#boot'), bootBar = $('#bootBar'), bootPct = $('#bootPct'), bootPhase = $('#bootPhase'), bootSheet = $('#bootSheet');
+  var seals = $$('.boot-seal');
+  var SEAL_AT = [0.28, 0.60, 0.92];
+  var PHASES = [[0, '校验馆藏目录'], [0.34, '展开陈列卷轴'], [0.68, '开启馆门']];
+  var BOOT_MS = 1500, bootRaf = 0, bootStart = 0, bootDone = false, bootTimer = 0;
+
+  function paintBoot(p){
+    p = Math.max(0, Math.min(1, p));
+    bootBar.style.transform = 'scaleX(' + p + ')';
+    var pct = Math.round(p * 100);
+    bootPct.textContent = pct + '%';
+    $('#bootBarTrack').setAttribute('aria-valuenow', String(pct));
+    bootSheet.style.transform = 'scaleX(' + (0.04 + 0.96 * p) + ')';
+    for (var i = 0; i < PHASES.length; i++) { if (p >= PHASES[i][0]) bootPhase.textContent = PHASES[i][1]; }
+    seals.forEach(function(s, i){ s.classList.toggle('is-on', p >= SEAL_AT[i]); });
+  }
+  function bootFrame(now){
+    if (bootDone) return;
+    var t = Math.min(1, (now - bootStart) / BOOT_MS);
+    paintBoot(1 - Math.pow(1 - t, 1.5));
+    if (t < 1) bootRaf = requestAnimationFrame(bootFrame); else finishBoot(false);
+  }
+  function finishBoot(skip){
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    if (skip) paintBoot(1);
+    boot.classList.add('is-exit');
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function(){
+      boot.hidden = true;
+      boot.classList.remove('is-exit');
+      document.body.classList.add('is-ready');
+      playHeroMotion();
+    }, reduced() ? 0 : 420);
+  }
+  function startBoot(){
+    if (reduced()) { boot.hidden = true; document.body.classList.add('is-ready'); return; }
+    clearTimeout(bootTimer);
+    cancelAnimationFrame(bootRaf);
+    bootDone = false;
+    boot.hidden = false;
+    boot.classList.remove('is-exit');
+    document.body.classList.remove('is-ready');
+    paintBoot(0);
+    bootStart = performance.now();
+    bootRaf = requestAnimationFrame(bootFrame);
+  }
+  $('#bootSkip').addEventListener('click', function(e){ e.stopPropagation(); finishBoot(true); });
+  boot.addEventListener('click', function(){ finishBoot(true); });
+  document.addEventListener('keydown', function(e){
+    if (!boot.hidden && !bootDone) { e.preventDefault(); finishBoot(true); }
+  });
+  $('#replayBoot').addEventListener('click', startBoot);
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = $$('.reveal');
+  var revealIo = null;
+  function showAllReveal(){ revealEls.forEach(function(el){ el.classList.add('is-in'); }); }
+  if (reduced() || !('IntersectionObserver' in window)) {
+    showAllReveal();
+  } else {
+    revealIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        revealIo.unobserve(en.target);
+        var q = en.target.querySelector && en.target.querySelector('.quota');
+        if (q) AKMotion.scrambleAll(q, { selector: '.q-num' });
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ revealIo.observe(el); });
+  }
+
+  /* ---------- Nav current section ---------- */
+  var navLinks = $$('.nav a');
+  var secMap = {};
+  navLinks.forEach(function(a){ secMap[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){ a.removeAttribute('aria-current'); });
+        var link = secMap[en.target.id];
+        if (link) link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', 'dynasty', 'collection', 'galleries', 'visit'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) navIo.observe(el);
+    });
+  }
+
+  /* ---------- 01 Timeline ---------- */
+  var TIMELINE = [
+    { name:'先秦', en:'PRE-QIN', years:'前 2070 — 前 221', kw:'礼制初成 · 青铜铸鼎', relic:'饕餮纹青铜鼎', hall:'第一展厅 · 青铜礼制', desc:'从二里头到战国，青铜礼器与玉器构成早期礼制的物质骨架。鼎、簋、璧、琮在祭祀与册命之间确立了“器以藏礼”的秩序。' },
+    { name:'秦汉', en:'QIN & HAN', years:'前 221 — 220', kw:'大一统 · 简牍与漆器', relic:'云梦秦简（复制）', hall:'第三展厅 · 翰墨丹青', desc:'郡县制与书同文塑造了新的器物规范。竹木简牍记录律令与日常，漆器、铜镜与玉印成为身份与行政的凭证。' },
+    { name:'魏晋南北朝', en:'WEI-JIN', years:'220 — 589', kw:'民族交融 · 佛教东传', relic:'彩绘陶俑', hall:'第二展厅 · 玉与礼器', desc:'南北迁徙与佛教东传带来新的造型语汇。陶瓷俑、写经与金铜造像在动荡中呈现出多元而鲜活的日常。' },
+    { name:'隋唐', en:'SUI & TANG', years:'581 — 960', kw:'开放气象 · 金银与三彩', relic:'海兽葡萄纹铜镜', hall:'第一展厅 · 青铜礼制', desc:'丝路畅通，金银器、三彩陶与铜镜工艺达到高峰。器物造型饱满，纹样兼容并蓄，映照出开放而自信的时代气度。' },
+    { name:'宋元', en:'SONG & YUAN', years:'960 — 1368', kw:'文人意趣 · 瓷与书画', relic:'行书手卷', hall:'第三展厅 · 翰墨丹青', desc:'理学兴起与市井繁荣并行。宋瓷追求素雅釉色，书画从庙堂走向文人案头，元青花则开启外销瓷的新篇章。' },
+    { name:'明清', en:'MING & QING', years:'1368 — 1912', kw:'集大成 · 青花与宫廷工艺', relic:'青花缠枝梅瓶', hall:'第四展厅 · 窑火千年', desc:'景德镇御窑与宫廷造办处汇聚天下良工。青花、斗彩、珐琅与家具工艺臻于成熟，器物进入更广阔的海外市场。' }
+  ];
+  var tlTrack = $('#tlTrack'), tlIndex = -1;
+  TIMELINE.forEach(function(t, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tl-node ak-tab-expand';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', 'false');
+    b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="tl-en">' + t.en + '</span><b>' + t.name + '</b><span>' + t.years + '</span>';
+    b.addEventListener('click', function(e){
+      var r = b.getBoundingClientRect();
+      selectEra(i, (e.clientX || e.clientY) ? { x: e.clientX, y: e.clientY } : { x: r.left + r.width / 2, y: r.bottom });
+    });
+    b.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var n = (i + (e.key === 'ArrowRight' ? 1 : TIMELINE.length - 1)) % TIMELINE.length;
+      var nr = tlTrack.children[n].getBoundingClientRect();
+      selectEra(n, { x: nr.left + nr.width / 2, y: nr.bottom });
+      tlTrack.children[n].focus();
+    });
+    tlTrack.appendChild(b);
+  });
+  function selectEra(i, origin){
+    if (i === tlIndex) return;
+    tlIndex = i;
+    $$('.tl-node', tlTrack).forEach(function(b, j){ b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    var t = TIMELINE[i];
+    $('#tlName').textContent = t.name;
+    $('#tlYears').textContent = t.years;
+    $('#tlDesc').textContent = t.desc;
+    $('#tlKw').textContent = t.kw;
+    $('#tlRelic').textContent = t.relic;
+    $('#tlHall').textContent = t.hall;
+    if (origin) AKMotion.reveal($('#tlPanel'), origin, { duration: 500 });
+  }
+
+  /* ---------- 02 Collection ---------- */
+  var ITEMS = [
+    { id:'ding', sym:'ico-ding', code:'YAN-BZ-001', name:'饕餮纹青铜鼎', cat:'bronze', era:'商 · 前 13 世纪', material:'青铜', size:'通高 62.4 cm · 口径 48.2 cm', hall:'第一展厅 · 青铜礼制', level:'一级文物', lv:1, status:'on', statusText:'展出中', accession:'2008 年入藏', desc:'立耳、深腹、三柱足，腹部饰一周饕餮纹与云雷地纹。器形庄重，是商代晚期青铜礼器的典型式样，用于祭祀与宴飨。' },
+    { id:'mirror', sym:'ico-mirror', code:'YAN-TJ-042', name:'海兽葡萄纹铜镜', cat:'bronze', era:'唐 · 8 世纪', material:'青铜', size:'直径 18.6 cm · 缘厚 0.9 cm', hall:'第一展厅 · 青铜礼制', level:'二级文物', lv:2, status:'on', statusText:'展出中', accession:'2014 年入藏', desc:'圆形，兽钮，内区饰海兽与葡萄蔓枝，外区作云气纹。纹样融合中原传统与西域题材，是唐代铜镜中的常见品类。' },
+    { id:'bi', sym:'ico-bi', code:'YAN-YQ-014', name:'谷纹玉璧', cat:'jade', era:'战国 · 前 4 世纪', material:'和田青玉', size:'直径 21.4 cm · 孔径 5.2 cm', hall:'第二展厅 · 玉与礼器', level:'一级文物', lv:1, status:'on', statusText:'展出中', accession:'2003 年入藏', desc:'青玉质，局部沁色。肉部减地起谷纹，排列规整，内外缘各起一周弦纹。玉璧在先秦礼制中用于祭祀与朝聘。' },
+    { id:'seal', sym:'ico-seal', code:'YAN-YS-071', name:'蟠龙钮玉印', cat:'jade', era:'汉 · 前 1 世纪', material:'青白玉', size:'印面 2.6 × 2.6 cm · 通高 3.1 cm', hall:'第二展厅 · 玉与礼器', level:'一级文物', lv:1, status:'on', statusText:'展出中', accession:'2011 年入藏', desc:'方形印台，上雕蟠龙钮，印面阴刻篆书四字。玉印为身份凭证，蟠龙钮制式反映汉代印绶制度的等级秩序。' },
+    { id:'vase', sym:'ico-vase', code:'YAN-TC-027', name:'青花缠枝梅瓶', cat:'ceramic', era:'明 · 15 世纪', material:'瓷', size:'通高 36.8 cm · 口径 6.2 cm', hall:'第四展厅 · 窑火千年', level:'二级文物', lv:2, status:'on', statusText:'展出中', accession:'2016 年入藏', desc:'小口、丰肩、收腹。通体以钴料绘缠枝花卉，青花发色浓艳，釉面温润，为明代御窑青花陈设器的代表器形。' },
+    { id:'figurine', sym:'ico-figurine', code:'YAN-TY-058', name:'彩绘陶仕女俑', cat:'ceramic', era:'唐 · 8 世纪', material:'陶', size:'通高 42.0 cm · 底宽 11.5 cm', hall:'第二展厅 · 玉与礼器', level:'三级文物', lv:3, status:'restore', statusText:'修复中', accession:'2019 年入藏', desc:'泥质灰陶，原施白衣彩绘，现存残彩。高髻、窄袖、长裙，作恭立姿态。因表面彩绘酥粉，当前在文物保护中心进行加固修复。' },
+    { id:'slips', sym:'ico-slips', code:'YAN-SH-036', name:'云梦秦简（复制）', cat:'calligraphy', era:'秦 · 前 3 世纪', material:'竹木简 · 墨书', size:'简长 23.1 cm · 宽 0.6 cm', hall:'第三展厅 · 翰墨丹青', level:'二级文物', lv:2, status:'on', statusText:'展出中', accession:'2006 年入藏', desc:'原简出土于湖北云梦睡虎地，内容为秦代律令与文书。展陈为复制件，以呈现秦隶墨书的结体与书写节奏，原件藏于库房。' },
+    { id:'scroll', sym:'ico-scroll', code:'YAN-SH-088', name:'行书手卷', cat:'calligraphy', era:'宋 · 11 世纪', material:'纸本墨书', size:'纵 28.4 cm · 横 312.0 cm', hall:'第三展厅 · 翰墨丹青', level:'一级文物', lv:1, status:'store', statusText:'库藏', accession:'2001 年入藏', desc:'纸本，行书长卷，共 86 行。笔势连贯，墨色有浓淡变化。因纸本对光照敏感，按轮换制度入库休眠，下次展出时间为 2027 年春季。' }
+  ];
+  var colGrid = $('#colGrid'), seg = $('#colSeg'), segBtns = $$('button', seg), curCat = 'all';
+  segBtns.forEach(function(b){ b.classList.add('ak-tab-expand'); });
+
+  function statusBadge(it){ return '<span class="badge badge--' + it.status + '">' + it.statusText + '</span>'; }
+
+  function renderCollection(cat){
+    colGrid.innerHTML = '';
+    var list = ITEMS.filter(function(it){ return cat === 'all' || it.cat === cat; });
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.className = 'col-empty';
+      empty.textContent = '该材质下暂无藏品，切换其他分类查看。';
+      colGrid.appendChild(empty);
+      return;
+    }
+    list.forEach(function(it){
+      var card = document.createElement('article');
+      card.className = 'col-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', it.name + '，' + it.era + '，' + it.statusText + '，查看详情');
+      card.innerHTML = '<div class="col-top"><span class="plate plate--l' + it.lv + '"><svg aria-hidden="true"><use href="#' + it.sym + '"/></svg></span><span class="col-code">' + it.code + '<br>' + statusBadge(it) + '</span></div>' +
+        '<h3>' + it.name + '</h3>' +
+        '<div class="col-meta">' + it.era + ' · ' + it.material + ' · ' + it.level + '</div>' +
+        '<div class="col-foot"><span>' + it.hall + '</span><svg aria-hidden="true"><use href="#ico-arrow"/></svg></div>';
+      card.addEventListener('click', function(){ openModal(it, card); });
+      card.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(it, card); }
+      });
+      colGrid.appendChild(card);
+    });
+    AKMotion.stagger(colGrid);
+  }
+  segBtns.forEach(function(b, i){
+    b.addEventListener('click', function(e){
+      if (b.dataset.cat === curCat) return;
+      curCat = b.dataset.cat;
+      segBtns.forEach(function(x, j){ x.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      seg.style.setProperty('--seg-i', String(i));
+      seg.classList.remove('is-switching');
+      void seg.offsetWidth;
+      seg.classList.add('is-switching');
+      setTimeout(function(){ seg.classList.remove('is-switching'); }, 300);
+      renderCollection(curCat);
+      var r = b.getBoundingClientRect();
+      var o = (e.clientX || e.clientY) ? { x: e.clientX, y: e.clientY } : { x: r.left + r.width / 2, y: r.bottom };
+      AKMotion.reveal(colGrid, o, { duration: 500 });
+    });
+  });
+
+  /* ---------- Modal ---------- */
+  var modalScrim = $('#modalScrim'), modalBody = $('#modalBody'), modalClose = $('#modalClose'), lastFocus = null;
+  function openModal(it, trigger){
+    lastFocus = trigger || document.activeElement;
+    $('#modalTitle').textContent = it.name;
+    modalBody.innerHTML = '<div class="modal-plate"><svg aria-hidden="true"><use href="#' + it.sym + '"/></svg></div>' +
+      '<div><dl class="modal-fields">' +
+      '<div><dt>编号</dt><dd class="mono">' + it.code + '</dd></div>' +
+      '<div><dt>年代</dt><dd>' + it.era + '</dd></div>' +
+      '<div><dt>材质</dt><dd>' + it.material + '</dd></div>' +
+      '<div><dt>尺寸</dt><dd>' + it.size + '</dd></div>' +
+      '<div><dt>等级</dt><dd>' + it.level + '</dd></div>' +
+      '<div><dt>展厅</dt><dd>' + it.hall + '</dd></div>' +
+      '<div><dt>状态</dt><dd>' + statusBadge(it) + '</dd></div>' +
+      '<div><dt>入藏</dt><dd>' + it.accession + '</dd></div>' +
+      '</dl><p class="modal-desc">' + it.desc + '</p></div>';
+    AKMotion.openDialog(modalScrim);
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+  function closeModal(){
+    if (modalScrim.hidden || modalScrim.classList.contains('is-closing')) return;
+    AKMotion.closeDialog(modalScrim, function(){
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    });
+  }
+  modalClose.addEventListener('click', closeModal);
+  modalScrim.addEventListener('click', function(e){ if (e.target === modalScrim) closeModal(); });
+  modalScrim.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modalScrim).filter(function(el){ return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- 03 Galleries ---------- */
+  var HALLS = [
+    { id:'h1', name:'序厅 · 文明曙光', floor:'1F', area:420, count:86, status:'open', desc:'以时间轴与地形沙盘概述中华文明的地理与纪年，作为参观动线的起点。' },
+    { id:'h2', name:'第一展厅 · 青铜礼制', floor:'1F', area:680, count:214, status:'open', desc:'按食器、酒器、乐器、兵器四类陈列青铜礼器，重点展品为饕餮纹青铜鼎与海兽葡萄纹铜镜。' },
+    { id:'h3', name:'第二展厅 · 玉与礼器', floor:'1F', area:520, count:158, status:'open', desc:'从祭玉到佩玉，呈现玉璧、玉琮、玉印的形制演变与治玉工艺。' },
+    { id:'h4', name:'第三展厅 · 翰墨丹青', floor:'2F', area:610, count:132, status:'open', desc:'陈列简牍、写经与书画卷轴，展柜恒温恒湿，照度控制在 50 lux 以内。' },
+    { id:'h5', name:'第四展厅 · 窑火千年', floor:'2F', area:480, count:176, status:'maint', desc:'以青瓷、白瓷、青花三条线索呈现窑业技术。当前进行展柜改造，预计 12 月 26 日恢复开放。' },
+    { id:'h6', name:'尾厅 · 今日大炎', floor:'2F', area:300, count:48, status:'open', desc:'以当代设计与非遗工艺回应传统，设观众留言墙与文创陈列。' }
+  ];
+  var hallList = $('#hallList'), hallShapes = $$('.hall-shape'), mapDetail = $('#mapDetail');
+  HALLS.forEach(function(h){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hall-row';
+    b.dataset.hall = h.id;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span><span class="h-name">' + h.name + '</span><span class="h-sub" style="display:block">' + h.floor + ' · ' + h.area + ' ㎡ · 展品 ' + h.count + ' 件</span></span>' +
+      '<span class="h-meta"><span class="badge badge--' + (h.status === 'open' ? 'on' : 'restore') + '">' + (h.status === 'open' ? '开放中' : '维护中') + '</span></span>';
+    b.addEventListener('click', function(){ selectHall(h.id); });
+    hallList.appendChild(b);
+  });
+  AKMotion.stagger(hallList);
+  hallShapes.forEach(function(g){
+    g.addEventListener('click', function(){ selectHall(g.dataset.hall); });
+    g.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectHall(g.dataset.hall); }
+    });
+  });
+  function selectHall(id){
+    var h = HALLS.filter(function(x){ return x.id === id; })[0];
+    if (!h) return;
+    hallShapes.forEach(function(g){
+      var on = g.dataset.hall === id;
+      g.classList.toggle('is-active', on);
+      g.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('.hall-row', hallList).forEach(function(b){
+      var on = b.dataset.hall === id;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    mapDetail.innerHTML = '<b>' + h.name + '</b> · ' + h.floor + ' · ' + h.area + ' ㎡ · 展品 ' + h.count + ' 件 · ' + (h.status === 'open' ? '开放中' : '维护中') + '<br>' + h.desc;
+    mapDetail.classList.remove('is-swap');
+    void mapDetail.offsetWidth;
+    mapDetail.classList.add('is-swap');
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = $('#toast');
+  function showToast(msg){
+    $('#toastText').textContent = msg;
+    AKMotion.toast(toast);
+  }
+
+  /* ---------- 04 Reservation ---------- */
+  var form = $('#reserveForm'), success = $('#formSuccess');
+  var dateInput = $('#fDate'), submitting = false;
+  function iso(d){
+    var m = String(d.getMonth() + 1), dd = String(d.getDate());
+    if (m.length < 2) m = '0' + m;
+    if (dd.length < 2) dd = '0' + dd;
+    return d.getFullYear() + '-' + m + '-' + dd;
+  }
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  dateInput.min = iso(today);
+  dateInput.value = iso(new Date(today.getTime() + 86400000));
+
+  var fields = [
+    { el: $('#fDate'), err: $('#errDate'), test: function(v){ if (!v) return '请选择参观日期'; if (v < dateInput.min) return '参观日期不能早于今天'; return ''; } },
+    { el: $('#fSlot'), err: $('#errSlot'), test: function(v){ return v ? '' : '请选择入馆时段'; } },
+    { el: $('#fTicket'), err: $('#errTicket'), test: function(v){ return v ? '' : '请选择票种'; } },
+    { el: $('#fCount'), err: $('#errCount'), test: function(v){ var n = Number(v); if (!v || !Number.isInteger(n) || n < 1 || n > 5) return '参观人数需为 1 至 5 的整数'; return ''; } },
+    { el: $('#fName'), err: $('#errName'), test: function(v){ if (!v.trim()) return '请填写预约人姓名'; if (v.trim().length < 2) return '姓名至少填写 2 个字符'; return ''; } },
+    { el: $('#fPhone'), err: $('#errPhone'), test: function(v){ return /^1[3-9]\d{9}$/.test(v.trim()) ? '' : '请输入 11 位有效手机号'; } }
+  ];
+  function clearField(f){
+    f.err.hidden = true;
+    f.err.textContent = '';
+    f.el.removeAttribute('aria-invalid');
+  }
+  function setFieldError(f, msg){
+    f.err.textContent = msg;
+    f.err.hidden = false;
+    f.el.setAttribute('aria-invalid', 'true');
+  }
+  fields.forEach(function(f){
+    var evt = f.el.tagName === 'SELECT' || f.el.type === 'date' ? 'change' : 'input';
+    f.el.addEventListener(evt, function(){ if (!f.err.hidden) clearField(f); });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var firstBad = null;
+    fields.forEach(function(f){
+      var msg = f.test(f.el.value);
+      if (msg) { setFieldError(f, msg); if (!firstBad) firstBad = f.el; }
+      else clearField(f);
+    });
+    if (firstBad) { firstBad.focus(); return; }
+    var dateVal = dateInput.value;
+    var no = 'YH-' + dateVal.replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+    $('#successNo').textContent = '预约编号 ' + no;
+    $('#okDate').textContent = dateVal;
+    $('#okSlot').textContent = $('#fSlot').value;
+    $('#okTicket').textContent = $('#fTicket').value;
+    $('#okCount').textContent = $('#fCount').value + ' 人';
+    $('#okName').textContent = $('#fName').value.trim();
+    if (submitting) return;
+    submitting = true;
+    var submitBtn = $('#submitBtn');
+    submitBtn.classList.add('is-done');
+    showToast('预约已提交，编号 ' + no);
+    setTimeout(function(){
+      submitBtn.classList.remove('is-done');
+      submitting = false;
+      form.hidden = true;
+      success.hidden = false;
+      success.tabIndex = -1;
+      success.focus();
+    }, reduced() ? 0 : 480);
+  });
+  $('#againBtn').addEventListener('click', function(){
+    success.hidden = true;
+    form.hidden = false;
+    submitting = false;
+    form.reset();
+    dateInput.value = iso(new Date(today.getTime() + 86400000));
+    fields.forEach(clearField);
+    dateInput.focus();
+  });
+
+  /* ---------- Init ---------- */
+  selectEra(0);
+  renderCollection('all');
+  selectHall('h1');
+  if (reduced()) { boot.hidden = true; document.body.classList.add('is-ready'); }
+  else { startBoot(); }
+
+  function onMqChange(){
+    if (mq.matches) {
+      cancelAnimationFrame(bootRaf);
+      clearTimeout(bootTimer);
+      boot.hidden = true;
+      bootDone = true;
+      document.body.classList.add('is-ready');
+      showAllReveal();
+    }
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onMqChange);
+  else if (mq.addListener) mq.addListener(onMqChange);
+})();
+</script>
+</body>
+</html>

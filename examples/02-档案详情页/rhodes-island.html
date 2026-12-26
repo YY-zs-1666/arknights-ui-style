@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN" data-ak-faction="rhodes-island">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B3 模块化库区 · 应急医疗物资周转档案 | 罗德岛 仓储调度中心</title>
+<meta name="description" content="罗德岛 B3 模块化库区应急医疗物资周转档案：库区结构、周转流程与温控记录。演示页面，内容为虚构展示用途。">
+<style>
+:root{
+  --ink-900:#0B0B0D;--ink-800:#131114;--ink-700:#1D1E20;--ink-600:#2D2C2F;--ink-500:#323132;
+  --g-600:#565961;--g-500:#7B818A;--g-400:#9599A1;--g-300:#C0C2C6;--g-200:#D8D8D6;--g-100:#E9EAEB;--paper:#FDFDFD;
+  --hz:#F7C600;--org:#F2A23A;--cy:#22C8E6;--red:#E23B2E;--grn:#4EAC72;--rh:#0795D5;
+  --line:rgba(19,17,20,.16);--line2:rgba(19,17,20,.34);--line3:rgba(19,17,20,.08);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-display:var(--ak-font-sans);
+  --pad:clamp(20px,4vw,52px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g-100);color:var(--ink-700);font-family:var(--ak-font-sans);font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+svg{display:block}
+::selection{background:var(--hz);color:var(--ink-900)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+
+/* dark top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink-800);color:var(--paper);border-bottom:1px solid var(--ink-900)}
+.bar-in{display:flex;align-items:center;gap:14px;height:54px;font-family:var(--ak-font-condensed);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-300)}
+.bar-in .mk{width:18px;height:18px;background:var(--hz);clip-path:polygon(0 0,100% 0,100% 66%,66% 100%,0 100%)}
+.bar-in b{color:var(--paper);font-weight:700;letter-spacing:.16em}
+.bar-in i{font-style:normal;color:var(--g-600)}
+.back{margin-left:auto;display:inline-flex;align-items:center;height:32px;padding:0 16px;border:1px solid rgba(253,253,253,.34);color:var(--paper);clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));transition:background .15s,color .15s}
+.back:hover{background:var(--hz);border-color:var(--hz);color:var(--ink-900)}
+
+/* document head */
+.doc{padding:clamp(28px,4vw,50px) 0 22px}
+.micro{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-condensed);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-700);margin-bottom:16px}
+.micro::before{content:"";width:22px;height:2px;background:var(--ink-800)}
+.micro em{font-style:normal;color:var(--g-500)}
+.micro .stamp{margin-left:auto;font-family:var(--ak-font-sans);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--red);border:1px solid var(--red);padding:2px 10px;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+h1{font-weight:900;font-size:clamp(30px,4vw,54px);line-height:1.14;letter-spacing:.01em;transform:skewX(-6deg);transform-origin:left bottom;margin-left:.12em}
+h1 span{display:block}
+h1 .l2{color:var(--g-600)}
+.sub{margin-top:18px;max-width:42em;color:var(--g-600);font-size:14.5px}
+.metabar{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;background:var(--ink-800);color:var(--paper)}
+.metabar div{padding:14px 18px 13px}
+.metabar div+div{border-left:1px solid rgba(253,253,253,.18)}
+.metabar span{display:block;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g-300)}
+.metabar b{display:block;font-family:var(--ak-font-mono);font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:3px;letter-spacing:.02em}
+.metabar b.ok{color:var(--grn)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:clamp(22px,3vw,40px);align-items:start;padding-bottom:44px}
+.toc{position:sticky;top:78px;margin-top:24px}
+.toc>b{display:block;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--g-600);padding-bottom:8px;border-bottom:1px solid var(--line2);margin-bottom:6px}
+.toc a{display:flex;align-items:center;gap:12px;padding:9px 10px 9px 14px;font-size:13.5px;color:var(--g-600);border-bottom:1px solid var(--line3);position:relative;transition:background .15s,color .15s}
+.toc a em{font-style:normal;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.12em;color:var(--g-500);font-variant-numeric:tabular-nums}
+.toc a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent}
+.toc a:hover{color:var(--ink-700);background:var(--paper)}
+.toc a.on{color:var(--ink-900);font-weight:700;background:var(--paper)}
+.toc a.on em{color:var(--ink-900)}
+.toc a.on::before{background:var(--hz)}
+.toc .hint{margin-top:14px;font-size:11.5px;color:var(--g-500);line-height:1.7;padding-left:14px}
+
+article{min-width:0}
+.sec{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,2.6vw,32px);margin-top:22px;scroll-margin-top:76px}
+.sec:first-child{margin-top:0}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line2);margin-bottom:16px}
+.sec-h .no{font-family:var(--ak-font-condensed);font-weight:700;font-size:13px;letter-spacing:.14em;background:var(--ink-800);color:var(--hz);padding:2px 8px}
+.sec-h h2{font-weight:900;font-size:clamp(20px,2.2vw,26px);letter-spacing:.02em;transform:skewX(-6deg)}
+.sec-h .en{margin-left:auto;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--g-500)}
+.sec p{color:var(--g-600);line-height:1.72}
+.sec p+p{margin-top:10px}
+.sec strong{color:var(--ink-900);font-weight:800}
+.quote{margin-top:16px;padding:12px 16px;border-left:3px solid var(--hz);background:var(--ink-800);color:var(--paper);font-size:14px}
+.quote em{font-style:normal;color:var(--g-400);display:block;margin-top:6px;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+
+.fig{margin-top:18px;position:relative;background:var(--ink-800);overflow:hidden;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.fig img{width:100%;height:236px;object-fit:cover;display:block;filter:grayscale(.3) contrast(1.08) brightness(.86)}
+.fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(11,11,13,.72) 100%)}
+.fig figcaption{position:absolute;left:16px;bottom:12px;z-index:1;color:var(--paper);font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.fig .cnr{position:absolute;right:0;top:0;z-index:2;background:var(--hz);color:var(--ink-900);font-family:var(--ak-font-condensed);font-weight:700;font-size:12px;letter-spacing:.14em;padding:3px 10px}
+
+.tbl{margin-top:16px;border:1px solid var(--line);overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+.tbl th{font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:left;color:var(--paper);background:var(--ink-800);padding:9px 14px;white-space:nowrap}
+.tbl td{padding:8px 14px;border-top:1px solid var(--line3);color:var(--g-600)}
+.tbl tbody tr:first-child td{border-top:0}
+.tbl td b{color:var(--ink-900);font-weight:700}
+.tbl td.num{font-family:var(--ak-font-mono);font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-700)}
+.tbl tbody tr:hover td{background:var(--g-100)}
+.tag{display:inline-block;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:1px 8px;border:1px solid currentColor;color:var(--grn);clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%)}
+.tag.warn{color:#8D7322}
+.tag.red{color:var(--red)}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.flow li{background:var(--ink-800);color:var(--paper);padding:16px 16px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);position:relative}
+.flow em{font-style:normal;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;color:var(--hz);font-weight:700}
+.flow b{display:block;font-weight:900;font-size:15.5px;margin:4px 0 4px;letter-spacing:.03em}
+.flow span{font-size:12px;color:var(--g-300);line-height:1.65;display:block}
+
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:22px;padding:22px 24px;background:var(--paper);border:1px solid var(--line2);position:relative}
+.sign::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hz)}
+.sign h2{font-weight:900;font-size:20px;letter-spacing:.02em;transform:skewX(-6deg)}
+.sign p{font-size:12.5px;color:var(--g-600);margin-top:6px}
+.sign .seal{width:88px;height:88px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-weight:900;font-size:12px;line-height:1.45;letter-spacing:.1em;transform:rotate(-9deg);flex:none;background:rgba(226,59,46,.05)}
+
+.ft{border-top:1px solid var(--line2);background:var(--paper)}
+.ft .strip{height:8px;background:repeating-linear-gradient(-45deg,var(--ink-800) 0 10px,var(--hz) 10px 20px)}
+.ft-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0 26px;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--g-500)}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.toc{display:none}.metabar{grid-template-columns:repeat(2,1fr)}.metabar div:nth-child(3){border-left:0}.metabar div:nth-child(n+3){border-top:1px solid rgba(253,253,253,.18)}.flow{grid-template-columns:repeat(2,1fr)}}
+
+
+/* bg image layer in doc header */
+.doc{position:relative;overflow:hidden}
+.doc-bg{position:absolute;right:0;top:0;bottom:0;width:52%;z-index:0;background:url("../../assets/bg/罗德岛/rhodes-03-dispatch-hall.webp") center/cover no-repeat;opacity:.20;filter:grayscale(.5) contrast(1.04);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#0B0B0D 46%);mask-image:linear-gradient(90deg,transparent 0,#0B0B0D 46%)}
+.doc .wrap,.doc>.micro,.doc>h1,.doc>p,.doc>.metabar{position:relative;z-index:1}
+.doc>.micro,.doc>h1,.doc>p,.doc>.metabar{position:relative;z-index:1}
+
+/* reading progress + replay */
+.bar-p{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--hz)}
+.bar{position:sticky}
+.bar{position:sticky}
+.bar .bar-p{position:absolute}
+.bar-r{position:relative}
+.bar .rel{position:relative}
+.bar-replay{font:inherit;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-300);background:transparent;border:1px solid rgba(253,253,253,.30);height:28px;padding:0 10px;cursor:pointer;margin-left:10px}
+.bar-replay:hover{color:var(--hz);border-color:var(--hz)}
+.bar{position:sticky}
+.bar-in{position:relative}
+
+/* boot: paper print + stamp */
+.boot{position:fixed;inset:0;z-index:100;background:var(--g-100);color:var(--ink-700);display:grid;place-items:center;overflow:hidden}
+.boot.is-out{transform:translateY(100%);opacity:0;transition:transform .42s cubic-bezier(.7,0,.2,1),opacity .42s linear}
+.boot-in{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:center;width:min(820px,88vw)}
+.printer{position:relative;width:230px;border:1px solid var(--ink-800);background:var(--paper);padding:0}
+.printer .slot{height:16px;background:var(--ink-800);display:flex;align-items:center;justify-content:center}
+.printer .slot i{display:block;width:120px;height:2px;background:var(--hz)}
+.sheet{position:relative;height:236px;overflow:hidden;background:var(--paper);padding:16px 18px}
+.sheet .ln{height:4px;background:var(--g-200);margin-bottom:9px;transition:background .12s}
+.sheet .ln.on{background:var(--ink-700)}
+.sheet .ln.w1{width:56%}.sheet .ln.w2{width:88%}.sheet .ln.w3{width:72%}.sheet .ln.w4{width:44%}
+.sheet .hd{position:absolute;left:0;right:0;height:2px;background:var(--hrz,var(--red));top:0;opacity:.85;transition:top .05s linear}
+.sheet .stamp{position:absolute;right:12px;bottom:12px;width:56px;height:56px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:900;font-size:10px;line-height:1.3;display:grid;place-items:center;text-align:center;transform:rotate(-12deg) scale(1.6);opacity:0;transition:transform .2s cubic-bezier(.7,0,.2,1),opacity .2s}
+.sheet .stamp.on{opacity:1;transform:rotate(-12deg) scale(1)}
+.printer .tray{height:14px;background:var(--ink-800)}
+.boot-r .bk{font-family:var(--ak-font-condensed);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--g-600)}
+.boot-r .bt1{font-family:var(--ak-font-mono);font-weight:700;font-size:30px;letter-spacing:.02em;margin-top:8px;color:var(--ink-900)}
+.boot-r .bt2{font-weight:900;font-size:20px;letter-spacing:.03em;margin-top:4px;color:var(--ink-700)}
+.bnum{display:flex;align-items:baseline;gap:8px;margin-top:18px;font-family:var(--ak-font-condensed);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink-900)}
+.bnum span{font-size:52px}
+.bnum i{font-style:normal;font-size:16px;color:var(--g-600);font-family:var(--ak-font-sans);font-weight:600}
+.stg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;border-top:1px solid var(--line2);padding-top:10px}
+.stg li{font-size:12px;color:var(--g-500)}
+.stg li.on{color:var(--ink-900);font-weight:700}
+.stg li.on::before{content:"//";color:var(--red);margin-right:4px}
+.bmeta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-600)}
+.bmeta #bPct{color:var(--ink-900);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.bskip{font:inherit;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:var(--ink-800);border:0;padding:7px 16px;margin-top:12px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+.bskip:hover{background:var(--red)}
+@media (prefers-reduced-motion: reduce){.boot{display:none}}
+@media(max-width:760px){.boot-in{grid-template-columns:1fr}.printer{display:none}}
+
+</style>
+<noscript><style>.boot{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="boot" id="boot" role="dialog" aria-label="加载中：档案打印" aria-live="polite">
+  <div class="boot-in">
+    <div class="printer" aria-hidden="true">
+      <div class="slot"><i></i></div>
+      <div class="sheet" id="sheet">
+        <span class="hd" id="pHead"></span>
+        <div class="ln w1"></div><div class="ln w2"></div><div class="ln w3"></div><div class="ln w4"></div>
+        <div class="ln w2"></div><div class="ln w3"></div><div class="ln w1"></div><div class="ln w2"></div>
+        <div class="ln w4"></div><div class="ln w1"></div><div class="ln w3"></div><div class="ln w2"></div>
+        <div class="ln w1"></div><div class="ln w4"></div><div class="ln w3"></div><div class="ln w2"></div>
+        <div class="ln w1"></div><div class="ln w4"></div>
+        <span class="stamp" id="pStamp">已归档<br>RI-B3</span>
+      </div>
+      <div class="tray"></div>
+    </div>
+    <div class="boot-r">
+      <div class="bk">// ARCHIVE TERMINAL · RI-B3-0217</div>
+      <div class="bt1">RI-B3-0217</div>
+      <div class="bt2">应急医疗物资周转档案 · 打印归档</div>
+      <div class="bnum"><span id="bCount">00</span><i>/ 18 行</i></div>
+      <ul class="stg" id="bStg"><li>校验档案编号</li><li>调取批次记录</li><li>打印正文</li><li>加盖归档章</li><li>卷宗就绪</li></ul>
+      <div class="bmeta"><span id="bPct" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span><span>CLICK / ESC 跳过</span></div>
+      <button type="button" class="bskip" id="bSkip">跳过加载 &gt;&gt;</button>
+    </div>
+  </div>
+</div>
+<div class="bar">
+  <div class="wrap bar-in">
+    <span class="mk" aria-hidden="true"></span>
+    <span>罗德岛 // Logistics</span><i>/</i><span>Archive</span><i>/</i><b>RI-B3-0217</b>
+    <a class="back" href="../04-控制台/rhodes-island.html">返回仓储总览 &gt;&gt;</a>
+    <button type="button" class="bar-replay" id="replay">重播加载</button>
+  </div>
+  <span class="bar-p" id="barP" aria-hidden="true"></span>
+</div>
+
+<header class="doc wrap">
+  <div class="doc-bg" aria-hidden="true"></div>
+  <div class="micro">// ARCHIVE · RI-B3-0217 · REV.04 <em>仓储调度中心 汇编</em><span class="stamp">内部传阅</span></div>
+  <h1><span>B3 模块化库区</span><span class="l2">应急医疗物资周转档案</span></h1>
+  <p class="sub">本档案记录 B3 模块化库区在一次突发医疗物资补给期间，从到港卸货、入库复核到末端配送的全过程，由仓储调度中心汇编并归档。</p>
+  <div class="metabar">
+    <div><span>档案编号 // File No.</span><b>RI-B3-0217</b></div>
+    <div><span>归档时间 // Date</span><b>1098-11-06 06:40</b></div>
+    <div><span>编制 // By</span><b>仓储调度中心</b></div>
+    <div><span>状态 // Status</span><b class="ok">已归档 · 闭环</b></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <article>
+    <section class="sec" id="s1">
+      <div class="sec-h"><span class="no">// 01</span><h2>摘要</h2><span class="en">Summary</span></div>
+      <p>本次周转为应急医疗物资补给，由外环泊位 D-02 到港，经舰内轨道车转运至 B3 模块化库区。货物以冷链药品与一次性医用耗材为主，共 <strong>48 托盘</strong>，分两批入库。</p>
+      <p>B3 库区在入库前先释放东侧 8 个标准库位并完成预冷，确保 2–8 ℃ 温区在货物入位前稳定达标。整个周转自到港至医疗舱签收用时 <strong>2 小时 12 分</strong>，较常规流程缩短约四成。</p>
+      <p class="quote">「把急的物资放在最前面，把剩下的放在最能找到的地方。这是后勤唯一需要记住的两句话。」<em>调度中心当班记录 // 05:52</em></p>
+    </section>
+
+    <section class="sec" id="s2">
+      <div class="sec-h"><span class="no">// 02</span><h2>库区结构</h2><span class="en">Zone Layout</span></div>
+      <p>B3 模块化库区沿舰内干道布置，由恒温库、冷链库与暂存缓冲三部分组成，可经由轨道车与医疗舱直连。库位采用标准托盘位编号，单元可按任务需要快速重组。</p>
+      <figure class="fig">
+        <span class="cnr">B3 // 现场</span>
+        <img src="../../assets/bg/罗德岛/rhodes-04-rack-aisle.webp" alt="B3 模块化库区货架通道" width="980" height="560">
+        <figcaption>B3 库区东侧货架通道 · 冷链柜位于通道尽头</figcaption>
+      </figure>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>分区</th><th>温区</th><th>库位数</th><th>本次占用</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td><b>A 区 · 恒温耗材</b></td><td class="num">18–26 ℃</td><td class="num">28</td><td class="num">22 / 28</td><td><span class="tag">正常</span></td></tr>
+            <tr><td><b>B 区 · 冷链药品</b></td><td class="num">2–8 ℃</td><td class="num">24</td><td class="num">21 / 24</td><td><span class="tag">正常</span></td></tr>
+            <tr><td><b>C 区 · 冷链药品</b></td><td class="num">2–8 ℃</td><td class="num">20</td><td class="num">19 / 20</td><td><span class="tag warn">库容预警</span></td></tr>
+            <tr><td><b>D 区 · 暂存缓冲</b></td><td class="num">常温</td><td class="num">16</td><td class="num">10 / 16</td><td><span class="tag">正常</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="s3">
+      <div class="sec-h"><span class="no">// 03</span><h2>周转流程</h2><span class="en">Turnover Flow</span></div>
+      <p>单据、实物与温控记录在每一个节点同步核验，未通过核验的批次就地冻结，不进入下一环节。</p>
+      <ol class="flow">
+        <li><em>STEP 01</em><b>到港交接</b><span>泊位 D-02 核对箱单与封签，记录外包装状态。</span></li>
+        <li><em>STEP 02</em><b>入库复核</b><span>扫码绑定批次，抽检包装与随箱温度计。</span></li>
+        <li><em>STEP 03</em><b>分区入位</b><span>冷链优先入 B/C 区，按效期由近至远排位。</span></li>
+        <li><em>STEP 04</em><b>末端配送</b><span>按医疗舱需求波次拣选，封包后直送签收。</span></li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s4">
+      <div class="sec-h"><span class="no">// 04</span><h2>温控记录节选</h2><span class="en">Cold-chain Log</span></div>
+      <p>冷链批次在库期间每小时记录一次温度，超限将同时触发库区声光提示与调度中心工单。</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>时间</th><th>库位</th><th>温度</th><th>记录方式</th><th>判定</th></tr></thead>
+          <tbody>
+            <tr><td class="num">05:00</td><td class="num">B3-C-07</td><td class="num">4.2 ℃</td><td>自动</td><td><span class="tag">合格</span></td></tr>
+            <tr><td class="num">05:30</td><td class="num">B3-C-09</td><td class="num">5.0 ℃</td><td>自动</td><td><span class="tag">合格</span></td></tr>
+            <tr><td class="num">06:00</td><td class="num">B3-C-11</td><td class="num">5.8 ℃</td><td>人工复测</td><td><span class="tag warn">接近上限</span></td></tr>
+            <tr><td class="num">06:40</td><td class="num">B3-C-11</td><td class="num">4.6 ℃</td><td>自动</td><td><span class="tag">合格</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">批次全程冷链未中断，抽检 12 箱外观与封签完好，已交付医疗舱并完成签收。</p>
+    </section>
+
+    <div class="sign" id="s5">
+      <div>
+        <h2>签章归档</h2>
+        <p>仓储调度中心 · 当班调度员 签字确认 · 1098-11-06 06:40</p>
+        <p>本文为演示页面，机构、人物与数据均为虚构展示用途。</p>
+      </div>
+      <div class="seal" aria-hidden="true">罗德岛<br>后勤调度<br>专用章</div>
+    </div>
+  </article>
+
+  <aside class="toc" aria-label="目录">
+    <b>Contents // 目录</b>
+    <a href="#s1" class="on"><em>01</em>摘要</a>
+    <a href="#s2"><em>02</em>库区结构</a>
+    <a href="#s3"><em>03</em>周转流程</a>
+    <a href="#s4"><em>04</em>温控记录节选</a>
+    <a href="#s5"><em>05</em>签章归档</a>
+    <p class="hint">档案编号 RI-B3-0217 · 共 4 节 · 2 表 · 1 图版<br>页面为演示用途</p>
+  </aside>
+</div>
+
+<footer class="ft">
+  <div class="strip" aria-hidden="true"></div>
+  <div class="wrap ft-in"><span>RHODES ISLAND // LOGISTICS &amp; FACILITIES BUREAU</span><span>RI-B3-0217 · REV.04 · DEMO ARCHIVE</span></div>
+</footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function upd(){
+    var y=window.scrollY+120, cur=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+  }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+
+<script>
+(function(){
+  var boot=document.getElementById('boot'), cnt=document.getElementById('bCount'), pct=document.getElementById('bPct'), skip=document.getElementById('bSkip'), replay=document.getElementById('replay'), head=document.getElementById('pHead'), stamp=document.getElementById('pStamp');
+  var lines=[].slice.call(document.querySelectorAll('#sheet .ln')), stg=[].slice.call(document.querySelectorAll('#bStg li'));
+  var TOTAL=18, BOOT=1500, raf=0, done=false;
+  function pad(n){ return (n<10?'0':'')+n; }
+  function paint(p){
+    var k=Math.min(TOTAL,Math.floor(p*TOTAL+0.0001));
+    lines.forEach(function(el,i){ el.classList.toggle('on', i<k); });
+    cnt.textContent=pad(k);
+    head.style.top=Math.round(p*100)+'%';
+    stamp.classList.toggle('on', p>=0.9);
+    var s=k<3?0 : k<7?1 : k<15?2 : k<18?3 : 4;
+    stg.forEach(function(li,i){ li.className = i<=s ? 'on' : ''; });
+    var pc=Math.round(p*100); pct.textContent=pc+'%'; pct.setAttribute('aria-valuenow', pc);
+  }
+  function finish(instant){
+    if(done) return; done=true; clearTimeout(window.__bf); cancelAnimationFrame(raf); paint(1);
+    if(instant || matchMedia('(prefers-reduced-motion: reduce)').matches){ boot.hidden=true; return; }
+    boot.classList.add('is-out'); setTimeout(function(){ boot.hidden=true; }, 440);
+  }
+  function startBoot(){
+    done=false; boot.hidden=false; clearTimeout(window.__bf); window.__bf=setTimeout(function(){ if(!done) finish(false); }, BOOT+800); boot.classList.remove('is-out'); cancelAnimationFrame(raf);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ finish(true); return; }
+    paint(0);
+    var t0=performance.now();
+    (function step(t){ var p=Math.min(1,(t-t0)/BOOT); paint(p); if(p<1){ raf=requestAnimationFrame(step); } else { setTimeout(function(){ finish(false); }, 130); } })(t0);
+  }
+  boot.addEventListener('click', function(){ finish(false); });
+  document.addEventListener('keydown', function(e){ if(!boot.hidden && (e.key==='Escape'||e.key==='Enter'||e.key===' ')){ finish(false); } });
+  skip.addEventListener('click', function(e){ e.stopPropagation(); finish(false); });
+  if(replay) replay.addEventListener('click', function(e){ e.stopPropagation(); startBoot(); });
+
+  // reading progress
+  var barP=document.getElementById('barP');
+  function prog(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var r=h>0 ? Math.min(1, window.scrollY/h) : 0;
+    if(barP) barP.style.width=(r*100)+'%';
+  }
+  window.addEventListener('scroll', prog, {passive:true}); window.addEventListener('resize', prog); prog();
+
+  if(/[?&]skipintro/.test(location.search)){ finish(true); } else { startBoot(); }
+})();
+</script>
+
+</body>
+</html>

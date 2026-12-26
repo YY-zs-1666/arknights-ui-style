@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/维多利亚/victoria-03-boiler-room.webp">
+<title>生产调度总台 · 伦蒂尼姆联合重工 | LUHW DISPATCH</title>
+<meta name="description" content="维多利亚伦蒂尼姆联合重工生产调度控制台：锅炉—汽轮机组—蒸汽母管—轧机产线管路流程图与班次调度演示页面。">
+<style>
+/* ===== 流体适配层（本页专属，非模板套用）：以 1920 为基准宽度，字号 / 行距 / 内外边距 / 控件高度 / 侧栏宽度
+   随视口宽度按 clamp(基准, 基准÷19.2 vw, 基准×1.75) 线性放大，约 3360px 封顶；
+   中央可视化沿用本页原有 SVG 构图，仅随栏宽等比缩放，不再挤占两侧信息栏。
+   小屏（≤1920）保持原设计尺寸，仅把 9–10px 的微型标注抬到 11px 下限。 ===== */
+/* ===== Arknights UI Style · tokens (inlined from assets/tokens.css) ===== */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-purple-700:#4E3596;--ak-purple-600:#6E4FC2;--ak-purple-500:#8E65EA;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-bg-page:var(--ak-gray-100);--ak-bg-page-dark:var(--ak-ink-800);--ak-bg-panel:var(--ak-paper-0);--ak-bg-panel-dark:var(--ak-ink-900);
+  --ak-bg-elevated:var(--ak-gray-200);--ak-bg-inset:var(--ak-gray-200);--ak-bg-scrim:rgba(11,11,13,0.78);--ak-bg-glass:rgba(29,30,32,0.72);
+  --ak-text-primary:var(--ak-ink-800);--ak-text-secondary:var(--ak-gray-500);--ak-text-muted:var(--ak-gray-400);--ak-text-inverse:var(--ak-paper-0);--ak-text-inverse-muted:var(--ak-gray-300);
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-strong:var(--ak-ink-700);--ak-border-inverse:rgba(253,253,253,0.22);--ak-border-accent:var(--ak-blue-500);
+  --ak-accent:var(--ak-blue-500);--ak-accent-strong:var(--ak-blue-600);--ak-accent-deep:var(--ak-blue-700);--ak-accent-soft:rgba(7,149,213,0.14);--ak-accent-contrast:var(--ak-paper-0);
+  --ak-status-info:var(--ak-blue-500);--ak-status-success:var(--ak-green-500);--ak-status-warning:var(--ak-orange-500);--ak-status-danger:var(--ak-red-500);--ak-status-premium:var(--ak-gold-300);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;--ak-shadow-hard:0 2px 0 rgba(11,11,13,0.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,0.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-tab-h:36px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;--ak-item-plate:88px;--ak-icon:24px;--ak-badge:20px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-serif);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:0.14em;--ak-track-tight:-0.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1);--ak-ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ak-ease-mech:cubic-bezier(0.7,0,0.2,1);--ak-ease-soft:cubic-bezier(0.16,1,0.3,1);
+}
+/* ===== Victoria faction tokens (inlined from assets/factions.css) ===== */
+[data-ak-faction="victoria"]{
+  --ak-bg-page:#E9E4D8;--ak-bg-page-dark:#1A1815;
+  --ak-bg-panel:#F5F0E5;--ak-bg-panel-dark:#23211D;
+  --ak-bg-glass:rgba(26,24,21,.78);
+  --ak-text-primary:#221E19;--ak-text-secondary:#746B5E;
+  --ak-text-inverse:#F1ECE0;--ak-text-inverse-muted:#C2B9A8;
+  --ak-border-hairline:rgba(34,30,25,.16);--ak-border-inverse:rgba(241,236,224,.2);
+  --ak-accent:#A6803A;--ak-accent-strong:#826329;--ak-accent-deep:#634A1D;--ak-accent-soft:rgba(174,144,86,.18);
+  --ak-accent-contrast:#14110E;--ak-font-display:var(--ak-font-serif);
+}
+/* ===== base · 维多利亚重工深色终端（煤黑底 + 黄铜 + 衬线标题） ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;background:var(--ak-bg-page-dark);color:var(--ak-text-inverse);font-family:var(--ak-font-sans);font-size:clamp(13px,0.6771vw,22.75px);line-height:1.5;font-variant-numeric:tabular-nums;
+  --panel:var(--ak-bg-panel-dark);--deep:var(--ak-ink-900);--line:rgba(241,236,224,.12);--line-hi:rgba(241,236,224,.26);
+  --brass:var(--ak-accent);--brass-hi:color-mix(in srgb,var(--ak-accent) 72%,white);--brass-deep:var(--ak-accent-strong);--brass-soft:rgba(166,128,58,.12);
+  --text:var(--ak-text-inverse);--muted:var(--ak-text-inverse-muted);--dim:rgba(241,236,224,.6);
+  --ok:var(--ak-green-500);--warn:var(--ak-gold-400);--danger:var(--ak-red-400);--tb-h: clamp(50px,2.6042vw,87.5px)}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(241,236,224,.022) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(241,236,224,.018) 0 1px,transparent 1px 72px)}
+body.amb-off::before{display:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd,dt,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+[disabled]{cursor:not-allowed}
+*{scrollbar-width:thin;scrollbar-color:var(--brass-deep) rgba(241,236,224,.06)}
+::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px);height:clamp(8px,0.4167vw,14px)}
+::-webkit-scrollbar-track{background:rgba(241,236,224,.05)}
+::-webkit-scrollbar-thumb{background:var(--brass-deep);border:1px solid rgba(26,24,21,.6)}
+::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--brass-hi);outline-offset:-2px}
+.micro{font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);letter-spacing:var(--ak-track-micro);text-transform:uppercase;font-weight:500;color:var(--dim);line-height:1.4}
+.ico{width:clamp(18px,0.9375vw,31.5px);height:clamp(18px,0.9375vw,31.5px);display:block;flex:none}
+/* ===== 背景图层（B 模式 · victoria-03-boiler-room.png） ===== */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--ak-bg-page-dark)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;transition:opacity var(--ak-dur-slow) var(--ak-ease-snap)}
+body.amb-off .ak-bg__img{opacity:0}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,24,21,.96) 0%,rgba(26,24,21,.93) 46%,rgba(26,24,21,.66) 78%,rgba(26,24,21,.34) 100%),linear-gradient(180deg,rgba(26,24,21,.2) 0%,rgba(26,24,21,.42) 26%,rgba(26,24,21,.78) 100%)}
+/* ===== topbar ===== */
+.topbar{position:sticky;top:0;z-index:40;flex:none;height:var(--tb-h);display:flex;align-items:center;gap:3px;padding:0 2px;background:rgba(26,24,21,.95);border-bottom:1px solid var(--brass-deep);box-shadow:0 2px 0 rgba(166,128,58,.18)}
+.topbar .btn,.topbar .btn--sm,.topbar .amb-btn{height:clamp(36px,1.875vw,63px)}
+.iconbtn{width:clamp(38px,1.9792vw,66.5px);height:clamp(38px,1.9792vw,66.5px);display:inline-flex;align-items:center;justify-content:center;flex:none;background:transparent;border:1px solid transparent;color:var(--text);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.iconbtn:hover{background:var(--ak-accent-soft);border-color:var(--brass-deep);color:var(--brass-hi)}
+.iconbtn:active{transform:translateY(1px)}
+.brand{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);margin-left:2px;min-width:0}
+.brand-mark{width:clamp(28px,1.4583vw,49px);height:clamp(28px,1.4583vw,49px);color:var(--brass);flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-family:var(--ak-font-display);font-size:clamp(17px,0.8854vw,29.75px);font-weight:700;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt .micro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-mid{margin-left:auto;display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);min-width:0;overflow:hidden}
+.term-chip{display:inline-flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(26px,1.3542vw,45.5px);padding:0 clamp(8px,0.4167vw,14px);border:1px solid var(--brass-deep);background:rgba(166,128,58,.1);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;white-space:nowrap;color:var(--brass-hi);flex:none}
+.term-chip i{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);background:var(--brass);border-radius:var(--ak-radius-circle);flex:none}
+.top-status{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:nowrap;min-width:0;overflow:hidden}
+.top-status span{overflow:hidden;text-overflow:ellipsis}
+.live-dot{width:clamp(7px,0.3646vw,12.25px);height:clamp(7px,0.3646vw,12.25px);border-radius:var(--ak-radius-circle);background:var(--ok);box-shadow:0 0 0 3px rgba(78,172,114,.2);flex:none;animation:breath 2s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:1}50%{opacity:.4}}
+.clock{font-family:var(--ak-font-mono);font-size:clamp(13px,0.6771vw,22.75px);letter-spacing:.04em;white-space:nowrap;color:var(--text);flex:none}
+.top-right{display:flex;align-items:center;gap:3px;margin-left:clamp(6px,0.3125vw,10.5px);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(12px,0.625vw,21px);border:1px solid var(--brass);background:transparent;color:var(--text);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.btn:hover{background:var(--ak-accent-soft);border-color:var(--brass-hi);color:var(--brass-hi)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--brass);border-color:var(--brass);color:var(--ak-accent-contrast);font-weight:700}
+.btn--primary:hover{background:var(--brass-hi);border-color:var(--brass-hi);color:var(--ak-accent-contrast)}
+.btn--ghost{background:rgba(26,24,21,.5);border-color:var(--line-hi);font-weight:500}
+.btn--sm{height:clamp(32px,1.6667vw,56px);padding:0 clamp(10px,0.5208vw,17.5px);font-size:clamp(12px,0.625vw,21px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn .ico{width:clamp(15px,0.7812vw,26.25px);height:clamp(15px,0.7812vw,26.25px)}
+.amb-btn{display:inline-flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid var(--brass-deep);background:var(--brass-soft);color:var(--brass-hi);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.amb-btn::before{content:"";width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--brass-hi);flex:none}
+.amb-btn:hover{border-color:var(--brass-hi);background:var(--ak-accent-soft)}
+.amb-btn[aria-pressed="false"]{border-color:var(--line-hi);background:transparent;color:var(--muted)}
+.amb-btn[aria-pressed="false"]::before{background:var(--dim)}
+.user-chip{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(38px,1.9792vw,66.5px);padding:0 clamp(8px,0.4167vw,14px) 0 clamp(4px,0.2083vw,7px);border:1px solid var(--line-hi);background:transparent;font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:nowrap;transition:border-color var(--ak-dur-fast),background-color var(--ak-dur-fast)}
+.user-chip:hover{border-color:var(--brass);background:var(--brass-soft)}
+.avatar{width:clamp(26px,1.3542vw,45.5px);height:clamp(26px,1.3542vw,45.5px);display:inline-flex;align-items:center;justify-content:center;background:var(--brass);color:var(--ak-accent-contrast);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;border-radius:var(--ak-radius-circle);flex:none}
+/* ===== main shell · 全宽贴边，左右不留白 ===== */
+.wrap{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;width:100%;margin:0;padding:0 2px 0;gap:0}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px) clamp(6px,0.3125vw,10.5px) clamp(12px,0.625vw,21px);background:linear-gradient(90deg,rgba(35,33,29,.97) 0%,rgba(35,33,29,.95) 36%,rgba(35,33,29,.74) 56%,rgba(35,33,29,.24) 80%,rgba(35,33,29,.08) 100%),url("../../assets/bg/维多利亚/victoria-03-boiler-room.webp") center 46%/cover no-repeat,var(--panel);border-bottom:1px solid var(--line)}
+.title-block{min-width:0}
+.title-line{display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;min-width:0}
+.title-line h1{font-family:var(--ak-font-display);font-size:clamp(36px,1.875vw,63px);font-weight:700;letter-spacing:.07em;line-height:1.1;white-space:nowrap;color:var(--text)}
+.title-sep{width:2px;height:clamp(22px,1.1458vw,38.5px);background:var(--brass);flex:none}
+.title-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--brass-hi);padding:3px clamp(7px,0.3646vw,12.25px);border:1px solid var(--brass-deep);background:rgba(166,128,58,.1);white-space:nowrap}
+.title-sub{font-size:clamp(12px,0.625vw,21px);color:var(--muted);display:flex;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;align-items:center;margin-top:1px}
+.title-sub .sep{color:var(--dim)}
+.head-actions{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap}
+/* ===== 读数条 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.stat{position:relative;background:var(--panel);padding:clamp(7px,0.3646vw,12.25px) clamp(12px,0.625vw,21px) clamp(7px,0.3646vw,12.25px) clamp(15px,0.7812vw,26.25px);min-width:0;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brass-deep)}
+.stat--hero::before{background:var(--brass)}
+.stat-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px)}
+.stat-label{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:nowrap;letter-spacing:.03em}
+.stat-num{display:flex;align-items:baseline;gap:clamp(4px,0.2083vw,7px);margin-top:1px;font-family:var(--ak-font-mono);font-size:clamp(48px,2.5vw,84px);font-weight:700;line-height:1.04;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+.stat--hero .stat-num{color:var(--brass-hi)}
+.stat-num small{font-size:clamp(12px,0.625vw,21px);font-weight:500;color:var(--muted);letter-spacing:0;font-family:var(--ak-font-sans)}
+.stat-delta{display:flex;align-items:center;flex-wrap:wrap;gap:1px clamp(6px,0.3125vw,10.5px);margin-top:1px;font-size:clamp(12px,0.625vw,21px);color:var(--muted);font-family:var(--ak-font-mono);white-space:normal;min-width:0}
+.stat-delta b{color:var(--warn);font-weight:700}
+.stat-delta.is-ok b{color:var(--ok)}
+.stat-delta.is-warn b{color:var(--danger)}
+/* ===== console 三栏 ===== */
+.console{display:grid;grid-template-columns:clamp(228px,16vw,660px) minmax(0,1fr) clamp(300px,22vw,840px);gap:1px;background:var(--line);min-height:0;min-width:0;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:1px;min-width:0;min-height:0;overflow:hidden;background:var(--line)}
+.panel{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(241,236,224,.04)}
+.panel--fill{flex:1}
+.panel-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(166,128,58,.14),rgba(166,128,58,0) 72%)}
+.panel-title{display:flex;align-items:baseline;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;min-width:0}
+.panel-title h2{font-family:var(--ak-font-display);font-size:clamp(16px,0.8333vw,28px);font-weight:700;letter-spacing:.05em;line-height:1.25;color:var(--text);white-space:nowrap}
+.panel-title h2::before{content:"";display:inline-block;width:3px;height:clamp(13px,0.6771vw,22.75px);background:var(--brass);margin-right:clamp(7px,0.3646vw,12.25px);vertical-align:-1px}
+.panel-extra{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;min-width:0}
+.panel-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(7px,0.3646vw,12.25px);padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);overflow:auto}
+/* ===== seg / tag ===== */
+.seg{display:inline-flex;flex-wrap:wrap;gap:1px;padding:1px;border:1px solid var(--line-hi);background:rgba(26,24,21,.62);max-width:100%}
+.seg button{height:clamp(30px,1.5625vw,52.5px);padding:0 clamp(9px,0.4688vw,15.75px);border:1px solid transparent;background:transparent;font-size:clamp(12px,0.625vw,21px);font-weight:500;color:var(--muted);white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button:hover{color:var(--text);background:var(--ak-accent-soft)}
+.seg button.is-active{background:var(--brass);border-color:var(--brass);color:var(--ak-accent-contrast);font-weight:700}
+.seg button b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);margin-right:clamp(4px,0.2083vw,7px);opacity:.8}
+.tag{display:inline-flex;align-items:center;height:clamp(18px,0.9375vw,31.5px);padding:0 clamp(5px,0.2604vw,8.75px);font-size:clamp(12px,0.625vw,21px);font-weight:600;border:1px solid currentColor;white-space:nowrap;line-height:1;flex:none}
+.tag--run{color:var(--ok);background:rgba(78,172,114,.12)}
+.tag--derate{color:var(--warn);background:rgba(216,180,67,.14)}
+.tag--maint{color:var(--danger);background:rgba(159,63,53,.2)}
+.tag--idle{color:var(--muted);background:rgba(241,236,224,.08)}
+.tag--warn{color:var(--warn);background:rgba(216,180,67,.12)}
+.tag--ok{color:var(--ok);background:rgba(78,172,114,.12)}
+.tag--out{color:var(--danger);background:rgba(159,63,53,.22)}
+.tag--info{color:var(--brass-hi);background:rgba(166,128,58,.14)}
+.bar{height:clamp(6px,0.3125vw,10.5px);background:rgba(241,236,224,.1);position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass);transition:width 360ms var(--ak-ease-out)}
+.bar--lg{height:clamp(8px,0.4167vw,14px)}
+.bar--warn i{background:var(--warn)}
+.bar--danger i{background:var(--danger)}
+.bar--ok i{background:var(--ok)}
+/* ===== 左栏 · 车间与机组 ===== */
+.ws-list{flex:none;display:flex;flex-direction:column;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.ws-btn{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border:0;background:var(--panel);color:var(--text);padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px) clamp(8px,0.4167vw,14px) clamp(11px,0.5729vw,19.25px);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.ws-btn:hover{background:rgba(166,128,58,.1)}
+.ws-btn.is-active{background:rgba(166,128,58,.17);box-shadow:inset 3px 0 0 var(--brass)}
+.ws-top{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.ws-top b{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ws-top em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--brass-hi);white-space:nowrap;flex:none}
+.ws-meta{font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--ak-font-mono)}
+.unit-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.u-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px clamp(8px,0.4167vw,14px);width:100%;text-align:left;border:0;background:var(--panel);color:var(--text);padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px) clamp(8px,0.4167vw,14px) clamp(11px,0.5729vw,19.25px);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.u-row:hover{background:rgba(166,128,58,.1)}
+.u-row.is-active{background:rgba(166,128,58,.17);box-shadow:inset 3px 0 0 var(--brass)}
+.u-name{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.u-name b{font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.u-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--dim);white-space:nowrap;flex:none}
+.u-val{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--brass-hi);white-space:nowrap;text-align:right}
+.u-bar{grid-column:1/-1;display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.u-bar .bar{flex:1;height:clamp(4px,0.2083vw,7px);min-width:clamp(20px,1.0417vw,35px)}
+.u-bar span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:nowrap;flex:none}
+/* ===== 中央 · P&ID 管路流程图 ===== */
+.pid-toolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--line);background:rgba(26,24,21,.5)}
+.legend{display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;font-size:clamp(12px,0.625vw,21px);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:clamp(4px,0.2083vw,7px);white-space:nowrap}
+.sw{width:clamp(10px,0.5208vw,17.5px);height:clamp(10px,0.5208vw,17.5px);display:inline-block;flex:none;border:1px solid var(--line-hi)}
+.sw--run{background:var(--ok);border-color:var(--ok)}
+.sw--derate{background:var(--warn);border-color:var(--warn)}
+.sw--maint{background:var(--danger);border-color:var(--danger)}
+.sw--pipe{height:3px;background:var(--brass);border:0;width:clamp(16px,0.8333vw,28px)}
+.pid-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(166,128,58,.12),rgba(26,24,21,0) 62%),linear-gradient(rgba(241,236,224,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(241,236,224,.028) 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px}
+.pid-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px clamp(4px,0.2083vw,7px)}
+.pid-svg{width:100%;height:100%;display:block;user-select:none;overflow:hidden}
+.pid-svg text{font-family:var(--ak-font-mono);font-size:11px;fill:var(--muted)}
+.pid-grid{stroke:rgba(241,236,224,.05);stroke-width:1}
+.pid-zone{fill:rgba(241,236,224,.018);stroke:rgba(241,236,224,.14);stroke-width:1;stroke-dasharray:4 4}
+.pid-zone-label{font-family:var(--ak-font-display);font-size:11px;font-weight:700;fill:var(--dim);letter-spacing:.14em;pointer-events:none}
+.pipe{fill:none;stroke:var(--brass-deep);stroke-width:5;stroke-linejoin:miter;stroke-linecap:butt;transition:stroke var(--ak-dur-base) var(--ak-ease-snap)}
+.pipe--hot{stroke:var(--brass);stroke-width:7}
+.pipe--flow{fill:none;stroke:var(--brass-hi);stroke-width:2;stroke-dasharray:10 14;animation:pipeFlow 1.1s linear infinite;pointer-events:none}
+.pipe--flow.is-still{animation:none;opacity:.25}
+@keyframes pipeFlow{to{stroke-dashoffset:-24}}
+.arrow{fill:var(--brass-hi);pointer-events:none}
+.valve{fill:var(--panel);stroke:var(--brass-hi);stroke-width:1.6;transition:stroke var(--ak-dur-fast)}
+.valve--closed{stroke:var(--danger);fill:rgba(159,63,53,.24)}
+.pid-note{font-family:var(--ak-font-mono);font-size:10px;fill:var(--dim);letter-spacing:.06em}
+.pid-big{font-family:var(--ak-font-display);font-size:12px;font-weight:700;fill:var(--text);letter-spacing:.08em}
+.unit{cursor:pointer;outline:none}
+.unit-box{fill:rgba(26,24,21,.72);stroke:var(--line-hi);stroke-width:1.5;transition:fill var(--ak-dur-fast) var(--ak-ease-snap),stroke var(--ak-dur-fast) var(--ak-ease-snap)}
+.unit:hover .unit-box{fill:rgba(166,128,58,.14);stroke:var(--brass)}
+.unit:focus-visible .unit-box{stroke:var(--brass-hi);stroke-width:2.4}
+.unit.is-sel .unit-box{fill:rgba(166,128,58,.2);stroke:var(--brass-hi);stroke-width:2.4}
+.unit--derate .unit-box{stroke:var(--warn);stroke-dasharray:7 4}
+.unit--maint .unit-box{stroke:var(--danger);stroke-dasharray:3 4;fill:rgba(110,36,28,.24)}
+.unit-led{fill:var(--ok)}
+.unit--derate .unit-led{fill:var(--warn)}
+.unit--maint .unit-led{fill:var(--danger)}
+.unit-name{font-family:var(--ak-font-display);font-size:13px;font-weight:700;fill:var(--text);letter-spacing:.05em;pointer-events:none}
+.unit-code{font-family:var(--ak-font-mono);font-size:9px;fill:var(--dim);letter-spacing:.08em;pointer-events:none}
+.unit-val{font-family:var(--ak-font-mono);font-size:15px;font-weight:700;fill:var(--brass-hi);pointer-events:none}
+.unit-state{font-family:var(--ak-font-sans);font-size:10px;font-weight:600;fill:var(--muted);pointer-events:none}
+.unit--derate .unit-state{fill:var(--warn)}
+.unit--maint .unit-state{fill:var(--danger)}
+.unit-bar{fill:rgba(241,236,224,.12)}
+.unit-bar-fill{fill:var(--brass);transition:width var(--ak-dur-base) var(--ak-ease-out)}
+.unit--derate .unit-bar-fill{fill:var(--warn)}
+.unit--maint .unit-bar-fill{fill:var(--danger)}
+.unit-gear{fill:none;stroke:var(--brass);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:gearSpin 6s linear infinite}
+.unit--derate .unit-gear{stroke:var(--warn);animation-duration:11s}
+.unit--maint .unit-gear{stroke:var(--danger);animation:none}
+@keyframes gearSpin{to{transform:rotate(360deg)}}
+/* 机组详情条 */
+.unit-strip{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(5px,0.2604vw,8.75px) clamp(14px,0.7292vw,24.5px);padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px) clamp(7px,0.3646vw,12.25px);border-top:1px solid var(--line);background:rgba(26,24,21,.8)}
+.us-name{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.us-name b{font-family:var(--ak-font-display);font-size:clamp(17px,0.8854vw,29.75px);font-weight:700;letter-spacing:.06em;color:var(--brass-hi);white-space:nowrap}
+.us-name span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+.us-stats{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px) clamp(14px,0.7292vw,24.5px);flex-wrap:wrap;min-width:0}
+.us-stat{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.us-stat span{font-size:clamp(12px,0.625vw,21px);color:var(--dim);white-space:nowrap}
+.us-stat b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:nowrap}
+.us-right{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);margin-left:auto;flex-wrap:wrap}
+.us-hint{font-size:clamp(12px,0.625vw,21px);color:var(--dim);white-space:nowrap}
+/* ===== 右列 ===== */
+.rcol{display:flex;flex-direction:column;gap:1px;min-width:0;min-height:0;overflow:hidden;background:var(--line)}
+.rcol .panel-body{padding:clamp(6px,0.3125vw,10.5px) clamp(9px,0.4688vw,15.75px);gap:clamp(6px,0.3125vw,10.5px)}
+.rcol .task{gap:2px}
+.task{display:flex;flex-direction:column;gap:3px}
+.task-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);color:var(--text);min-width:0}
+.task-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.task-top b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--brass-hi);white-space:nowrap;flex:none}
+.task-sub{display:flex;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);color:var(--muted);font-family:var(--ak-font-mono);white-space:nowrap}
+.log{display:flex;flex-direction:column;gap:0;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.45;max-height:clamp(96px,5vw,168px);overflow:auto}
+.log-line{display:grid;grid-template-columns:clamp(58px,3.0208vw,101.5px) minmax(0,1fr);gap:clamp(8px,0.4167vw,14px);padding:3px 0;border-bottom:1px dashed rgba(241,236,224,.08);min-width:0}
+.log-line:last-child{border-bottom:0}
+.log-line .ts{color:var(--dim);white-space:nowrap}
+.log-line .tx{color:var(--muted);min-width:0;word-break:break-word}
+.log-line.is-ok .tx{color:var(--text)}
+.log-line.is-warn .tx{color:var(--warn)}
+.log-line.is-danger .tx{color:var(--danger)}
+.log-line.is-new{animation:logIn 320ms var(--ak-ease-out)}
+@keyframes logIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.alerts{display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.alert-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(5px,0.2604vw,8.75px);background:var(--panel);padding:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px);min-width:0;transition:opacity var(--ak-dur-base)}
+.alert-main{display:flex;flex-direction:column;gap:1px;line-height:1.35;min-width:0}
+.alert-head{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.alert-time{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--muted);flex:none}
+.alert-head b{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:normal;min-width:0}
+.alert-desc{font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:normal;line-height:1.38}
+.alert-lv{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;white-space:nowrap}
+.alert-lv--high{color:var(--danger)}
+.alert-lv--mid{color:var(--warn)}
+.alert-lv--low{color:var(--muted)}
+.alert-row.is-done{opacity:.48}
+.alert-row.is-done .alert-main b{text-decoration:line-through}
+.alert-row.is-done .alert-lv{color:var(--ok)}
+.empty{padding:clamp(14px,0.7292vw,24.5px) clamp(10px,0.5208vw,17.5px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,0.2604vw,8.75px)}
+.empty-ico{width:clamp(32px,1.6667vw,56px);height:clamp(32px,1.6667vw,56px);color:var(--brass-deep)}
+.empty b{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);color:var(--text)}
+.empty p{font-size:clamp(12px,0.625vw,21px);color:var(--muted);line-height:1.6;max-width:clamp(300px,15.625vw,525px)}
+/* ===== footer ===== */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--line);background:rgba(26,24,21,.86);font-size:clamp(12px,0.625vw,21px);color:var(--muted)}
+.foot b{font-family:var(--ak-font-mono);color:var(--brass-hi);font-weight:600}
+/* ===== drawer ===== */
+.drawer-scrim{position:fixed;inset:0;z-index:60;background:rgba(11,11,13,.62);opacity:0;pointer-events:none;transition:opacity var(--ak-dur-base) var(--ak-ease-snap)}
+.drawer-scrim.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(clamp(430px,22.3958vw,752.5px),100vw);display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--brass-deep);box-shadow:-14px 0 36px rgba(11,11,13,.55);transform:translateX(102%);visibility:hidden;transition:transform 260ms var(--ak-ease-out),visibility 0s linear 260ms;outline:none}
+.drawer.is-open{transform:none;visibility:visible;transition:transform 260ms var(--ak-ease-out),visibility 0s}
+.drawer-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px) clamp(9px,0.4688vw,15.75px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--brass-deep);background:linear-gradient(90deg,rgba(166,128,58,.2),rgba(166,128,58,.02))}
+.drawer-body{flex:1;min-height:0;overflow:auto}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.kv div{padding:clamp(8px,0.4167vw,14px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--line);min-width:0}
+.kv div:nth-child(odd){border-right:1px solid var(--line)}
+.kv dt{font-size:clamp(12px,0.625vw,21px);color:var(--dim);letter-spacing:.04em;margin-bottom:1px}
+.kv dd{font-size:clamp(13px,0.6771vw,22.75px);font-weight:600;color:var(--text);word-break:break-word}
+.kv dd.mono{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px)}
+.d-block{padding:clamp(10px,0.5208vw,17.5px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--line)}
+.d-block:last-child{border-bottom:0}
+.d-block-top{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);margin-bottom:clamp(5px,0.2604vw,8.75px)}
+.d-block-top span{font-size:clamp(12px,0.625vw,21px);color:var(--muted)}
+.d-block-top b{font-family:var(--ak-font-mono);font-size:clamp(13px,0.6771vw,22.75px);color:var(--text)}
+.d-note{font-size:clamp(12px,0.625vw,21px);color:var(--muted);line-height:1.65;background:rgba(26,24,21,.6);border-left:3px solid var(--brass);padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px)}
+/* ===== toast ===== */
+.toast{position:fixed;left:50%;bottom:clamp(18px,0.9375vw,31.5px);z-index:80;transform:translate(-50%,12px);max-width:92vw;background:var(--brass);color:var(--ak-accent-contrast);padding:clamp(8px,0.4167vw,14px) clamp(14px,0.7292vw,24.5px);font-size:clamp(12px,0.625vw,21px);font-weight:700;opacity:0;pointer-events:none;transition:opacity 180ms,transform 180ms;box-shadow:0 8px 24px rgba(11,11,13,.4)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+/* ===== boot · 压力表指针归位 + 阀门逐个开启 ===== */
+.boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--ak-bg-page-dark);overflow:hidden;transition:transform 520ms var(--ak-ease-mech),opacity 520ms var(--ak-ease-mech)}
+.boot.is-done{transform:translateY(-102%);opacity:.2;pointer-events:none}
+.boot-head{position:relative;z-index:4;flex:none;display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:clamp(9px,1.5vw,20px) clamp(12px,2.4vw,36px);font-family:var(--ak-font-mono);font-size:clamp(9px,.72vw,12px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid rgba(166,128,58,.35)}
+.boot-head b{color:var(--brass-hi);font-weight:700}
+.boot-stage{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,48px);padding:clamp(8px,2vw,24px) clamp(14px,4vw,56px);background:radial-gradient(ellipse at 28% 50%,rgba(166,128,58,.18),rgba(26,24,21,0) 62%)}
+.boot-gauge{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.boot-gauge svg{width:min(360px,100%);height:auto;max-height:100%;overflow:visible}
+.bg-arc{fill:none;stroke:rgba(241,236,224,.16);stroke-width:6}
+.bg-arc-hi{fill:none;stroke:var(--brass);stroke-width:2;stroke-dasharray:4 5}
+.bg-tick{stroke:var(--brass);stroke-width:2}
+.bg-tick--maj{stroke:var(--brass-hi);stroke-width:3}
+.bg-tick-label{font-family:var(--ak-font-mono);font-size:11px;fill:var(--muted)}
+.bg-needle{transform-box:view-box;transform-origin:150px 150px;transition:transform 120ms linear}
+.bg-needle line{stroke:var(--brass-hi);stroke-width:4;stroke-linecap:butt}
+.bg-needle circle{fill:var(--brass)}
+.bg-cap{fill:var(--panel);stroke:var(--brass);stroke-width:2}
+.bg-unit{font-family:var(--ak-font-mono);font-size:11px;fill:var(--dim);letter-spacing:.14em}
+.bg-read{font-family:var(--ak-font-mono);font-size:22px;font-weight:700;fill:var(--brass-hi)}
+.boot-side{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);min-width:0}
+.boot-kicker{display:inline-flex;align-items:center;gap:7px;font-family:var(--ak-font-mono);font-size:clamp(9px,.72vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--brass-hi)}
+.boot-kicker i{width:7px;height:7px;border-radius:var(--ak-radius-circle);background:var(--brass);animation:breath 1.4s ease-in-out infinite}
+.boot-title{font-family:var(--ak-font-display);font-weight:700;font-size:clamp(30px,4.4vw,70px);line-height:1.08;letter-spacing:.1em;color:var(--text)}
+.boot-title em{font-style:normal;color:var(--brass-hi)}
+.boot-sub{font-size:clamp(11px,.95vw,14px);letter-spacing:.12em;color:var(--muted)}
+.boot-valves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-top:2px}
+.boot-valve{display:flex;flex-direction:column;align-items:center;gap:4px;padding:clamp(6px,1vw,12px) 2px;border:1px solid rgba(241,236,224,.14);background:rgba(26,24,21,.55);transition:border-color 200ms var(--ak-ease-snap),background-color 200ms var(--ak-ease-snap)}
+.boot-valve svg{width:clamp(28px,3.4vw,46px);height:auto}
+.bv-ring{fill:none;stroke:var(--brass-deep);stroke-width:3;transition:stroke 200ms}
+.bv-spoke{stroke:var(--brass-deep);stroke-width:2.4;transition:stroke 200ms;transform-box:fill-box;transform-origin:center;transition:stroke 200ms,transform 360ms var(--ak-ease-mech)}
+.bv-stem{fill:var(--brass-deep);transition:fill 200ms}
+.boot-valve b{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.boot-valve span{font-size:10px;color:var(--dim);white-space:nowrap}
+.boot-valve.is-open{border-color:var(--brass);background:rgba(166,128,58,.14)}
+.boot-valve.is-open .bv-ring{stroke:var(--brass-hi)}
+.boot-valve.is-open .bv-spoke{stroke:var(--brass-hi);transform:rotate(90deg)}
+.boot-valve.is-open .bv-stem{fill:var(--brass-hi)}
+.boot-valve.is-open b{color:var(--brass-hi)}
+.boot-valve.is-open span{color:var(--ok)}
+.boot-console{position:relative;z-index:4;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:clamp(9px,1.4vw,18px) clamp(12px,2.4vw,36px);border-top:1px solid rgba(166,128,58,.35);background:rgba(26,24,21,.88)}
+.boot-counter{display:flex;align-items:baseline;gap:6px}
+.boot-counter b{font-family:var(--ak-font-mono);font-size:clamp(28px,3vw,46px);font-weight:700;line-height:1;color:var(--brass-hi)}
+.boot-counter span{font-family:var(--ak-font-mono);font-size:11px;color:var(--dim);letter-spacing:.08em;white-space:nowrap}
+.boot-mid{display:flex;flex-direction:column;gap:6px;min-width:0}
+.boot-meter{height:5px;background:rgba(241,236,224,.1);overflow:hidden}
+.boot-meter i{display:block;height:100%;width:0;background:var(--brass)}
+.boot-steps{display:flex;gap:4px 14px;flex-wrap:wrap}
+.boot-step{display:inline-flex;align-items:center;gap:6px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+.boot-step i{width:7px;height:7px;border:1px solid rgba(241,236,224,.3);flex:none}
+.boot-step.is-active{color:var(--text)}
+.boot-step.is-active i{background:var(--brass);border-color:var(--brass)}
+.boot-step.is-done{color:var(--muted)}
+.boot-step.is-done i{background:var(--brass-deep);border-color:var(--brass-deep)}
+.boot-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boot-phase{font-family:var(--ak-font-mono);font-size:11px;color:var(--brass-hi);white-space:nowrap}
+.boot-hint{font-family:var(--ak-font-mono);font-size:10px;color:var(--dim);letter-spacing:.1em;white-space:nowrap}
+/* ===== 刷新过渡 ===== */
+.is-refreshing .stat-num,.is-refreshing .pid-svg{opacity:.4;transition:opacity 180ms}
+.stat-num,.pid-svg{transition:opacity 180ms}
+/* ===== 桌面固定高度（面板内部滚动，页面不纵向溢出） ===== */
+@media (min-width:1181px){
+  .wrap{flex:none;height:calc(100vh - var(--tb-h));min-height:clamp(560px,29.1667vw,980px)}
+}
+/* ===== 响应式 ===== */
+@media (max-width:1240px){
+  .brand-txt .micro{display:none}
+}
+@media (max-width:1180px){
+  .wrap{height:auto;min-height:0}
+  .console{grid-template-columns:minmax(0,1fr)}
+  .col,.rcol{overflow:visible}
+  .unit-list{max-height:clamp(296px,15.4167vw,518px);flex:none}
+  .pid-wrap{flex:none;height:auto;aspect-ratio:960/520}
+  .panel--fill .panel-body{overflow:visible}
+  .term-chip{display:none}
+}
+@media (max-width:900px){
+  .topbar{height:auto;min-height:var(--tb-h);flex-wrap:wrap;padding:3px 2px;gap:3px}
+  .seg button{height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(10px,0.5208vw,17.5px)}
+  .btn--sm{height:clamp(34px,1.7708vw,59.5px)}
+  .top-mid{order:6;flex-basis:100%;margin-left:0;padding-top:3px;border-top:1px solid var(--line);justify-content:space-between;overflow:visible}
+  .top-status span{overflow:visible}
+  .brand-txt .micro{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px) clamp(6px,0.3125vw,10.5px) clamp(13px,0.6771vw,22.75px)}
+  .stat-num{font-size:clamp(34px,9vw,46px)}
+  .pagehead{padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px)}
+  .title-line h1{font-size:clamp(26px,1.3542vw,45.5px)}
+  .title-sub{font-size:clamp(12px,0.625vw,21px)}
+  .head-actions{width:100%}
+  .head-actions .btn{flex:1}
+  .us-right{margin-left:0}
+  .kv{grid-template-columns:1fr}
+  .kv div:nth-child(odd){border-right:0}
+  .boot-stage{grid-template-columns:minmax(0,1fr);gap:10px;padding:8px 14px}
+  .boot-gauge svg{width:min(230px,70vw)}
+  .boot-console{grid-template-columns:minmax(0,1fr);gap:8px}
+  .boot-foot{justify-content:flex-start}
+  .boot-title{font-size:clamp(26px,8vw,40px)}
+}
+@media (max-width:520px){
+  .brand-mark{display:none}
+  .brand-txt b{font-size:clamp(14px,0.7292vw,24.5px)}
+  .iconbtn{width:clamp(36px,1.875vw,63px);height:clamp(36px,1.875vw,63px)}
+  .amb-btn,.btn--sm{height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(8px,0.4167vw,14px)}
+  .user-chip span:last-child{display:none}
+  .user-chip{padding:0 clamp(4px,0.2083vw,7px);height:clamp(36px,1.875vw,63px)}
+  .bell-btn{display:none}
+  .clock{font-size:clamp(12px,0.625vw,21px)}
+  .us-stats{gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px)}
+  .log{max-height:none}
+}
+@media (max-width:720px){
+  .ak-bg__img{display:none}
+  .ak-bg__mask{background:var(--ak-bg-page-dark)}
+  .pagehead{background:linear-gradient(90deg,rgba(35,33,29,.96),rgba(35,33,29,.86))}
+  .pid-wrap{flex:none;height:auto;aspect-ratio:auto;overflow-x:auto;overflow-y:hidden;align-items:flex-start;justify-content:flex-start;padding:clamp(4px,0.2083vw,7px) clamp(6px,0.3125vw,10.5px)}
+  .pid-svg{width:760px;min-width:760px;height:auto;aspect-ratio:960/520}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .boot{display:none!important}
+  .live-dot,.boot-kicker i,.pipe--flow,.unit-gear{animation:none!important}
+}
+.pipe--flow.is-slow{animation-duration:2.6s;opacity:.7}
+.us-stat b.st-run{color:var(--ok)}
+.us-stat b.st-derate{color:var(--warn)}
+.us-stat b.st-maint{color:var(--danger)}
+
+
+/* ===== P0 精修层 A：状态色语义 / 演示设置弹层 / 右栏信息顺序 / 数字等宽 ===== */
+:root{--ui-sel:var(--ak-gray-100);--ui-sel-2:var(--ak-blue-200);--ui-sel-soft:rgba(83,166,225,.15);--ui-ink-on-sel:var(--ak-ink-1000)}
+body{font-variant-numeric:tabular-nums}
+/* 演示设置：把「重播加载 / 氛围特效 / 设计说明」收进右上角弹层，不再与业务操作同级 */
+.demo-set{position:relative;display:inline-flex;align-items:center;flex:none}
+.demo-btn{display:inline-flex;align-items:center;gap:clamp(5px,.32vw,10px);height:clamp(30px,1.75vw,52px);padding:0 clamp(9px,.6vw,18px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}
+.demo-btn::after{content:"\25BE";font-size:.86em;opacity:.7}
+.demo-btn:hover,.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100);background:var(--ui-sel-soft)}
+.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100)}
+.demo-pop{position:absolute;right:0;top:calc(100% + clamp(6px,.4vw,12px));z-index:90;display:none;flex-direction:column;gap:clamp(9px,.65vw,18px);width:clamp(260px,17vw,460px);padding:clamp(11px,.85vw,22px) clamp(12px,.95vw,24px);background:color-mix(in srgb,var(--ak-ink-900) 96%,transparent);border:1px solid var(--ak-border-inverse);border-top:2px solid var(--ak-blue-200);box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:left;white-space:normal}
+.demo-set.is-open .demo-pop{display:flex}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);color:var(--ak-gray-300)}
+.demo-row .demo-k{white-space:nowrap}
+.demo-row .demo-ctl{height:clamp(26px,1.55vw,46px)!important;min-width:0;padding:0 clamp(8px,.5vw,16px)!important;font-size:clamp(12px,0.625vw,21px)!important;white-space:nowrap;flex:none}
+.demo-note-t{padding-top:clamp(6px,.45vw,13px);border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:clamp(10px,.55vw,17px);letter-spacing:.12em;color:var(--ak-gray-400)}
+.demo-note{display:block;margin:0;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);line-height:1.65;color:var(--ak-gray-400);text-align:left}
+/* 右栏：告警置顶 → 当前任务 → 日志（默认折叠，可展开） */
+.rc-flow{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;grid-template-columns:none!important;gap:1px!important}
+.rc-flow>.panel{flex:1 1 0!important;min-height:0!important}
+.rc-flow>.panel.rc-alerts{flex:0 1 auto!important;max-height:46%!important}
+.rc-flow>.panel.rc-log{flex:0 0 auto!important}
+.panel.rc-folded{flex:0 0 auto!important;height:auto!important;min-height:0!important}
+.panel.rc-folded>*:not(.panel-head):not(.ph):not(header){display:none!important}
+.rc-fold-btn{margin-left:auto;flex:none;height:clamp(22px,1.3vw,38px);padding:0 clamp(7px,.5vw,15px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(10px,.56vw,18px);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.rc-fold-btn:hover,.rc-fold-btn:focus-visible{border-color:var(--ak-blue-200);color:var(--ak-gray-100);outline:none}
+
+/* 选中 / 当前查看 = 高亮中性 + 冰蓝描边（与琥珀预警、红色异常、阵营主色分开） */
+
+.seg button.is-active{background:var(--ui-sel)!important;border-color:var(--ui-sel)!important;color:var(--ui-ink-on-sel)!important}
+.ws-btn.is-active,.u-row.is-active{background:var(--ui-sel-soft)!important;box-shadow:inset 3px 0 0 var(--ui-sel-2)!important}
+.unit.is-sel .unit-box{fill:rgba(83,166,225,.20)!important;stroke:var(--ui-sel)!important;stroke-width:2.4!important}
+
+
+
+/* ===== P1 精修层：背景图压暗降饱和 · 辅助文字下限 12px ===== */
+.ak-bg__img{filter:saturate(.72) brightness(.68)}
+
+
+/* ===== bg-visibility：蒙版减淡 + 面板/主舞台半透明玻璃，让实景背景透出） ===== */
+.ak-bg__img{opacity:.92!important;filter:saturate(.86) contrast(1.02)!important}
+.ak-bg__mask{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.10) 3px 4px),radial-gradient(120% 80% at 50% 28%,rgba(26,24,21,.10) 0%,rgba(26,24,21,.24) 55%,rgba(26,24,21,.46) 100%),linear-gradient(180deg,rgba(26,24,21,.18),rgba(26,24,21,.34))!important}
+
+.panel{background:color-mix(in srgb,var(--panel) 84%,transparent)!important;backdrop-filter:blur(2px)}
+.pid-body{background:radial-gradient(ellipse at 50% 0%,rgba(166,128,58,.12),rgba(26,24,21,0) 62%)!important}
+
+
+
+/* 中央主舞台透景窗：P&ID 面板降到 34% 不透明，锅炉房实景从管线背后透出 */
+section.panel[aria-labelledby="h-pid"]{background:color-mix(in srgb,var(--panel) 34%,transparent)!important}
+</style>
+</head>
+<body class="ak-ui ak-ui--dark" data-ak-faction="victoria">
+
+<!-- 背景图层：锅炉房（B 模式已有背景图，整页低对比环境底图；数据面板为实底） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/维多利亚/victoria-03-boiler-room.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+
+<!-- ===== 加载动画：压力表指针归位 + 阀门逐个开启 ===== -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="伦蒂尼姆联合重工锅炉房接入序列">
+  <div class="boot-head">
+    <span><b>LUHW</b> // LONDINIUM UNITED HEAVY WORKS</span>
+    <span>TERMINAL V-07 · BOILER HOUSE No.3 · PRESSURE CALIBRATION</span>
+  </div>
+  <div class="boot-stage">
+    <div class="boot-gauge" aria-hidden="true">
+      <svg viewBox="0 0 300 260">
+        <path class="bg-arc" d="M63.4 200 A100 100 0 1 1 236.6 200"/>
+        <path class="bg-arc-hi" d="M81.7 180 A80 80 0 1 1 218.3 180"/>
+        <g id="bootTicks"></g>
+        <text class="bg-unit" x="150" y="232" text-anchor="middle">STEAM PRESSURE · MPa</text>
+        <text class="bg-read" id="bootRead" x="150" y="122" text-anchor="middle">0.00</text>
+        <g class="bg-needle" id="bootNeedle"><line x1="150" y1="150" x2="150" y2="66"/><circle cx="150" cy="150" r="7"/></g>
+        <circle class="bg-cap" cx="150" cy="150" r="13"/>
+      </svg>
+    </div>
+    <div class="boot-side">
+      <div class="boot-kicker"><i aria-hidden="true"></i> LUHW // BOILER START-UP <span>/</span> 生产调度总台</div>
+      <div class="boot-title">生产<em>调度</em>总台</div>
+      <div class="boot-sub">压力表指针归位 · 四路主汽阀逐个开启 · 蒸汽母管并网</div>
+      <div class="boot-valves" id="bootValves" role="progressbar" aria-label="主汽阀开启进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="boot-valve" data-valve="0">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="bv-ring" cx="24" cy="24" r="17"/><path class="bv-spoke" d="M24 7v34M7 24h34"/><circle class="bv-stem" cx="24" cy="24" r="4.5"/></svg>
+          <b>V-101</b><span>待开启</span>
+        </div>
+        <div class="boot-valve" data-valve="1">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="bv-ring" cx="24" cy="24" r="17"/><path class="bv-spoke" d="M24 7v34M7 24h34"/><circle class="bv-stem" cx="24" cy="24" r="4.5"/></svg>
+          <b>V-102</b><span>待开启</span>
+        </div>
+        <div class="boot-valve" data-valve="2">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="bv-ring" cx="24" cy="24" r="17"/><path class="bv-spoke" d="M24 7v34M7 24h34"/><circle class="bv-stem" cx="24" cy="24" r="4.5"/></svg>
+          <b>V-103</b><span>待开启</span>
+        </div>
+        <div class="boot-valve" data-valve="3">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="bv-ring" cx="24" cy="24" r="17"/><path class="bv-spoke" d="M24 7v34M7 24h34"/><circle class="bv-stem" cx="24" cy="24" r="4.5"/></svg>
+          <b>V-104</b><span>待开启</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="boot-console">
+    <div class="boot-counter"><b id="bootPct">0%</b><span id="bootCount">0 / 4 主汽阀开启</span></div>
+    <div class="boot-mid">
+      <div class="boot-meter"><i id="bootMeter"></i></div>
+      <ol class="boot-steps" id="bootSteps" aria-hidden="true"></ol>
+    </div>
+    <div class="boot-foot">
+      <span class="boot-phase" id="bootPhase">压力表校准</span>
+      <span class="boot-hint">CLICK / ESC 跳过</span>
+      <button class="btn btn--ghost btn--sm" type="button" id="btnBootSkip">跳过加载</button>
+    </div>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}</style></noscript>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-order" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6.1 6.1l3.5 3.5m12.8 12.8 3.5 3.5m0-19.8-3.5 3.5M9.6 22.4l-3.5 3.5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 3 20h18z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v5m0 2v.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8 8 0 1 1 1.8 8.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+</svg>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<header class="topbar">
+  <button class="iconbtn" type="button" aria-label="返回" data-toast="返回调度总览">
+    <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+  </button>
+  <button class="iconbtn" type="button" aria-label="首页" data-toast="返回首页">
+    <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+  </button>
+  <div class="brand">
+    <svg class="brand-mark" aria-hidden="true"><use href="#i-gear"/></svg>
+    <div class="brand-txt">
+      <b>伦蒂尼姆联合重工</b>
+      <span class="micro">LONDINIUM UNITED HEAVY WORKS // DISPATCH</span>
+    </div>
+  </div>
+  <div class="top-mid">
+    <span class="term-chip"><i aria-hidden="true"></i>LUHW-V-07</span>
+    <span class="top-status"><i class="live-dot" aria-hidden="true"></i><span id="linkText">锅炉房链路在线 · 乙班 14:00–22:00 · 上次同步 14:02</span></span>
+    <span class="clock" id="clock" aria-label="当前时间">14:02:00</span>
+  </div>
+  <div class="top-right">
+    <button class="btn btn--ghost btn--sm" type="button" id="btnReplayBoot" title="重播接入加载动画">重播加载</button>
+    <button class="amb-btn" type="button" id="btnAmbient" aria-pressed="true" title="开关扫描线与氛围效果">氛围 开</button>
+    <button class="iconbtn bell-btn" type="button" aria-label="通知，3 项超限告警待确认" data-toast="3 项超限告警待确认 · 1 项已派单">
+      <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+    </button>
+    <button class="user-chip" type="button" aria-label="当前值班员：值班调度长 07" data-toast="账号：值班调度长 07 · 乙班">
+      <span class="avatar" aria-hidden="true">07</span>
+      <span>值班调度长</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="pagehead">
+    <div class="title-block">
+      <div class="title-line">
+        <h1>生产调度总台</h1>
+        <span class="title-sep" aria-hidden="true"></span>
+        <span class="title-code">LUHW-V-07</span>
+      </div>
+      <div class="title-sub">
+        <span>PRODUCTION DISPATCH</span><span class="sep" aria-hidden="true">/</span>
+        <span>1 号高炉车间 · 2 号炼钢车间 · 3 号轧制车间</span><span class="sep" aria-hidden="true">/</span>
+        <span id="headSummary">蒸汽母管 4.82 MPa · 在运 7 / 7 台</span><span class="sep" aria-hidden="true">/</span>
+        <span id="syncNote">数据同步于 14:02</span>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="btn btn--ghost" type="button" id="btnExport">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出班报
+      </button>
+      <button class="btn btn--ghost" type="button" id="btnRefresh">
+        <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新工况
+      </button>
+      <button class="btn btn--primary" type="button" id="btnOrder">
+        <svg class="ico" aria-hidden="true"><use href="#i-order"/></svg>下发调度令
+      </button>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="当班关键读数">
+    <article class="stat stat--hero">
+      <div class="stat-top"><span class="stat-label">当班铁水产量</span><span class="micro">HOT METAL OUTPUT</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdMetal" data-final="1846" data-decimals="0" aria-hidden="true">1,846</span><span class="sr-only">1,846</span><small>t</small></div>
+      <div class="stat-delta is-ok" id="rdMetalD"><b>▲ +2.4%</b><span>vs 昨日同期 · 班次计划 2,100 t</span></div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">蒸汽母管压力</span><span class="micro">STEAM HEADER</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdSteam" data-final="4.82" data-decimals="2" aria-hidden="true">4.82</span><span class="sr-only">4.82</span><small>MPa</small></div>
+      <div class="stat-delta" id="rdSteamD"><b>稳定区间 4.50–5.10</b><span>波动幅度 ±0.14</span></div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">在运机组</span><span class="micro">UNITS ONLINE</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdUnits" data-final="7" data-decimals="0" aria-hidden="true">7</span><span class="sr-only">7</span><small>/ 7 台</small></div>
+      <div class="stat-delta" id="rdUnitsD"><b>降载 1 台</b><span>检修 0 台 · 运行 6 台</span></div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">超限告警</span><span class="micro">LIMIT ALARMS</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdAlerts" data-final="3" data-decimals="0" aria-hidden="true">3</span><span class="sr-only">3</span><small>项</small></div>
+      <div class="stat-delta is-warn" id="rdAlertsD"><b>3 项待确认</b><span>0 项已处理</span></div>
+    </article>
+  </section>
+
+  <div class="console">
+    <aside class="col" aria-label="车间与机组">
+      <section class="panel panel--fill" aria-labelledby="h-ws">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-ws">车间与机组</h2><span class="micro">WORKSHOPS &amp; UNITS</span></div>
+          <span class="tag tag--info" id="wsCount">3 车间 · 21 机组</span>
+        </div>
+        <div class="ws-list" id="wsList" role="group" aria-label="切换车间"></div>
+        <div class="unit-list" id="unitList" role="group" aria-label="当前车间机组列表"></div>
+      </section>
+    </aside>
+
+    <section class="panel panel--fill" aria-labelledby="h-pid">
+      <div class="panel-head">
+        <div class="panel-title"><h2 id="h-pid">产线管路流程</h2><span class="micro">P&amp;ID · STEAM LINE</span></div>
+        <div class="panel-extra">
+          <span class="micro" id="pidWsLabel">1 号高炉车间</span>
+          <span class="tag tag--ok" id="pidTag">母管并网</span>
+        </div>
+      </div>
+      <div class="pid-toolbar">
+        <div class="legend" aria-label="图例">
+          <span><i class="sw sw--run" aria-hidden="true"></i>运行</span>
+          <span><i class="sw sw--derate" aria-hidden="true"></i>降载</span>
+          <span><i class="sw sw--maint" aria-hidden="true"></i>检修</span>
+          <span><i class="sw sw--pipe" aria-hidden="true"></i>蒸汽管线</span>
+        </div>
+        <div class="seg" id="wsTabs" role="group" aria-label="切换车间"></div>
+      </div>
+      <div class="pid-body">
+        <div class="pid-wrap">
+          <svg class="pid-svg" id="pidSvg" viewBox="0 0 960 520" role="group" aria-label="重工产线管路流程图：锅炉经蒸汽母管供汽至汽轮机组与轧机，可点击机组查看参数"></svg>
+        </div>
+        <div class="unit-strip" id="unitStrip" aria-live="polite">
+          <div class="us-name"><b id="usName">1 号锅炉</b><span id="usCode">BOILER B-101 · 1 号高炉车间</span></div>
+          <div class="us-stats">
+            <div class="us-stat"><span>负载</span><b id="usLoad">86%</b></div>
+            <div class="us-stat"><span>压力</span><b id="usPress">4.82 MPa</b></div>
+            <div class="us-stat"><span>温度</span><b id="usTemp">1,218 °C</b></div>
+            <div class="us-stat"><span>状态</span><b id="usState">运行</b></div>
+          </div>
+          <div class="us-right">
+            <span class="us-hint">点机组看参数 · 双击看详情</span>
+            <button class="btn btn--ghost btn--sm" type="button" id="btnUsDetail">参数详情</button>
+            <button class="btn btn--sm" type="button" id="btnUsDerate">降载</button>
+            <button class="btn btn--sm" type="button" id="btnUsMaint">检修</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rcol" aria-label="班次任务、巡检日志与异常">
+      <section class="panel" aria-labelledby="h-tasks">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-tasks">班次产量任务</h2><span class="micro">SHIFT OUTPUT</span></div>
+          <span class="micro" id="shiftLabel">乙班 14:00–22:00</span>
+        </div>
+        <div class="panel-body" id="taskBody"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-log">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-log">锅炉房巡检日志</h2><span class="micro">BOILER PATROL LOG</span></div>
+          <span class="tag tag--ok" id="logTag">巡检中</span>
+        </div>
+        <div class="panel-body">
+          <div class="log" id="patrolLog" role="log" aria-live="polite" aria-label="锅炉房巡检日志"></div>
+        </div>
+      </section>
+
+      <section class="panel panel--fill" aria-labelledby="h-alerts">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-alerts">异常情报</h2><span class="micro">ALERTS</span></div>
+          <span class="tag tag--out" id="alertCount">3 项待处理</span>
+        </div>
+        <div class="panel-body">
+          <div class="alerts" id="alertList">
+            <div class="alert-row" data-alert="pressure">
+              <span class="alert-lv alert-lv--high" aria-label="高危">[H]</span>
+              <div class="alert-main">
+                <div class="alert-head"><span class="alert-time">14:02</span><b>蒸汽母管压力波动</b></div>
+                <div class="alert-desc">读数 4.82 → 5.12 MPa 后回落，波动幅度超 ±0.20；建议核查 4 号锅炉燃烧工况。</div>
+              </div>
+              <button class="btn btn--sm" type="button">处理</button>
+            </div>
+            <div class="alert-row" data-alert="valve">
+              <span class="alert-lv alert-lv--mid" aria-label="一般">[A]</span>
+              <div class="alert-main">
+                <div class="alert-head"><span class="alert-time">13:48</span><b>阀门告警 V-104</b></div>
+                <div class="alert-desc">2 号锅炉给水阀 V-104 开度反馈异常（指令 68% / 反馈 54%），已切换至手动旁路运行。</div>
+              </div>
+              <button class="btn btn--sm" type="button">处理</button>
+            </div>
+            <div class="alert-row" data-alert="draft">
+              <span class="alert-lv alert-lv--mid" aria-label="一般">[A]</span>
+              <div class="alert-main">
+                <div class="alert-head"><span class="alert-time">13:21</span><b>炉膛负压偏低</b></div>
+                <div class="alert-desc">4 号锅炉炉膛负压 -18 Pa，低于 -20～-60 Pa 正常区间，引风机已自动提频。</div>
+              </div>
+              <button class="btn btn--sm" type="button">处理</button>
+            </div>
+          </div>
+          <div class="empty" id="alertEmpty" hidden>
+            <svg class="empty-ico" aria-hidden="true"><use href="#i-check"/></svg>
+            <b>当前无待处理异常</b>
+            <p>3 项告警均已确认并派单，巡检日志会持续记录后续处置结果；如有新告警将自动回到本列表。</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值；背景图：victoria-03-boiler-room.png。本页为演示页面，机构、编号与数据均为演示内容。</span>
+    <span>LUHW-V-07 · 数据同步 <b id="footSync">14:02</b> · 演示数据</span>
+  </footer>
+</main>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <div class="panel-title"><h2 id="drawerTitle">机组参数</h2><span class="micro" id="drawerMicro">UNIT PARAMETERS</span></div>
+    <button class="iconbtn" type="button" id="btnDrawerClose" aria-label="关闭机组参数">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  /* ================= data ================= */
+  var STATE_LABEL = { run: '运行', derate: '降载', maint: '检修' };
+  var STATE_TAG = { run: 'tag--run', derate: 'tag--derate', maint: 'tag--maint' };
+
+  var WORKSHOPS = [
+    {
+      key: 'ws1', no: '01', name: '1 号高炉车间', en: 'BLAST FURNACE No.1', line: '4 锅炉 · 2 汽轮机组 · 1 热轧机', unit: '吨铁水 / 班',
+      tasks: [
+        { name: '铁水产量', cur: 1846, plan: 2100, unit: 't' },
+        { name: '高炉喷煤', cur: 132, plan: 150, unit: 't' },
+        { name: '蒸汽外供', cur: 268, plan: 300, unit: 'GJ' },
+        { name: '铁路装车', cur: 142, plan: 150, unit: '车' }
+      ],
+      units: [
+        { id: 'b1', kind: 'boiler', name: '1 号锅炉', code: 'BOILER B-101', state: 'run', load: 86, press: 4.92, temp: 1218, flow: 142, note: '主汽阀 V-101 全开，汽包水位 -12 mm，燃烧稳定。' },
+        { id: 'b2', kind: 'boiler', name: '2 号锅炉', code: 'BOILER B-102', state: 'run', load: 82, press: 4.86, temp: 1206, flow: 136, note: '给水阀 V-104 反馈异常，已切手动旁路，需 15:00 前复核。' },
+        { id: 'b3', kind: 'boiler', name: '3 号锅炉', code: 'BOILER B-103', state: 'derate', load: 54, press: 4.41, temp: 1142, flow: 92, note: '按调度令降载运行，主汽阀开度 54%，等待并网指令。' },
+        { id: 'b4', kind: 'boiler', name: '4 号锅炉', code: 'BOILER B-104', state: 'run', load: 88, press: 4.94, temp: 1224, flow: 148, note: '炉膛负压偏低已自动提频引风机，压力读数波动已派单。' },
+        { id: 't1', kind: 'turbine', name: '汽轮机组 T-1', code: 'TURBINE T-101', state: 'run', load: 78, press: 4.62, temp: 538, flow: 0, note: '进汽 4.62 MPa / 538 °C，转速 3,000 rpm，轴振 0.042 mm。' },
+        { id: 't2', kind: 'turbine', name: '汽轮机组 T-2', code: 'TURBINE T-102', state: 'run', load: 74, press: 4.58, temp: 534, flow: 0, note: '进汽 4.58 MPa / 534 °C，转速 3,000 rpm，发电机出力 42.6 MW。' },
+        { id: 'm1', kind: 'mill', name: '热轧机 M-1', code: 'HOT STRIP MILL M-101', state: 'run', load: 91, press: 0.62, temp: 1162, flow: 0, note: '精轧入口温度 1,162 °C，轧制速度 11.2 m/s，成品厚度 2.4 mm。' }
+      ]
+    },
+    {
+      key: 'ws2', no: '02', name: '2 号炼钢车间', en: 'STEELMAKING No.2', line: '4 锅炉 · 2 汽轮机组 · 1 连铸机', unit: '吨粗钢 / 班',
+      tasks: [
+        { name: '粗钢产量', cur: 1520, plan: 1700, unit: 't' },
+        { name: '转炉冶炼', cur: 26, plan: 30, unit: '炉' },
+        { name: '蒸汽回收', cur: 214, plan: 240, unit: 'GJ' },
+        { name: '钢包周转', cur: 38, plan: 42, unit: '只' }
+      ],
+      units: [
+        { id: 'b1', kind: 'boiler', name: '1 号锅炉', code: 'BOILER B-201', state: 'run', load: 79, press: 4.68, temp: 1198, flow: 128, note: '主汽阀 V-201 全开，汽包水位 -8 mm，运行平稳。' },
+        { id: 'b2', kind: 'boiler', name: '2 号锅炉', code: 'BOILER B-202', state: 'run', load: 84, press: 4.80, temp: 1212, flow: 138, note: '给水阀 V-204 校验完成，自动投入正常。' },
+        { id: 'b3', kind: 'boiler', name: '3 号锅炉', code: 'BOILER B-203', state: 'maint', load: 0, press: 0.12, temp: 86, flow: 0, note: '计划检修：更换过热器管束，预计 18:30 恢复点火。' },
+        { id: 'b4', kind: 'boiler', name: '4 号锅炉', code: 'BOILER B-204', state: 'run', load: 72, press: 4.56, temp: 1176, flow: 118, note: '负荷偏低运行，主汽阀开度 72%，作为母管调节机组。' },
+        { id: 't1', kind: 'turbine', name: '汽轮机组 T-1', code: 'TURBINE T-201', state: 'run', load: 82, press: 4.60, temp: 532, flow: 0, note: '进汽 4.60 MPa / 532 °C，转速 3,000 rpm，轴振 0.038 mm。' },
+        { id: 't2', kind: 'turbine', name: '汽轮机组 T-2', code: 'TURBINE T-202', state: 'derate', load: 46, press: 4.34, temp: 506, flow: 0, note: '降载运行：凝汽器真空偏低，出力受限，待清理滤网。' },
+        { id: 'm1', kind: 'mill', name: '连铸机 C-1', code: 'CONTINUOUS CASTER C-201', state: 'run', load: 86, press: 0.58, temp: 1546, flow: 0, note: '拉速 1.15 m/min，二冷区水温 28 °C，铸坯断面 220 × 1,200 mm。' }
+      ]
+    },
+    {
+      key: 'ws3', no: '03', name: '3 号轧制车间', en: 'ROLLING No.3', line: '4 锅炉 · 2 汽轮机组 · 1 冷轧机', unit: '吨卷板 / 班',
+      tasks: [
+        { name: '热轧卷板', cur: 2860, plan: 3200, unit: 't' },
+        { name: '冷轧卷板', cur: 940, plan: 1100, unit: 't' },
+        { name: '蒸汽外供', cur: 302, plan: 330, unit: 'GJ' },
+        { name: '成品发运', cur: 176, plan: 190, unit: '车' }
+      ],
+      units: [
+        { id: 'b1', kind: 'boiler', name: '1 号锅炉', code: 'BOILER B-301', state: 'run', load: 81, press: 4.70, temp: 1202, flow: 132, note: '主汽阀 V-301 全开，汽包水位 -10 mm，燃烧稳定。' },
+        { id: 'b2', kind: 'boiler', name: '2 号锅炉', code: 'BOILER B-302', state: 'run', load: 77, press: 4.64, temp: 1190, flow: 124, note: '给水阀 V-304 开度 77%，反馈正常。' },
+        { id: 'b3', kind: 'boiler', name: '3 号锅炉', code: 'BOILER B-303', state: 'run', load: 84, press: 4.78, temp: 1210, flow: 138, note: '主汽阀 V-303 全开，烟气含氧量 3.2%。' },
+        { id: 'b4', kind: 'boiler', name: '4 号锅炉', code: 'BOILER B-304', state: 'derate', load: 48, press: 4.24, temp: 1128, flow: 84, note: '按调度令降载运行，等待冷轧线提速后并网。' },
+        { id: 't1', kind: 'turbine', name: '汽轮机组 T-1', code: 'TURBINE T-301', state: 'run', load: 76, press: 4.56, temp: 530, flow: 0, note: '进汽 4.56 MPa / 530 °C，转速 3,000 rpm，轴振 0.040 mm。' },
+        { id: 't2', kind: 'turbine', name: '汽轮机组 T-2', code: 'TURBINE T-302', state: 'run', load: 71, press: 4.52, temp: 526, flow: 0, note: '进汽 4.52 MPa / 526 °C，转速 3,000 rpm，发电机出力 39.8 MW。' },
+        { id: 'm1', kind: 'mill', name: '冷轧机 M-3', code: 'COLD MILL M-301', state: 'run', load: 93, press: 0.46, temp: 168, flow: 0, note: '五机架连轧，出口厚度 0.8 mm，板形偏差 +6 I。' }
+      ]
+    }
+  ];
+
+  var BOOT_STEPS = [
+    { p: 0, label: '压力表校准' },
+    { p: 22, label: 'V-101 开启' },
+    { p: 40, label: 'V-102 开启' },
+    { p: 56, label: 'V-103 开启' },
+    { p: 72, label: 'V-104 开启' },
+    { p: 88, label: '蒸汽母管并网' }
+  ];
+  var BOOT_VALVE_AT = [0.22, 0.40, 0.56, 0.72];
+
+  /* ================= state ================= */
+  var state = { ws: 0, sel: 'b1', alerts: 3, dispatched: { pressure: true, valve: false, draft: false } };
+  /* 每个车间各自保留机组状态：由 WORKSHOPS 直接承载，切换车间时改 state.ws */
+
+  /* ================= helpers ================= */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtNum(v, dec) { return dec ? Number(v).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : fmt(v); }
+  function ws() { return WORKSHOPS[state.ws]; }
+  function findUnit(id) {
+    var u = ws().units;
+    for (var i = 0; i < u.length; i++) if (u[i].id === id) return u[i];
+    return u[0];
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2400);
+  }
+  function nowHM() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+  /* ================= derived readouts ================= */
+  function derive() {
+    var units = ws().units, online = 0, run = 0, derate = 0, maint = 0;
+    var wSum = 0, pSum = 0, bSum = 0;
+    units.forEach(function (u) {
+      if (u.state === 'run') { run++; online++; } else if (u.state === 'derate') { derate++; online++; } else { maint++; }
+      if (u.kind === 'boiler') {
+        var ld = effLoad(u);
+        bSum += ld;
+        if (u.state !== 'maint' && ld > 0) { wSum += ld; pSum += effPress(u) * ld; }
+      }
+    });
+    var press = wSum ? pSum / wSum : 0;
+    var metal = Math.round(bSum * (ws()._factor || 0));
+    return { online: online, run: run, derate: derate, maint: maint, press: press, metal: metal, total: units.length };
+  }
+
+  /* ================= render: left workshop list ================= */
+  function wsLoad(w) {
+    var sum = 0, n = 0;
+    w.units.forEach(function (u) { sum += u.state === 'maint' ? 0 : u.load; n++; });
+    return Math.round(sum / n);
+  }
+  function renderWsList() {
+    var html = '';
+    WORKSHOPS.forEach(function (w, i) {
+      var on = i === state.ws, load = wsLoad(w);
+      html += '<button class="ws-btn' + (on ? ' is-active' : '') + '" type="button" data-ws="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">';
+      html += '<span class="ws-top"><b>' + w.name + '</b><em>' + load + '%</em></span>';
+      html += '<span class="ws-meta">' + w.en + ' · ' + w.units.length + ' 机组</span>';
+      html += '<span class="bar" aria-hidden="true"><i style="width:' + load + '%"></i></span>';
+      html += '</button>';
+    });
+    $('#wsList').innerHTML = html;
+  }
+  function renderWsTabs() {
+    var html = '';
+    WORKSHOPS.forEach(function (w, i) {
+      var on = i === state.ws;
+      html += '<button type="button" data-ws="' + i + '" class="' + (on ? 'is-active' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + w.no + '</b>' + w.name.replace(' 号', '号').replace('车间', '') + '</button>';
+    });
+    $('#wsTabs').innerHTML = html;
+  }
+  function renderUnitList() {
+    var html = '';
+    ws().units.forEach(function (u) {
+      var on = u.id === state.sel, pct = u.state === 'maint' ? 0 : u.load;
+      var barCls = u.state === 'derate' ? ' bar--warn' : u.state === 'maint' ? ' bar--danger' : '';
+      html += '<button class="u-row' + (on ? ' is-active' : '') + '" type="button" data-unit="' + u.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">';
+      html += '<span class="u-name"><b>' + u.name + '</b><span class="u-code">' + u.code.split(' ').pop() + '</span></span>';
+      html += '<span class="u-val">' + (u.state === 'maint' ? '检修' : pct + '%') + '</span>';
+      html += '<span class="u-bar"><span class="bar' + barCls + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span><span class="tag ' + STATE_TAG[u.state] + '">' + STATE_LABEL[u.state] + '</span></span>';
+      html += '</button>';
+    });
+    $('#unitList').innerHTML = html;
+  }
+  function renderTasks() {
+    var html = '';
+    ws().tasks.forEach(function (t) {
+      var pct = Math.min(100, Math.round(t.cur / t.plan * 100));
+      var cls = pct >= 90 ? '' : pct >= 75 ? ' bar--warn' : ' bar--danger';
+      html += '<div class="task">';
+      html += '<div class="task-top"><span>' + t.name + '</span><b>' + fmt(t.cur) + ' / ' + fmt(t.plan) + ' ' + t.unit + '</b></div>';
+      html += '<div class="bar' + cls + '" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
+      html += '<div class="task-sub"><span>完成 ' + pct + '%</span><span>' + (t.plan - t.cur > 0 ? '待完成 ' + fmt(t.plan - t.cur) + ' ' + t.unit : '已达成') + '</span></div>';
+      html += '</div>';
+    });
+    $('#taskBody').innerHTML = html;
+    $('#shiftLabel').textContent = '乙班 14:00–22:00 · ' + ws().unit;
+  }
+  function renderAlerts() {
+    var left = $$('#alertList .alert-row:not(.is-done)').length;
+    var cnt = $('#alertCount');
+    cnt.textContent = left ? left + ' 项待处理' : '全部已处理';
+    cnt.className = 'tag ' + (left ? 'tag--out' : 'tag--ok');
+    $('#alertList').hidden = !left;
+    $('#alertEmpty').hidden = !!left;
+    state.alerts = left;
+  }
+  function logLine(text, cls, ts) {
+    var el = document.createElement('div');
+    el.className = 'log-line is-new' + (cls ? ' ' + cls : '');
+    el.innerHTML = '<span class="ts">' + (ts || nowHM()) + '</span><span class="tx">' + text + '</span>';
+    var log = $('#patrolLog');
+    log.insertBefore(el, log.firstChild);
+    while (log.children.length > 14) log.removeChild(log.lastChild);
+  }
+  /* ================= 机组状态与有效读数 ================= */
+  function initUnits() {
+    WORKSHOPS.forEach(function (w) {
+      var bSum = 0;
+      w.units.forEach(function (u) {
+        u.baseTemp = u.temp;
+        if (u.state === 'derate') { u.baseLoad = Math.round(u.load / 0.55); u.basePress = Math.round(u.press / 0.9 * 100) / 100; }
+        else if (u.state === 'maint') { u.baseLoad = 80; u.basePress = 4.8; }
+        else { u.baseLoad = u.load; u.basePress = u.press; }
+        if (u.kind === 'boiler') bSum += (u.state === 'run' ? u.baseLoad : u.state === 'derate' ? Math.round(u.baseLoad * 0.55) : 0);
+      });
+      w._factor = bSum ? w.tasks[0].cur / bSum : 0;
+    });
+  }
+  function effLoad(u) { return u.state === 'run' ? u.baseLoad : u.state === 'derate' ? Math.round(u.baseLoad * 0.55) : 0; }
+  function effPress(u) { return u.state === 'run' ? u.basePress : u.state === 'derate' ? Math.round(u.basePress * 0.9 * 100) / 100 : 0.12; }
+  function effTemp(u) { return u.state === 'run' ? u.baseTemp : u.state === 'derate' ? u.baseTemp - 60 : 86; }
+
+  /* ================= render: P&ID 管路流程图 ================= */
+  function valveSvg(x, y, closed) {
+    return '<path class="valve' + (closed ? ' valve--closed' : '') + '" d="M' + (x - 9) + ' ' + (y - 8) + ' L' + x + ' ' + y + ' L' + (x - 9) + ' ' + (y + 8) + ' Z M' + (x + 9) + ' ' + (y - 8) + ' L' + x + ' ' + y + ' L' + (x + 9) + ' ' + (y + 8) + ' Z"/>';
+  }
+  function arrowSvg(x, y, dir) {
+    var d = dir === 'd' ? 'M' + (x - 5) + ' ' + (y - 5) + ' L' + (x + 5) + ' ' + (y - 5) + ' L' + x + ' ' + (y + 6) + ' Z'
+      : dir === 'u' ? 'M' + (x - 5) + ' ' + (y + 5) + ' L' + (x + 5) + ' ' + (y + 5) + ' L' + x + ' ' + (y - 6) + ' Z'
+      : 'M' + (x - 5) + ' ' + (y - 5) + ' L' + (x + 6) + ' ' + y + ' L' + (x - 5) + ' ' + (y + 5) + ' Z';
+    return '<path class="arrow" d="' + d + '"/>';
+  }
+  function flowCls(u) { return 'pipe--flow' + (u.state === 'maint' ? ' is-still' : u.state === 'derate' ? ' is-slow' : ''); }
+  function unitOpen(u) { return u.state === 'run' || u.state === 'derate'; }
+
+  function renderPid() {
+    var w = ws(), u = {}, out = '', i;
+    w.units.forEach(function (x) { u[x.id] = x; });
+    var ys = [98, 208, 318, 428], bx = 24, bw = 160, bh = 84;
+    var anySteam = false;
+    for (i = 0; i < 4; i++) if (unitOpen(u['b' + (i + 1)])) anySteam = true;
+
+    /* 分区底框与标题 */
+    out += '<rect class="pid-zone" x="10" y="18" width="188" height="478"/>';
+    out += '<rect class="pid-zone" x="458" y="62" width="192" height="404"/>';
+    out += '<rect class="pid-zone" x="718" y="62" width="234" height="404"/>';
+    out += '<text class="pid-zone-label" x="20" y="40">锅炉区 · BOILERS</text>';
+    out += '<text class="pid-zone-label" x="468" y="82">汽轮机组 · TURBINES</text>';
+    out += '<text class="pid-zone-label" x="728" y="82">轧机 · MILL</text>';
+    out += '<text class="pid-big" x="366" y="48" text-anchor="middle">蒸汽母管 P-201</text>';
+    out += '<text class="pid-note" x="366" y="64" text-anchor="middle">HEADER · ' + derive().press.toFixed(2) + ' MPa</text>';
+
+    /* 母管 */
+    out += '<path class="pipe pipe--hot" d="M366 98 V428"/>';
+    out += '<path class="' + (anySteam ? 'pipe--flow' : 'pipe--flow is-still') + '" d="M366 98 V428"/>';
+
+    /* 锅炉 → 母管 */
+    for (i = 0; i < 4; i++) {
+      var b = u['b' + (i + 1)], cy = ys[i];
+      out += '<path class="pipe" d="M184 ' + cy + ' H366"/>';
+      out += '<path class="' + flowCls(b) + '" d="M184 ' + cy + ' H366"/>';
+      out += valveSvg(262, cy, b.state === 'maint');
+      out += arrowSvg(332, cy, 'r');
+    }
+    /* 母管 → 汽轮机组 */
+    var t1 = u.t1, t2 = u.t2;
+    out += '<path class="pipe" d="M366 144 H470"/>';
+    out += '<path class="' + flowCls(t1) + '" d="M366 144 H470"/>';
+    out += valveSvg(414, 144, t1.state === 'maint');
+    out += arrowSvg(446, 144, 'r');
+    out += '<path class="pipe" d="M366 374 H470"/>';
+    out += '<path class="' + flowCls(t2) + '" d="M366 374 H470"/>';
+    out += valveSvg(414, 374, t2.state === 'maint');
+    out += arrowSvg(446, 374, 'r');
+
+    /* 汽轮机组 → 轧机 */
+    out += '<path class="pipe" d="M638 144 H690 V232 H730"/>';
+    out += '<path class="' + flowCls(t1) + '" d="M638 144 H690 V232 H730"/>';
+    out += arrowSvg(690, 180, 'd');
+    out += arrowSvg(712, 232, 'r');
+    out += '<path class="pipe" d="M638 374 H690 V298 H730"/>';
+    out += '<path class="' + flowCls(t2) + '" d="M638 374 H690 V298 H730"/>';
+    out += arrowSvg(690, 344, 'u');
+    out += arrowSvg(712, 298, 'r');
+
+    /* 锅炉节点 */
+    for (i = 0; i < 4; i++) {
+      var bb = u['b' + (i + 1)], top = ys[i] - 42, ld = effLoad(bb), pr = effPress(bb), tp = effTemp(bb);
+      out += '<g class="unit unit--' + bb.state + (state.sel === bb.id ? ' is-sel' : '') + '" data-unit="' + bb.id + '" tabindex="0" role="button" aria-label="' + bb.name + '，' + STATE_LABEL[bb.state] + '，负载 ' + ld + '%">';
+      out += '<rect class="unit-box" x="' + bx + '" y="' + top + '" width="' + bw + '" height="' + bh + '"/>';
+      out += '<circle class="unit-led" cx="40" cy="' + (top + 18) + '" r="5"/>';
+      out += '<text class="unit-name" x="52" y="' + (top + 23) + '">' + bb.name + '</text>';
+      out += '<text class="unit-val" x="172" y="' + (top + 23) + '" text-anchor="end">' + (bb.state === 'maint' ? '—' : ld + '%') + '</text>';
+      out += '<text class="unit-code" x="36" y="' + (top + 41) + '">' + bb.code.split(' ').pop() + '</text>';
+      out += '<text class="unit-state" x="172" y="' + (top + 41) + '" text-anchor="end">' + STATE_LABEL[bb.state] + '</text>';
+      out += '<rect class="unit-bar" x="36" y="' + (top + 53) + '" width="136" height="5"/>';
+      out += '<rect class="unit-bar-fill" x="36" y="' + (top + 53) + '" width="' + (136 * ld / 100).toFixed(1) + '" height="5"/>';
+      out += '<text class="unit-code" x="36" y="' + (top + 74) + '">' + pr.toFixed(2) + ' MPa · ' + fmt(tp) + ' °C</text>';
+      out += '</g>';
+    }
+    /* 汽轮机组节点 */
+    [t1, t2].forEach(function (t) {
+      var ty = t.id === 't1' ? 92 : 322, ld = effLoad(t), pr = effPress(t), tp = effTemp(t);
+      out += '<g class="unit unit--' + t.state + (state.sel === t.id ? ' is-sel' : '') + '" data-unit="' + t.id + '" tabindex="0" role="button" aria-label="' + t.name + '，' + STATE_LABEL[t.state] + '，负载 ' + ld + '%">';
+      out += '<rect class="unit-box" x="470" y="' + ty + '" width="168" height="104"/>';
+      out += '<circle class="unit-gear" cx="491" cy="' + (ty + 26) + '" r="8"/>';
+      out += '<text class="unit-name" x="506" y="' + (ty + 30) + '">' + t.name + '</text>';
+      out += '<text class="unit-val" x="628" y="' + (ty + 30) + '" text-anchor="end">' + (t.state === 'maint' ? '—' : ld + '%') + '</text>';
+      out += '<text class="unit-code" x="482" y="' + (ty + 50) + '">' + t.code.split(' ').pop() + '</text>';
+      out += '<text class="unit-state" x="628" y="' + (ty + 50) + '" text-anchor="end">' + STATE_LABEL[t.state] + '</text>';
+      out += '<rect class="unit-bar" x="482" y="' + (ty + 62) + '" width="144" height="6"/>';
+      out += '<rect class="unit-bar-fill" x="482" y="' + (ty + 62) + '" width="' + (144 * ld / 100).toFixed(1) + '" height="6"/>';
+      out += '<text class="unit-code" x="482" y="' + (ty + 86) + '">' + pr.toFixed(2) + ' MPa · ' + fmt(tp) + ' °C</text>';
+      out += '</g>';
+    });
+    /* 轧机节点 */
+    var m = u.m1, ml = effLoad(m), mp = effPress(m), mt = effTemp(m);
+    out += '<g class="unit unit--' + m.state + (state.sel === m.id ? ' is-sel' : '') + '" data-unit="' + m.id + '" tabindex="0" role="button" aria-label="' + m.name + '，' + STATE_LABEL[m.state] + '，负载 ' + ml + '%">';
+    out += '<rect class="unit-box" x="730" y="190" width="208" height="150"/>';
+    out += '<circle class="unit-gear" cx="756" cy="218" r="11"/>';
+    out += '<text class="unit-name" x="774" y="222">' + m.name + '</text>';
+    out += '<text class="unit-val" x="924" y="222" text-anchor="end">' + (m.state === 'maint' ? '—' : ml + '%') + '</text>';
+    out += '<text class="unit-code" x="742" y="244">' + m.code.split(' ').pop() + '</text>';
+    out += '<text class="unit-state" x="924" y="244" text-anchor="end">' + STATE_LABEL[m.state] + '</text>';
+    out += '<rect class="unit-bar" x="742" y="256" width="182" height="7"/>';
+    out += '<rect class="unit-bar-fill" x="742" y="256" width="' + (182 * ml / 100).toFixed(1) + '" height="7"/>';
+    out += '<text class="unit-code" x="742" y="282">' + mp.toFixed(2) + ' MPa · ' + fmt(mt) + ' °C</text>';
+    out += '<text class="unit-code" x="742" y="300">' + m.code + '</text>';
+    out += '</g>';
+
+    out += '<text class="pid-note" x="12" y="512">P&amp;ID · LUHW-V-07 · ' + w.name + ' · 主蒸汽管线 DN300</text>';
+    out += '<text class="pid-note" x="948" y="512" text-anchor="end">点机组看参数 · 双击或按回车查看详情</text>';
+    $('#pidSvg').innerHTML = out;
+  }
+
+  /* ================= update: 详情条 / 读数 / 抬头 ================= */
+  function updateStrip() {
+    var u = findUnit(state.sel), ld = effLoad(u), pr = effPress(u), tp = effTemp(u);
+    $('#usName').textContent = u.name;
+    $('#usCode').textContent = u.code + ' · ' + ws().name;
+    $('#usLoad').textContent = u.state === 'maint' ? '—' : ld + '%';
+    $('#usPress').textContent = pr.toFixed(2) + ' MPa';
+    $('#usTemp').textContent = fmt(tp) + ' °C';
+    var st = $('#usState');
+    st.textContent = STATE_LABEL[u.state];
+    st.className = 'st-' + u.state;
+    var dBtn = $('#btnUsDerate'), mBtn = $('#btnUsMaint');
+    dBtn.textContent = u.state === 'derate' ? '恢复运行' : '降载';
+    mBtn.textContent = u.state === 'maint' ? '恢复运行' : '检修';
+    dBtn.disabled = u.state === 'maint';
+    mBtn.disabled = u.state === 'derate';
+  }
+  function updateHead() {
+    var d = derive(), w = ws();
+    $('#headSummary').textContent = '蒸汽母管 ' + d.press.toFixed(2) + ' MPa · 在运 ' + d.online + ' / ' + d.total + ' 台';
+    $('#pidWsLabel').textContent = w.name + ' · ' + w.en;
+    var tag = $('#pidTag');
+    if (d.maint > 0) { tag.textContent = '母管并网 · 局部检修'; tag.className = 'tag tag--maint'; }
+    else if (d.derate > 0) { tag.textContent = '母管并网 · 降载运行'; tag.className = 'tag tag--derate'; }
+    else { tag.textContent = '母管并网 · 全机组运行'; tag.className = 'tag tag--ok'; }
+  }
+  var countToken = 0;
+  function runCountUp(instant) {
+    var token = ++countToken;
+    $$('.num-anim').forEach(function (el) {
+      var target = parseFloat(el.getAttribute('data-final')), dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (instant || reduceMotion.matches) { el.textContent = fmtNum(target, dec); return; }
+      var start = null, dur = 380;
+      el.textContent = fmtNum(0, dec);
+      function step(ts) {
+        if (token !== countToken) return;
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmtNum(target * e, dec);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function setNum(id, val, dec) {
+    var el = $(id), sr = el.nextElementSibling;
+    el.setAttribute('data-final', String(val));
+    el.setAttribute('data-decimals', String(dec));
+    if (sr && sr.classList.contains('sr-only')) sr.textContent = fmtNum(parseFloat(val), dec);
+  }
+  function updateReadouts(instant) {
+    var d = derive(), w = ws(), t0 = w.tasks[0];
+    setNum('#rdMetal', d.metal, 0);
+    setNum('#rdSteam', d.press.toFixed(2), 2);
+    setNum('#rdUnits', d.online, 0);
+    setNum('#rdAlerts', state.alerts, 0);
+    $('#rdMetalD').innerHTML = '<b>▲ +2.4%</b><span>vs 昨日同期 · 班次计划 ' + fmt(t0.plan) + ' ' + t0.unit + '</span>';
+    var inRange = d.press >= 4.5 && d.press <= 5.1;
+    $('#rdSteamD').className = 'stat-delta' + (inRange ? '' : ' is-warn');
+    $('#rdSteamD').innerHTML = inRange ? '<b>稳定区间 4.50–5.10</b><span>波动幅度 ±0.14</span>' : '<b>偏离稳定区间</b><span>建议调整锅炉负荷</span>';
+    $('#rdUnitsD').innerHTML = '<b>降载 ' + d.derate + ' 台</b><span>检修 ' + d.maint + ' 台 · 运行 ' + d.run + ' 台</span>';
+    var pending = $$('#alertList .alert-row:not(.is-done)').length, done = $$('#alertList .alert-row.is-done').length;
+    $('#rdAlertsD').className = 'stat-delta' + (pending ? ' is-warn' : ' is-ok');
+    $('#rdAlertsD').innerHTML = pending ? '<b>' + pending + ' 项待确认</b><span>' + done + ' 项已处理</span>' : '<b>全部已处理</b><span>无待确认告警</span>';
+    runCountUp(instant);
+  }
+
+  /* ================= 交互：选择与状态切换 ================= */
+  function selectUnit(id, silent) {
+    state.sel = id;
+    renderPid();
+    renderUnitList();
+    updateStrip();
+    if (!silent) {
+      var u = findUnit(id);
+      logLine('选中 ' + u.name + '（' + u.code + '）· ' + STATE_LABEL[u.state] + ' · 负载 ' + effLoad(u) + '%', 'is-ok');
+    }
+  }
+  function selectWorkshop(i, silent) {
+    if (i === state.ws) return;
+    state.ws = i;
+    state.sel = 'b1';
+    renderWsList();
+    renderWsTabs();
+    renderUnitList();
+    renderTasks();
+    renderPid();
+    updateStrip();
+    updateHead();
+    updateReadouts(true);
+    if (!silent) {
+      logLine('切换至 ' + ws().name + '（' + ws().en + '）', 'is-ok');
+      toast('已切换至 ' + ws().name + ' · ' + ws().line);
+    }
+  }
+  function setUnitState(id, target) {
+    var u = findUnit(id);
+    var prev = u.state;
+    var next = u.state === target ? 'run' : target;
+    if (prev === next) return;
+    u.state = next;
+    renderWsList();
+    renderPid();
+    renderUnitList();
+    updateStrip();
+    updateHead();
+    updateReadouts(false);
+    var verb = next === 'run' ? '恢复运行' : next === 'derate' ? '降载' : '转入检修';
+    logLine(u.name + '（' + u.code + '）' + verb + ' · 负载 ' + effLoad(u) + '% · 母管压力 ' + derive().press.toFixed(2) + ' MPa', next === 'maint' ? 'is-danger' : next === 'derate' ? 'is-warn' : 'is-ok');
+    toast(u.name + '：' + verb + '，母管压力 ' + derive().press.toFixed(2) + ' MPa');
+  }
+
+  /* ================= drawer ================= */
+  var drawerOpen = false, drawerReturn = null;
+  function kv(k, v, mono) { return '<div><dt>' + k + '</dt><dd' + (mono ? ' class="mono"' : '') + '>' + v + '</dd></div>'; }
+  function openDrawer(title, micro, html, opener) {
+    $('#drawerTitle').textContent = title;
+    $('#drawerMicro').textContent = micro;
+    $('#drawerBody').innerHTML = html;
+    var active = document.activeElement;
+    drawerReturn = opener || (active && active !== document.body ? active : $('#btnUsDetail'));
+    $('#drawer').classList.add('is-open');
+    $('#drawer').setAttribute('aria-hidden', 'false');
+    $('#drawerScrim').classList.add('is-open');
+    document.addEventListener('keydown', drawerKey, true);
+    drawerOpen = true;
+    try { $('#drawer').focus({ preventScroll: true }); } catch (e) { $('#drawer').focus(); }
+  }
+  function closeDrawer() {
+    if (!drawerOpen) return;
+    drawerOpen = false;
+    $('#drawer').classList.remove('is-open');
+    $('#drawer').setAttribute('aria-hidden', 'true');
+    $('#drawerScrim').classList.remove('is-open');
+    document.removeEventListener('keydown', drawerKey, true);
+    if (drawerReturn && drawerReturn.focus) { try { drawerReturn.focus({ preventScroll: true }); } catch (e) { drawerReturn.focus(); } }
+    drawerReturn = null;
+  }
+  function drawerKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === 'Tab') {
+      var f = $$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])', $('#drawer')).filter(function (el) { return el.offsetParent !== null && !el.disabled; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === $('#drawer'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function openUnitDrawer(u, opener) {
+    if (!u) u = findUnit(state.sel);
+    var ld = effLoad(u), pr = effPress(u), tp = effTemp(u);
+    var kindName = u.kind === 'boiler' ? '锅炉（蒸汽发生）' : u.kind === 'turbine' ? '汽轮机组（发电）' : '轧机（用汽负载）';
+    var html = '<dl class="kv">';
+    html += kv('所属车间', ws().name + ' · ' + ws().en);
+    html += kv('机组编号', u.code, true);
+    html += kv('设备类型', kindName);
+    html += kv('运行状态', STATE_LABEL[u.state]);
+    html += kv('负载率', u.state === 'maint' ? '—' : ld + '%', true);
+    html += kv('压力', pr.toFixed(2) + ' MPa', true);
+    html += kv('温度', fmt(tp) + ' °C', true);
+    html += kv('蒸汽流量', u.state === 'maint' ? '0 t/h' : (u.kind === 'boiler' ? Math.round(u.flow * ld / Math.max(1, u.baseLoad)) + ' t/h' : u.kind === 'turbine' ? Math.round(ld * 1.1) + ' t/h' : '0 t/h'), true);
+    html += '</dl>';
+    html += '<div class="d-block"><div class="d-block-top"><span>负载进度</span><b>' + (u.state === 'maint' ? '检修停运' : ld + '%') + '</b></div><div class="bar bar--lg" aria-hidden="true"><i style="width:' + ld + '%"></i></div></div>';
+    html += '<div class="d-block"><div class="d-note">' + u.note + '</div></div>';
+    html += '<div class="d-block"><div class="d-block-top"><span>可用调度操作</span><b>在详情条切换</b></div><div class="d-note">关闭本面板后，可在流程图下方详情条使用「降载 / 检修 / 恢复运行」按钮调整机组状态；状态变化会同步更新蒸汽母管压力、在运台数与当班产量读数。</div></div>';
+    openDrawer(u.name + ' · 参数详情', u.code + ' / UNIT PARAMETERS', html, opener);
+  }
+
+  /* ================= events ================= */
+  function bindWs(root) {
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-ws]') : null;
+      if (!b) return;
+      selectWorkshop(parseInt(b.getAttribute('data-ws'), 10), false);
+    });
+  }
+  bindWs($('#wsList'));
+  bindWs($('#wsTabs'));
+  $('#unitList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-unit]') : null;
+    if (b) selectUnit(b.getAttribute('data-unit'), false);
+  });
+  var pidSvg = $('#pidSvg');
+  pidSvg.addEventListener('click', function (e) {
+    var g = e.target.closest ? e.target.closest('g[data-unit]') : null;
+    if (g) selectUnit(g.getAttribute('data-unit'), false);
+  });
+  pidSvg.addEventListener('dblclick', function (e) {
+    var g = e.target.closest ? e.target.closest('g[data-unit]') : null;
+    if (g) { selectUnit(g.getAttribute('data-unit'), true); openUnitDrawer(findUnit(g.getAttribute('data-unit')), g); }
+  });
+  pidSvg.addEventListener('keydown', function (e) {
+    var g = e.target.closest ? e.target.closest('g[data-unit]') : null;
+    if (!g) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      var id = g.getAttribute('data-unit');
+      selectUnit(id, true);
+      openUnitDrawer(findUnit(id), g);
+    }
+  });
+  $('#btnUsDetail').addEventListener('click', function () { openUnitDrawer(findUnit(state.sel), this); });
+  $('#btnUsDerate').addEventListener('click', function () { setUnitState(state.sel, 'derate'); });
+  $('#btnUsMaint').addEventListener('click', function () { setUnitState(state.sel, 'maint'); });
+  $('#btnDrawerClose').addEventListener('click', closeDrawer);
+  $('#drawerScrim').addEventListener('click', closeDrawer);
+
+  $('#alertList').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    var row = btn.closest('.alert-row');
+    if (!row || row.classList.contains('is-done')) return;
+    row.classList.add('is-done');
+    btn.disabled = true;
+    btn.textContent = '已处理';
+    var lv = row.querySelector('.alert-lv');
+    if (lv) { lv.textContent = '[OK]'; lv.className = 'alert-lv alert-lv--low'; }
+    renderAlerts();
+    updateReadouts(true);
+    logLine('告警已处理：' + row.querySelector('.alert-main b').textContent, 'is-ok');
+    toast('已处理：' + row.querySelector('.alert-main b').textContent);
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-toast]') : null;
+    if (t) toast(t.getAttribute('data-toast'));
+  });
+
+  /* 顶栏 / 标题行操作 */
+  var clockEl = $('#clock');
+  function clockTick() {
+    var d = new Date();
+    clockEl.textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function markSync() {
+    var t = nowHM();
+    $('#syncNote').textContent = '数据同步于 ' + t;
+    $('#footSync').textContent = t;
+    $('#linkText').textContent = '锅炉房链路在线 · 乙班 14:00–22:00 · 上次同步 ' + t;
+  }
+  var orderSeq = 42;
+  $('#btnExport').addEventListener('click', function () { toast('班报已生成：LUHW-V-07_' + ws().key + '_班报.csv（演示数据）'); });
+  $('#btnRefresh').addEventListener('click', function () {
+    var main = $('#main');
+    main.classList.add('is-refreshing');
+    setTimeout(function () { main.classList.remove('is-refreshing'); }, 520);
+    markSync();
+    renderPid();
+    updateReadouts(true);
+    updateStrip();
+    logLine('工况数据已刷新 · 母管压力 ' + derive().press.toFixed(2) + ' MPa', 'is-ok');
+    toast('工况数据已同步 · 调度链路响应 96 ms');
+  });
+  $('#btnOrder').addEventListener('click', function () {
+    orderSeq++;
+    var id = 'DL-1224-' + pad2(orderSeq);
+    logLine('调度令 ' + id + ' 已下发至 ' + ws().name + ' · 保持母管压力 4.50–5.10 MPa', 'is-warn');
+    toast('调度令 ' + id + ' 已下发：' + ws().name + ' 按当前负荷曲线运行');
+  });
+  var btnAmb = $('#btnAmbient');
+  btnAmb.addEventListener('click', function () {
+    var on = btnAmb.getAttribute('aria-pressed') !== 'true';
+    btnAmb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnAmb.textContent = on ? '氛围 开' : '氛围 关';
+    document.body.classList.toggle('amb-off', !on);
+    toast(on ? '氛围效果已开启：扫描线 + 背景场景' : '氛围效果已关闭：仅保留纯色底');
+  });
+
+  /* ================= boot：压力表指针归位 + 阀门逐个开启 ================= */
+  var bootEl = $('#boot'), bootActive = false, bootRaf = 0;
+  function buildBoot() {
+    var s = '', i;
+    for (i = -120; i <= 120; i += 10) {
+      var major = (i + 120) % 30 === 0, rad = i * Math.PI / 180;
+      var r1 = major ? 84 : 91, r2 = 100;
+      var x1 = (150 + r1 * Math.sin(rad)).toFixed(1), y1 = (150 - r1 * Math.cos(rad)).toFixed(1);
+      var x2 = (150 + r2 * Math.sin(rad)).toFixed(1), y2 = (150 - r2 * Math.cos(rad)).toFixed(1);
+      s += '<line class="bg-tick' + (major ? ' bg-tick--maj' : '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+      if ((i + 120) % 48 === 0) {
+        var lr = 70, lx = (150 + lr * Math.sin(rad)).toFixed(1), ly = (150 - lr * Math.cos(rad) + 4).toFixed(1);
+        s += '<text class="bg-tick-label" x="' + lx + '" y="' + ly + '" text-anchor="middle">' + ((i + 120) / 240 * 10).toFixed(0) + '</text>';
+      }
+    }
+    $('#bootTicks').innerHTML = s;
+    var st = '';
+    BOOT_STEPS.forEach(function (x) { st += '<li class="boot-step"><i></i>' + x.label + '</li>'; });
+    $('#bootSteps').innerHTML = st;
+  }
+  function setBootProgress(p) {
+    var pct = Math.round(p * 100);
+    $('#bootMeter').style.width = pct + '%';
+    $('#bootPct').textContent = pct + '%';
+    $('#bootValves').setAttribute('aria-valuenow', String(pct));
+    var ang = 100 - 220 * p;
+    $('#bootNeedle').style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
+    $('#bootRead').textContent = (6.4 * (1 - p)).toFixed(2);
+    var openN = 0, valves = $$('#bootValves .boot-valve');
+    valves.forEach(function (el, idx) {
+      var open = p >= BOOT_VALVE_AT[idx];
+      if (open) openN++;
+      el.classList.toggle('is-open', open);
+      var sp = el.querySelector('span');
+      if (sp) sp.textContent = open ? '已开启' : '待开启';
+    });
+    $('#bootCount').textContent = openN + ' / 4 主汽阀开启';
+    var steps = $$('#bootSteps .boot-step'), phase = '';
+    steps.forEach(function (el, idx) {
+      var st = BOOT_STEPS[idx], next = BOOT_STEPS[idx + 1];
+      var done = next ? pct >= next.p : pct >= 100;
+      var active = pct >= st.p && !done;
+      el.classList.toggle('is-done', done);
+      el.classList.toggle('is-active', active);
+      if (active) phase = st.label;
+    });
+    if (pct >= 100) phase = '就绪 · 进入生产调度总台';
+    $('#bootPhase').textContent = phase || BOOT_STEPS[0].label;
+  }
+  function finishBoot() {
+    bootActive = false;
+    cancelAnimationFrame(bootRaf);
+    setBootProgress(1);
+    setTimeout(function () {
+      bootEl.classList.add('is-done');
+      setTimeout(function () { bootEl.hidden = true; }, 560);
+    }, 140);
+  }
+  function skipBoot() {
+    if (!bootActive) return;
+    bootActive = false;
+    cancelAnimationFrame(bootRaf);
+    bootEl.classList.add('is-done');
+    setTimeout(function () { bootEl.hidden = true; }, 420);
+  }
+  function runBoot(force) {
+    if (reduceMotion.matches) { bootEl.hidden = true; if (force) toast('已按减弱动态设置跳过加载动画'); return; }
+    var skip = location.search.indexOf('skipintro') >= 0;
+    if (!force && skip) { bootEl.hidden = true; return; }
+    bootEl.hidden = false;
+    bootEl.classList.remove('is-done');
+    setBootProgress(0);
+    bootActive = true;
+    var start = null, dur = 2000;
+    function frame(ts) {
+      if (!bootActive) return;
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      setBootProgress(p);
+      if (p < 1) bootRaf = requestAnimationFrame(frame);
+      else finishBoot();
+    }
+    bootRaf = requestAnimationFrame(frame);
+  }
+  bootEl.addEventListener('click', function () { skipBoot(); });
+  document.addEventListener('keydown', function (e) { if (bootActive) { e.preventDefault(); skipBoot(); } });
+  $('#btnBootSkip').addEventListener('click', function (e) { e.stopPropagation(); skipBoot(); });
+  $('#btnReplayBoot').addEventListener('click', function () { runBoot(true); });
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', function (ev) { if (ev.matches && bootActive) skipBoot(); });
+  if (reduceMotion.addListener) reduceMotion.addListener(function (ev) { if (ev.matches && bootActive) skipBoot(); });
+
+  /* ================= init ================= */
+  initUnits();
+  buildBoot();
+  renderWsList();
+  renderWsTabs();
+  renderUnitList();
+  renderTasks();
+  renderAlerts();
+  renderPid();
+  updateStrip();
+  updateHead();
+  updateReadouts(false);
+  /* 初始巡检日志（倒序插入到顶部） */
+  var INIT_LOG = [
+    ['13:36', '蒸汽母管 P-201 压力 4.82 MPa，并网运行', 'is-ok'],
+    ['13:44', '1 号锅炉 汽包水位 -12 mm，给水自动投入正常', 'is-ok'],
+    ['13:52', '2 号锅炉 给水阀 V-104 切手动旁路运行', 'is-warn'],
+    ['13:58', '3 号锅炉 安全阀校验完成，回座压力 5.28 MPa', 'is-ok'],
+    ['14:02', '4 号锅炉 炉膛负压 -18 Pa，引风机自动提频至 42 Hz', 'is-warn']
+  ];
+  INIT_LOG.forEach(function (x) { logLine(x[1], x[2], x[0]); });
+  clockTick();
+  setInterval(clockTick, 1000);
+  runBoot(false);
+})();
+</script>
+
+<script id="ak-ui-p0">
+/* ===== P0 精修层 B：右栏重排 + 日志折叠 + 演示设置弹层（渐进增强，无依赖） ===== */
+(function () {
+  var CFG = { rc: ".rcol" };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function kids(el, sel) {
+    var out = [], i, c;
+    for (i = 0; i < el.children.length; i++) { c = el.children[i]; if (c.matches && c.matches(sel)) out.push(c); }
+    return out;
+  }
+
+  /* 1) 右栏：告警置顶 → 当前任务 → 日志（默认折叠） */
+  (function () {
+    var rc = CFG.rc ? $(CFG.rc) : null;
+    if (!rc) return;
+    var panels = kids(rc, ".panel");
+    if (panels.length < 2) return;
+    var alerts = [], logs = [], tasks = [];
+    panels.forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (/异常|告警/.test(title)) { alerts.push(p); p.classList.add("rc-alerts"); }
+      else if (/日志/.test(title)) { logs.push(p); p.classList.add("rc-log"); }
+      else { tasks.push(p); }
+    });
+    if (!alerts.length && !logs.length) return;
+    alerts.concat(tasks, logs).forEach(function (p) { rc.appendChild(p); });
+    rc.classList.add("rc-flow");
+    /* 日志默认折叠：右栏的 + 其他栏（如左栏底部）的日志面板一并处理 */
+    $$(".panel").forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (!/日志|签章校验/.test(title) || p.classList.contains("rc-folded")) return;
+      var head = p.querySelector(":scope > .panel-head, :scope > .ph, :scope > header");
+      if (!head) return;
+      p.classList.add("rc-folded");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rc-fold-btn"; btn.textContent = "展开日志";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var folded = p.classList.toggle("rc-folded");
+        btn.setAttribute("aria-expanded", String(!folded));
+        btn.textContent = folded ? "展开日志" : "收起日志";
+      });
+      head.appendChild(btn);
+    });
+  })();
+
+  /* 2) 演示设置弹层：氛围 / 重播加载 / 设计说明 */
+  (function () {
+    var replay = $("#btnReplayBoot");
+    var amb = $("#btnAmbient") || $("#btnAmb");
+    if (!replay && !amb) return;
+    var host = (replay || amb).parentElement;
+    var wrap = document.createElement("div"); wrap.className = "demo-set";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "demo-btn"; btn.textContent = "演示设置";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    var pop = document.createElement("div"); pop.className = "demo-pop"; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "演示设置");
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    host.insertBefore(wrap, replay || amb);
+    function addRow(k, el) {
+      var r = document.createElement("div"); r.className = "demo-row";
+      var s = document.createElement("span"); s.className = "demo-k"; s.textContent = k;
+      r.appendChild(s); if (el) { el.classList.add("demo-ctl"); r.appendChild(el); }
+      pop.appendChild(r);
+    }
+    if (amb) addRow("氛围特效", amb);
+    if (replay) addRow("开场序列", replay);
+    var note = null, spans = $$("span");
+    for (var i = 0; i < spans.length; i++) {
+      var par = spans[i].parentElement;
+      var pc = par ? (par.className || "") + " " + par.tagName : "";
+      if (/foot/i.test(pc) && /PV 帧实测|证据标注/.test(spans[i].textContent || "")) { note = spans[i]; break; }
+    }
+    if (note) {
+      note.classList.add("demo-note");
+      var t = document.createElement("div"); t.className = "demo-note-t"; t.textContent = "设计说明 / 证据标注";
+      pop.appendChild(t); pop.appendChild(note);
+    }
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+})();
+</script>
+</body>
+</html>

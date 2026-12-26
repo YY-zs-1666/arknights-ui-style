@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arknights UI Style — Component Showcase</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../factions.css">
+<link rel="stylesheet" href="./arknights-components.css">
+<style>
+  /* 仅演示排版用的局部样式，全部取自 token */
+  body { margin: 0; background: var(--ak-bg-page); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--ak-space-6) var(--ak-space-6) var(--ak-space-12); }
+  .sec { margin-top: var(--ak-space-8); }
+  .sec__title { display: flex; align-items: baseline; gap: var(--ak-space-3); margin: 0 0 var(--ak-space-3); font-size: var(--ak-text-title); font-weight: 800; }
+  .sec__title small { font-family: var(--ak-font-condensed); font-size: var(--ak-text-micro); letter-spacing: var(--ak-track-micro); text-transform: uppercase; color: var(--ak-text-secondary); }
+  .stack { display: grid; gap: var(--ak-space-3); }
+  .row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ak-space-3); }
+  .grid-items { display: grid; grid-template-columns: repeat(auto-fill, 88px); gap: var(--ak-space-5) var(--ak-space-4); }
+  .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--ak-space-6); align-items: start; }
+  .mock-main { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--ak-space-4); padding: var(--ak-space-4); background: var(--ak-ink-800); }
+  .mock-main__left { display: grid; align-content: end; gap: var(--ak-space-3); padding: var(--ak-space-4); background: linear-gradient(160deg, var(--ak-gray-600), var(--ak-ink-900)); color: var(--ak-text-inverse); }
+  .mock-main__right { display: grid; gap: var(--ak-space-3); align-content: start; }
+  .mock-terminal { position: relative; padding: var(--ak-space-4); background: var(--ak-bg-panel); border: 1px solid var(--ak-border-hairline); }
+  .mock-terminal__num { display: flex; align-items: baseline; gap: var(--ak-space-3); }
+  .mock-terminal__num b { font-size: var(--ak-text-giant); line-height: 1; font-weight: 800; letter-spacing: var(--ak-track-tight); }
+  .mock-terminal__tag { display: inline-block; padding: 1px 6px; background: var(--ak-lime-500); color: var(--ak-ink-1000); font-size: var(--ak-text-micro); font-weight: 700; }
+  .mock-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ak-space-3); }
+  .mock-cards .ak-card__title { font-size: 20px; white-space: nowrap; }
+  .mock-terminal .ak-card__title { font-size: 24px; white-space: nowrap; }
+  .mock-terminal__num { flex-wrap: nowrap; }
+  .mock-warm { border-color: var(--ak-ochre-500); background: linear-gradient(120deg, var(--ak-ink-800), var(--ak-ochre-500)); }
+  .mock-archive { padding: var(--ak-space-5); background: var(--ak-paper-0); border: 1px solid var(--ak-border-hairline); }
+  .mock-archive__head { font-family: var(--ak-font-condensed); font-size: var(--ak-text-micro); letter-spacing: var(--ak-track-micro); text-transform: uppercase; color: var(--ak-text-secondary); line-height: 1.8; }
+  .mock-archive__title { display: flex; align-items: baseline; gap: var(--ak-space-3); margin-top: var(--ak-space-4); }
+  .mock-archive__title b { font-size: var(--ak-text-giant); line-height: 0.9; font-weight: 800; color: var(--ak-text-primary); }
+  .mock-archive__title span { font-size: var(--ak-text-heading); font-weight: 800; }
+  .mock-archive__en { font-family: var(--ak-font-condensed); font-size: var(--ak-text-caption); letter-spacing: var(--ak-track-micro); text-transform: uppercase; color: var(--ak-text-secondary); }
+  .mock-archive__field { display: flex; justify-content: space-between; padding: var(--ak-space-2) 0; border-bottom: 1px solid var(--ak-border-hairline); font-size: var(--ak-text-caption); }
+  .badge-anchor { position: relative; display: inline-block; padding-right: 12px; }
+  .badge-anchor .ak-badge { position: absolute; top: -10px; right: -8px; }
+  .modal-demo { padding: var(--ak-space-6); background: var(--ak-bg-page-dark); }
+  @media (max-width: 820px) { .split, .mock-main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="ak-ui">
+<div class="wrap">
+
+  <!-- 阵营皮肤切换（演示 data-ak-faction） -->
+  <div class="row-flex" style="justify-content: flex-end; margin-bottom: var(--ak-space-4)">
+    <label class="ak-micro" for="faction">Faction skin</label>
+    <select id="faction" class="ak-input" aria-label="阵营皮肤">
+      <option value="rhodes-island">罗德岛 · 仓储/后勤/终端（默认）</option>
+      <option value="rhine-lab">莱茵生命 · 医疗/生物科技</option>
+      <option value="penguin-logistics">企鹅物流 · 快递/电商</option>
+      <option value="columbia">哥伦比亚 · 科技/金融</option>
+      <option value="blacksteel">黑钢国际 · 安保/军工</option>
+      <option value="victoria">维多利亚 · 重工/制造</option>
+      <option value="rim-billiton">雷姆必拓 · 矿业/工程</option>
+      <option value="karlan-trade">喀兰贸易 · 国际贸易/高端零售</option>
+      <option value="siracusa">叙拉古 · 高端餐饮/酒廊</option>
+      <option value="higashi">东国 · 日式餐饮/文旅</option>
+      <option value="kjerag">谢拉格 · 冰雪文旅/宗教</option>
+      <option value="minos">米诺斯 · 体育/文旅/教育</option>
+      <option value="kazimierz">卡西米尔 · 赛事/娱乐传媒</option>
+      <option value="leithanien">莱塔尼亚 · 音乐/演出</option>
+      <option value="laterano">拉特兰 · 法律/公证/政务</option>
+      <option value="yan">大炎 · 文化/博物馆/出版</option>
+      <option value="sui">岁家 · 文创/艺术策展</option>
+      <option value="babel">巴别塔 · 公益/救援/纪念</option>
+      <option value="iberia">伊比利亚 · 海事/港口/档案</option>
+      <option value="ursus">乌萨斯 · 重工/国防/宣传</option>
+      <option value="sami">萨米 · 极地科考/户外</option>
+      <option value="sargon">萨尔贡 · 农业/手工艺/文旅</option>
+      <option value="aegir">阿戈尔 · 海洋科研/深海装备</option>
+    </select>
+  </div>
+
+  <!-- 顶栏 + 页签 + 任务清单 -->
+  <div class="sec">
+    <h2 class="sec__title">顶栏 · 页签 · 任务清单 <small>Topbar / Tabs / Rows</small></h2>
+    <div class="ak-panel">
+      <header class="ak-topbar">
+        <button class="ak-topbar__back" aria-label="返回">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="ak-topbar__home" aria-label="主页">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2 L12 12 M3 7 L12 12 L21 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <span class="ak-topbar__title">任务</span>
+        <span class="ak-topbar__en">Missions</span>
+        <span class="ak-topbar__spacer"></span>
+        <div class="ak-topbar__actions">
+          <button class="ak-btn ak-btn--secondary ak-btn--sm">一键领取</button>
+        </div>
+      </header>
+      <nav class="ak-tabs">
+        <button class="ak-tab ak-tab--block is-active">日常任务</button>
+        <button class="ak-tab ak-tab--block">周常任务</button>
+        <button class="ak-tab ak-tab--block">主线任务</button>
+        <button class="ak-tab ak-tab--block">特勤任务</button>
+      </nav>
+      <div class="ak-row">
+        <span class="ak-row__icon">01</span>
+        <div class="ak-row__main">
+          <div class="ak-row__title">通关任意关卡 1 次</div>
+          <div class="ak-row__sub">任意资源收集或主线关卡</div>
+        </div>
+        <div class="ak-row__meta">
+          <span>0/1</span>
+          <span class="ak-progress" style="width:72px"><span class="ak-progress__bar" style="width:40%"></span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4 L20 12 L4 20 Z" fill="currentColor"/></svg>
+        </div>
+      </div>
+      <div class="ak-row">
+        <span class="ak-row__icon">02</span>
+        <div class="ak-row__main">
+          <div class="ak-row__title">完成一次公开招募</div>
+          <div class="ak-row__sub">每日刷新</div>
+        </div>
+        <div class="ak-row__meta">
+          <span>0/1</span>
+          <span class="ak-progress" style="width:72px"><span class="ak-progress__bar" style="width:0%"></span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4 L20 12 L4 20 Z" fill="currentColor"/></svg>
+        </div>
+      </div>
+      <div class="ak-row">
+        <span class="ak-row__icon">03</span>
+        <div class="ak-row__main">
+          <div class="ak-row__title">累计歼灭任意 100 名敌兵</div>
+          <div class="ak-row__sub">已完成</div>
+        </div>
+        <div class="ak-row__meta">
+          <span>100/100</span>
+          <span class="ak-progress" style="width:72px"><span class="ak-progress__bar ak-progress__bar--success" style="width:100%"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 道具网格 -->
+  <div class="sec">
+    <h2 class="sec__title">道具网格 · 稀有度外圈 · 角标 <small>Item Plates / Badges</small></h2>
+    <div class="ak-panel ak-panel--dark">
+      <div class="ak-panel__head">
+        <span>仓库 · 全部道具</span>
+        <span class="ak-micro" style="color: var(--ak-text-inverse-muted)">Depot / All Items</span>
+      </div>
+      <div class="ak-panel__body ak-scanlines">
+        <div class="grid-items">
+          <div class="ak-item">
+            <div class="ak-item__plate ak-item__plate--r1"><span class="ak-item__glyph">C</span><span class="ak-item__count">36</span></div>
+            <span class="ak-item__name">至纯源石</span>
+          </div>
+          <div class="ak-item">
+            <div class="ak-item__plate ak-item__plate--r2"><span class="ak-item__glyph">R</span><span class="ak-item__count">441</span></div>
+            <span class="ak-item__name">合成玉</span>
+          </div>
+          <div class="ak-item">
+            <div class="ak-item__plate ak-item__plate--r3"><span class="ak-item__glyph">L</span><span class="ak-item__count">1.3万</span></div>
+            <span class="ak-item__name">龙门币</span>
+          </div>
+          <div class="ak-item">
+            <div class="ak-item__plate ak-item__plate--r4"><span class="ak-item__glyph">V</span><span class="ak-item__count">12</span><span class="ak-item__limited">7天</span></div>
+            <span class="ak-item__name">寻访凭证</span>
+          </div>
+          <div class="ak-item">
+            <div class="ak-item__plate ak-item__plate--r5"><span class="ak-item__glyph">E</span><span class="ak-item__count">7</span></div>
+            <span class="ak-item__name">高级作战记录</span>
+          </div>
+          <div class="ak-item">
+            <div class="ak-item__plate ak-item__plate--r6"><span class="ak-item__glyph">M</span><span class="ak-item__count">1096</span></div>
+            <span class="ak-item__name">聚酸酯组</span>
+          </div>
+        </div>
+        <div class="row-flex" style="margin-top: var(--ak-space-6)">
+          <span class="badge-anchor"><span class="ak-badge">5</span><button class="ak-btn ak-btn--secondary ak-btn--sm">紧急通知</button></span>
+          <span class="badge-anchor"><span class="ak-badge ak-badge--success">89</span><button class="ak-btn ak-btn--secondary ak-btn--sm">可收取</button></span>
+          <span class="badge-anchor"><span class="ak-badge ak-badge--hex">2</span><button class="ak-btn ak-btn--secondary ak-btn--sm">任务</button></span>
+          <span class="ak-badge ak-badge--new">NEW</span>
+          <span class="ak-badge ak-badge--info">LIMITED</span>
+          <span class="ak-dot"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 按钮 / 控件 -->
+  <div class="sec">
+    <h2 class="sec__title">按钮 · 分段开关 · 表单控件 <small>Buttons / Controls</small></h2>
+    <div class="ak-panel">
+      <div class="ak-panel__body stack">
+        <div class="row-flex">
+          <button class="ak-btn ak-btn--primary">开始行动</button>
+          <button class="ak-btn ak-btn--secondary">取消</button>
+          <button class="ak-btn ak-btn--light">查看详情</button>
+          <button class="ak-btn ak-btn--ghost">重置设置</button>
+          <button class="ak-btn ak-btn--danger">确认放弃</button>
+          <button class="ak-btn ak-btn--primary" disabled>不可用</button>
+        </div>
+        <div class="row-flex">
+          <button class="ak-btn ak-btn--cta">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4 L20 12 L4 20 Z" fill="currentColor"/></svg>
+            开始行动
+          </button>
+          <span class="ak-seg" role="group" aria-label="切换">
+            <button class="ak-seg__opt is-active">开启</button>
+            <button class="ak-seg__opt">关闭</button>
+          </span>
+          <span class="ak-seg" role="group" aria-label="频率">
+            <button class="ak-seg__opt is-active">每天一次</button>
+            <button class="ak-seg__opt">每次登录</button>
+            <button class="ak-seg__opt">关闭</button>
+          </span>
+        </div>
+        <div class="row-flex">
+          <input class="ak-input" type="text" placeholder="输入干员名称或编号" aria-label="搜索">
+          <label class="row-flex" style="gap: var(--ak-space-2)">
+            <input class="ak-check" type="checkbox" checked>
+            <span>标出尚未持有的干员</span>
+          </label>
+          <span class="ak-progress" style="width: 220px"><span class="ak-progress__bar" style="width: 62%"></span></span>
+          <span class="ak-num" style="font-size: var(--ak-text-caption)">62%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主界面卡片 + 弹窗 -->
+  <div class="sec">
+    <h2 class="sec__title">主界面卡片 · 弹窗 <small>Main Matrix / Modal</small></h2>
+    <div class="split">
+      <div class="mock-main">
+        <div class="mock-main__left">
+          <span class="ak-badge ak-badge--new" style="width: max-content">VOICE</span>
+          <div style="font-size: var(--ak-text-caption); line-height: 1.6">这份深潜记录只属于我。它们离你很远，甚至离“那之前”的你也远。</div>
+          <div class="ak-micro" style="color: var(--ak-text-inverse-muted)">Breaking News · 寻访现已开放</div>
+        </div>
+        <div class="mock-main__right">
+          <div class="mock-terminal">
+            <div class="mock-terminal__num">
+              <b class="ak-num">185</b>
+              <span class="ak-card__title">终端</span>
+              <span class="mock-terminal__tag">当前</span>
+            </div>
+            <div class="row-flex" style="justify-content: space-between; margin-top: var(--ak-space-2)">
+              <span class="ak-micro">Terminal</span>
+              <span class="ak-num" style="font-size: var(--ak-text-caption)">理智/205 · 17-20</span>
+            </div>
+          </div>
+          <div class="mock-cards">
+            <div class="ak-card"><h3 class="ak-card__title">编队</h3><span class="ak-card__en">Squad</span></div>
+            <div class="ak-card"><h3 class="ak-card__title">干员</h3><span class="ak-card__en">Operator</span></div>
+            <div class="ak-card mock-warm"><h3 class="ak-card__title">采购中心</h3><span class="ak-card__en">Store</span></div>
+            <div class="ak-card mock-warm"><h3 class="ak-card__title">公开招募</h3><span class="ak-card__en">Recruit</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-demo">
+        <div class="ak-modal" style="padding: 0">
+          <div class="ak-modal__panel">
+            <div class="ak-modal__head">
+              <span>确认放弃本次行动？</span>
+              <span class="ak-micro" style="color: var(--ak-text-inverse-muted)">Confirm</span>
+            </div>
+            <div class="ak-modal__body">
+              <p style="margin: 0 0 var(--ak-space-3); font-size: var(--ak-text-body)">放弃后将不会返还已消耗的理智。</p>
+              <div class="ak-progress"><span class="ak-progress__bar" style="width: 35%"></span></div>
+            </div>
+            <div class="ak-modal__foot">
+              <button class="ak-btn ak-btn--light">取消</button>
+              <button class="ak-btn ak-btn--danger">确认放弃</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 档案式排版 -->
+  <div class="sec">
+    <h2 class="sec__title">档案式排版 <small>Archive Grid</small></h2>
+    <div class="mock-archive ak-halftone">
+      <div class="mock-archive__head">Rhine Lab<br>Synthesize Information<br>Analysis OS</div>
+      <div class="mock-archive__title">
+        <b class="ak-num">01</b>
+        <span>芸窗拾叶</span>
+      </div>
+      <div class="mock-archive__en">A Leaf Between Pages · Fig. 01</div>
+      <div style="margin-top: var(--ak-space-4)">
+        <div class="mock-archive__field"><span>ECOLOGICAL SECTION / 生态科</span><span class="ak-num">SIZE 50×90 mm</span></div>
+        <div class="mock-archive__field"><span>HERBARIUM</span><span class="ak-num">VERSION R2</span></div>
+        <div class="mock-archive__field"><span>FIELD NOTES / 02</span><span class="ak-num">IMAGE INDEX 01</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  var factionSelect = document.getElementById('faction');
+  factionSelect.addEventListener('change', function () {
+    if (this.value === 'rhodes-island') {
+      document.body.removeAttribute('data-ak-faction');
+    } else {
+      document.body.setAttribute('data-ak-faction', this.value);
+    }
+  });
+</script>
+</body>
+</html>

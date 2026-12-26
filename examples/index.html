@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全类型 × 全阵营索引 · ARKNIGHTS UI MATRIX</title>
+<style>
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;
+  --ak-bg-page:var(--ak-gray-100);--ak-bg-panel:var(--ak-paper-0);
+  --ak-text-primary:var(--ak-ink-800);--ak-text-secondary:var(--ak-gray-500);--ak-text-inverse:var(--ak-paper-0);--ak-text-inverse-muted:var(--ak-gray-300);
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-inverse:rgba(253,253,253,0.22);
+  --ak-accent:var(--ak-blue-500);--ak-accent-strong:var(--ak-blue-600);--ak-accent-soft:rgba(7,149,213,0.14);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-track-micro:0.14em;
+  --ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-ease-snap:cubic-bezier(0.2,0,0,1);
+}
+body[data-ak-faction="rhodes-island"]{
+  --ak-bg-page:#E9EAEB;--ak-bg-page-dark:#1D1E20;--ak-bg-panel:#FDFDFD;--ak-bg-panel-dark:#131114;
+  --ak-bg-glass:rgba(29,30,32,0.72);--ak-text-primary:#1D1E20;--ak-text-secondary:#7B818A;
+  --ak-text-inverse:#FDFDFD;--ak-text-inverse-muted:#C0C2C6;
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-inverse:rgba(253,253,253,0.22);
+  --ak-accent:#0795D5;--ak-accent-strong:#0173A8;--ak-accent-deep:#0A607B;--ak-accent-soft:rgba(7,149,213,0.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ak-bg-page);color:var(--ak-text-primary);font-family:var(--ak-font-sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ak-accent);outline-offset:2px}
+
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 32px;background:rgba(253,253,253,0.94);border-bottom:1px solid var(--ak-border-hairline);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:20px;height:20px;flex:0 0 20px;background:var(--ak-accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.brand b{font-size:14px;letter-spacing:0.04em;white-space:nowrap}
+.brand small{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:var(--ak-track-micro);color:var(--ak-text-secondary);white-space:nowrap}
+.topmeta{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:0.1em;color:var(--ak-text-secondary);white-space:nowrap}
+
+.hero{position:relative;padding:64px 32px 44px;border-bottom:1px solid var(--ak-border-hairline);overflow:hidden;background:linear-gradient(180deg,var(--ak-paper-0) 0%,var(--ak-bg-page) 100%)}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:360px;height:360px;border:1px solid var(--ak-border-hairline);transform:rotate(45deg);pointer-events:none}
+.hero::before{content:"";position:absolute;right:20px;top:40px;width:200px;height:200px;border:1px solid var(--ak-border-hairline);transform:rotate(45deg);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto}
+.eyebrow{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:0.2em;color:var(--ak-accent-strong);margin:0}
+.hero h1{margin:14px 0 16px;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-0.01em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--ak-text-secondary);font-weight:400}
+.hero p{max-width:760px;margin:0;color:var(--ak-text-secondary);font-size:14px;line-height:1.75}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stat{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border:1px solid var(--ak-border-hairline);background:var(--ak-bg-panel)}
+.stat b{font-family:var(--ak-font-condensed);font-size:24px;line-height:1;letter-spacing:0.02em}
+.stat span{font-size:11px;color:var(--ak-text-secondary);letter-spacing:0.04em}
+
+.matrix-wrap{max-width:1240px;margin:0 auto;padding:36px 32px 56px}
+.matrix-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.matrix-head h2{margin:0;font-size:20px;letter-spacing:0.01em}
+.matrix-head .sub{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:var(--ak-track-micro);color:var(--ak-text-secondary);margin-left:10px}
+.legend{font-size:11px;color:var(--ak-text-secondary)}
+.table-scroll{overflow-x:auto;border:1px solid var(--ak-border-hairline);background:var(--ak-bg-panel)}
+table{border-collapse:collapse;width:100%;min-width:1040px}
+thead th{text-align:left;padding:14px 16px;background:var(--ak-bg-page);border-bottom:2px solid var(--ak-ink-700);vertical-align:bottom;white-space:nowrap}
+.t-cn{display:block;font-size:14px;font-weight:700}
+.t-en{display:block;margin-top:4px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:var(--ak-track-micro);color:var(--ak-accent-strong)}
+.t-key{display:block;margin-top:2px;font-family:var(--ak-font-mono);font-size:10px;color:var(--ak-text-secondary)}
+tbody th{width:280px;text-align:left;padding:16px;border-bottom:1px solid var(--ak-border-hairline);vertical-align:top;background:var(--ak-bg-panel)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.row-top{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:3px;flex:0 0 auto}
+.dot{width:9px;height:9px;border:1px solid var(--ak-border-hairline)}
+.f-name{font-size:16px;font-weight:700;letter-spacing:0.02em}
+.f-key{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:0.1em;color:var(--ak-text-secondary)}
+.f-ind{margin-top:7px;font-size:11px;color:var(--ak-text-secondary);line-height:1.6}
+.f-pal{margin-top:6px;font-family:var(--ak-font-mono);font-size:10px;color:var(--ak-text-secondary);opacity:0.85}
+td{padding:10px;border-bottom:1px solid var(--ak-border-hairline);border-left:1px solid var(--ak-border-hairline);vertical-align:middle}
+td a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid transparent;font-size:12px;color:var(--ak-text-primary);transition:background var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+td a .go{font-family:var(--ak-font-mono);font-size:11px;color:var(--ak-accent-strong);transition:transform var(--ak-dur-fast) var(--ak-ease-snap)}
+td a:hover,td a:focus-visible{background:var(--ak-accent-soft);border-color:var(--ak-accent)}
+td a:hover .go,td a:focus-visible .go{transform:translateX(3px)}
+tbody tr:hover th{background:var(--ak-paper-100)}
+
+.type-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:28px;border:1px solid var(--ak-border-hairline);background:var(--ak-border-hairline)}
+.type-card{background:var(--ak-bg-panel);padding:16px 18px}
+.type-card .idx{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:var(--ak-track-micro);color:var(--ak-accent-strong)}
+.type-card h3{margin:8px 0 4px;font-size:15px}
+.type-card .en{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:0.1em;color:var(--ak-text-secondary)}
+.type-card p{margin:10px 0 0;font-size:11px;line-height:1.65;color:var(--ak-text-secondary)}
+
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 32px;background:var(--ak-bg-panel-dark);color:var(--ak-text-inverse);font-size:11px;line-height:1.7}
+.foot .muted{color:var(--ak-text-inverse-muted)}
+.foot .mono{font-family:var(--ak-font-mono);letter-spacing:0.1em;font-size:10px}
+
+@media (max-width:900px){
+  .topbar{padding:0 16px}
+  .brand small,.topmeta{display:none}
+  .hero{padding:44px 16px 32px}
+  .matrix-wrap{padding:24px 16px 40px}
+  .type-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot{padding:20px 16px}
+}
+@media (max-width:520px){
+  .type-strip{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  td a,td a .go{transition:none}
+}
+</style>
+</head>
+<body data-ak-faction="rhodes-island">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <b>全类型 × 全阵营索引</b>
+    <small>ARKNIGHTS UI MATRIX</small>
+  </div>
+  <div class="topmeta">50 PAGES · 5 TYPES · 10 FACTIONS</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">INDEX · SHOWCASE / ARCHIVE / LANDING / CONSOLE / GALLERY</p>
+    <h1>全类型 <em>×</em> 全阵营</h1>
+    <p>按《明日方舟阵营行业对应表》组织：每个阵营绑定固定行业，每个页面类型各做一个页面，共 50 个单文件 HTML。所有页面遵循 arknights-ui-style 的直角几何、80/12/5 配色、中英双层排版与独立加载动画，并接入素材库已有背景图（B 模式：每页按主题分配 1 张，叠遮罩后可读）。</p>
+    <div class="stats">
+      <div class="stat"><b>50</b><span>单文件 HTML</span></div>
+      <div class="stat"><b>5</b><span>页面类型</span></div>
+      <div class="stat"><b>10</b><span>阵营</span></div>
+      <div class="stat"><b>0</b><span>Lint 问题</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="matrix-wrap">
+  <div class="matrix-head">
+    <h2>类型 × 阵营矩阵<span class="sub">CLICK A CELL TO OPEN</span></h2>
+    <div class="legend">点击单元格进入对应页面 · 配色为阵营 PV 帧实测（非实机 UI） · 背景图：素材库已有图（assets/bg/）</div>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"><span class="t-cn">阵营 / 固定行业</span><span class="t-en">FACTION / INDUSTRY</span><span class="t-key">key · palette</span></th>
+          <th scope="col"><span class="t-cn">官网首页</span><span class="t-en">HOME</span><span class="t-key">showcase-home</span></th>
+          <th scope="col"><span class="t-cn">档案详情页</span><span class="t-en">ARCHIVE</span><span class="t-key">reading-detail</span></th>
+          <th scope="col"><span class="t-cn">产品落地页</span><span class="t-en">LANDING</span><span class="t-key">showcase-landing</span></th>
+          <th scope="col"><span class="t-cn">控制台</span><span class="t-en">CONSOLE</span><span class="t-key">dashboard-hud</span></th>
+          <th scope="col"><span class="t-cn">画廊展演</span><span class="t-en">GALLERY</span><span class="t-key">gallery</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#E8EEEC"></i><i class="dot" style="background:#2E7F84"></i><i class="dot" style="background:#16484C"></i></span><span class="f-name">阿戈尔</span><span class="f-key">AEGIR</span></div>
+            <div class="f-ind">海洋科研 / 深海探测 / 水产 / 潜水装备 / 海洋馆导览</div>
+            <div class="f-pal">海雾白 · 深青 · 旧金</div>
+          </th>
+          <td><a href="01-官网首页/aegir.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/aegir.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/aegir.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/aegir.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/aegir.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#EDE6D8"></i><i class="dot" style="background:#B5542C"></i><i class="dot" style="background:#1F1B17"></i></span><span class="f-name">大炎</span><span class="f-key">YAN</span></div>
+            <div class="f-ind">文化 / 博物馆 / 出版 / 国风文创 / 政务 / 影视动画</div>
+            <div class="f-pal">旧纸 · 墨黑 · 赭红</div>
+          </th>
+          <td><a href="01-官网首页/yan.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/yan.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/yan.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/yan.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/yan.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#F1ECE0"></i><i class="dot" style="background:#B89A4E"></i><i class="dot" style="background:#121115"></i></span><span class="f-name">拉特兰</span><span class="f-key">LATERANO</span></div>
+            <div class="f-ind">法律 / 公证 / 合规 / 政务 / 公共安全 / 宗教文化</div>
+            <div class="f-pal">象牙白 · 墨黑 · 古金</div>
+          </th>
+          <td><a href="01-官网首页/laterano.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/laterano.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/laterano.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/laterano.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/laterano.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#12100E"></i><i class="dot" style="background:#B38C52"></i><i class="dot" style="background:#685026"></i></span><span class="f-name">莱塔尼亚</span><span class="f-key">LEITHANIEN</span></div>
+            <div class="f-ind">音乐 / 演出 / 剧院 / 艺术院校 / 奢侈品 / 出版</div>
+            <div class="f-pal">暖黑 · 香槟金 · 深红</div>
+          </th>
+          <td><a href="01-官网首页/leithanien.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/leithanien.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/leithanien.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/leithanien.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/leithanien.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#E4DFD8"></i><i class="dot" style="background:#E27414"></i><i class="dot" style="background:#111111"></i></span><span class="f-name">莱茵生命</span><span class="f-key">RHINE LAB</span></div>
+            <div class="f-ind">医疗 / 生物科技 / 制药研发 / 实验室 / 科研数据库</div>
+            <div class="f-pal">暖象牙白 · 墨黑 · 单点橙</div>
+          </th>
+          <td><a href="01-官网首页/rhine-lab.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/rhine-lab.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/rhine-lab.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/rhine-lab.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/rhine-lab.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#E9EAEB"></i><i class="dot" style="background:#0795D5"></i><i class="dot" style="background:#1D1E20"></i></span><span class="f-name">罗德岛</span><span class="f-key">RHODES ISLAND</span></div>
+            <div class="f-ind">仓储 / 物流 / 供应链 / 后台终端 / 设施与能源监控</div>
+            <div class="f-pal">黑白灰 · 深蓝（实机 UI 实测）</div>
+          </th>
+          <td><a href="01-官网首页/rhodes-island.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/rhodes-island.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/rhodes-island.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/rhodes-island.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/rhodes-island.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#1A1815"></i><i class="dot" style="background:#A6803A"></i><i class="dot" style="background:#634A1D"></i></span><span class="f-name">维多利亚</span><span class="f-key">VICTORIA</span></div>
+            <div class="f-ind">重工 / 制造 / 能源 / 机械 / 铁路 / 旧式机构 / 出版</div>
+            <div class="f-pal">煤黑蓝 · 黄铜 · 砖红</div>
+          </th>
+          <td><a href="01-官网首页/victoria.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/victoria.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/victoria.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/victoria.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/victoria.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#E7E5E1"></i><i class="dot" style="background:#C23A1F"></i><i class="dot" style="background:#121010"></i></span><span class="f-name">乌萨斯</span><span class="f-key">URSUS</span></div>
+            <div class="f-ind">重工 / 国防 / 政务宣传 / 国企 / 铁路 / 黑白档案纪录片</div>
+            <div class="f-pal">灰白 · 炭黑 · 钢灰蓝 · 警示红</div>
+          </th>
+          <td><a href="01-官网首页/ursus.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/ursus.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/ursus.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/ursus.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/ursus.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#EFECE6"></i><i class="dot" style="background:#A8642A"></i><i class="dot" style="background:#1A2026"></i></span><span class="f-name">谢拉格</span><span class="f-key">KJERAG</span></div>
+            <div class="f-ind">冰雪旅游 / 文旅度假 / 山地交通 / 极地科考 / 户外装备</div>
+            <div class="f-pal">雪白 · 板岩蓝 · 暖铜</div>
+          </th>
+          <td><a href="01-官网首页/kjerag.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/kjerag.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/kjerag.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/kjerag.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/kjerag.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="row-top"><span class="dots" aria-hidden="true"><i class="dot" style="background:#F0E9DA"></i><i class="dot" style="background:#3B6387"></i><i class="dot" style="background:#A6803A"></i></span><span class="f-name">伊比利亚</span><span class="f-key">IBERIA</span></div>
+            <div class="f-ind">海事 / 港口 / 航运 / 档案馆 / 海洋渔业 / 航海出版</div>
+            <div class="f-pal">羊皮纸白 · 石板蓝 · 黄铜</div>
+          </th>
+          <td><a href="01-官网首页/iberia.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="02-档案详情页/iberia.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="03-产品落地页/iberia.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="04-控制台/iberia.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+          <td><a href="05-画廊展演/iberia.html"><span>查看页面</span><span class="go">VIEW →</span></a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="type-strip">
+    <div class="type-card">
+      <div class="idx">01 / HOME</div>
+      <h3>官网首页</h3>
+      <div class="en">showcase-home</div>
+      <p>品牌叙事首屏、板块导览与转化入口，含页签、检索与预约表单。</p>
+    </div>
+    <div class="type-card">
+      <div class="idx">02 / ARCHIVE</div>
+      <h3>档案详情页</h3>
+      <div class="en">reading-detail</div>
+      <p>编号与著录信息开头，sticky 目录、沿革时间轴、条目检索与参数表。</p>
+    </div>
+    <div class="type-card">
+      <div class="idx">03 / LANDING</div>
+      <h3>产品落地页</h3>
+      <div class="en">showcase-landing</div>
+      <p>首屏参数条、结构层次切换、型号配置联动、场景、规格表与 FAQ。</p>
+    </div>
+    <div class="type-card">
+      <div class="idx">04 / CONSOLE</div>
+      <h3>控制台</h3>
+      <div class="en">dashboard-hud</div>
+      <p>罗德岛式深色全宽终端：顶栏状态条、分区栏、行业主可视化（等距库位 / 座席图 / 泊位图 / 索道剖面等）与联动详情抽屉。</p>
+    </div>
+    <div class="type-card">
+      <div class="idx">05 / GALLERY</div>
+      <h3>画廊展演</h3>
+      <div class="en">gallery</div>
+      <p>当季主题首屏、类别与年代筛选、几何图版卡片网格与详情弹窗。</p>
+    </div>
+  </div>
+
+  <div class="type-card" style="margin-top:28px;border:1px solid var(--ak-border-hairline);background:var(--ak-bg-panel);padding:16px 18px">
+    <div class="idx">BACKGROUND · IMAGE MODE B</div>
+    <h3>背景图来源</h3>
+    <div class="en">EXISTING LIBRARY · ASSETS/BG/</div>
+    <p>第 9 项背景图选「B 使用已有背景图」：10 个阵营素材库（skill 内为 assets/bg/&lt;阵营中文名&gt;/，共 58 张 16:9 场景图；示例页统一以 `../../assets/bg/&lt;阵营中文名&gt;/` 引用同一份素材），按页面主题分配——首页 / 落地页用环境场景大图，档案 / 控制台用低对比底图，画廊用展厅氛围图；全部复制到 assets/bg/ 后以相对路径 ../../assets/bg/&lt;文件名&gt;.webp 引用，图上叠阵营底色遮罩保证正文对比度 ≥ 4.5:1，窄屏隐藏或减弱。罗德岛 4 张早期生成图右下角水印已修复去除（原图与页面用图同步更新），并输出为 rhodes-01～04。</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div>全类型 × 全阵营 · 50 个单文件 HTML<br><span class="muted">配色证据：罗德岛为实机 UI 实测，其余 9 个阵营为 PV 帧实测（非实机 UI）；动效时长为推断值。背景图：素材库已有图，均无文字与水印。</span></div>
+  <div class="mono">ARKNIGHTS UI STYLE · MATRIX INDEX</div>
+</footer>
+
+</body>
+</html>

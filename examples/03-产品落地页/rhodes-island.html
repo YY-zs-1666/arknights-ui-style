@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN" data-ak-faction="rhodes-island">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棱舱 M-240 模块化智能仓储单元 | 罗德岛后勤装备</title>
+<meta name="description" content="棱舱 M-240 模块化智能仓储单元：独立温控、整舱快接、两小时部署。演示页面，内容为虚构展示用途。">
+<style>
+:root{
+  --ink-900:#0B0B0D;--ink-800:#131114;--ink-700:#1D1E20;--ink-600:#2D2C2F;--ink-500:#323132;
+  --g-600:#565961;--g-500:#7B818A;--g-400:#9599A1;--g-300:#C0C2C6;--g-200:#D8D8D6;--g-100:#E9EAEB;--paper:#FDFDFD;
+  --hz:#F7C600;--org:#F2A23A;--cy:#22C8E6;--red:#E23B2E;--grn:#4EAC72;--rh:#0795D5;
+  --line:rgba(253,253,253,.16);--line2:rgba(253,253,253,.30);--hair:rgba(253,253,253,.09);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-display:var(--ak-font-sans);
+  --pad:clamp(20px,4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink-900);color:var(--paper);font-family:var(--ak-font-sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+svg{display:block}
+::selection{background:var(--hz);color:var(--ink-900)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+
+/* bar */
+.top{position:sticky;top:0;z-index:30;background:var(--ink-800);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:26px;height:58px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:26px;height:26px;background:var(--hz);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.bt{font-weight:900;font-size:17px;letter-spacing:.06em}
+.bs{font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.2em;color:var(--g-500);text-transform:uppercase;padding-left:10px;border-left:1px solid var(--line2)}
+.tabs{display:flex;margin-left:auto}
+.tabs a{font-family:var(--ak-font-condensed);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-300);padding:0 18px;height:58px;display:flex;align-items:center;border-left:1px solid var(--hair)}
+.tabs a:hover{background:var(--ink-700);color:var(--paper);box-shadow:inset 0 -3px 0 var(--hz)}
+.buy{height:34px;display:inline-flex;align-items:center;padding:0 18px;background:var(--hz);color:var(--ink-900);font-weight:800;font-size:13px;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));transition:background .15s}
+.buy:hover{background:var(--paper)}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,56px);padding:clamp(34px,4.6vw,66px) 0 clamp(26px,3.4vw,46px);align-items:center}
+.micro{display:flex;align-items:center;gap:10px;font-family:var(--ak-font-condensed);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--hz);margin-bottom:16px}
+.micro::before{content:"";width:22px;height:2px;background:var(--hz)}
+.micro em{font-style:normal;color:var(--g-500)}
+h1{font-weight:900;line-height:1.02;letter-spacing:.01em;transform:skewX(-6deg);transform-origin:left bottom;margin-left:.12em}
+h1 .model{display:block;font-family:var(--ak-font-condensed);font-size:clamp(60px,8vw,116px);font-weight:700;letter-spacing:.01em;line-height:.92}
+h1 .cn{display:block;font-size:clamp(26px,2.9vw,40px);font-weight:900;letter-spacing:.03em;margin-top:6px}
+h1 .cn b{color:var(--hz);font-weight:900}
+.lead{margin-top:20px;max-width:34em;color:var(--g-300);font-size:14.5px}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line)}
+.reads div{padding:12px 12px 12px 0}
+.reads div+div{border-left:1px solid var(--hair);padding-left:14px}
+.reads b{display:block;font-family:var(--ak-font-condensed);font-size:clamp(24px,2.4vw,34px);font-weight:700;line-height:1.05;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.reads b i{font-style:normal;font-size:.5em;color:var(--g-400);margin-left:2px}
+.reads span{display:block;font-size:11px;color:var(--g-500);margin-top:2px;letter-spacing:.05em}
+.acts{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 26px;font-weight:800;font-size:14px;letter-spacing:.04em;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));transition:background .15s,transform .15s}
+.btn.p{background:var(--hz);color:var(--ink-900)}
+.btn.p:hover{background:var(--paper);transform:translateY(-2px)}
+.btn.s{border:1px solid var(--line2);color:var(--paper)}
+.btn.s:hover{border-color:var(--hz);color:var(--hz)}
+
+.art{position:relative}
+.art-frame{position:relative;aspect-ratio:4/3;background:var(--ink-700);overflow:hidden;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.art-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(.22) contrast(1.08) brightness(.84)}
+.art-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(11,11,13,.76) 100%)}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 18px;height:40px}
+.cap b{font-size:13px;font-weight:700;letter-spacing:.04em}
+.cap em{font-style:normal;background:var(--hz);color:var(--ink-900);height:40px;display:flex;align-items:center;padding:0 14px;font-family:var(--ak-font-condensed);font-weight:700;font-size:14px;letter-spacing:.1em}
+.dim{position:absolute;z-index:3;font-family:var(--ak-font-condensed);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--hz);background:var(--ink-800);border:1px solid var(--line2);padding:1px 8px;font-variant-numeric:tabular-nums}
+.dim.l{left:14px;top:14px}
+.dim.h{right:14px;top:50%}
+.dim.w{left:14px;bottom:52px}
+.art .brk{position:absolute;width:18px;height:18px;border:2px solid var(--hz);z-index:3}
+.brk.b1{left:8px;bottom:8px;border-right:0;border-top:0}
+.brk.b2{right:8px;top:8px;border-left:0;border-bottom:0}
+
+/* mode switch */
+.mode{display:grid;grid-template-columns:1.02fr .98fr;gap:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:6px}
+.mode-l{padding:22px 24px 22px 0}
+.mode-l .k{font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g-500)}
+.mode-btns{display:flex;gap:0;margin-top:12px}
+.mode-btns button{font:inherit;font-family:var(--ak-font-condensed);font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--g-300);background:transparent;border:1px solid var(--line2);padding:0 22px;height:42px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);transition:background .15s,color .15s}
+.mode-btns button+button{margin-left:8px}
+.mode-btns button[aria-pressed="true"]{background:var(--hz);border-color:var(--hz);color:var(--ink-900)}
+.mode-r{padding:22px 0 22px 26px;border-left:1px solid var(--hair);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.mode-val{align-self:center;font-family:var(--ak-font-condensed);font-weight:700;font-size:clamp(44px,4.6vw,64px);line-height:.86;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mode-val i{font-style:normal;font-size:.38em;color:var(--g-400);margin-left:4px}
+.mode-desc b{font-weight:800;font-size:15px;display:block;letter-spacing:.04em}
+.mode-desc span{display:block;font-size:12.5px;color:var(--g-500);margin:2px 0 10px}
+.band{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:16px}
+.band i{min-width:0}
+.band i{background:var(--ink-600);display:block}
+.band i.on{background:var(--g-100)}
+.band i.pk{background:var(--cy)}
+.mode-desc em{display:block;font-style:normal;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-500);margin-top:8px}
+
+/* section shell */
+section{padding:clamp(30px,4vw,54px) 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.sec-h .t{display:flex;align-items:baseline;gap:14px}
+.sec-h .no{font-family:var(--ak-font-condensed);font-weight:700;font-size:14px;letter-spacing:.18em;color:var(--ink-900);background:var(--hz);padding:2px 8px;text-transform:uppercase}
+.sec-h h2{font-weight:900;font-size:clamp(24px,2.5vw,34px);letter-spacing:.02em;transform:skewX(-6deg)}
+.sec-h .en{font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.2em;color:var(--g-500);text-transform:uppercase}
+.sec-h p{color:var(--g-500);font-size:12.5px;max-width:25em;text-align:right}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr)}
+.feat article{padding:24px 24px 22px 0;border-bottom:1px solid var(--hair);transition:background .18s}
+.feat article+article{border-left:1px solid var(--hair);padding-left:24px}
+.feat article:hover{background:var(--ink-800)}
+.feat .top-r{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.feat .idx{font-family:var(--ak-font-condensed);font-size:40px;font-weight:700;line-height:.9;color:var(--ink-600)}
+.feat article:hover .idx{color:var(--hz)}
+.feat .ico{width:38px;height:38px;border:1px solid var(--line2);display:grid;place-items:center;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
+.feat h3{font-weight:900;font-size:20px;letter-spacing:.03em}
+.feat h3 small{display:block;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.2em;color:var(--cy);font-weight:600;text-transform:uppercase;margin-bottom:2px}
+.feat p{color:var(--g-300);font-size:13.5px;margin-top:8px}
+.feat .kv{display:flex;gap:26px;margin-top:16px;padding-top:12px;border-top:1px solid var(--hair)}
+.feat .kv b{display:block;font-family:var(--ak-font-condensed);font-size:24px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.feat .kv span{font-size:11px;color:var(--g-500)}
+
+/* spec + faq */
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,3vw,44px);margin-top:24px;align-items:start}
+.spec{border-top:1px solid var(--line2)}
+.spec div{display:grid;grid-template-columns:172px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair)}
+.spec dt{font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--g-500);padding-top:2px;white-space:nowrap}
+.spec dd{margin:0;font-family:var(--ak-font-mono);font-size:12.5px;color:var(--paper);font-variant-numeric:tabular-nums}
+.spec dd b{color:var(--hz);font-weight:500}
+.faq details{border:1px solid var(--line);margin-bottom:8px;background:var(--ink-800);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;font-weight:700;font-size:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--ak-font-condensed);font-size:20px;color:var(--hz);line-height:1;width:20px;text-align:center}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 16px 14px;font-size:13px;color:var(--g-300)}
+
+/* cta */
+.cta{margin:12px 0 0;background:var(--hz);color:var(--ink-900)}
+.cta .hz{height:10px;background:repeating-linear-gradient(-45deg,var(--ink-900) 0 10px,var(--hz) 10px 20px)}
+.cta-in{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 0}
+.cta h2{font-weight:900;font-size:clamp(24px,2.8vw,38px);letter-spacing:.01em;transform:skewX(-6deg)}
+.cta p{font-size:14px;font-weight:600;margin-top:6px;color:var(--ink-900)}
+.cta .btn{background:var(--ink-900);color:var(--paper);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.cta .btn:hover{background:var(--paper);color:var(--ink-900)}
+
+.ft{border-top:1px solid var(--line);background:var(--ink-800);margin-top:0}
+.ft-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0 24px;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--g-500)}
+@media(max-width:960px){.hero-grid,.mode,.duo{grid-template-columns:1fr}.tabs,.bs{display:none}.feat{grid-template-columns:1fr}.feat article+article{border-left:0;padding-left:0}.mode-r{border-left:0;padding-left:0;border-top:1px solid var(--hair)}.mode-l{padding-right:0}.spec div{grid-template-columns:120px 1fr}.sec-h p{display:none}}
+
+
+/* bg image layer behind hero */
+.hero-wrap{position:relative;overflow:hidden}
+.hero-wrap::before{content:"";position:absolute;inset:0;z-index:0;background:var(--ink-900)}
+.hero-bg{position:absolute;inset:0;z-index:0;background:url("../../assets/bg/罗德岛/rhodes-04-rack-aisle.webp") center 40%/cover no-repeat;opacity:.22;filter:grayscale(.45) contrast(1.05);pointer-events:none}
+.hero-wrap>.wrap{position:relative;z-index:1}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px)}
+.js.ready .rv{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,0,0,1),transform .5s cubic-bezier(.2,0,0,1);transition-delay:calc(var(--i,0)*70ms)}
+
+/* replay */
+.top-in .replay{font:inherit;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--g-300);background:transparent;border:1px solid var(--line);height:28px;padding:0 10px;cursor:pointer;margin-left:12px}
+.top-in .replay:hover{color:var(--hz);border-color:var(--hz)}
+
+/* toast */
+.toast{position:fixed;right:24px;bottom:24px;z-index:90;background:var(--hz);color:var(--ink-900);font-weight:800;font-size:13.5px;padding:12px 18px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transform:translateX(120%);opacity:0;transition:transform .28s cubic-bezier(.7,0,.2,1),opacity .28s;pointer-events:none}
+.toast.show{transform:none;opacity:1}
+
+/* boot: preheat sequence */
+.boot{position:fixed;inset:0;z-index:100;background:var(--ink-900);color:var(--paper);display:grid;place-items:center;overflow:hidden}
+.boot.is-out{transform:translateX(-101%);opacity:0;transition:transform .42s cubic-bezier(.7,0,.2,1),opacity .42s linear}
+.boot-in{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,60px);align-items:center;width:min(860px,88vw)}
+.bcell{position:relative;border:1px solid var(--line);background:var(--ink-800);padding:20px}
+.bcell svg{display:block}
+.bcell .lbl{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g-500)}
+.bcell .c6 rect{fill:transparent;stroke:var(--line2);stroke-width:1}
+.bcell .c6 rect.on{fill:var(--cy)}
+.bcell .c6 rect.hot{fill:var(--hz)}
+.bcell .curve{fill:none;stroke:var(--hz);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100}
+.bcell .band{fill:rgba(34,200,230,.10);stroke:rgba(34,200,230,.4);stroke-dasharray:3 3;stroke-width:1}
+.boot-r .bk{font-family:var(--ak-font-condensed);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--hz)}
+.boot-r .bt1{font-family:var(--ak-font-condensed);font-weight:700;font-size:76px;line-height:.95;letter-spacing:.01em;margin-top:6px}
+.boot-r .bsub{font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g-500);margin-top:6px}
+.btemp{margin-top:20px;display:flex;align-items:baseline;gap:10px}
+.btemp b{font-family:var(--ak-font-condensed);font-weight:700;font-size:58px;line-height:1;font-variant-numeric:tabular-nums}
+.btemp i{font-style:normal;font-family:var(--ak-font-mono);font-size:13px;color:var(--g-500);letter-spacing:.06em}
+.stg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;border-top:1px solid var(--line2);padding-top:10px}
+.stg li{font-size:12px;color:var(--g-600)}
+.stg li.on{color:var(--paper);font-weight:700}
+.stg li.on::before{content:"//";color:var(--hz);margin-right:4px}
+.bmeta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-500)}
+.bmeta #bPct{color:var(--hz);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.bskip{font:inherit;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-900);background:var(--hz);border:0;padding:7px 16px;margin-top:12px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+@media (prefers-reduced-motion: reduce){.boot{display:none}.js.ready .rv{transition:none}.js .rv{opacity:1;transform:none}}
+@media(max-width:800px){.boot-in{grid-template-columns:1fr}.bcell{display:none}}
+
+</style>
+<noscript><style>.boot{display:none!important}</style></noscript>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<div class="boot" id="boot" role="dialog" aria-label="加载中：棱舱预热自检" aria-live="polite">
+  <div class="boot-in">
+    <div class="bcell" aria-hidden="true">
+      <svg width="300" height="196" viewBox="0 0 300 196">
+        <rect x="6" y="6" width="288" height="184" fill="none" stroke="rgba(253,253,253,.34)" stroke-width="1"/>
+        <path d="M294 6 L274 6 L294 26 Z" fill="#F7C600"/>
+        <g class="c6" id="c6">
+          <rect x="30" y="34" width="70" height="42"/><rect x="115" y="34" width="70" height="42"/><rect x="200" y="34" width="70" height="42"/>
+          <rect x="30" y="90" width="70" height="42"/><rect x="115" y="90" width="70" height="42"/><rect x="200" y="90" width="70" height="42"/>
+        </g>
+        <rect class="band" x="26" y="142" width="248" height="28"/>
+        <polyline class="curve" id="curve" points="26,164 70,162 110,157 150,160 190,158 226,159 274,158" pathLength="100"/>
+        <text x="30" y="24" fill="#7B818A" font-family="Consolas, monospace" font-size="10" letter-spacing="2">M-240 // HOLD 6 // 2-8℃</text>
+      </svg>
+      <div class="lbl"><span>棱舱 M-240 · 温区自检</span><span>INIT -20.0 ℃ → 4.0 ℃</span></div>
+    </div>
+    <div class="boot-r">
+      <div class="bk">// M-240 // PREHEAT SEQUENCE</div>
+      <div class="bt1">M-240</div>
+      <div class="bsub">棱舱 · 温区自检与预热</div>
+      <div class="btemp"><b id="bTemp">-20.0</b><i>℃ · 目标 2–8 ℃</i></div>
+      <ul class="stg" id="bStg"><li>整舱通电</li><li>压缩机组启动</li><li>温区均衡</li><li>2–8 ℃ 达标</li></ul>
+      <div class="bmeta"><span id="bPct" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span><span>CLICK / ESC 跳过</span></div>
+      <button type="button" class="bskip" id="bSkip">跳过加载 &gt;&gt;</button>
+    </div>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../01-官网首页/rhodes-island.html">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="bt">罗德岛后勤装备</span>
+      <span class="bs">Rhodes Island Equipment</span>
+    </a>
+    <nav class="tabs" aria-label="页面导航">
+      <a href="#feat">特性 // Features</a><a href="#spec">规格 // Spec</a><a href="#faq">问答 // FAQ</a>
+    </nav>
+    <button type="button" class="replay" id="replay">重播加载</button>
+    <a class="buy" href="#cta">申请试用单元</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero-wrap">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="rv" style="--i:0">
+      <div class="micro">// 00 <em>Modular Storage Unit · Series M</em></div>
+      <h1><span class="model">M-240</span><span class="cn">棱舱 <b>模块化智能仓储单元</b></span></h1>
+      <p class="lead">为移动基地设计的标准仓储舱体。出厂即带独立温控、环境感知与整舱快接接口，两小时完成部署，一座库区可以在任何需要的地方长出来。</p>
+      <div class="reads">
+        <div><b>48</b><span>托盘位 / Pallets</span></div>
+        <div><b>0.3<i>℃</i></b><span>控温精度 / ±</span></div>
+        <div><b>2<i>h</i></b><span>单舱部署 / Deploy</span></div>
+        <div><b>IP54</b><span>防护等级 / Rating</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn p" href="#cta">申请试用单元 <span aria-hidden="true">&gt;&gt;</span></a>
+        <a class="btn s" href="#spec">查看技术规格</a>
+      </div>
+    </div>
+    <div class="art rv" style="--i:2">
+      <i class="brk b1" aria-hidden="true"></i><i class="brk b2" aria-hidden="true"></i>
+      <div class="art-frame">
+        <img src="../../assets/bg/罗德岛/rhodes-02-logistics-bay.webp" alt="棱舱 M-240 部署于物流接驳区" width="980" height="735">
+      </div>
+      <span class="dim l">L 12.2 M</span>
+      <span class="dim h">H 3.1 M</span>
+      <span class="dim w">W 2.6 M</span>
+      <div class="cap"><b>部署示例 · 物流接驳区 D-02</b><em>40 FT // 标准舱体</em></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="wrap">
+    <div class="mode rv" aria-label="温区模式切换">
+      <div class="mode-l">
+        <div class="k">// 01.5 Mode Select · 温区模式</div>
+        <div class="mode-btns" role="group" aria-label="选择温区模式">
+          <button type="button" data-mode="cold" aria-pressed="true">冷链 2–8 ℃</button>
+          <button type="button" data-mode="norm" aria-pressed="false">恒温 18–26 ℃</button>
+        </div>
+      </div>
+      <div class="mode-r">
+        <div class="mode-val" id="tval">2–8<i>℃</i></div>
+        <div class="mode-desc">
+          <b id="tname">冷链模式 · COLD CHAIN</b>
+          <span id="tdesc">药品、试剂与血制品。断电后相变蓄冷层可维持温区 ≥ 4 小时。</span>
+          <div class="band" id="band" aria-hidden="true"></div>
+          <em id="tnote">温区刻度 // 2–8 ℃ · 断电保温 4 h</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="feat">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="t"><span class="no">// 01</span><h2>核心特性</h2><span class="en">Features · 3 Points</span></div>
+        <p>模块化舱体、成熟温控与整舱快接，让后勤不必等待土建。</p>
+      </div>
+      <div class="feat rv" style="--i:1">
+        <article>
+          <div class="top-r"><span class="idx">01</span><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDFDFD" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg></span></div>
+          <h3><small>Dual Climate</small>双模温控</h3>
+          <p>冷链 2–8 ℃ 与恒温 18–26 ℃ 一键切换，断电后相变蓄冷层可维持温区 4 小时以上。</p>
+          <div class="kv"><div><b>±0.3 ℃</b><span>控温精度</span></div><div><b>4 h</b><span>断电保温</span></div></div>
+        </article>
+        <article>
+          <div class="top-r"><span class="idx">02</span><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDFDFD" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M17 13v8M13 17h8"/></svg></span></div>
+          <h3><small>Modular Dock</small>模块化拼接</h3>
+          <p>标准 40 尺舱体，可并排拼接并通过过渡门连通；整舱吊装或拖运就位，两小时完成部署。</p>
+          <div class="kv"><div><b>2 h</b><span>单舱部署</span></div><div><b>3 舱</b><span>可串联成库</span></div></div>
+        </article>
+        <article>
+          <div class="top-r"><span class="idx">03</span><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDFDFD" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span></div>
+          <h3><small>Full Telemetry</small>全程可读</h3>
+          <p>每个托盘位内置温感与重量标签，库位状态、批次效期与异常告警实时同步到调度终端。</p>
+          <div class="kv"><div><b>48</b><span>在线库位</span></div><div><b>60 s</b><span>回传周期</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="spec">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="t"><span class="no">// 02</span><h2>技术规格</h2><span class="en">Specification · M-240</span></div>
+        <p>规格书随设备交付，可在内网装备目录获取完整 PDF。</p>
+      </div>
+      <div class="duo rv" style="--i:1">
+        <dl class="spec">
+          <div><dt>外形尺寸 // Size</dt><dd>12.2 m × 2.6 m × 3.1 m（含底架）</dd></div>
+          <div><dt>整舱重量 // Weight</dt><dd>9.8 t（空载）</dd></div>
+          <div><dt>托盘位 // Pallets</dt><dd>48 个标准托盘位 · 双面货架布局</dd></div>
+          <div><dt>温区 // Climate</dt><dd><b>2–8 ℃</b> 冷链 / <b>18–26 ℃</b> 恒温 可切换</dd></div>
+          <div><dt>控温精度 // Acc.</dt><dd>±0.3 ℃ · 断电相变保温 ≥ 4 h</dd></div>
+          <div><dt>供配电 // Power</dt><dd>380 V 三相整舱快接 · 峰值 14 kW</dd></div>
+          <div><dt>防护等级 // Rating</dt><dd>IP54 · −20 ℃ 至 45 ℃ 环境可部署</dd></div>
+          <div><dt>通信 // Comms</dt><dd>调度总线 / 无线回传（双通道冗余）</dd></div>
+        </dl>
+        <div class="faq" id="faq">
+          <details open>
+            <summary>不接外电也能运行吗？</summary>
+            <p>可以。整舱自带相变蓄冷层与总线供电，不接外电时可维持冷链温区约 4 小时，并持续回传温度与库位状态。</p>
+          </details>
+          <details>
+            <summary>部署需要吊装设备吗？</summary>
+            <p>整舱预留标准吊点与拖运底架，可使用舰内吊机或拖车就位；水平就位后接上快接水电接口即可上电。</p>
+          </details>
+          <details>
+            <summary>能直连现有 B3 库区调度系统吗？</summary>
+            <p>可以。棱舱沿用统一的库位编号与批次规则，接入后自动出现在仓储总览的库区列表中，无需改造现有终端。</p>
+          </details>
+          <details>
+            <summary>维护周期是多久？</summary>
+            <p>建议每 6 个月检查滤芯与温控机组，每 12 个月做一次整舱密封性测试；滤芯可由随船备件更换。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta" id="cta">
+    <div class="hz" aria-hidden="true"></div>
+    <div class="wrap cta-in">
+      <div>
+        <h2>把一座库区，带到需要它的地方</h2>
+        <p>留下部门与泊位信息，装备处将在一个工作日内回复排期与交付方案。演示页面，参数与机构均为虚构。</p>
+      </div>
+      <button type="button" class="btn" id="apply">申请试用单元 &gt;&gt;</button>
+    </div>
+    <div class="hz" aria-hidden="true"></div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status">已记录申请（演示）· 装备处将在一个工作日内回复</div>
+
+<footer class="ft">
+  <div class="wrap ft-in"><span>RHODES ISLAND // LOGISTICS EQUIPMENT</span><span>M-240 SPEC SHEET · REV.03 · DEMO ONLY</span></div>
+</footer>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.mode-btns button'));
+  var val=document.getElementById('tval'), name=document.getElementById('tname'), desc=document.getElementById('tdesc'), note=document.getElementById('tnote'), band=document.getElementById('band');
+  var presets={
+    cold:{v:'2–8',n:'冷链模式 · COLD CHAIN',d:'药品、试剂与血制品。断电后相变蓄冷层可维持温区 ≥ 4 小时。',t:'温区刻度 // 2–8 ℃ · 断电保温 4 h',on:[1,2,3,4,5,6,7],pk:3},
+    norm:{v:'18–26',n:'恒温模式 · AMBIENT',d:'医用耗材、器械与包装材料。恒温机组低载运行，能耗下降约 38%。',t:'温区刻度 // 18–26 ℃ · 低载 38%',on:[12,13,14,15,16,17,18],pk:15}
+  };
+  function paint(m){
+    var p=presets[m]; if(!p) return;
+    val.innerHTML=p.v+'<i>\u2103</i>'; name.textContent=p.n; desc.textContent=p.d; note.textContent=p.t;
+    var html='';
+    for(var i=0;i<24;i++){
+      var c='';
+      if(p.on.indexOf(i)>-1) c=(i===p.pk)?'pk':'on';
+      html+='<i class="'+c+'"></i>';
+    }
+    band.innerHTML=html;
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+      paint(b.getAttribute('data-mode'));
+    });
+  });
+  paint('cold');
+})();
+</script>
+
+<script>
+(function(){
+  var boot=document.getElementById('boot'), temp=document.getElementById('bTemp'), pct=document.getElementById('bPct'), skip=document.getElementById('bSkip'), replay=document.getElementById('replay'), curve=document.getElementById('curve'), stamp=document.getElementById('pStamp');
+  var cells=[].slice.call(document.querySelectorAll('#c6 rect')), stg=[].slice.call(document.querySelectorAll('#bStg li'));
+  var BOOT=1550, raf=0, done=false;
+  function paint(p){
+    var t=-20+24*p;
+    temp.textContent=(t<0?'':'+')+t.toFixed(1);
+    if(curve) curve.style.strokeDashoffset=String(100-p*100);
+    var k=Math.floor(p*6+0.0001);
+    cells.forEach(function(c,i){ c.setAttribute('class', i<k ? (p>=0.97?'hot':'on') : ''); });
+    var s=p<0.15?0 : p<0.42?1 : p<0.82?2 : 3;
+    stg.forEach(function(li,i){ li.className = i<=s ? 'on' : ''; });
+    var pc=Math.round(p*100); pct.textContent=pc+'%'; pct.setAttribute('aria-valuenow', pc);
+  }
+  function finish(instant){
+    if(done) return; done=true; clearTimeout(window.__bf); cancelAnimationFrame(raf); paint(1);
+    if(instant || matchMedia('(prefers-reduced-motion: reduce)').matches){ boot.hidden=true; document.documentElement.classList.add('ready'); return; }
+    boot.classList.add('is-out'); setTimeout(function(){ boot.hidden=true; document.documentElement.classList.add('ready'); }, 440);
+  }
+  function startBoot(){
+    done=false; boot.hidden=false; clearTimeout(window.__bf); window.__bf=setTimeout(function(){ if(!done) finish(false); }, BOOT+800); boot.classList.remove('is-out'); document.documentElement.classList.remove('ready'); cancelAnimationFrame(raf);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ finish(true); return; }
+    paint(0);
+    var t0=performance.now();
+    (function step(t){ var p=Math.min(1,(t-t0)/BOOT); paint(p); if(p<1){ raf=requestAnimationFrame(step); } else { setTimeout(function(){ finish(false); }, 110); } })(t0);
+  }
+  boot.addEventListener('click', function(){ finish(false); });
+  document.addEventListener('keydown', function(e){ if(!boot.hidden && (e.key==='Escape'||e.key==='Enter'||e.key===' ')){ finish(false); } });
+  skip.addEventListener('click', function(e){ e.stopPropagation(); finish(false); });
+  if(replay) replay.addEventListener('click', function(e){ e.stopPropagation(); startBoot(); });
+
+  // toast on apply
+  var toast=document.getElementById('toast'), apply=document.getElementById('apply'), tmr=0;
+  if(apply && toast){
+    apply.addEventListener('click', function(){
+      toast.classList.add('show');
+      clearTimeout(tmr); tmr=setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+    });
+  }
+  if(/[?&]skipintro/.test(location.search)){ finish(true); } else { startBoot(); }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>常用图标集 · 明日方舟 UI 风格</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../factions.css">
+  <style>
+    :root { --pv-bg: var(--ak-bg-page); --pv-panel: var(--ak-bg-panel); --pv-text: var(--ak-text-primary); --pv-muted: var(--ak-text-secondary); --pv-line: var(--ak-border-hairline); }
+    body.dark { --pv-bg: var(--ak-bg-page-dark); --pv-panel: var(--ak-bg-panel-dark); --pv-text: var(--ak-text-inverse); --pv-muted: var(--ak-text-inverse-muted); --pv-line: var(--ak-border-inverse); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pv-bg); color: var(--pv-text); font-family: var(--ak-font-sans); transition: background 160ms ease, color 160ms ease; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--pv-line); }
+    .micro { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pv-muted); font-weight: 500; }
+    h1 { margin: 6px 0 0; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
+    h1 span { font-family: var(--ak-font-mono); font-size: 14px; color: var(--ak-accent); margin-left: 8px; vertical-align: middle; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, .btn { height: 34px; padding: 0 12px; border: 1px solid var(--pv-line); background: var(--pv-panel); color: var(--pv-text); font: inherit; font-size: 13px; border-radius: 0; cursor: pointer; }
+    select:focus-visible, .btn:focus-visible { outline: 2px solid var(--ak-accent); outline-offset: 2px; }
+    .btn:hover, select:hover { border-color: var(--ak-accent); }
+    section { margin-top: 24px; padding: 20px; background: var(--pv-panel); border: 1px solid var(--pv-line); box-shadow: 3px 3px 0 rgba(0,0,0,0.12); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--pv-line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+    .cell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px 10px; border: 1px solid transparent; background: transparent; cursor: default; }
+    .cell:hover { border-color: var(--ak-accent); background: var(--ak-accent-soft); }
+    .cell:hover .ico { color: var(--ak-accent); }
+    .ico { width: 24px; height: 24px; display: block; color: var(--pv-text); }
+    .zh { font-size: 12px; line-height: 1.2; }
+    .en { font-size: 9px; letter-spacing: 0.12em; color: var(--pv-muted); }
+    .sizes { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--pv-line); }
+    .size-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .size-item .ico { color: var(--pv-text); }
+    .size-item .lbl { font-size: 10px; color: var(--pv-muted); font-family: var(--ak-font-mono); }
+    .states { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 16px; }
+    .sbtn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--pv-line); background: transparent; color: var(--pv-text); font: inherit; font-size: 13px; cursor: pointer; }
+    .sbtn .ico { width: 18px; height: 18px; }
+    .sbtn:hover { border-color: var(--ak-accent); color: var(--ak-accent); }
+    .sbtn.is-active { background: var(--ak-accent); border-color: var(--ak-accent); color: var(--ak-accent-contrast); }
+    .sbtn.is-disabled { opacity: 0.4; cursor: not-allowed; }
+    .sbtn.is-ghost { border-color: transparent; }
+    .ctx { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; margin-top: 16px; border: 1px solid var(--pv-line); background: var(--pv-bg); }
+    .ctx-left { display: flex; align-items: center; gap: 10px; }
+    .ctx-title { font-size: 14px; font-weight: 700; }
+    .ctx .ico { width: 20px; height: 20px; }
+    .iconbtn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; background: transparent; color: var(--pv-text); cursor: pointer; }
+    .iconbtn:hover { border-color: var(--ak-accent); color: var(--ak-accent); background: var(--ak-accent-soft); }
+    .nav { display: flex; gap: 4px; margin-top: 12px; border-top: 1px solid var(--pv-line); }
+    .nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; color: var(--pv-muted); text-decoration: none; font-size: 11px; border-top: 2px solid transparent; }
+    .nav a.is-active { color: var(--ak-accent); border-top-color: var(--ak-accent); }
+    .note { margin-top: 16px; font-size: 12px; line-height: 1.7; color: var(--pv-muted); }
+    code { font-family: var(--ak-font-mono); font-size: 11px; background: var(--ak-accent-soft); padding: 1px 4px; }
+  </style>
+</head>
+<body data-ak-faction="rhodes-island">
+  <div class="wrap">
+    <header class="bar">
+      <div>
+        <div class="micro">ARKNIGHTS UI STYLE / ICON SET</div>
+        <h1>常用图标 <span>48 / 24×24</span></h1>
+      </div>
+      <div class="controls">
+        <label class="micro" for="faction">FACTION</label>
+        <select id="faction">
+        <option value="rhodes-island" selected>罗德岛 · rhodes-island</option>
+        <option value="rhine-lab">莱茵生命 · rhine-lab</option>
+        <option value="penguin-logistics">企鹅物流 · penguin-logistics</option>
+        <option value="columbia">哥伦比亚 · columbia</option>
+        <option value="blacksteel">黑钢国际 · blacksteel</option>
+        <option value="victoria">维多利亚 · victoria</option>
+        <option value="rim-billiton">雷姆必拓 · rim-billiton</option>
+        <option value="karlan-trade">喀兰贸易 · karlan-trade</option>
+        <option value="siracusa">叙拉古 · siracusa</option>
+        <option value="higashi">东国 · higashi</option>
+        <option value="kjerag">谢拉格 · kjerag</option>
+        <option value="minos">米诺斯 · minos</option>
+        <option value="kazimierz">卡西米尔 · kazimierz</option>
+        <option value="leithanien">莱塔尼亚 · leithanien</option>
+        <option value="laterano">拉特兰 · laterano</option>
+        <option value="yan">大炎 · yan</option>
+        <option value="sui">岁家 · sui</option>
+        <option value="babel">巴别塔 · babel</option>
+        <option value="iberia">伊比利亚 · iberia</option>
+        <option value="ursus">乌萨斯 · ursus</option>
+        <option value="sami">萨米 · sami</option>
+        <option value="sargon">萨尔贡 · sargon</option>
+        <option value="aegir">阿戈尔 · aegir</option>
+        </select>
+        <button class="btn" id="theme" type="button">深色 / 浅色</button>
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2>24 px 网格</h2>
+        <span class="micro">STROKE 2 · SQUARE CAP · MITER · CURRENTCOLOR</span>
+      </div>
+      <div class="grid">
+      <div class="cell" title="返回 · back"><svg class="ico" aria-hidden="true"><use href="#ak-icon-back"/></svg><span class="zh">返回</span><span class="en">BACK</span></div>
+      <div class="cell" title="前进 · forward"><svg class="ico" aria-hidden="true"><use href="#ak-icon-forward"/></svg><span class="zh">前进</span><span class="en">FORWARD</span></div>
+      <div class="cell" title="首页 · home"><svg class="ico" aria-hidden="true"><use href="#ak-icon-home"/></svg><span class="zh">首页</span><span class="en">HOME</span></div>
+      <div class="cell" title="我的 · user"><svg class="ico" aria-hidden="true"><use href="#ak-icon-user"/></svg><span class="zh">我的</span><span class="en">PROFILE</span></div>
+      <div class="cell" title="菜单 · menu"><svg class="ico" aria-hidden="true"><use href="#ak-icon-menu"/></svg><span class="zh">菜单</span><span class="en">MENU</span></div>
+      <div class="cell" title="关闭 · close"><svg class="ico" aria-hidden="true"><use href="#ak-icon-close"/></svg><span class="zh">关闭</span><span class="en">CLOSE</span></div>
+      <div class="cell" title="更多 · more"><svg class="ico" aria-hidden="true"><use href="#ak-icon-more"/></svg><span class="zh">更多</span><span class="en">MORE</span></div>
+      <div class="cell" title="搜索 · search"><svg class="ico" aria-hidden="true"><use href="#ak-icon-search"/></svg><span class="zh">搜索</span><span class="en">SEARCH</span></div>
+      <div class="cell" title="设置 · settings"><svg class="ico" aria-hidden="true"><use href="#ak-icon-settings"/></svg><span class="zh">设置</span><span class="en">SETTINGS</span></div>
+      <div class="cell" title="通知 · bell"><svg class="ico" aria-hidden="true"><use href="#ak-icon-bell"/></svg><span class="zh">通知</span><span class="en">NOTICE</span></div>
+      <div class="cell" title="消息 · mail"><svg class="ico" aria-hidden="true"><use href="#ak-icon-mail"/></svg><span class="zh">消息</span><span class="en">MAIL</span></div>
+      <div class="cell" title="日历 · calendar"><svg class="ico" aria-hidden="true"><use href="#ak-icon-calendar"/></svg><span class="zh">日历</span><span class="en">CALENDAR</span></div>
+      <div class="cell" title="应用 · grid"><svg class="ico" aria-hidden="true"><use href="#ak-icon-grid"/></svg><span class="zh">应用</span><span class="en">APPS</span></div>
+      <div class="cell" title="列表 · list"><svg class="ico" aria-hidden="true"><use href="#ak-icon-list"/></svg><span class="zh">列表</span><span class="en">LIST</span></div>
+      <div class="cell" title="新增 · plus"><svg class="ico" aria-hidden="true"><use href="#ak-icon-plus"/></svg><span class="zh">新增</span><span class="en">ADD</span></div>
+      <div class="cell" title="减少 · minus"><svg class="ico" aria-hidden="true"><use href="#ak-icon-minus"/></svg><span class="zh">减少</span><span class="en">REMOVE</span></div>
+      <div class="cell" title="完成 · check"><svg class="ico" aria-hidden="true"><use href="#ak-icon-check"/></svg><span class="zh">完成</span><span class="en">CONFIRM</span></div>
+      <div class="cell" title="编辑 · edit"><svg class="ico" aria-hidden="true"><use href="#ak-icon-edit"/></svg><span class="zh">编辑</span><span class="en">EDIT</span></div>
+      <div class="cell" title="删除 · delete"><svg class="ico" aria-hidden="true"><use href="#ak-icon-delete"/></svg><span class="zh">删除</span><span class="en">DELETE</span></div>
+      <div class="cell" title="下载 · download"><svg class="ico" aria-hidden="true"><use href="#ak-icon-download"/></svg><span class="zh">下载</span><span class="en">DOWNLOAD</span></div>
+      <div class="cell" title="上传 · upload"><svg class="ico" aria-hidden="true"><use href="#ak-icon-upload"/></svg><span class="zh">上传</span><span class="en">UPLOAD</span></div>
+      <div class="cell" title="分享 · share"><svg class="ico" aria-hidden="true"><use href="#ak-icon-share"/></svg><span class="zh">分享</span><span class="en">SHARE</span></div>
+      <div class="cell" title="复制 · copy"><svg class="ico" aria-hidden="true"><use href="#ak-icon-copy"/></svg><span class="zh">复制</span><span class="en">COPY</span></div>
+      <div class="cell" title="刷新 · refresh"><svg class="ico" aria-hidden="true"><use href="#ak-icon-refresh"/></svg><span class="zh">刷新</span><span class="en">REFRESH</span></div>
+      <div class="cell" title="筛选 · filter"><svg class="ico" aria-hidden="true"><use href="#ak-icon-filter"/></svg><span class="zh">筛选</span><span class="en">FILTER</span></div>
+      <div class="cell" title="排序 · sort"><svg class="ico" aria-hidden="true"><use href="#ak-icon-sort"/></svg><span class="zh">排序</span><span class="en">SORT</span></div>
+      <div class="cell" title="外链 · external"><svg class="ico" aria-hidden="true"><use href="#ak-icon-external"/></svg><span class="zh">外链</span><span class="en">OPEN</span></div>
+      <div class="cell" title="全屏 · fullscreen"><svg class="ico" aria-hidden="true"><use href="#ak-icon-fullscreen"/></svg><span class="zh">全屏</span><span class="en">FULLSCREEN</span></div>
+      <div class="cell" title="退出 · logout"><svg class="ico" aria-hidden="true"><use href="#ak-icon-logout"/></svg><span class="zh">退出</span><span class="en">SIGN OUT</span></div>
+      <div class="cell" title="扫描 · scan"><svg class="ico" aria-hidden="true"><use href="#ak-icon-scan"/></svg><span class="zh">扫描</span><span class="en">SCAN</span></div>
+      <div class="cell" title="拖拽 · drag"><svg class="ico" aria-hidden="true"><use href="#ak-icon-drag"/></svg><span class="zh">拖拽</span><span class="en">DRAG</span></div>
+      <div class="cell" title="收藏 · star"><svg class="ico" aria-hidden="true"><use href="#ak-icon-star"/></svg><span class="zh">收藏</span><span class="en">FAVORITE</span></div>
+      <div class="cell" title="查看 · eye"><svg class="ico" aria-hidden="true"><use href="#ak-icon-eye"/></svg><span class="zh">查看</span><span class="en">VIEW</span></div>
+      <div class="cell" title="锁定 · lock"><svg class="ico" aria-hidden="true"><use href="#ak-icon-lock"/></svg><span class="zh">锁定</span><span class="en">LOCK</span></div>
+      <div class="cell" title="警告 · warning"><svg class="ico" aria-hidden="true"><use href="#ak-icon-warning"/></svg><span class="zh">警告</span><span class="en">WARNING</span></div>
+      <div class="cell" title="信息 · info"><svg class="ico" aria-hidden="true"><use href="#ak-icon-info"/></svg><span class="zh">信息</span><span class="en">INFO</span></div>
+      <div class="cell" title="帮助 · help"><svg class="ico" aria-hidden="true"><use href="#ak-icon-help"/></svg><span class="zh">帮助</span><span class="en">HELP</span></div>
+      <div class="cell" title="时间 · clock"><svg class="ico" aria-hidden="true"><use href="#ak-icon-clock"/></svg><span class="zh">时间</span><span class="en">TIME</span></div>
+      <div class="cell" title="定位 · location"><svg class="ico" aria-hidden="true"><use href="#ak-icon-location"/></svg><span class="zh">定位</span><span class="en">LOCATION</span></div>
+      <div class="cell" title="安全 · shield"><svg class="ico" aria-hidden="true"><use href="#ak-icon-shield"/></svg><span class="zh">安全</span><span class="en">SECURITY</span></div>
+      <div class="cell" title="文件 · file"><svg class="ico" aria-hidden="true"><use href="#ak-icon-file"/></svg><span class="zh">文件</span><span class="en">FILE</span></div>
+      <div class="cell" title="文件夹 · folder"><svg class="ico" aria-hidden="true"><use href="#ak-icon-folder"/></svg><span class="zh">文件夹</span><span class="en">FOLDER</span></div>
+      <div class="cell" title="数据 · chart"><svg class="ico" aria-hidden="true"><use href="#ak-icon-chart"/></svg><span class="zh">数据</span><span class="en">CHART</span></div>
+      <div class="cell" title="开始 · play"><svg class="ico" aria-hidden="true"><use href="#ak-icon-play"/></svg><span class="zh">开始</span><span class="en">PLAY</span></div>
+      <div class="cell" title="暂停 · pause"><svg class="ico" aria-hidden="true"><use href="#ak-icon-pause"/></svg><span class="zh">暂停</span><span class="en">PAUSE</span></div>
+      <div class="cell" title="标签 · tag"><svg class="ico" aria-hidden="true"><use href="#ak-icon-tag"/></svg><span class="zh">标签</span><span class="en">TAG</span></div>
+      <div class="cell" title="图片 · image"><svg class="ico" aria-hidden="true"><use href="#ak-icon-image"/></svg><span class="zh">图片</span><span class="en">IMAGE</span></div>
+      <div class="cell" title="书签 · bookmark"><svg class="ico" aria-hidden="true"><use href="#ak-icon-bookmark"/></svg><span class="zh">书签</span><span class="en">BOOKMARK</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>尺寸与状态</h2>
+        <span class="micro">16 / 20 / 24 / 32 / 48</span>
+      </div>
+      <div class="sizes">
+        <div class="size-item"><svg class="ico" style="width:16px;height:16px"><use href="#ak-icon-home"/></svg><span class="lbl">16</span></div>
+        <div class="size-item"><svg class="ico" style="width:20px;height:20px"><use href="#ak-icon-home"/></svg><span class="lbl">20</span></div>
+        <div class="size-item"><svg class="ico" style="width:24px;height:24px"><use href="#ak-icon-home"/></svg><span class="lbl">24</span></div>
+        <div class="size-item"><svg class="ico" style="width:32px;height:32px"><use href="#ak-icon-home"/></svg><span class="lbl">32</span></div>
+        <div class="size-item"><svg class="ico" style="width:48px;height:48px"><use href="#ak-icon-home"/></svg><span class="lbl">48</span></div>
+      </div>
+      <div class="states">
+        <button class="sbtn is-ghost" type="button"><svg class="ico"><use href="#ak-icon-back"/></svg>默认</button>
+        <button class="sbtn" type="button"><svg class="ico"><use href="#ak-icon-edit"/></svg>悬停</button>
+        <button class="sbtn is-active" type="button"><svg class="ico"><use href="#ak-icon-check"/></svg>选中</button>
+        <button class="sbtn is-disabled" type="button" disabled><svg class="ico"><use href="#ak-icon-download"/></svg>禁用</button>
+      </div>
+      <div class="ctx">
+        <div class="ctx-left">
+          <button class="iconbtn" type="button" aria-label="返回"><svg class="ico"><use href="#ak-icon-back"/></svg></button>
+          <span class="ctx-title">仓储总览</span>
+          <span class="micro">WAREHOUSE / 07</span>
+        </div>
+        <div class="ctx-left">
+          <button class="iconbtn" type="button" aria-label="搜索"><svg class="ico"><use href="#ak-icon-search"/></svg></button>
+          <button class="iconbtn" type="button" aria-label="更多"><svg class="ico"><use href="#ak-icon-more"/></svg></button>
+        </div>
+      </div>
+      <nav class="nav" aria-label="示例导航">
+        <a href="#" class="is-active"><svg class="ico"><use href="#ak-icon-home"/></svg>首页</a>
+        <a href="#"><svg class="ico"><use href="#ak-icon-mail"/></svg>消息</a>
+        <a href="#"><svg class="ico"><use href="#ak-icon-user"/></svg>我的</a>
+      </nav>
+      <p class="note">
+        用法：独立文件 <code>assets/icons/&lt;name&gt;.svg</code>，或内联 sprite：<code>&lt;svg class="ak-icon"&gt;&lt;use href="sprite.svg#ak-icon-back"/&gt;&lt;/svg&gt;</code>；
+        图标一律 <code>currentColor</code>，换阵营只需切 <code>data-ak-faction</code>。这是按方舟几何语言重绘的原创图标，不复制官方素材。
+      </p>
+    </section>
+  </div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ak-icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M20 12H4"/><path d="M10 6L4 12L10 18"/></symbol>
+  <symbol id="ak-icon-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12H20"/><path d="M14 6L20 12L14 18"/></symbol>
+  <symbol id="ak-icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 11L12 3L21 11"/><path d="M5 10V21H19V10"/><path d="M10 21V15H14V21"/></symbol>
+  <symbol id="ak-icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 4.5L15 6.5V9.5L12 11.5L9 9.5V6.5Z"/><path d="M4 21V19L9 15H15L20 19V21Z"/></symbol>
+  <symbol id="ak-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 6H20"/><path d="M4 12H20"/><path d="M4 18H20"/></symbol>
+  <symbol id="ak-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 5L19 19"/><path d="M19 5L5 19"/></symbol>
+  <symbol id="ak-icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="10" width="4" height="4" fill="currentColor" stroke="none"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/><rect x="16" y="10" width="4" height="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="ak-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M10.2 5.2L10.5 2.3L13.5 2.3L13.8 5.2L15.5 5.9L17.8 4.1L19.9 6.2L18.1 8.5L18.8 10.2L21.7 10.5L21.7 13.5L18.8 13.8L18.1 15.5L19.9 17.8L17.8 19.9L15.5 18.1L13.8 18.8L13.5 21.7L10.5 21.7L10.2 18.8L8.5 18.1L6.2 19.9L4.1 17.8L5.9 15.5L5.2 13.8L2.3 13.5L2.3 10.5L5.2 10.2L5.9 8.5L4.1 6.2L6.2 4.1L8.5 5.9Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="ak-icon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 18V11A7 7 0 0 1 19 11V18L21 20H3Z"/><path d="M10 21H14"/></symbol>
+  <symbol id="ak-icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5" width="18" height="14"/><path d="M3 6L12 13L21 6"/></symbol>
+  <symbol id="ak-icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5" width="18" height="16"/><path d="M3 10H21"/><path d="M8 3V7"/><path d="M16 3V7"/><rect x="7" y="13" width="2" height="2" fill="currentColor" stroke="none"/><rect x="11" y="13" width="2" height="2" fill="currentColor" stroke="none"/><rect x="15" y="13" width="2" height="2" fill="currentColor" stroke="none"/><rect x="7" y="17" width="2" height="2" fill="currentColor" stroke="none"/><rect x="11" y="17" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="ak-icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4.5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="3" y="10.5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="3" y="16.5" width="3" height="3" fill="currentColor" stroke="none"/><path d="M9 6H21"/><path d="M9 12H21"/><path d="M9 18H21"/></symbol>
+  <symbol id="ak-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 5V19"/><path d="M5 12H19"/></symbol>
+  <symbol id="ak-icon-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 12H19"/></symbol>
+  <symbol id="ak-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12L10 18L20 6"/></symbol>
+  <symbol id="ak-icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 20V16L16 4L20 8L8 20Z"/><path d="M14 6L18 10"/></symbol>
+  <symbol id="ak-icon-delete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 7H20"/><path d="M9 7V4H15V7"/><path d="M6 7L7 21H17L18 7"/><path d="M10 11V17"/><path d="M14 11V17"/></symbol>
+  <symbol id="ak-icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3V16"/><path d="M7 11L12 16L17 11"/><path d="M4 19V21H20V19"/></symbol>
+  <symbol id="ak-icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 16V3"/><path d="M7 8L12 3L17 8"/><path d="M4 19V21H20V19"/></symbol>
+  <symbol id="ak-icon-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="16" y="3" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="16" y="17" width="4" height="4"/><path d="M8 12L16 5.5"/><path d="M8 12L16 18.5"/></symbol>
+  <symbol id="ak-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4V16H8"/></symbol>
+  <symbol id="ak-icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M21 4V10H15"/><path d="M19.5 14.7A8 8 0 1 1 17.7 6.3L21 10"/></symbol>
+  <symbol id="ak-icon-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4H21L14 12V20L10 18V12Z"/></symbol>
+  <symbol id="ak-icon-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 4V20"/><path d="M4 8L8 4L12 8"/><path d="M16 20V4"/><path d="M12 16L16 20L20 16"/></symbol>
+  <symbol id="ak-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M10 5H4V20H19V14"/><path d="M14 4H20V10"/><path d="M20 4L11 13"/></symbol>
+  <symbol id="ak-icon-fullscreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9V4H9"/><path d="M15 4H20V9"/><path d="M20 15V20H15"/><path d="M9 20H4V15"/></symbol>
+  <symbol id="ak-icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M10 4H4V20H10"/><path d="M9 12H21"/><path d="M17 8L21 12L17 16"/></symbol>
+  <symbol id="ak-icon-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 8V3H8"/><path d="M16 3H21V8"/><path d="M21 16V21H16"/><path d="M8 21H3V16"/><path d="M6 12H18"/></symbol>
+  <symbol id="ak-icon-drag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="8" width="2" height="2" fill="currentColor" stroke="none"/><rect x="11" y="8" width="2" height="2" fill="currentColor" stroke="none"/><rect x="17" y="8" width="2" height="2" fill="currentColor" stroke="none"/><rect x="5" y="14" width="2" height="2" fill="currentColor" stroke="none"/><rect x="11" y="14" width="2" height="2" fill="currentColor" stroke="none"/><rect x="17" y="14" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12.0 4.0L14.3 9.6L20.4 10.1L15.7 14.0L17.2 19.9L12.0 16.7L6.8 19.9L8.3 14.0L3.6 10.1L9.7 9.6Z"/></symbol>
+  <symbol id="ak-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M2 12L12 5L22 12L12 19Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ak-icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7A4 4 0 0 1 16 7V10"/><rect x="11" y="14" width="2" height="3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3L22 20H2Z"/><path d="M12 9V14"/><rect x="11" y="16" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 2.5L21 7.5V16.5L12 21.5L3 16.5V7.5Z"/><path d="M12 11V17"/><rect x="11" y="7" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 2.5L21 7.5V16.5L12 21.5L3 16.5V7.5Z"/><path d="M9.1 9A3 3 0 0 1 14.9 10C14.9 12 12 13 12 13"/><rect x="11" y="16.5" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L16 14"/></symbol>
+  <symbol id="ak-icon-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 21L5 12V8L12 3L19 8V12Z"/><rect x="10" y="9" width="4" height="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3L20 6V12L12 21L4 12V6Z"/><path d="M8.5 12L11 14.5L15.5 9.5"/></symbol>
+  <symbol id="ak-icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 3H14L20 9V21H6Z"/><path d="M14 3V9H20"/></symbol>
+  <symbol id="ak-icon-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 6H9L11 8H21V20H3Z"/></symbol>
+  <symbol id="ak-icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 20H21"/><path d="M6 20V13"/><path d="M12 20V5"/><path d="M18 20V10"/></symbol>
+  <symbol id="ak-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 4L20 12L7 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4H11L21 14L14 21L4 11Z"/><rect x="7" y="7" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M4 17L9 12L13 16L16 13L20 17"/><rect x="15" y="7" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ak-icon-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 3H18V21L12 17L6 21Z"/></symbol>
+  </svg>
+
+  <script>
+    const body = document.body;
+    document.getElementById('faction').addEventListener('change', (e) => {
+      body.setAttribute('data-ak-faction', e.target.value);
+    });
+    document.getElementById('theme').addEventListener('click', () => {
+      body.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>

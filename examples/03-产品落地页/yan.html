@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岁垣 SY-07 · 移动城邦外环城防模块 | 龙门城务厅 · 岁垣重工</title>
+<meta name="description" content="龙门城务厅 · 岁垣重工产品落地页：岁垣 SY-07 移动城邦外环城防模块——建筑与机械叠合、岁兽龙纹封印、朱红鎏金礼制。">
+<link rel="preload" as="image" href="../../assets/bg/大炎/yan-05-printing-studio.webp">
+<style>
+/* ============================================================
+   龙门城务厅 · 岁垣 SY-07 移动城防模块 · 产品落地页
+   自研骨架：暗金城垣加载动画 / 分栏首屏 3D 产品台 / 三大特征 /
+   结构叠合交互 / 型号方案 / 应用场景 / 规格 / FAQ / 预约
+   ============================================================ */
+:root{
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --bg:#EDE6D8;--paper:#F7F2E6;--paper-hi:#FDFDFD;
+  --ink:#1F1B17;--ink-2:#6E6558;
+  --red:#B3372E;--red-deep:#8E3F1E;--red-dark:#6E241C;--red-acc:#B5542C;
+  --gold:#B68B37;--gold-hi:#D8B443;--gold-deep:#8D7322;--gold-dark:#6B5618;
+  --steel:#565961;--steel-hi:#7B818A;
+  --dark:#141210;--dark-2:#1D1916;--dark-3:#1B1713;
+  --line:rgba(31,27,23,.16);--line-2:rgba(31,27,23,.34);
+  --line-inv:rgba(243,237,224,.18);--line-inv-2:rgba(243,237,224,.34);
+  --inv:#F3EDE0;--inv-2:#C2B9A8;
+  --pad:clamp(18px,4.6vw,88px);
+  --nav-h:clamp(52px,4.4vw,74px);
+  --ease:cubic-bezier(.16,1,.3,1);--mech:cubic-bezier(.7,0,.2,1);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--ak-font-sans);font-size:clamp(13px,.82vw,17px);line-height:1.72;letter-spacing:.02em;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--paper)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex:none}
+.wrap{width:100%;padding-left:var(--pad);padding-right:var(--pad)}
+.mono{font-family:var(--ak-font-mono);letter-spacing:.12em}
+em{font-style:normal;color:var(--red)}
+
+/* ================= 加载动画：城垣合拢 · 龙纹落锁 ================= */
+.boot{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1vw,20px);padding:clamp(18px,2vw,42px) var(--pad);background-color:var(--dark);background-image:linear-gradient(90deg, rgba(216,180,67,.05) 1px, transparent 1px),linear-gradient(rgba(216,180,67,.04) 1px, transparent 1px);background-size:clamp(44px,3.2vw,76px) clamp(44px,3.2vw,76px);color:var(--inv);overflow:hidden;transition:clip-path 460ms var(--mech),opacity 320ms linear 140ms}
+.boot.is-done{clip-path:inset(0 50% 0 50%);opacity:.9}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,14px);letter-spacing:.16em;color:var(--inv-2);border-bottom:1px solid var(--line-inv);padding-bottom:clamp(8px,.6vw,12px);text-transform:uppercase}
+.boot-top b{color:var(--gold-hi);letter-spacing:.1em}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,96px);padding:clamp(8px,1vw,18px) 0}
+.boot-visual{flex:none;width:clamp(220px,25vw,440px);max-height:72vh}
+.boot-visual svg{width:100%;height:auto;display:block;overflow:visible}
+.boot-mod{transition:transform 380ms var(--mech),opacity 300ms linear;transition-delay:var(--d,0ms);opacity:.28;transform:translate(var(--tx,0px),var(--ty,0px))}
+.boot-mod.is-on{transform:none;opacity:1}
+.boot-core{transition:opacity 360ms linear,transform 420ms var(--ease);opacity:.35;transform:scale(.86);transform-origin:220px 220px}
+.boot-core.is-on{opacity:1;transform:none}
+.boot-core.is-lock{transform:scale(1.06)}
+.boot-ring{transform-origin:220px 220px;animation:bootSpin 9s linear infinite}
+.boot-ring--rev{animation-direction:reverse;animation-duration:14s}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.boot-copy{min-width:0;max-width:clamp(300px,42vw,720px)}
+.boot-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,16px);letter-spacing:.18em;color:var(--gold-hi);text-transform:uppercase}
+.boot-kicker::before{content:"";width:9px;height:9px;background:var(--red);box-shadow:0 0 0 2px var(--dark),0 0 0 3px var(--red)}
+.boot-title{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(40px,5.4vw,124px);line-height:1.04;letter-spacing:.03em;margin-top:clamp(4px,.5vw,10px);white-space:nowrap}
+.boot-title span{color:var(--gold-hi)}
+.boot-sub{margin-top:clamp(6px,.5vw,12px);font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,14px);letter-spacing:.16em;color:var(--inv-2)}
+.boot-phase{margin-top:clamp(14px,1.4vw,28px);font-family:var(--ak-font-mono);font-size:clamp(11px,.68vw,17px);letter-spacing:.14em;color:var(--inv)}
+.boot-phase b{color:var(--gold-hi);font-weight:600}
+.boot-count{margin-top:clamp(8px,.8vw,16px);display:flex;align-items:baseline;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,16px);letter-spacing:.14em;color:var(--inv-2)}
+.boot-count b{font-family:var(--ak-font-serif);font-size:clamp(22px,1.8vw,40px);color:var(--red);letter-spacing:.04em}
+.boot-bar{margin-top:clamp(8px,.7vw,14px);height:4px;background:rgba(243,237,224,.14);position:relative;overflow:hidden}
+.boot-bar i{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,var(--red),var(--gold-hi))}
+.boot-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,13px);letter-spacing:.12em;color:var(--inv-2);border-top:1px solid var(--line-inv);padding-top:clamp(8px,.6vw,12px)}
+.boot-pct{margin-left:auto;font-weight:700;font-size:clamp(20px,1.7vw,40px);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+
+/* ================= 顶栏 ================= */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:clamp(10px,1.6vw,28px);padding:0 var(--pad);background:rgba(237,230,216,.97);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:background-color 220ms linear,border-color 220ms linear}
+.top.is-scrolled{background:rgba(247,242,230,.94);border-bottom-color:var(--line-2)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-seal{width:clamp(30px,2.1vw,42px);height:clamp(30px,2.1vw,42px);display:block}
+.brand-tx{display:flex;flex-direction:column;line-height:1.15}
+.brand-tx b{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(14px,.92vw,21px);letter-spacing:.08em;white-space:nowrap}
+.brand-tx span{font-family:var(--ak-font-mono);font-size:clamp(6px,.36vw,10px);letter-spacing:.18em;color:var(--ink-2);white-space:nowrap}
+.top-nav{margin-left:clamp(10px,2vw,44px);display:flex;align-items:center;gap:clamp(10px,1.5vw,30px)}
+.top-nav a{position:relative;font-size:clamp(11px,.66vw,15px);font-weight:600;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;padding:6px 0;transition:color 160ms linear}
+.top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease)}
+.top-nav a:hover,.top-nav a.is-active{color:var(--ink)}
+.top-nav a:hover::after,.top-nav a.is-active::after{transform:scaleX(1)}
+.top-cta{margin-left:auto;display:flex;align-items:center;gap:clamp(6px,.6vw,12px)}
+.top-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;opacity:.85}
+
+/* ================= 按钮 / 标签 ================= */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:clamp(38px,2.5vw,52px);padding:0 clamp(16px,1.5vw,30px);border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:clamp(11px,.68vw,15px);font-weight:700;letter-spacing:.08em;white-space:nowrap;transition:background-color 180ms var(--ease),color 180ms var(--ease),border-color 180ms var(--ease),transform 100ms var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.btn--red{background:var(--red);border-color:var(--red);color:var(--paper-hi)}
+.btn--red:hover{background:var(--red-dark);border-color:var(--red-dark);color:var(--paper-hi)}
+.btn--gold{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.btn--gold:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--dark)}
+.btn--ghost{border-color:var(--line-2);color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn--inv{border-color:var(--line-inv-2);color:var(--inv)}
+.btn--inv:hover{background:var(--inv);border-color:var(--inv);color:var(--dark)}
+.btn--sm{height:clamp(30px,1.9vw,40px);padding:0 clamp(10px,.9vw,18px);font-size:clamp(10px,.58vw,13px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid var(--line-2);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+.tag--red{border-color:var(--red);color:var(--red)}
+.tag--gold{border-color:var(--gold);color:var(--gold-dark)}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:clamp(26px,2vw,40px);height:clamp(26px,2vw,40px);background:var(--red);color:var(--paper);font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(12px,.95vw,19px);line-height:1;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px var(--paper)}
+
+/* ================= 背景图层（B 模式 · 已有背景图 yan-05-printing-studio.png，首屏可见场景） ================= */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(100deg,rgba(237,230,216,.975) 0%,rgba(237,230,216,.955) 46%,rgba(237,230,216,.60) 76%,rgba(237,230,216,.38) 100%)}
+.ak-page{position:relative;z-index:1}
+@media (max-width:1100px){.ak-bg__mask{background:linear-gradient(180deg,rgba(237,230,216,.975) 0%,rgba(237,230,216,.96) 54%,rgba(237,230,216,.62) 100%)}}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+
+/* ================= 首屏 ================= */
+.hero{position:relative;min-height:100vh;padding-top:calc(var(--nav-h) + clamp(18px,3.4vh,48px));padding-bottom:clamp(28px,4vh,56px);display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(14px,2.2vw,44px);align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg, rgba(31,27,23,.055) 1px, transparent 1px),linear-gradient(rgba(31,27,23,.03) 1px, transparent 1px);background-size:clamp(52px,4vw,92px) clamp(52px,4vw,92px);mask-image:linear-gradient(to bottom, transparent, var(--ink) 12%, var(--ink) 82%, transparent)}
+.hero-ghost{position:absolute;right:clamp(2px,2.2vw,46px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(120px,17vw,340px);line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(31,27,23,.13);pointer-events:none;user-select:none}
+.hero-copy{position:relative;z-index:2;padding-left:var(--pad);min-width:0}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,14px);letter-spacing:.18em;color:var(--red-deep);text-transform:uppercase}
+.hero-kicker::before{content:"";width:clamp(18px,2.2vw,40px);height:2px;background:var(--red)}
+.hero h1{margin-top:clamp(10px,1.2vw,22px);font-family:var(--ak-font-serif);font-weight:800;line-height:1.04;letter-spacing:.02em;font-size:clamp(40px,5.8vw,116px)}
+.hero h1 .h1-en{display:block;font-family:var(--ak-font-mono);font-weight:700;font-size:clamp(14px,1.15vw,24px);letter-spacing:.34em;color:var(--gold-dark);margin-top:clamp(4px,.5vw,10px)}
+.hero h1 .h1-sub{display:block;font-size:clamp(20px,2.2vw,46px);margin-top:clamp(6px,.6vw,12px);letter-spacing:.06em}
+.hero-lead{margin-top:clamp(12px,1.4vw,26px);max-width:38em;color:var(--ink);font-size:clamp(13px,.86vw,18px);line-height:1.85}
+.hero-lead b{font-weight:700;box-shadow:inset 0 -.42em 0 rgba(216,180,67,.42)}
+.hero-cta{margin-top:clamp(16px,1.8vw,32px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,.8vw,14px)}
+.hero-stats{margin-top:clamp(20px,2.4vw,44px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
+.hero-stats>div{padding:clamp(10px,1vw,18px) clamp(8px,.8vw,16px);border-left:1px solid var(--line)}
+.hero-stats>div:first-child{border-left:0;padding-left:0}
+.hero-stats b{display:block;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(20px,2vw,40px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-stats b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.5em;color:var(--red);margin-left:2px}
+.hero-stats span{display:block;margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
+.hero-stage{position:relative;z-index:2;align-self:stretch;min-height:clamp(360px,66vh,760px);margin-right:var(--pad)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;display:block;animation:heroFloat 7s ease-in-out infinite;transition:transform 560ms var(--ease);will-change:transform}
+.hero-stage:hover .hero-img{transform:scale(1.03)}
+@keyframes heroFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.stage-corner{position:absolute;width:clamp(18px,1.6vw,30px);height:clamp(18px,1.6vw,30px);border:0 solid var(--gold);pointer-events:none}
+.stage-corner--tl{left:0;top:0;border-left-width:2px;border-top-width:2px}
+.stage-corner--tr{right:0;top:0;border-right-width:2px;border-top-width:2px}
+.stage-corner--bl{left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}
+.stage-corner--br{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+.stage-code{position:absolute;left:clamp(10px,.9vw,18px);top:clamp(10px,.9vw,18px);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.16em;color:var(--ink);background:rgba(247,242,230,.94);border:1px solid var(--line);padding:3px 8px;pointer-events:none}
+.stage-hint{position:absolute;left:50%;bottom:clamp(8px,.8vw,16px);transform:translateX(-50%);font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.14em;color:var(--ink);background:rgba(247,242,230,.94);border:1px solid var(--line);padding:3px 10px;white-space:nowrap;pointer-events:none}
+.stage-tag{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;background:rgba(247,242,230,.96);border:1px solid var(--gold);font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,12px);letter-spacing:.1em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.stage-tag::before{content:"";width:6px;height:6px;background:var(--red);flex:none}
+.stage-tag--a{left:6%;top:14%}
+.stage-tag--b{right:4%;top:36%}
+.stage-tag--c{left:10%;bottom:16%}
+.stage-stamp{position:absolute;right:clamp(6px,.6vw,14px);bottom:clamp(28px,3vw,52px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 7px;border:2px solid var(--red);color:var(--red);font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(10px,.72vw,16px);line-height:1.15;letter-spacing:.1em;writing-mode:vertical-rl;background:rgba(247,242,230,.94);pointer-events:none}
+
+/* ================= 通用分区 ================= */
+.sec{position:relative;padding:clamp(56px,7.4vw,128px) 0;scroll-margin-top:var(--nav-h);background-color:var(--bg)}
+.hero{scroll-margin-top:var(--nav-h)}
+.sec-head{margin-bottom:clamp(24px,3vw,56px)}
+.sec-head .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,14px);letter-spacing:.18em;color:var(--red);text-transform:uppercase}
+.sec-head .kicker::before{content:"";width:8px;height:8px;background:var(--red)}
+.sec-head h2{margin-top:clamp(8px,.8vw,14px);font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(28px,3.4vw,66px);line-height:1.14;letter-spacing:.02em}
+.sec-head .sec-en{margin-top:8px;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,13px);letter-spacing:.2em;color:var(--ink-2);text-transform:uppercase}
+.sec-head p.lead{margin-top:clamp(8px,.8vw,16px);max-width:44em;color:var(--ink-2);font-size:clamp(13px,.82vw,17px)}
+.sec--dark{background-color:var(--dark);background-image:linear-gradient(90deg, rgba(216,180,67,.045) 1px, transparent 1px),linear-gradient(rgba(216,180,67,.035) 1px, transparent 1px);background-size:clamp(52px,4vw,92px) clamp(52px,4vw,92px);color:var(--inv)}
+.sec--dark .sec-head h2{color:var(--inv)}
+.sec--dark .sec-head .kicker{color:var(--gold-hi)}
+.sec--dark .sec-head .kicker::before{background:var(--gold-hi)}
+.sec--dark .sec-head .sec-en,.sec--dark .sec-head p.lead{color:var(--inv-2)}
+.sec--dark em{color:var(--gold-hi)}
+.rule-gold{display:flex;align-items:center;gap:8px;height:10px;margin-bottom:clamp(14px,1.4vw,26px)}
+.rule-gold::before{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.rule-gold i{width:8px;height:8px;background:var(--red);flex:none}
+.rule-gold::after{content:"";width:clamp(28px,3vw,64px);height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 8px);flex:none}
+
+/* ================= 三大特征 ================= */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.feat{position:relative;padding:clamp(18px,2vw,36px);border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);min-width:0;transition:background-color 220ms linear}
+.feat:hover{background:rgba(216,180,67,.05)}
+.feat-no{position:absolute;right:clamp(12px,1.2vw,22px);top:clamp(10px,1vw,18px);font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(34px,3.4vw,64px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(216,180,67,.42)}
+.feat-ico{width:clamp(46px,3.8vw,74px);height:clamp(46px,3.8vw,74px);display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold-hi);margin-bottom:clamp(12px,1.2vw,22px)}
+.feat-ico svg{width:70%;height:70%}
+.feat h3{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(18px,1.7vw,32px);letter-spacing:.04em}
+.feat .feat-en{margin-top:4px;font-family:var(--ak-font-mono);font-size:clamp(8px,.52vw,12px);letter-spacing:.16em;color:var(--gold)}
+.feat p{margin-top:clamp(8px,.8vw,14px);color:var(--inv-2);font-size:clamp(12px,.8vw,16px);line-height:1.85}
+.feat-kv{margin-top:clamp(10px,1vw,18px);display:flex;flex-wrap:wrap;gap:6px}
+.feat-kv span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid var(--line-inv);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--inv-2)}
+
+/* ================= 结构叠合 ================= */
+.sec--structure{padding-bottom:clamp(48px,6vw,104px)}
+.struct-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(18px,2.4vw,52px);align-items:stretch}
+.struct-view{position:relative;min-height:clamp(380px,58vh,680px);border:1px solid var(--line-2);background:radial-gradient(ellipse 76% 76% at 50% 50%, var(--paper-hi), var(--paper) 72%);overflow:hidden}
+.struct-img{position:absolute;inset:0;width:100%;height:100%;display:block;padding:clamp(10px,1.6vw,24px);pointer-events:none}
+.struct-img [data-lyr]{transition:opacity 300ms var(--ease)}
+.struct-img[data-focus="0"] [data-lyr]:not([data-lyr="0"]),
+.struct-img[data-focus="1"] [data-lyr]:not([data-lyr="1"]),
+.struct-img[data-focus="2"] [data-lyr]:not([data-lyr="2"]),
+.struct-img[data-focus="3"] [data-lyr]:not([data-lyr="3"]){opacity:.12}
+.struct-ctl{position:absolute;left:clamp(10px,.9vw,18px);right:clamp(10px,.9vw,18px);bottom:clamp(10px,.9vw,18px);display:flex;align-items:center;gap:12px;pointer-events:none}
+.struct-ctl>*{pointer-events:auto}
+.struct-ctl .stage-hint{position:static;transform:none;margin-left:auto}
+.struct-panel{display:flex;flex-direction:column;min-width:0}
+.layer-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.layer-tab{display:flex;align-items:center;gap:10px;padding:clamp(8px,.8vw,14px) clamp(10px,.9vw,16px);border:1px solid var(--line-2);background:transparent;text-align:left;transition:background-color 180ms linear,border-color 180ms linear,color 180ms linear}
+.layer-tab small{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--ink);color:var(--paper);font-family:var(--ak-font-serif);font-weight:800;font-size:14px;transition:background-color 180ms linear,color 180ms linear}
+.layer-tab b{display:block;font-family:var(--ak-font-serif);font-size:clamp(13px,.86vw,18px);letter-spacing:.04em}
+.layer-tab span{display:block;font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,11px);letter-spacing:.12em;color:var(--ink-2)}
+.layer-tab:hover{border-color:var(--ink)}
+.layer-tab.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.layer-tab.is-active small{background:var(--gold-hi);color:var(--dark)}
+.layer-tab.is-active span{color:var(--inv-2)}
+.layer-detail{margin-top:clamp(14px,1.4vw,24px);padding:clamp(16px,1.6vw,30px);border:1px solid var(--line-2);background:var(--paper);flex:1;display:flex;flex-direction:column}
+.layer-detail .ld-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.14em;color:var(--red)}
+.layer-detail h3{margin-top:10px;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(20px,1.9vw,34px);letter-spacing:.03em}
+.layer-detail p{margin-top:10px;color:var(--ink-2);font-size:clamp(12px,.82vw,16px);line-height:1.85}
+.layer-detail .ld-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.layer-detail .ld-metrics{margin-top:auto;padding-top:clamp(12px,1.2vw,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.layer-detail .ld-metrics>div{padding:clamp(8px,.8vw,14px) 10px;border-left:1px solid var(--line)}
+.layer-detail .ld-metrics>div:first-child{border-left:0;padding-left:0}
+.layer-detail .ld-metrics b{display:block;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(16px,1.5vw,28px);line-height:1.15;color:var(--ink)}
+.layer-detail .ld-metrics span{display:block;margin-top:2px;font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,11px);letter-spacing:.1em;color:var(--ink-2)}
+
+/* ================= 型号方案 ================= */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,26px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(18px,1.8vw,34px);border:1px solid var(--line-2);background:var(--paper);transition:border-color 200ms linear,transform 240ms var(--ease),box-shadow 240ms var(--ease)}
+.plan:hover{transform:translateY(-4px);box-shadow:0 14px 0 -10px rgba(31,27,23,.16)}
+.plan.is-selected{border-color:var(--gold);background:var(--paper-hi);box-shadow:0 0 0 2px var(--gold),0 16px 0 -10px rgba(182,139,55,.4)}
+.plan-flag{position:absolute;right:-1px;top:-1px;z-index:2;padding:5px 12px;background:var(--red);color:var(--paper-hi);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em}
+.plan-media{position:relative;margin:calc(clamp(18px,1.8vw,34px) * -1) calc(clamp(18px,1.8vw,34px) * -1) clamp(12px,1.2vw,20px);aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper)}
+.plan-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to bottom, transparent, var(--paper));pointer-events:none}
+.plan-media svg{width:100%;height:100%;display:block;transition:transform 560ms var(--ease)}
+.plan:hover .plan-media svg{transform:scale(1.04)}
+.plan-code{font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,13px);letter-spacing:.16em;color:var(--gold-dark)}
+.plan h3{margin-top:8px;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(22px,2vw,38px);letter-spacing:.03em;line-height:1.16}
+.plan h3 small{display:block;font-family:var(--ak-font-mono);font-weight:500;font-size:clamp(9px,.54vw,12px);letter-spacing:.16em;color:var(--ink-2);margin-top:4px}
+.plan-desc{margin-top:clamp(8px,.8vw,14px);color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.8;min-height:3.6em}
+.plan-price{margin-top:clamp(10px,1vw,18px);padding:clamp(10px,.9vw,16px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan-price b{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(22px,2vw,36px);color:var(--red);font-variant-numeric:tabular-nums}
+.plan-price span{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.1em;color:var(--ink-2);margin-left:6px}
+.plan-list{margin-top:clamp(10px,1vw,18px);display:grid;gap:8px;flex:1}
+.plan-list li{display:flex;align-items:flex-start;gap:8px;font-size:clamp(12px,.78vw,15px);line-height:1.55}
+.plan-list li svg{flex:none;margin-top:.32em;color:var(--red)}
+.plan-cta{margin-top:clamp(14px,1.4vw,24px);width:100%}
+.plan-note{margin-top:clamp(14px,1.4vw,22px);font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.08em;color:var(--ink-2)}
+
+/* ================= 应用场景 ================= */
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.scene{position:relative;padding:clamp(16px,1.7vw,30px);border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);min-width:0;transition:background-color 200ms linear}
+.scene:hover{background:rgba(216,180,67,.05)}
+.scene-no{font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.16em;color:var(--gold-hi)}
+.scene h3{margin-top:10px;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(18px,1.5vw,28px);letter-spacing:.04em}
+.scene p{margin-top:8px;color:var(--inv-2);font-size:clamp(12px,.78vw,15px);line-height:1.8;min-height:5.4em}
+.scene-meta{margin-top:clamp(10px,1vw,18px);padding-top:10px;border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.scene-meta b{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(18px,1.6vw,30px);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.scene-meta b i{font-style:normal;font-family:var(--ak-font-mono);font-size:.5em;color:var(--inv-2);margin-left:2px}
+.scene-meta span{font-family:var(--ak-font-mono);font-size:clamp(8px,.48vw,11px);letter-spacing:.1em;color:var(--inv-2);white-space:nowrap}
+.scene-line{margin-top:6px;height:3px;background:rgba(243,237,224,.12);position:relative;overflow:hidden}
+.scene-line i{position:absolute;left:0;top:0;bottom:0;width:var(--w,40%);background:linear-gradient(90deg,var(--red),var(--gold-hi))}
+
+/* ================= 规格参数 ================= */
+.spec-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,2.6vw,56px);align-items:start}
+.spec-aside .spec-stamp{margin-top:clamp(14px,1.4vw,24px);display:inline-flex;flex-direction:column;gap:6px;padding:clamp(12px,1.1vw,20px);border:1px solid var(--gold);background:var(--paper)}
+.spec-aside .spec-stamp b{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(16px,1.3vw,24px);letter-spacing:.06em}
+.spec-aside .spec-stamp span{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.14em;color:var(--ink-2)}
+.spec-aside p{margin-top:14px;color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.85;max-width:26em}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table caption{text-align:left;font-family:var(--ak-font-mono);font-size:clamp(9px,.52vw,12px);letter-spacing:.16em;color:var(--red);padding-bottom:10px}
+.spec-table th,.spec-table td{text-align:left;padding:clamp(8px,.78vw,14px) clamp(8px,.8vw,16px);border-bottom:1px solid var(--line);vertical-align:baseline}
+.spec-table th{width:34%;font-weight:600;color:var(--ink-2);font-size:clamp(12px,.78vw,15px);white-space:nowrap}
+.spec-table td{font-family:var(--ak-font-mono);font-size:clamp(12px,.78vw,15px);color:var(--ink);letter-spacing:.02em}
+.spec-table tr:hover td,.spec-table tr:hover th{background:rgba(182,139,55,.08)}
+.spec-table td b{font-family:var(--ak-font-serif);font-weight:800;color:var(--red-deep)}
+
+/* ================= FAQ ================= */
+.faq{display:grid;gap:0;border-top:1px solid var(--line-2)}
+.faq-item{border-bottom:1px solid var(--line-2)}
+.faq-q{width:100%;display:flex;align-items:center;gap:clamp(10px,1vw,18px);padding:clamp(13px,1.2vw,22px) 0;background:transparent;border:0;text-align:left;font-family:var(--ak-font-serif);font-weight:700;font-size:clamp(14px,1.06vw,21px);letter-spacing:.03em;color:var(--ink)}
+.faq-q .faq-idx{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.12em;color:var(--red);width:2.4em}
+.faq-q .faq-sign{margin-left:auto;flex:none;width:clamp(20px,1.5vw,28px);height:clamp(20px,1.5vw,28px);display:grid;place-items:center;border:1px solid var(--line-2);position:relative}
+.faq-q .faq-sign::before,.faq-q .faq-sign::after{content:"";position:absolute;background:var(--ink);transition:transform 240ms var(--ease)}
+.faq-q .faq-sign::before{width:10px;height:1.5px}
+.faq-q .faq-sign::after{width:1.5px;height:10px}
+.faq-item.is-open .faq-sign{background:var(--red);border-color:var(--red)}
+.faq-item.is-open .faq-sign::before,.faq-item.is-open .faq-sign::after{background:var(--paper)}
+.faq-item.is-open .faq-sign::after{transform:scaleY(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--ease)}
+.faq-item.is-open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 0 clamp(14px,1.4vw,24px) calc(2.4em + clamp(10px,1vw,18px));color:var(--ink-2);font-size:clamp(12px,.82vw,16px);line-height:1.9;max-width:52em}
+
+/* ================= 预约演示 ================= */
+.brief-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3vw,64px);align-items:start}
+.brief-info .brief-points{margin-top:clamp(16px,1.6vw,28px);display:grid;gap:0;border-top:1px solid var(--line-inv)}
+.brief-points li{display:flex;align-items:baseline;gap:14px;padding:clamp(10px,.9vw,16px) 0;border-bottom:1px solid var(--line-inv);color:var(--inv-2);font-size:clamp(12px,.82vw,16px)}
+.brief-points li b{flex:none;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.14em;color:var(--gold-hi)}
+.brief-actions{margin-top:clamp(16px,1.6vw,28px);display:flex;flex-wrap:wrap;gap:10px}
+.form-card{background:var(--paper);color:var(--ink);border:1px solid var(--gold);padding:clamp(18px,2vw,38px);position:relative}
+.form-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--red) 0 16px,var(--gold) 16px 32px)}
+.form-card h3{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(18px,1.5vw,28px);letter-spacing:.04em;margin-bottom:clamp(10px,1vw,18px)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:clamp(10px,1vw,16px);min-width:0}
+.field label{font-family:var(--ak-font-mono);font-size:clamp(9px,.54vw,12px);letter-spacing:.12em;color:var(--ink-2)}
+.field label b{color:var(--red);margin-left:2px}
+.field input,.field select,.field textarea{width:100%;height:clamp(36px,2.3vw,46px);padding:0 12px;border:1px solid var(--line-2);background:var(--paper-hi);font-size:clamp(12px,.8vw,15px);color:var(--ink);appearance:none}
+.field textarea{height:auto;min-height:clamp(76px,6vw,110px);padding:10px 12px;resize:vertical;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 2px rgba(179,55,46,.18)}
+.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:var(--red);background:rgba(179,55,46,.05)}
+.field .err{display:none;font-size:clamp(10px,.62vw,13px);color:var(--red);font-family:var(--ak-font-mono);letter-spacing:.02em}
+.field.is-invalid .err{display:block}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.form-foot small{font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,11px);letter-spacing:.08em;color:var(--ink-2)}
+.form-done{padding:clamp(8px,1vw,18px) 0}
+.form-done .done-seal{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:var(--red);color:var(--paper);font-family:var(--ak-font-serif);font-weight:800;font-size:26px;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px var(--paper)}
+.form-done h4{margin-top:14px;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(18px,1.4vw,26px)}
+.form-done p{margin-top:8px;color:var(--ink-2);font-size:clamp(12px,.8vw,15px);line-height:1.8}
+.form-done .done-code{display:inline-block;margin-top:12px;padding:6px 10px;border:1px dashed var(--gold);font-family:var(--ak-font-mono);font-size:clamp(11px,.72vw,14px);letter-spacing:.12em;color:var(--gold-dark)}
+.form-done .btn{margin-top:16px}
+
+/* ================= 页脚 ================= */
+.foot{background:var(--dark);color:var(--inv-2);padding:clamp(28px,3vw,52px) 0 clamp(18px,1.8vw,30px);border-top:4px solid var(--gold)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,1.6vw,28px)}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand b{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(15px,1.05vw,22px);letter-spacing:.08em;color:var(--inv)}
+.foot-brand span{display:block;font-family:var(--ak-font-mono);font-size:clamp(7px,.4vw,10px);letter-spacing:.16em}
+.foot-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,24px);font-size:clamp(11px,.66vw,14px)}
+.foot-nav a:hover{color:var(--gold-hi)}
+.foot-bot{margin-top:clamp(18px,1.8vw,30px);padding-top:clamp(12px,1vw,18px);border-top:1px solid var(--line-inv);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--ak-font-mono);font-size:clamp(8px,.5vw,12px);letter-spacing:.08em}
+
+/* ================= toast ================= */
+.toast{position:fixed;left:50%;bottom:clamp(18px,2.4vw,40px);z-index:140;transform:translate(-50%,18px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--ink);color:var(--paper);border-left:3px solid var(--gold-hi);font-size:clamp(12px,.78vw,15px);letter-spacing:.03em;transition:opacity 200ms linear,transform 260ms var(--ease);max-width:min(92vw,560px)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.toast.is-closing{opacity:0;transform:translate(-50%,10px)}
+.toast svg{color:var(--gold-hi);flex:none}
+
+/* ================= 入场揭示 ================= */
+[data-reveal]{opacity:0;transform:translateY(20px);transition:opacity 560ms var(--ease),transform 560ms var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+[data-reveal].is-in{opacity:1;transform:none}
+body.is-static [data-reveal]{opacity:1;transform:none;transition:none}
+body.is-static .boot{display:none}
+
+/* ================= 调试取景（?solo=分区id 时只显示该分区，便于无滚动截图） ================= */
+body.is-solo main>section:not(.is-solo){display:none!important}
+body.is-solo .foot{display:none!important}
+
+/* ================= 响应式 ================= */
+@media (max-width:1100px){
+  .top-nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--nav-h) + 28px)}
+  .hero-copy{padding-left:var(--pad);padding-right:var(--pad)}
+  .hero-stage{min-height:clamp(320px,56vw,560px);margin:0 var(--pad)}
+  .hero-ghost{display:none}
+  .feats{grid-template-columns:1fr}
+  .struct-grid{grid-template-columns:1fr}
+  .struct-view{min-height:clamp(360px,62vw,560px)}
+  .plans{grid-template-columns:1fr}
+  .scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec-grid{grid-template-columns:1fr}
+  .brief-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats>div:nth-child(3){border-left:0;padding-left:0}
+  .hero-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stage-tag{display:none}
+  .scenes{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .layer-tabs{grid-template-columns:1fr}
+  .layer-detail .ld-metrics{grid-template-columns:1fr}
+  .layer-detail .ld-metrics>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .layer-detail .ld-metrics>div:first-child{border-top:0}
+  .boot-main{flex-direction:column;justify-content:center;gap:14px}
+  .boot-visual{width:clamp(150px,36vw,220px)}
+  .boot-copy{max-width:100%}
+  .boot-title{font-size:clamp(34px,9vw,56px)}
+  .foot-nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .boot{display:none}
+}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="yan">
+<!-- 背景图层（B 模式 · 已有背景图：大炎雕版印坊场景，首屏右侧可见场景） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/大炎/yan-05-printing-studio.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="lm-dragon" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".62" stroke-dasharray="1.6 4.4"/>
+      <circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1" opacity=".45" stroke-dasharray="5 3"/>
+      <path d="M54.4 62.1 L53.5 61.1 L52.9 60.0 L52.4 58.7 L52.2 57.2 L52.4 55.6 L52.8 54.0 L53.6 52.4 L54.7 50.9 L56.2 49.6 L58.0 48.6 L60.0 47.8 L62.2 47.4 L64.6 47.5 L66.9 48.0 L69.3 48.9 L71.5 50.4 L73.5 52.2 L75.2 54.5 L76.4 57.1 L77.2 60.0 L77.5 63.1 L77.3 66.3 L76.4 69.5 L74.9 72.5 L72.9 75.4 L70.3 77.9 L67.2 79.9 L63.8 81.4 L60.0 82.3 L56.0 82.5 L52.0 82.0 L48.0 80.8 L44.2 78.8 L40.8 76.2 L37.8 72.8 L35.3 69.0 L33.6 64.7 L32.6 60.0 L32.5 55.1 L33.2 50.3 L34.8 45.5 L37.3 41.0 L40.6 36.9 L44.6 33.4 L49.3 30.6 L54.5 28.6 L60.0 27.6 L65.7 27.5" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M55.3 56.1 L49.4 55.1 M58.0 52.0 L54.4 47.2 M64.2 50.5 L64.9 44.5 M71.2 54.2 L75.7 50.2 M74.5 63.1 L80.5 63.1 M70.6 73.4 L75.2 77.3 M59.6 79.3 L60.4 85.3 M45.8 76.3 L42.6 81.3 M36.5 63.8 L30.7 65.5 M37.6 46.7 L32.1 44.3 M50.6 33.3 L48.0 27.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M77 59 L84 56 M78 62 L85 62 M77 66 L84 69 M58 82 L56 88 M62 82 L64 88 M32 59 L25 57 M31 63 L24 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M62 31 C62 24 68 19 76 19 L82 13 L84 22 C90 25 91 32 86 36 L79 34 C75 40 65 39 61 35 Z" fill="currentColor"/>
+      <circle cx="76" cy="27" r="1.7" fill="#141210"/>
+      <path d="M76 19 C74 12 68 9 62 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M86 32 C91 34 93 38 92 43" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="5.4" fill="#B3372E"/>
+      <circle cx="60" cy="60" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="lm-i-check" viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="lm-i-arrow" viewBox="0 0 24 24"><path d="M4 12 H20 M13 5 L20 12 L13 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="lm-i-down" viewBox="0 0 24 24"><path d="M12 4 V20 M5 13 L12 20 L19 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="lm-i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10 H20.5 M8 3 V6.5 M16 3 V6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="lm-i-doc" viewBox="0 0 24 24"><path d="M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19 M9 13 H16 M9 17 H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="lm-i-roof" viewBox="0 0 24 24"><path d="M2 12 C5 11.2 7 8.6 8 5 H16 C17 8.6 19 11.2 22 12 M5 12 V19 H19 V12 M9.5 19 V15.5 H14.5 V19 M12 5 V2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="lm-i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.4 V5 M12 19 V21.6 M2.4 12 H5 M19 12 H21.6 M5.2 5.2 L7.1 7.1 M16.9 16.9 L18.8 18.8 M18.8 5.2 L16.9 7.1 M7.1 16.9 L5.2 18.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="lm-i-seal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5 C15 7.5 16.5 10 15.5 12.4 C14.6 14.8 11.4 15.8 9.2 14.2 C7.2 12.6 7.8 9.6 10 8.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="lm-i-layers" viewBox="0 0 24 24"><path d="M12 3 L21 8 L12 13 L3 8 Z M3 12 L12 17 L21 12 M3 16 L12 21 L21 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="lm-i-shield" viewBox="0 0 24 24"><path d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z M8.5 12 L11 14.5 L15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="lm-i-phone" viewBox="0 0 24 24"><path d="M6 3 H10 L12 8 L9.2 10 C10.2 13 12 14.8 15 15.8 L17 13 L21 15 V19 C21 20 20 21 19 21 C10 20 4 14 3 5 C3 4 4 3 5 3 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="lm-i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6 L12 13 L21 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="lm-i-pin" viewBox="0 0 24 24"><path d="M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="岁垣 SY-07 城垣合拢加载动画">
+  <div class="boot-top">
+    <span><b>龙门城务厅 · 岁垣重工</b> // LUNGMEN MUNICIPAL WORKS</span>
+    <span>岁垣 SY-07 · 城垣合拢序列</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-visual" aria-hidden="true">
+      <svg viewBox="0 0 440 440">
+        <g class="boot-ring"><circle cx="220" cy="220" r="170" fill="none" stroke="#B68B37" stroke-width="2" stroke-dasharray="10 9"/></g>
+        <g class="boot-ring boot-ring--rev"><circle cx="220" cy="220" r="192" fill="none" stroke="#D8B443" stroke-width="1.4" stroke-dasharray="3 12" opacity=".7"/></g>
+        <g class="boot-core" id="bootCore">
+          <use href="#lm-dragon" x="112" y="112" width="216" height="216" color="#D8B443"/>
+        </g>
+        <g transform="translate(379 286)"><g class="boot-mod" style="--tx:87px;--ty:36px;--d:0ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+        <g transform="translate(286 379)"><g class="boot-mod" style="--tx:36px;--ty:87px;--d:90ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+        <g transform="translate(154 379)"><g class="boot-mod" style="--tx:-36px;--ty:87px;--d:180ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+        <g transform="translate(61 286)"><g class="boot-mod" style="--tx:-87px;--ty:36px;--d:270ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+        <g transform="translate(61 154)"><g class="boot-mod" style="--tx:-87px;--ty:-36px;--d:360ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+        <g transform="translate(154 61)"><g class="boot-mod" style="--tx:-36px;--ty:-87px;--d:450ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+        <g transform="translate(286 61)"><g class="boot-mod" style="--tx:36px;--ty:-87px;--d:540ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+        <g transform="translate(379 154)"><g class="boot-mod" style="--tx:87px;--ty:-36px;--d:630ms"><rect x="-30" y="-20" width="60" height="40" fill="#1D1916" stroke="#D8B443" stroke-width="2"/><rect x="-30" y="-20" width="60" height="12" fill="#B3372E"/><path d="M-22 6 H22 M-22 12 H22" stroke="#B68B37" stroke-width="2"/><circle cx="0" cy="-14" r="3" fill="#D8B443"/></g></g>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <div class="boot-kicker">龙门城务厅 · 岁垣重工</div>
+      <div class="boot-title">岁垣 <span>SY-07</span></div>
+      <div class="boot-sub">移动城邦外环城防模块 · 城垣合拢序列</div>
+      <div class="boot-phase"><b id="bootPhase">校验城防单元</b></div>
+      <div class="boot-count"><b id="bootCount">00/08</b><span>榫卯咬合 · 龙纹落锁</span></div>
+      <div class="boot-bar"><i id="bootBar"></i></div>
+    </div>
+  </div>
+  <div class="boot-foot">
+    <span>点击任意处 / 按任意键 可立即合拢</span>
+    <button class="btn btn--inv btn--sm" type="button" id="btnBootSkip">跳过开场</button>
+    <span class="boot-pct" id="bootPct" aria-hidden="true">00%</span>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+
+<div class="ak-page">
+<header class="top" id="top">
+  <a class="brand" href="#top-hero" aria-label="龙门城务厅 · 岁垣重工 首页">
+    <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="2" y="2" width="44" height="44" fill="#B3372E"/>
+      <rect x="6.5" y="6.5" width="35" height="35" fill="none" stroke="#D8B443" stroke-width="2"/>
+      <use href="#lm-dragon" x="9" y="9" width="30" height="30" color="#F7F2E6"/>
+    </svg>
+    <span class="brand-tx"><b>龙门城务厅 · 岁垣</b><span>LUNGMEN MUNICIPAL WORKS</span></span>
+  </a>
+  <nav class="top-nav" id="topNav" aria-label="页面导航">
+    <a href="#features">三大特征</a>
+    <a href="#structure">结构叠合</a>
+    <a href="#plans">型号方案</a>
+    <a href="#scenes">应用场景</a>
+    <a href="#specs">规格参数</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <div class="top-cta">
+    <a class="btn btn--red btn--sm" href="#briefing"><svg class="ico" aria-hidden="true"><use href="#lm-i-cal"/></svg>预约方案演示</a>
+  </div>
+  <span class="top-progress" id="topProgress" aria-hidden="true"></span>
+</header>
+
+<main>
+  <section class="hero" id="top-hero" aria-label="岁垣 SY-07 产品首屏">
+    <span class="hero-ghost" aria-hidden="true">龍門</span>
+    <div class="hero-copy">
+      <span class="hero-kicker">龙门城务厅 · 岁垣重工 / LUNGMEN MUNICIPAL WORKS</span>
+      <h1>岁垣 SY-07<span class="h1-sub">移动城邦<em>外环城防</em>模块</span><span class="h1-en">SUIWALL · MOBILE CITY DEFENSE MODULE</span></h1>
+      <p class="hero-lead">飞檐之下，齿轮咬合；朱红之上，龙纹镇守。岁垣 SY-07 把大炎的<b>礼制冠层</b>与移动城邦的<b>机械筋骨</b>叠合为一段可编组、可迁移的城防单元——十二段成环，四秒合拢，为龙门与炎国边城守住每一道门户。</p>
+      <div class="hero-cta">
+        <a class="btn btn--red" href="#briefing"><svg class="ico" aria-hidden="true"><use href="#lm-i-cal"/></svg>预约方案演示</a>
+        <a class="btn btn--ghost" href="#structure"><svg class="ico" aria-hidden="true"><use href="#lm-i-layers"/></svg>查看结构叠合</a>
+      </div>
+      <div class="hero-stats" aria-label="产品关键读数（演示数据）">
+        <div><b>18.6<i>m</i></b><span>城垣高度</span></div>
+        <div><b>4.2<i>s</i></b><span>叠合响应</span></div>
+        <div><b>720<i>h</i></b><span>连续驻防</span></div>
+        <div><b>12<i>段</i></b><span>单环编组</span></div>
+      </div>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <svg class="hero-img" viewBox="0 0 560 520" role="img" aria-label="岁垣 SY-07 移动城防模块设定图：鎏金飞檐冠层、朱红城垣与龙纹圆章、机械履带基座与四联床弩">
+        <!-- 地面基线与标尺 -->
+        <g stroke="#1F1B17" stroke-width="1" opacity=".35" fill="none">
+          <path d="M40 488 H520"/>
+          <path d="M64 482 V494 M120 482 V494 M176 482 V494 M232 482 V494 M288 482 V494 M344 482 V494 M400 482 V494 M456 482 V494 M512 482 V494"/>
+        </g>
+        <g stroke="#8D7322" stroke-width="1.4" fill="none">
+          <path d="M84 118 V476 M76 118 H92 M76 476 H92"/>
+        </g>
+        <text x="68" y="300" text-anchor="end" font-family="var(--ak-font-mono)" font-size="11" fill="#6B5618" transform="rotate(-90 68 300)">18.6 m</text>
+        <!-- 冠层：歇山飞檐 + 脊饰 -->
+        <g>
+          <path d="M220 118 H340 L470 200 Q478 206 468 210 H92 Q82 206 90 200 Z" fill="#1D1916" stroke="#D8B443" stroke-width="3" stroke-linejoin="miter"/>
+          <path d="M90 200 Q70 194 62 172 M470 200 Q490 194 498 172" fill="none" stroke="#D8B443" stroke-width="3" stroke-linecap="square"/>
+          <g stroke="#B68B37" stroke-width="1.2" opacity=".8">
+            <path d="M214 122 L150 200 M242 122 L210 200 M270 122 L270 200 M298 122 L330 200 M326 122 L390 200"/>
+          </g>
+          <rect x="214" y="104" width="132" height="14" fill="#B3372E" stroke="#D8B443" stroke-width="2"/>
+          <circle cx="226" cy="111" r="5" fill="#D8B443"/>
+          <circle cx="334" cy="111" r="5" fill="#D8B443"/>
+        </g>
+        <!-- 斗拱带 -->
+        <g>
+          <rect x="128" y="210" width="304" height="26" fill="#1D1916" stroke="#D8B443" stroke-width="2"/>
+          <g stroke="#D8B443" stroke-width="1.6" fill="none">
+            <path d="M150 214 v18 M168 214 v18 M186 214 v18 M204 214 v18 M222 214 v18 M240 214 v18 M258 214 v18 M276 214 v18 M294 214 v18 M312 214 v18 M330 214 v18 M348 214 v18 M366 214 v18 M384 214 v18 M402 214 v18"/>
+          </g>
+          <path d="M140 223 H420" stroke="#B3372E" stroke-width="2" opacity=".9"/>
+        </g>
+        <!-- 朱红城垣 + 龙纹圆章 + 城门拱券 -->
+        <g>
+          <rect x="150" y="236" width="260" height="192" fill="#B3372E" stroke="#D8B443" stroke-width="3"/>
+          <rect x="162" y="248" width="236" height="168" fill="none" stroke="#D8B443" stroke-width="1.2" opacity=".7"/>
+          <g stroke="#D8B443" stroke-width="1.4" fill="none" opacity=".85">
+            <path d="M168 254 h10 v6 h-6 M188 254 h10 v6 h-6 M208 254 h10 v6 h-6 M228 254 h10 v6 h-6 M330 254 h10 v6 h-6 M350 254 h10 v6 h-6 M370 254 h10 v6 h-6 M390 254 h10 v6 h-6"/>
+          </g>
+          <use href="#lm-dragon" x="236" y="258" width="88" height="88" color="#D8B443"/>
+          <path d="M250 428 V366 Q280 330 310 366 V428 Z" fill="#141210" stroke="#D8B443" stroke-width="2.5"/>
+          <path d="M262 428 V368 Q280 344 298 368 V428 Z" fill="none" stroke="#B68B37" stroke-width="1.2"/>
+          <g fill="#D8B443">
+            <circle cx="267" cy="386" r="2.2"/><circle cx="267" cy="400" r="2.2"/><circle cx="267" cy="414" r="2.2"/>
+            <circle cx="293" cy="386" r="2.2"/><circle cx="293" cy="400" r="2.2"/><circle cx="293" cy="414" r="2.2"/>
+          </g>
+        </g>
+        <!-- 四联床弩（左右各一） -->
+        <g stroke="#D8B443" stroke-width="1.6" fill="#1D1916">
+          <rect x="410" y="296" width="46" height="12"/>
+          <rect x="416" y="272" width="8" height="26"/>
+          <path d="M456 300 L486 288 M456 304 L486 304 M456 308 L486 320" fill="none"/>
+          <rect x="104" y="296" width="46" height="12"/>
+          <rect x="136" y="272" width="8" height="26"/>
+          <path d="M104 300 L74 288 M104 304 L74 304 M104 308 L74 320" fill="none"/>
+        </g>
+        <!-- 机械基座：双轨履带 + 液压活塞 -->
+        <g>
+          <rect x="118" y="428" width="324" height="50" fill="#1D1916" stroke="#D8B443" stroke-width="3"/>
+          <rect x="130" y="438" width="300" height="30" fill="none" stroke="#B68B37" stroke-width="1.4"/>
+          <g fill="#141210" stroke="#D8B443" stroke-width="2">
+            <circle cx="152" cy="453" r="15"/><circle cx="208" cy="453" r="15"/><circle cx="264" cy="453" r="15"/><circle cx="320" cy="453" r="15"/><circle cx="376" cy="453" r="15"/><circle cx="416" cy="453" r="12"/>
+          </g>
+          <g fill="#B68B37">
+            <circle cx="152" cy="453" r="4"/><circle cx="208" cy="453" r="4"/><circle cx="264" cy="453" r="4"/><circle cx="320" cy="453" r="4"/><circle cx="376" cy="453" r="4"/><circle cx="416" cy="453" r="3"/>
+          </g>
+          <g stroke="#B68B37" stroke-width="1.2" opacity=".7"><path d="M118 438 H442 M118 468 H442"/></g>
+          <g fill="#141210" stroke="#D8B443" stroke-width="2">
+            <rect x="176" y="470" width="18" height="16"/><rect x="276" y="470" width="18" height="16"/><rect x="366" y="470" width="18" height="16"/>
+          </g>
+        </g>
+      </svg>
+      <span class="stage-corner stage-corner--tl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--tr" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--bl" aria-hidden="true"></span>
+      <span class="stage-corner stage-corner--br" aria-hidden="true"></span>
+      <span class="stage-code">SY-07 / UNIT VIEW</span>
+      <span class="stage-tag stage-tag--a">冠层 · 飞檐斗拱</span>
+      <span class="stage-tag stage-tag--b">封印 · 岁兽龙纹</span>
+      <span class="stage-tag stage-tag--c">基座 · 机械驱动</span>
+      <span class="stage-stamp">龙门制造</span>
+      <span class="stage-hint">概念设定图 · 演示数据</span>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="features" aria-label="三大特征">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">01 / CORE FEATURES</span>
+        <h2>三重语汇，<em>一段城垣</em></h2>
+        <p class="lead">古建冠层、岁兽龙纹与朱红鎏金，不是贴在机械上的装饰，而是与城防单元一同受力、一同迁移的结构本身。</p>
+      </header>
+      <div class="feats">
+        <article class="feat" data-reveal>
+          <span class="feat-no" aria-hidden="true">壹</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lm-i-roof"/></svg></div>
+          <h3>建筑与机械叠合</h3>
+          <span class="feat-en">ARCHITECTURE × MACHINERY</span>
+          <p>上承歇山飞檐与七铺斗拱，中为朱红城垣，下置双轨履带、齿轮组与液压活塞。三层以榫卯与法兰双套咬合：冠层可整层吊装更换，基座可整段迁移编组。</p>
+          <div class="feat-kv"><span>飞檐斗拱</span><span>双轨履带</span><span>液压活塞</span><span>榫卯咬合</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:1">
+          <span class="feat-no" aria-hidden="true">贰</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lm-i-seal"/></svg></div>
+          <h3>岁兽龙纹封印</h3>
+          <span class="feat-en">SUI DRAGON SEAL</span>
+          <p>城体正面嵌鎏金龙纹圆章，取岁兽盘踞、镇守门户之意。龙纹同时是单元识别印记与能源回路封印：合拢时点亮，异动时转赤，十二段编组共用一枚环印。</p>
+          <div class="feat-kv"><span>鎏金龙纹</span><span>能源回路锁</span><span>编组识别</span><span>合拢点亮</span></div>
+        </article>
+        <article class="feat" data-reveal style="--d:2">
+          <span class="feat-no" aria-hidden="true">叁</span>
+          <div class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lm-i-shield"/></svg></div>
+          <h3>朱红鎏金礼制</h3>
+          <span class="feat-en">VERMILION × GILT</span>
+          <p>朱红漆面承礼制之色，鎏金描边定等级之序；回纹压边、匾额题名。城防单元在移动城邦的天际线上，始终保有大炎城池的辨识度与秩序感。</p>
+          <div class="feat-kv"><span>朱红漆面</span><span>鎏金描边</span><span>回纹压边</span><span>匾额题名</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--structure" id="structure" aria-label="结构叠合交互">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">02 / STRUCTURE</span>
+        <h2>四层叠合，<em>一段成城</em></h2>
+        <p class="lead">点击任一叠层页签，高亮对应的叠层结构示意并切换结构说明；「四层总览」查看四层分离的叠合关系。</p>
+      </header>
+      <div class="struct-grid">
+        <div class="struct-view" id="structView" data-reveal>
+          <svg class="struct-img" id="structSvg" data-focus="overview" viewBox="0 0 560 420" role="img" aria-label="岁垣 SY-07 四层结构爆炸图：冠层、城垣主体、龙纹封印与机械基座自上而下分离；切换页签可高亮对应叠层">
+            <!-- 中心轴与总高标尺 -->
+            <g stroke="#1F1B17" stroke-width="1" opacity=".3" fill="none">
+              <path d="M280 16 V404" stroke-dasharray="4 6"/>
+              <path d="M60 24 V396 M52 24 H68 M52 396 H68"/>
+            </g>
+            <!-- L-01 冠层 -->
+            <g data-lyr="0">
+              <path d="M226 40 H334 L440 96 Q446 100 438 102 H122 Q114 100 120 96 Z" fill="#1D1916" stroke="#D8B443" stroke-width="2.5"/>
+              <rect x="214" y="28" width="132" height="12" fill="#B3372E" stroke="#D8B443" stroke-width="2"/>
+              <path d="M120 102 Q104 98 98 84 M440 102 Q456 98 462 84" fill="none" stroke="#D8B443" stroke-width="2.5"/>
+              <text x="476" y="70" font-family="var(--ak-font-mono)" font-size="12" fill="#6B5618">L-01</text>
+              <text x="476" y="86" font-family="var(--ak-font-serif)" font-size="13" fill="#1F1B17">冠层 · 飞檐</text>
+            </g>
+            <!-- L-02 主体 -->
+            <g data-lyr="1">
+              <rect x="156" y="132" width="248" height="92" fill="#B3372E" stroke="#D8B443" stroke-width="2.5"/>
+              <rect x="166" y="142" width="228" height="72" fill="none" stroke="#D8B443" stroke-width="1" opacity=".7"/>
+              <path d="M252 224 V186 Q280 160 308 186 V224 Z" fill="#141210" stroke="#D8B443" stroke-width="2"/>
+              <path d="M140 132 v-8 h16 v8 M404 132 v-8 h16 v8" fill="none" stroke="#D8B443" stroke-width="2"/>
+              <text x="476" y="174" font-family="var(--ak-font-mono)" font-size="12" fill="#6B5618">L-02</text>
+              <text x="476" y="190" font-family="var(--ak-font-serif)" font-size="13" fill="#1F1B17">主体 · 城垣</text>
+            </g>
+            <!-- L-03 封印 -->
+            <g data-lyr="2">
+              <rect x="196" y="244" width="168" height="64" fill="#F7F2E6" stroke="#D8B443" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <use href="#lm-dragon" x="234" y="244" width="64" height="64" color="#B5542C"/>
+              <text x="476" y="272" font-family="var(--ak-font-mono)" font-size="12" fill="#6B5618">L-03</text>
+              <text x="476" y="288" font-family="var(--ak-font-serif)" font-size="13" fill="#1F1B17">封印 · 龙纹</text>
+            </g>
+            <!-- L-04 基座 -->
+            <g data-lyr="3">
+              <rect x="132" y="330" width="296" height="48" fill="#1D1916" stroke="#D8B443" stroke-width="2.5"/>
+              <rect x="146" y="340" width="268" height="28" fill="none" stroke="#B68B37" stroke-width="1.2"/>
+              <g fill="#141210" stroke="#D8B443" stroke-width="2">
+                <circle cx="172" cy="354" r="13"/><circle cx="226" cy="354" r="13"/><circle cx="280" cy="354" r="13"/><circle cx="334" cy="354" r="13"/><circle cx="388" cy="354" r="13"/>
+              </g>
+              <g fill="#B68B37">
+                <circle cx="172" cy="354" r="3.4"/><circle cx="226" cy="354" r="3.4"/><circle cx="280" cy="354" r="3.4"/><circle cx="334" cy="354" r="3.4"/><circle cx="388" cy="354" r="3.4"/>
+              </g>
+              <text x="476" y="350" font-family="var(--ak-font-mono)" font-size="12" fill="#6B5618">L-04</text>
+              <text x="476" y="366" font-family="var(--ak-font-serif)" font-size="13" fill="#1F1B17">基座 · 履带</text>
+            </g>
+            <!-- 层间连接虚线 -->
+            <g stroke="#B5542C" stroke-width="1.2" stroke-dasharray="3 5" fill="none" opacity=".8">
+              <path d="M280 104 V130 M280 226 V242 M280 310 V328"/>
+            </g>
+          </svg>
+          <span class="stage-code">SY-07 / EXPLODED VIEW</span>
+          <div class="struct-ctl">
+            <button class="btn btn--sm" type="button" id="btnOverview" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#lm-i-layers"/></svg>四层总览</button>
+            <span class="stage-hint">点击页签高亮对应叠层</span>
+          </div>
+        </div>
+        <div class="struct-panel" data-reveal style="--d:1">
+          <div class="layer-tabs" id="layerTabs" role="tablist" aria-label="结构叠层"></div>
+          <div class="layer-detail" id="layerDetail" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="plans" aria-label="型号方案">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">03 / CONFIGURATIONS</span>
+        <h2>三种型制，<em>按城而配</em></h2>
+        <p class="lead">同一套叠合结构，按城防、关隘与门户三种需求调整城体、武装与闸口配置；选定方案后可直接带入下方预约表单。</p>
+      </header>
+      <div class="plans" id="planGrid"></div>
+      <p class="plan-note">* 以上造价、配置与读数均为演示数据，非官方设定。</p>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="scenes" aria-label="应用场景">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">04 / DEPLOYMENT</span>
+        <h2>四种场景，<em>即到即成</em></h2>
+        <p class="lead">履带基座自行驶入点位，液压活塞下压锁定，冠层与龙纹圆章同步落锁——部署周期以小时计。</p>
+      </header>
+      <div class="scenes">
+        <article class="scene" data-reveal>
+          <span class="scene-no">SCENE 01</span>
+          <h3>移动城邦外环</h3>
+          <p>十二段首尾相接成环，环线周长 288 m，四秒同步合拢，为移动城邦筑起可随城迁移的外环城防。</p>
+          <div class="scene-meta"><b>36<i>h</i></b><span>部署周期 · 12 单元</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:100%"></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:1">
+          <span class="scene-no">SCENE 02</span>
+          <h3>边境关隘</h3>
+          <p>单段成墙，双城门分流，加厚城体适配山道与河谷要道，是龙门与炎国西北边城的常用关隘型制。</p>
+          <div class="scene-meta"><b>18<i>h</i></b><span>部署周期 · 2 单元</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:50%"></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:2">
+          <span class="scene-no">SCENE 03</span>
+          <h3>贸易门户</h3>
+          <p>通关闸口与查验廊并置，龙纹圆章兼任验放印记，让城防与通关效率在同一段城垣上完成。</p>
+          <div class="scene-meta"><b>24<i>h</i></b><span>部署周期 · 4 单元</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:66%"></i></div>
+        </article>
+        <article class="scene" data-reveal style="--d:3">
+          <span class="scene-no">SCENE 04</span>
+          <h3>应急封控</h3>
+          <p>四段快组，履带基座可自行驶入指定街口，两小时内完成合拢，用于突发状况下的临时封控。</p>
+          <div class="scene-meta"><b>6<i>h</i></b><span>部署周期 · 4 单元</span></div>
+          <div class="scene-line" aria-hidden="true"><i style="--w:20%"></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs" aria-label="规格参数">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">05 / SPECIFICATIONS</span>
+        <h2>规格参数，<em>一段看清</em></h2>
+      </header>
+      <div class="spec-grid">
+        <aside class="spec-aside" data-reveal>
+          <div class="rule-gold" aria-hidden="true"><i></i></div>
+          <div class="spec-stamp">
+            <b>岁垣 SY-07</b>
+            <span>SUIWALL / TYPE-A STANDARD</span>
+            <span>编号 LM-SY07-2026 · 龙门制造</span>
+          </div>
+          <p>标准型制（SY-07A 城防型）参数。关隘型与门户型在城体厚度、闸口与武装配置上有所调整，可在预约演示时索取完整技术白皮书。</p>
+        </aside>
+        <div data-reveal style="--d:1">
+          <table class="spec-table">
+            <caption>SY-07A 城防型 · 结构参数表（演示数据）</caption>
+            <tbody>
+              <tr><th scope="row">单元编号</th><td><b>SY-07A</b> / LM-SY07-2026</td></tr>
+              <tr><th scope="row">城垣高度</th><td>18.6 m（含冠层）</td></tr>
+              <tr><th scope="row">单元宽度 × 进深</th><td>24 m × 14 m</td></tr>
+              <tr><th scope="row">整备质量</th><td>1,240 t</td></tr>
+              <tr><th scope="row">城体壁厚</th><td>2.4 m（SY-07B 关隘型 3.2 m）</td></tr>
+              <tr><th scope="row">冠层形制</th><td>歇山飞檐 · 斗拱七铺 · 鎏金脊饰</td></tr>
+              <tr><th scope="row">龙纹圆章</th><td>直径 3.2 m · 鎏金龙纹 · 能源回路锁</td></tr>
+              <tr><th scope="row">机械基座</th><td>双轨履带 · 4 组液压活塞 · 齿轮组 ×6</td></tr>
+              <tr><th scope="row">武装</th><td>四联床弩 ×2</td></tr>
+              <tr><th scope="row">动力</th><td>能源回路 ×2</td></tr>
+              <tr><th scope="row">合拢响应</th><td>4.2 s</td></tr>
+              <tr><th scope="row">行进速度</th><td>12 km/h</td></tr>
+              <tr><th scope="row">驻防续航</th><td>720 h</td></tr>
+              <tr><th scope="row">工作温度</th><td>-30 ~ 45 °C</td></tr>
+              <tr><th scope="row">编组上限</th><td>12 单元 / 环</td></tr>
+              <tr><th scope="row">吊装更换</th><td>冠层 6 h · 基座 12 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-label="常见问题">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">06 / FAQ</span>
+        <h2>常见问题，<em>先问后约</em></h2>
+      </header>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.01</span><span>岁垣 SY-07 能否独立部署，还是一定要成环？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>可单段独立部署，也可 4 段快组应急封控；12 段首尾相接成环为完整环防形态，环线周长 288 m，由同一枚龙纹环印统一编组识别。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.02</span><span>冠层、主体与基座可以分开运输吗？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>可以。冠层、城垣主体与机械基座三层可拆解运输，现场以榫卯与法兰双套复装；冠层整层吊装更换约 6 小时，基座整段更换约 12 小时。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.03</span><span>龙纹圆章只是装饰吗？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>不是。龙纹圆章同时承担单元识别与能源回路锁闭功能：合拢完成时点亮为金色，回路异动时转赤并回传位置；编组内各单元共用环印校验。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.04</span><span>行进与驻防之间如何切换？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>履带基座以 12 km/h 行进至指定点位后，4 组液压活塞下压锁定，冠层与龙纹圆章同步落锁，4.2 秒完成合拢；解除锁定时按相反顺序回收。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span class="faq-idx">Q.05</span><span>是否提供匾额题名与涂装定制？</span><span class="faq-sign" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>提供匾额题名与朱红、鎏金比例调整，可按城邦或关隘名号定制；涉及礼制等级的形制变更，需在方案确认阶段一并提出并复核。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="briefing" aria-label="预约方案演示">
+    <div class="wrap">
+      <div class="brief-grid">
+        <div class="brief-info" data-reveal>
+          <header class="sec-head">
+            <span class="kicker">07 / REQUEST A BRIEFING</span>
+            <h2>预约方案演示，<em>为城配型</em></h2>
+            <p class="lead">提交预约后，龙门城务厅将以演示编号回执，并按所选型制安排结构叠合演示与报价说明。</p>
+          </header>
+          <ul class="brief-points">
+            <li><b>STEP 01</b><span>确认城防 / 关隘 / 门户需求与部署点位</span></li>
+            <li><b>STEP 02</b><span>结构叠合设定图与龙纹封印讲解</span></li>
+            <li><b>STEP 03</b><span>出具型制配置单与参考造价（演示）</span></li>
+          </ul>
+          <div class="brief-actions">
+            <button class="btn btn--inv" type="button" id="btnWhitepaper"><svg class="ico" aria-hidden="true"><use href="#lm-i-doc"/></svg>获取技术白皮书摘要</button>
+          </div>
+        </div>
+        <div class="form-card" data-reveal style="--d:1">
+          <form id="briefForm" novalidate>
+            <h3>方案演示预约单</h3>
+            <div class="form-row">
+              <div class="field" id="fieldName">
+                <label for="fName">姓名<b>*</b></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="如：陈">
+                <p class="err" id="errName">请填写姓名（至少 2 个字符）</p>
+              </div>
+              <div class="field" id="fieldOrg">
+                <label for="fOrg">机构 / 城邦<b>*</b></label>
+                <input id="fOrg" name="org" type="text" autocomplete="organization" placeholder="如：龙门近卫局">
+                <p class="err" id="errOrg">请填写机构或城邦名称</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" id="fieldContact">
+                <label for="fContact">联系方式<b>*</b></label>
+                <input id="fContact" name="contact" type="text" autocomplete="email" placeholder="手机号或邮箱">
+                <p class="err" id="errContact">请填写有效的手机号或邮箱</p>
+              </div>
+              <div class="field" id="fieldPlan">
+                <label for="fPlan">意向方案<b>*</b></label>
+                <select id="fPlan" name="plan"></select>
+                <p class="err" id="errPlan">请选择意向方案</p>
+              </div>
+            </div>
+            <div class="field" id="fieldMsg">
+              <label for="fMsg">补充说明</label>
+              <textarea id="fMsg" name="msg" placeholder="部署点位、编组数量、期望演示时间等（选填）"></textarea>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn--red" type="submit"><svg class="ico" aria-hidden="true"><use href="#lm-i-arrow"/></svg>提交预约</button>
+              <small>* 必填 · 演示页面，不会真实发送</small>
+            </div>
+          </form>
+          <div class="form-done" id="formDone" hidden>
+            <span class="done-seal" aria-hidden="true">约</span>
+            <h4>预约已登记</h4>
+            <p id="doneSummary">已收到你的方案演示预约。</p>
+            <span class="done-code" id="doneCode">LM-SY07-20261222-0000</span>
+            <div><button class="btn btn--sm" type="button" id="btnAgain">再填一单</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="brand-seal" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" fill="#B3372E"/>
+          <rect x="6.5" y="6.5" width="35" height="35" fill="none" stroke="#D8B443" stroke-width="2"/>
+          <use href="#lm-dragon" x="9" y="9" width="30" height="30" color="#F7F2E6"/>
+        </svg>
+        <div><b>龙门城务厅 · 岁垣重工</b><span>LUNGMEN MUNICIPAL WORKS / SUIWALL SY-07</span></div>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="#features">三大特征</a>
+        <a href="#structure">结构叠合</a>
+        <a href="#plans">型号方案</a>
+        <a href="#scenes">应用场景</a>
+        <a href="#specs">规格参数</a>
+        <a href="#faq">常见问题</a>
+        <a href="#briefing">预约演示</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 龙门城务厅 · 岁垣重工 · 界面演示</span>
+      <span>演示页面，非官方设定，产品与数据为虚构演示用途。配色依据大炎阵营 PV 帧实测（非实机 UI）；动效时长为推断值。背景图：大炎雕版印坊场景（yan-05-printing-studio.png）。</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var params = new URLSearchParams(location.search);
+  var skipIntro = params.has('skipintro') || reduceMotion.matches;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ================= toast ================= */
+  var toastTimer = 0, toastOut = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    clearTimeout(toastTimer); clearTimeout(toastOut);
+    el.classList.remove('is-show', 'is-closing');
+    el.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#lm-i-check"/></svg><span>' + esc(msg) + '</span>';
+    void el.offsetWidth;
+    el.classList.add('is-show');
+    toastTimer = setTimeout(function () {
+      el.classList.add('is-closing');
+      toastOut = setTimeout(function () { el.classList.remove('is-show', 'is-closing'); }, 220);
+    }, 2200);
+  }
+
+  /* ================= 加载动画：城垣合拢 · 龙纹落锁 ================= */
+  var boot = $('#boot');
+  var bootPct = $('#bootPct'), bootPhase = $('#bootPhase'), bootCount = $('#bootCount'), bootBar = $('#bootBar'), bootCore = $('#bootCore');
+  var bootMods = $$('.boot-mod');
+  var bootDone = false, bootRaf = 0, bootStart = 0, bootFallback = 0;
+  var BOOT_MS = 1780;
+  var BOOT_PHASES = [[0, '校验城防单元'], [0.2, '吊装飞檐冠层'], [0.42, '咬合斗拱榫卯'], [0.64, '落锁龙纹封印'], [0.86, '城垣合拢完成']];
+
+  function bootApply(p) {
+    var pct = Math.round(p * 100);
+    if (bootPct) bootPct.textContent = (pct < 10 ? '0' : '') + pct + '%';
+    if (bootBar) bootBar.style.width = (p * 100).toFixed(1) + '%';
+    var n = Math.min(8, Math.floor(p * 8 + 0.001));
+    for (var i = 0; i < bootMods.length; i++) bootMods[i].classList.toggle('is-on', i < n);
+    if (bootCount) bootCount.textContent = (n < 10 ? '0' : '') + n + '/08';
+    var ph = BOOT_PHASES[0][1];
+    for (var k = 0; k < BOOT_PHASES.length; k++) if (p >= BOOT_PHASES[k][0]) ph = BOOT_PHASES[k][1];
+    if (bootPhase) bootPhase.textContent = ph;
+    if (bootCore) {
+      bootCore.classList.toggle('is-on', p > 0.05);
+      bootCore.classList.toggle('is-lock', p >= 0.86);
+    }
+  }
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    clearInterval(bootFallback);
+    bootApply(1);
+    if (boot) boot.classList.add('is-done');
+    document.body.classList.add('is-enter');
+    setTimeout(function () {
+      if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+      boot = null;
+    }, 580);
+  }
+  function runBoot() {
+    if (skipIntro || !boot) {
+      if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+      boot = null;
+      document.body.classList.add('is-static');
+      revealAll();
+      return;
+    }
+    bootStart = performance.now();
+    function step(now) {
+      if (bootDone) return;
+      var p = Math.min(1, (now - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p < 1) { bootRaf = requestAnimationFrame(step); }
+      else { setTimeout(finishBoot, 160); }
+    }
+    bootRaf = requestAnimationFrame(step);
+    bootFallback = setInterval(function () {
+      if (bootDone) { clearInterval(bootFallback); return; }
+      var p = Math.min(1, (performance.now() - bootStart) / BOOT_MS);
+      bootApply(p);
+      if (p >= 1) finishBoot();
+    }, 60);
+    boot.addEventListener('click', finishBoot);
+    var skipBtn = $('#btnBootSkip');
+    if (skipBtn) skipBtn.addEventListener('click', function (e) { e.stopPropagation(); finishBoot(); });
+    document.addEventListener('keydown', function onKey() {
+      if (!bootDone) finishBoot();
+      document.removeEventListener('keydown', onKey);
+    });
+  }
+
+  /* ================= 入场揭示 ================= */
+  var revealEls = $$('[data-reveal]');
+  function revealAll() { revealEls.forEach(function (el) { el.classList.add('is-in'); }); }
+  if (skipIntro) {
+    revealAll();
+  } else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealAll();
+  }
+
+  /* ================= 顶栏：滚动状态 / 进度 / 当前分区 ================= */
+  var top = $('#top'), topProgress = $('#topProgress');
+  var navLinks = $$('#topNav a');
+  var navSections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (top) top.classList.toggle('is-scrolled', y > 12);
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var p = docH > 0 ? Math.min(1, y / docH) : 0;
+    if (topProgress) topProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var cur = -1;
+    for (var i = 0; i < navSections.length; i++) {
+      if (navSections[i] && navSections[i].getBoundingClientRect().top <= window.innerHeight * 0.38) cur = i;
+    }
+    navLinks.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 锚点平滑滚动（尊重 reduced-motion） */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+
+  /* ================= 结构叠合：层设定图切换 ================= */
+  var LAYERS = [
+    {
+      name: '冠层 · 飞檐斗拱', en: 'ROOF / DOUGONG', code: 'L-01',
+      desc: '歇山飞檐压住整段城垣的轮廓，檐角上翘以鎏金收边；檐下七铺斗拱逐朵排开，把屋面荷载均匀落入朱红廊柱与城体。冠层为独立模块，可整层吊装更换。',
+      tags: ['歇山飞檐', '鎏金脊饰', '斗拱七铺', '匾额题名'],
+      metrics: [['6.4 m', '冠层高度'], ['7 铺', '斗拱'], ['6 h', '整层吊装更换']]
+    },
+    {
+      name: '主体 · 朱红城垣', en: 'VERMILION WALL', code: 'L-02',
+      desc: '朱红漆面城垣承礼制之色，上下鎏金压边、回纹收口；正面开城门拱券，金框包边、门钉成列。城体壁厚 2.4 m，关隘型加厚至 3.2 m。',
+      tags: ['朱红漆面', '鎏金压边', '回纹收口', '城门拱券'],
+      metrics: [['18.6 m', '城垣高度'], ['24 m', '单元宽度'], ['2.4 m', '城体壁厚']]
+    },
+    {
+      name: '封印 · 岁兽龙纹', en: 'SUI DRAGON SEAL', code: 'L-03',
+      desc: '城体正面嵌鎏金龙纹圆章，取岁兽盘踞、镇守门户之意。圆章既是单元识别印记，也是能源回路锁：合拢完成时点亮为金色，回路异动时转赤并回传位置。',
+      tags: ['鎏金龙纹', '能源回路锁', '编组识别', '合拢点亮'],
+      metrics: [['3.2 m', '圆章直径'], ['0.8 s', '点亮响应'], ['12 段', '共用环印']]
+    },
+    {
+      name: '基座 · 机械驱动', en: 'MECH BASE', code: 'L-04',
+      desc: '双轨履带与齿轮组承担迁移，四组液压活塞在驻防点位下压锁定；基座两侧设四联床弩，前缘以管线与铆钉收束，把机械的筋骨露在城垣之下。',
+      tags: ['双轨履带', '齿轮组', '液压活塞', '四联床弩'],
+      metrics: [['1,240 t', '整备质量'], ['12 km/h', '行进速度'], ['4.2 s', '合拢响应']]
+    }
+  ];
+  var OVERVIEW = {
+    name: '四层叠合总览', en: 'FOUR LAYERS / OVERVIEW', code: 'L-00',
+    desc: '岁垣 SY-07 由冠层、主体、封印、基座四层叠合而成：古建冠层与机械基座以榫卯与法兰双套咬合，龙纹圆章悬于城垣正面。点击上方任一叠层页签，查看该层的结构示意与参数。',
+    tags: ['建筑与机械叠合', '岁兽龙纹', '朱红鎏金', '四层成城'],
+    metrics: [['4 层', '叠合结构'], ['12 段', '单环编组'], ['4.2 s', '合拢响应']]
+  };
+  var activeLayer = -1;
+  function renderLayerTabs() {
+    var box = $('#layerTabs');
+    if (!box) return;
+    box.innerHTML = LAYERS.map(function (l, i) {
+      var on = i === activeLayer;
+      return '<button class="layer-tab' + (on ? ' is-active' : '') + '" type="button" role="tab" aria-selected="' + on + '" data-layer="' + i + '">' +
+        '<small>' + ['冠', '垣', '印', '机'][i] + '</small>' +
+        '<div><b>' + l.name + '</b><span>' + l.en + '</span></div></button>';
+    }).join('');
+  }
+  function renderLayerDetail() {
+    var box = $('#layerDetail');
+    if (!box) return;
+    var l = activeLayer >= 0 ? LAYERS[activeLayer] : OVERVIEW;
+    box.innerHTML = '<div class="ld-top"><span>' + l.code + ' / LAYER</span><span>' + l.en + '</span></div>' +
+      '<h3>' + l.name + '</h3>' +
+      '<p>' + l.desc + '</p>' +
+      '<div class="ld-tags">' + l.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="ld-metrics">' + l.metrics.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div>';
+  }
+  function applyStruct() {
+    var key = activeLayer >= 0 ? String(activeLayer) : 'overview';
+    var svg = $('#structSvg');
+    if (svg) svg.setAttribute('data-focus', key);
+    var btn = $('#btnOverview');
+    if (btn) btn.setAttribute('aria-pressed', activeLayer < 0 ? 'true' : 'false');
+    renderLayerTabs();
+    renderLayerDetail();
+  }
+  var layerTabsEl = $('#layerTabs');
+  if (layerTabsEl) {
+    layerTabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-layer]');
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-layer'), 10);
+      if (i === activeLayer) return;
+      activeLayer = i;
+      applyStruct();
+    });
+  }
+  var btnOverview = $('#btnOverview');
+  if (btnOverview) {
+    btnOverview.addEventListener('click', function () {
+      if (activeLayer === -1) return;
+      activeLayer = -1;
+      applyStruct();
+    });
+  }
+  applyStruct();
+
+  /* ================= 型号方案 ================= */
+  /* 方案设定图：自包含 SVG 几何示意（不引用外部图片） */
+  function planArt(kind) {
+    var cfg = {
+      a: { x: 116, y: 138, w: 168, h: 114, ry: 98, eave: 134, rl: 136, rr: 264, gates: [178], gw: 44, bow: 'both', sealY: 144 },
+      b: { x: 100, y: 154, w: 200, h: 98, ry: 86, eave: 124, rl: 116, rr: 284, gates: [138, 224], gw: 38, bow: 'both', sealY: 160, upper: true },
+      m: { x: 104, y: 154, w: 192, h: 98, ry: 104, eave: 140, rl: 138, rr: 262, gates: [124, 236], gw: 40, bow: 'right', sealY: 160, gallery: true }
+    }[kind];
+    var base = 252, cx = 200, s = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+    s += '<path d="M52 288 H348" stroke="#1F1B17" stroke-width="1" opacity=".35" fill="none"/>';
+    /* 履带基座 */
+    s += '<rect x="' + (cx - 104) + '" y="' + base + '" width="208" height="28" fill="#1D1916" stroke="#D8B443" stroke-width="2"/>';
+    for (var i = 0; i < 5; i++) s += '<circle cx="' + (cx - 80 + i * 40) + '" cy="' + (base + 14) + '" r="9" fill="#141210" stroke="#D8B443" stroke-width="1.8"/>';
+    /* 城垣主体 */
+    s += '<rect x="' + cfg.x + '" y="' + cfg.y + '" width="' + cfg.w + '" height="' + cfg.h + '" fill="#B3372E" stroke="#D8B443" stroke-width="2.5"/>';
+    /* 城门拱券 */
+    cfg.gates.forEach(function (gx) {
+      s += '<path d="M' + gx + ' ' + base + ' V' + (base - 46) + ' Q' + (gx + cfg.gw / 2) + ' ' + (base - 74) + ' ' + (gx + cfg.gw) + ' ' + (base - 46) + ' V' + base + ' Z" fill="#141210" stroke="#D8B443" stroke-width="2"/>';
+    });
+    /* 查验廊（门户型） */
+    if (cfg.gallery) s += '<rect x="164" y="208" width="72" height="18" fill="#1D1916" stroke="#D8B443" stroke-width="1.6"/><path d="M172 217 H228" stroke="#B68B37" stroke-width="1.4"/>';
+    /* 龙纹圆章 */
+    s += '<use href="#lm-dragon" x="178" y="' + cfg.sealY + '" width="44" height="44" color="#D8B443"/>';
+    /* 斗拱带 */
+    s += '<rect x="' + (cfg.x + 14) + '" y="' + (cfg.y - 8) + '" width="' + (cfg.w - 28) + '" height="8" fill="#1D1916" stroke="#D8B443" stroke-width="1.4"/>';
+    /* 飞檐冠层 */
+    if (cfg.upper) s += '<path d="M186 ' + (cfg.ry - 32) + ' H214 L252 ' + (cfg.ry - 4) + ' H148 Z" fill="#1D1916" stroke="#D8B443" stroke-width="2.2"/>';
+    s += '<path d="M' + (cx - 34) + ' ' + cfg.ry + ' H' + (cx + 34) + ' L' + cfg.rr + ' ' + cfg.eave + ' H' + cfg.rl + ' Z" fill="#1D1916" stroke="#D8B443" stroke-width="2.5"/>';
+    s += '<rect x="' + (cx - 40) + '" y="' + (cfg.ry - 12) + '" width="80" height="12" fill="#B3372E" stroke="#D8B443" stroke-width="1.8"/>';
+    s += '<path d="M' + cfg.rl + ' ' + cfg.eave + ' q-10 -4 -14 -14 M' + cfg.rr + ' ' + cfg.eave + ' q10 -4 14 -14" fill="none" stroke="#D8B443" stroke-width="2.4"/>';
+    /* 四联床弩 */
+    function bow(x, dir) {
+      return '<g stroke="#D8B443" stroke-width="1.6" fill="#1D1916"><rect x="' + (x - 6) + '" y="' + (cfg.y + 26) + '" width="12" height="10"/>' +
+        '<path d="M' + x + ' ' + (cfg.y + 31) + ' l' + (dir * 15) + ' -6 M' + x + ' ' + (cfg.y + 31) + ' h' + (dir * 17) + ' M' + x + ' ' + (cfg.y + 31) + ' l' + (dir * 15) + ' 6" fill="none"/></g>';
+    }
+    if (cfg.bow === 'both' || cfg.bow === 'left') s += bow(cfg.x - 2, -1);
+    if (cfg.bow === 'both' || cfg.bow === 'right') s += bow(cfg.x + cfg.w + 2, 1);
+    return s + '</svg>';
+  }
+  var PLANS = [
+    {
+      code: 'SY-07A', name: '城防型', sub: 'CITY DEFENSE / STANDARD', flag: '最常用', label: 'SY-07A 城防型',
+      art: 'a',
+      desc: '标准外环城防单元：飞檐冠层、单城门与两座四联床弩，适合移动城邦外环成环部署。',
+      price: '2,860', unit: '万龙门币 / 单元（演示）',
+      features: ['城垣高 18.6 m · 单元宽 24 m', '四联床弩 ×2 · 双轨履带基座', '斗拱七铺 · 冠层整层可换', '合拢响应 4.2 s']
+    },
+    {
+      code: 'SY-07B', name: '关隘型', sub: 'PASS FORTRESS / HEAVY', flag: '边境常用', label: 'SY-07B 关隘型',
+      art: 'b',
+      desc: '加厚城体与双城门拱券，液压活塞增至八组、备弹加倍，适合山道与河谷要道的关隘封控。',
+      price: '3,420', unit: '万龙门币 / 单元（演示）',
+      features: ['城体壁厚 3.2 m · 双城门拱券', '液压活塞 ×8 · 备弹 240 发', '重檐楼阁 · 加厚履带基座', '合拢响应 4.2 s · 驻防 720 h']
+    },
+    {
+      code: 'SY-07M', name: '门户型', sub: 'TRADE GATE / PORTAL', flag: '通关验放', label: 'SY-07M 门户型',
+      art: 'm',
+      desc: '面向贸易门户与通关口岸：设双通关闸口与一层查验廊，龙纹圆章兼任验放印记。',
+      price: '3,080', unit: '万龙门币 / 单元（演示）',
+      features: ['通关闸口 ×2 · 查验廊 1 层', '鎏金匾额题名 · 龙纹验放印记', '四联床弩 ×1 · 基座减配迁移', '合拢响应 4.2 s · 通关不停城']
+    }
+  ];
+  var selectedPlan = 0;
+  function renderPlans() {
+    var grid = $('#planGrid');
+    if (!grid) return;
+    grid.innerHTML = PLANS.map(function (p, i) {
+      var sel = i === selectedPlan;
+      return '<article class="plan' + (sel ? ' is-selected' : '') + '" data-plan="' + i + '">' +
+        (p.flag ? '<span class="plan-flag">' + p.flag + '</span>' : '') +
+        '<div class="plan-media">' + planArt(p.art) + '</div>' +
+        '<span class="plan-code">' + p.code + ' / ' + p.sub + '</span>' +
+        '<h3>' + p.name + '</h3>' +
+        '<p class="plan-desc">' + p.desc + '</p>' +
+        '<div class="plan-price"><b>' + p.price + '</b><span>' + p.unit + '</span></div>' +
+        '<ul class="plan-list">' + p.features.map(function (f) {
+          return '<li><svg class="ico" aria-hidden="true"><use href="#lm-i-check"/></svg><span>' + f + '</span></li>';
+        }).join('') + '</ul>' +
+        '<button class="btn plan-cta' + (sel ? ' btn--red' : '') + '" type="button" data-pick="' + i + '" aria-pressed="' + sel + '">' + (sel ? '已选此方案' : '选用此方案') + '</button>' +
+        '</article>';
+    }).join('');
+  }
+  function renderPlanOptions() {
+    var sel = $('#fPlan');
+    if (!sel) return;
+    sel.innerHTML = PLANS.map(function (p, i) {
+      return '<option value="' + i + '">' + p.label + '</option>';
+    }).join('');
+    sel.value = String(selectedPlan);
+  }
+  function selectPlan(i, silent) {
+    if (i < 0 || i >= PLANS.length) return;
+    selectedPlan = i;
+    renderPlans();
+    var sel = $('#fPlan');
+    if (sel) sel.value = String(i);
+    if (!silent) toast('已选 ' + PLANS[i].label + '，可在下方预约演示');
+  }
+  var planGrid = $('#planGrid');
+  if (planGrid) {
+    planGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      selectPlan(parseInt(b.getAttribute('data-pick'), 10), false);
+    });
+  }
+  renderPlans();
+  renderPlanOptions();
+
+  /* ================= FAQ ================= */
+  $$('.faq-item').forEach(function (item) {
+    var btn = $('.faq-q', item);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ================= 预约表单 ================= */
+  var form = $('#briefForm'), formDone = $('#formDone');
+  function setFieldState(fieldId, bad) {
+    var f = $('#' + fieldId);
+    if (!f) return;
+    f.classList.toggle('is-invalid', bad);
+    var input = f.querySelector('input, select, textarea');
+    if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  function validContact(v) {
+    if (/^1[3-9]\d{9}$/.test(v)) return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  ['fName', 'fOrg', 'fContact', 'fPlan'].forEach(function (id) {
+    var el = $('#' + id);
+    if (!el) return;
+    var handler = function () {
+      var map = { fName: 'fieldName', fOrg: 'fieldOrg', fContact: 'fieldContact', fPlan: 'fieldPlan' };
+      setFieldState(map[id], false);
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#fName').value.trim();
+      var org = $('#fOrg').value.trim();
+      var contact = $('#fContact').value.trim();
+      var planVal = $('#fPlan').value;
+      var badName = name.length < 2;
+      var badOrg = org.length < 2;
+      var badContact = !validContact(contact);
+      var badPlan = planVal === '' || isNaN(parseInt(planVal, 10));
+      setFieldState('fieldName', badName);
+      setFieldState('fieldOrg', badOrg);
+      setFieldState('fieldContact', badContact);
+      setFieldState('fieldPlan', badPlan);
+      if (badName || badOrg || badContact || badPlan) {
+        var first = badName ? $('#fName') : badOrg ? $('#fOrg') : badContact ? $('#fContact') : $('#fPlan');
+        if (first) first.focus();
+        toast('请先补全标记为 * 的必填项');
+        return;
+      }
+      var p = PLANS[parseInt(planVal, 10)] || PLANS[0];
+      var code = 'LM-SY07-20261222-' + String(Math.floor(Math.random() * 9000) + 1000);
+      $('#doneSummary').textContent = name + '（' + org + '），已登记「' + p.label + '」方案演示预约，回执编号如下：';
+      $('#doneCode').textContent = code;
+      form.hidden = true;
+      if (formDone) formDone.hidden = false;
+      toast('预约已登记 · ' + p.label);
+    });
+  }
+  var btnAgain = $('#btnAgain');
+  if (btnAgain) {
+    btnAgain.addEventListener('click', function () {
+      if (form) {
+        form.reset();
+        ['fieldName', 'fieldOrg', 'fieldContact', 'fieldPlan'].forEach(function (id) { setFieldState(id, false); });
+        renderPlanOptions();
+        form.hidden = false;
+      }
+      if (formDone) formDone.hidden = true;
+      var n = $('#fName');
+      if (n) n.focus();
+    });
+  }
+  var btnWhitepaper = $('#btnWhitepaper');
+  if (btnWhitepaper) {
+    btnWhitepaper.addEventListener('click', function () {
+      toast('《岁垣 SY-07 技术白皮书》摘要已加入演示清单（演示）');
+    });
+  }
+
+  /* ================= 启动 ================= */
+  var solo = params.get('solo');
+  if (solo) {
+    document.body.classList.add('is-solo');
+    $$('main > section').forEach(function (s) { s.classList.toggle('is-solo', s.id === solo); });
+  }
+  var goId = params.get('go');
+  if (goId) {
+    setTimeout(function () {
+      var t = document.getElementById(goId);
+      if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 140);
+  }
+  if (params.has('bootstill')) { bootApply(0.72); } else { runBoot(); }
+})();
+
+</script>
+</body>
+</html>

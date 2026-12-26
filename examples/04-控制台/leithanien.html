@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/莱塔尼亚/leithanien-05-gothic-towers.webp">
+<title>演出季总览 · LTH-OPERA-01 · 莱塔尼亚国家歌剧院</title>
+<style>
+/* ===== 流体适配层（本页专属，非模板套用）：以 1920 为基准宽度，字号 / 行距 / 内外边距 / 控件高度 / 侧栏宽度
+   随视口宽度按 clamp(基准, 基准÷19.2 vw, 基准×1.75) 线性放大，约 3360px 封顶；
+   中央可视化沿用本页原有 SVG 构图，仅随栏宽等比缩放，不再挤占两侧信息栏。
+   小屏（≤1920）保持原设计尺寸，仅把 9–10px 的微型标注抬到 11px 下限。 ===== */
+/* ===== Arknights UI Style · tokens (inlined from assets/tokens.css) ===== */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-purple-700:#4E3596;--ak-purple-600:#6E4FC2;--ak-purple-500:#8E65EA;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-bg-page:var(--ak-gray-100);--ak-bg-page-dark:var(--ak-ink-800);--ak-bg-panel:var(--ak-paper-0);--ak-bg-panel-dark:var(--ak-ink-900);
+  --ak-bg-elevated:var(--ak-gray-200);--ak-bg-inset:var(--ak-gray-200);--ak-bg-scrim:rgba(11,11,13,0.78);--ak-bg-glass:rgba(29,30,32,0.72);
+  --ak-text-primary:var(--ak-ink-800);--ak-text-secondary:var(--ak-gray-500);--ak-text-muted:var(--ak-gray-400);--ak-text-inverse:var(--ak-paper-0);--ak-text-inverse-muted:var(--ak-gray-300);
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-strong:var(--ak-ink-700);--ak-border-inverse:rgba(253,253,253,0.22);--ak-border-accent:var(--ak-blue-500);
+  --ak-accent:var(--ak-blue-500);--ak-accent-strong:var(--ak-blue-600);--ak-accent-deep:var(--ak-blue-700);--ak-accent-soft:rgba(7,149,213,0.14);--ak-accent-contrast:var(--ak-paper-0);
+  --ak-status-info:var(--ak-blue-500);--ak-status-success:var(--ak-green-500);--ak-status-warning:var(--ak-orange-500);--ak-status-danger:var(--ak-red-500);--ak-status-premium:var(--ak-gold-300);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;--ak-shadow-hard:0 2px 0 rgba(11,11,13,0.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,0.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-tab-h:36px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;--ak-item-plate:88px;--ak-icon:24px;--ak-badge:20px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:0.14em;--ak-track-tight:-0.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1);--ak-ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ak-ease-mech:cubic-bezier(0.7,0,0.2,1);--ak-ease-soft:cubic-bezier(0.16,1,0.3,1);
+}
+/* ===== Leithanien faction tokens (inlined from assets/factions.css) ===== */
+[data-ak-faction="leithanien"]{
+  --ak-bg-page:#EEE8DB;
+  --ak-bg-page-dark:#12100E;
+  --ak-bg-panel:#F7F2E7;
+  --ak-bg-panel-dark:#1B1815;
+  --ak-bg-glass:rgba(18,16,14,0.8);
+  --ak-text-primary:#1E1A16;
+  --ak-text-secondary:#6F665B;
+  --ak-text-inverse:#F1EBDD;
+  --ak-text-inverse-muted:#C1B7A5;
+  --ak-border-hairline:rgba(30,26,22,0.16);
+  --ak-border-inverse:rgba(241,235,221,0.2);
+  --ak-accent:#B38C52;
+  --ak-accent-strong:#8A6A35;
+  --ak-accent-deep:#685026;
+  --ak-accent-soft:rgba(201,170,108,0.18);
+  --ak-accent-contrast:#14110E;
+  --ak-font-display:var(--ak-font-serif);
+}
+/* ===== base · 莱塔尼亚歌剧院深色终端（暖墨底 + 香槟金 + 衬线标题） ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;background:var(--ak-bg-page-dark);color:var(--ak-text-inverse);font-family:var(--ak-font-sans);font-size:clamp(13px,0.6771vw,22.75px);line-height:1.5;font-variant-numeric:tabular-nums;
+  --panel:var(--ak-bg-panel-dark);--line:rgba(241,235,221,.12);--line-hi:rgba(241,235,221,.26);--gold:var(--ak-accent);--gold-hi:color-mix(in srgb,var(--ak-accent) 72%,white);--gold-deep:var(--ak-accent-strong);--gold-soft:rgba(179,140,82,.12);
+  --text:var(--ak-text-inverse);--muted:var(--ak-text-inverse-muted);--dim:rgba(241,235,221,.6);--ok:var(--ak-green-500);--warn:var(--ak-gold-400);--danger:var(--ak-red-400);--tb-h: clamp(50px,2.6042vw,87.5px)}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(241,235,221,.022) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(241,235,221,.018) 0 1px,transparent 1px 72px)}
+body.amb-off::before{display:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd,dt,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+[disabled]{cursor:not-allowed}
+*{scrollbar-width:thin;scrollbar-color:var(--gold-deep) rgba(241,235,221,.06)}
+::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px);height:clamp(8px,0.4167vw,14px)}
+::-webkit-scrollbar-track{background:rgba(241,235,221,.05)}
+::-webkit-scrollbar-thumb{background:var(--gold-deep);border:1px solid rgba(18,16,14,.6)}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-2px}
+.micro{font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);letter-spacing:var(--ak-track-micro);text-transform:uppercase;font-weight:500;color:var(--dim);line-height:1.4}
+.ico{width:clamp(18px,0.9375vw,31.5px);height:clamp(18px,0.9375vw,31.5px);display:block;flex:none}
+/* ===== 背景图层（B 模式 · leithanien-05-gothic-towers.png） ===== */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--ak-bg-page-dark)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block;transition:opacity var(--ak-dur-slow) var(--ak-ease-snap)}
+body.amb-off .ak-bg__img{opacity:0}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,14,.96) 0%,rgba(18,16,14,.92) 44%,rgba(18,16,14,.5) 78%,rgba(18,16,14,.2) 100%),linear-gradient(180deg,rgba(18,16,14,.18) 0%,rgba(18,16,14,.34) 22%,rgba(18,16,14,.72) 100%)}
+/* ===== topbar ===== */
+.topbar{position:sticky;top:0;z-index:40;flex:none;height:var(--tb-h);display:flex;align-items:center;gap:3px;padding:0 2px;background:rgba(18,16,14,.95);border-bottom:1px solid var(--gold-deep);box-shadow:0 2px 0 rgba(179,140,82,.18)}
+.topbar .btn,.topbar .btn--sm{height:clamp(36px,1.875vw,63px)}
+.topbar .amb-btn{height:clamp(36px,1.875vw,63px)}
+.iconbtn{width:clamp(38px,1.9792vw,66.5px);height:clamp(38px,1.9792vw,66.5px);display:inline-flex;align-items:center;justify-content:center;flex:none;background:transparent;border:1px solid transparent;color:var(--text);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.iconbtn:hover{background:var(--ak-accent-soft);border-color:var(--gold-deep);color:var(--gold-hi)}
+.iconbtn:active{transform:translateY(1px)}
+.brand{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);margin-left:2px;min-width:0}
+.brand-mark{width:clamp(28px,1.4583vw,49px);height:clamp(28px,1.4583vw,49px);color:var(--gold);flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-family:var(--ak-font-display);font-size:clamp(17px,0.8854vw,29.75px);font-weight:700;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt .micro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-mid{margin-left:auto;display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);min-width:0;overflow:hidden}
+.term-chip{display:inline-flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(26px,1.3542vw,45.5px);padding:0 clamp(8px,0.4167vw,14px);border:1px solid var(--gold-deep);background:rgba(179,140,82,.1);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;white-space:nowrap;color:var(--gold-hi);flex:none}
+.term-chip i{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);background:var(--gold);border-radius:var(--ak-radius-circle);flex:none}
+.top-status{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:nowrap;min-width:0;overflow:hidden}
+.top-status span{overflow:hidden;text-overflow:ellipsis}
+.live-dot{width:clamp(7px,0.3646vw,12.25px);height:clamp(7px,0.3646vw,12.25px);border-radius:var(--ak-radius-circle);background:var(--ok);box-shadow:0 0 0 3px rgba(78,172,114,.2);flex:none;animation:breath 2s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:1}50%{opacity:.4}}
+.clock{font-family:var(--ak-font-mono);font-size:clamp(13px,0.6771vw,22.75px);letter-spacing:.04em;white-space:nowrap;color:var(--text);flex:none}
+.top-right{display:flex;align-items:center;gap:3px;margin-left:clamp(6px,0.3125vw,10.5px);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(12px,0.625vw,21px);border:1px solid var(--gold);background:transparent;color:var(--text);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.btn:hover{background:var(--ak-accent-soft);border-color:var(--gold-hi);color:var(--gold-hi)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--gold);border-color:var(--gold);color:var(--ak-accent-contrast);font-weight:700}
+.btn--primary:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--ak-accent-contrast)}
+.btn--ghost{background:rgba(18,16,14,.5);border-color:var(--line-hi);font-weight:500}
+.btn--sm{height:clamp(32px,1.6667vw,56px);padding:0 clamp(10px,0.5208vw,17.5px);font-size:clamp(12px,0.625vw,21px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn .ico{width:clamp(15px,0.7812vw,26.25px);height:clamp(15px,0.7812vw,26.25px)}
+.amb-btn{display:inline-flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid var(--gold-deep);background:var(--gold-soft);color:var(--gold-hi);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.amb-btn::before{content:"";width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--gold-hi);flex:none}
+.amb-btn:hover{border-color:var(--gold-hi);background:var(--ak-accent-soft)}
+.amb-btn[aria-pressed="false"]{border-color:var(--line-hi);background:transparent;color:var(--muted)}
+.amb-btn[aria-pressed="false"]::before{background:var(--dim)}
+.user-chip{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(38px,1.9792vw,66.5px);padding:0 clamp(8px,0.4167vw,14px) 0 clamp(4px,0.2083vw,7px);border:1px solid var(--line-hi);background:transparent;font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:nowrap;transition:border-color var(--ak-dur-fast),background-color var(--ak-dur-fast)}
+.user-chip:hover{border-color:var(--gold);background:var(--gold-soft)}
+.avatar{width:clamp(26px,1.3542vw,45.5px);height:clamp(26px,1.3542vw,45.5px);display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--ak-accent-contrast);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;border-radius:var(--ak-radius-circle);flex:none}
+/* ===== main shell · 全宽贴边，左右不留白 ===== */
+.wrap{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;width:100%;margin:0;padding:0 2px 0;gap:0}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px) clamp(6px,0.3125vw,10.5px) clamp(12px,0.625vw,21px);background:linear-gradient(90deg,rgba(27,24,21,.97) 0%,rgba(27,24,21,.95) 34%,rgba(27,24,21,.72) 52%,rgba(27,24,21,.18) 74%,rgba(27,24,21,.05) 100%),url("../../assets/bg/莱塔尼亚/leithanien-05-gothic-towers.webp") center 30%/cover no-repeat,var(--panel);border-bottom:1px solid var(--line)}
+.title-block{min-width:0}
+.title-line{display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;min-width:0}
+.title-line h1{font-family:var(--ak-font-display);font-size:clamp(36px,1.875vw,63px);font-weight:700;letter-spacing:.07em;line-height:1.1;white-space:nowrap;color:var(--text)}
+.title-sep{width:2px;height:clamp(22px,1.1458vw,38.5px);background:var(--gold);flex:none}
+.title-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--gold-hi);padding:3px clamp(7px,0.3646vw,12.25px);border:1px solid var(--gold-deep);background:rgba(179,140,82,.1);white-space:nowrap}
+.title-sub{font-size:clamp(12px,0.625vw,21px);color:var(--muted);display:flex;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;align-items:center;margin-top:1px}
+.title-sub .sep{color:var(--dim)}
+.head-actions{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap}
+/* ===== 读数条 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.stat{position:relative;background:var(--panel);padding:clamp(7px,0.3646vw,12.25px) clamp(12px,0.625vw,21px) clamp(7px,0.3646vw,12.25px) clamp(15px,0.7812vw,26.25px);min-width:0;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold-deep)}
+.stat--hero::before{background:var(--gold)}
+.stat-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px)}
+.stat-label{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:nowrap;letter-spacing:.03em}
+.stat-num{display:flex;align-items:baseline;gap:clamp(4px,0.2083vw,7px);margin-top:1px;font-family:var(--ak-font-mono);font-size:clamp(48px,2.5vw,84px);font-weight:700;line-height:1.04;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+.stat--hero .stat-num{color:var(--gold-hi)}
+.stat-num small{font-size:clamp(12px,0.625vw,21px);font-weight:500;color:var(--muted);letter-spacing:0;font-family:var(--ak-font-sans)}
+.stat-delta{display:flex;align-items:center;flex-wrap:wrap;gap:1px clamp(6px,0.3125vw,10.5px);margin-top:1px;font-size:clamp(12px,0.625vw,21px);color:var(--muted);font-family:var(--ak-font-mono);white-space:normal;min-width:0}
+.stat-delta span{min-width:0}
+.stat-delta b{color:var(--warn);font-weight:700}
+.stat-delta.is-ok b{color:var(--ok)}
+.stat-delta.is-warn b{color:var(--danger)}
+/* ===== console 三栏 ===== */
+.console{display:grid;grid-template-columns:clamp(232px,17vw,760px) minmax(0,1fr) clamp(300px,23vw,880px);gap:1px;background:var(--line);min-height:0;min-width:0;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:1px;min-width:0;min-height:0;overflow:hidden;background:var(--line)}
+.panel{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(241,235,221,.04)}
+.panel--fill{flex:1}
+.panel-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(179,140,82,.14),rgba(179,140,82,0) 72%)}
+.panel-title{display:flex;align-items:baseline;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;min-width:0}
+.panel-title h2{font-family:var(--ak-font-display);font-size:clamp(16px,0.8333vw,28px);font-weight:700;letter-spacing:.05em;line-height:1.25;color:var(--text);white-space:nowrap}
+.panel-title h2::before{content:"";display:inline-block;width:3px;height:clamp(13px,0.6771vw,22.75px);background:var(--gold);margin-right:clamp(7px,0.3646vw,12.25px);vertical-align:-1px}
+.panel-extra{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;min-width:0}
+.panel-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(7px,0.3646vw,12.25px);padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);overflow:auto}
+/* ===== seg ===== */
+.seg{display:inline-flex;flex-wrap:wrap;gap:1px;padding:1px;border:1px solid var(--line-hi);background:rgba(18,16,14,.62);max-width:100%}
+.seg button{height:clamp(30px,1.5625vw,52.5px);padding:0 clamp(9px,0.4688vw,15.75px);border:1px solid transparent;background:transparent;font-size:clamp(12px,0.625vw,21px);font-weight:500;color:var(--muted);white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button:hover{color:var(--text);background:var(--ak-accent-soft)}
+.seg button.is-active{background:var(--gold);border-color:var(--gold);color:var(--ak-accent-contrast);font-weight:700}
+.seg button b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);margin-right:clamp(4px,0.2083vw,7px);opacity:.8}
+.seg button:disabled{opacity:.4;pointer-events:none}
+/* ===== 左栏 · 演出日程 ===== */
+.schedule{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.show-row{display:grid;grid-template-columns:clamp(46px,2.3958vw,80.5px) minmax(0,1fr);gap:clamp(8px,0.4167vw,14px);width:100%;text-align:left;border:0;background:var(--panel);color:var(--text);padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.show-row:hover{background:rgba(179,140,82,.1)}
+.show-row.is-active{background:rgba(179,140,82,.17);box-shadow:inset 3px 0 0 var(--gold)}
+.show-date{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid var(--line-hi);background:rgba(18,16,14,.55);padding:2px 0;min-width:0}
+.show-date b{font-family:var(--ak-font-mono);font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;line-height:1.1;color:var(--text)}
+.show-date span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--muted);line-height:1.1}
+.show-main{display:block;min-width:0}
+.show-title{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.show-title b{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.show-plan{flex:none;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;color:var(--gold-hi);border:1px solid var(--gold-deep);padding:1px clamp(4px,0.2083vw,7px);line-height:1.2;background:var(--gold-soft)}
+.show-meta{display:block;font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.show-foot{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);margin-top:clamp(4px,0.2083vw,7px)}
+.show-bar{flex:1;height:clamp(4px,0.2083vw,7px);background:rgba(241,235,221,.1);position:relative;overflow:hidden;min-width:clamp(20px,1.0417vw,35px)}
+.show-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width 320ms var(--ak-ease-out)}
+.show-pct{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:clamp(18px,0.9375vw,31.5px);padding:0 clamp(5px,0.2604vw,8.75px);font-size:clamp(12px,0.625vw,21px);font-weight:600;border:1px solid currentColor;white-space:nowrap;line-height:1;flex:none}
+.tag--on{color:var(--gold-hi);background:rgba(179,140,82,.14)}
+.tag--soon{color:var(--ak-accent-contrast);background:var(--gold);border-color:var(--gold)}
+.tag--out{color:var(--danger);background:rgba(159,63,53,.22)}
+.tag--reh{color:var(--muted);background:rgba(241,235,221,.08)}
+.tag--end{color:var(--dim);border-color:rgba(241,235,221,.3)}
+.tag--ok{color:var(--ok);background:rgba(78,172,114,.12)}
+/* ===== 中央 · 观众厅座席分区图 ===== */
+.plan-toolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--line);background:rgba(18,16,14,.5)}
+.legend{display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;font-size:clamp(12px,0.625vw,21px);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:clamp(4px,0.2083vw,7px);white-space:nowrap}
+.sw{width:clamp(10px,0.5208vw,17.5px);height:clamp(10px,0.5208vw,17.5px);display:inline-block;flex:none}
+.sw--sold{background:var(--gold);opacity:.62}
+.sw--res{background:var(--ak-text-inverse-muted);opacity:.55}
+.sw--free{background:rgba(241,235,221,.16);border:1px solid rgba(241,235,221,.28)}
+.sw--act{background:transparent;border:1px solid var(--gold-hi);box-shadow:inset 0 0 0 2px rgba(179,140,82,.35)}
+.plan-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(179,140,82,.14),rgba(18,16,14,0) 62%),linear-gradient(rgba(241,235,221,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(241,235,221,.028) 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px}
+.plan-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px clamp(4px,0.2083vw,7px)}
+.plan-svg{width:100%;height:100%;display:block;user-select:none;overflow:hidden}
+.plan-svg text{font-family:var(--ak-font-mono);font-size:11px;fill:var(--muted)}
+.pl-stage{fill:rgba(179,140,82,.1);stroke:var(--gold-deep);stroke-width:1}
+.pl-arc{fill:none;stroke:var(--gold);stroke-width:1.5}
+.pl-stage-label{font-family:var(--ak-font-display);font-size:15px;font-weight:700;fill:var(--text);letter-spacing:.16em;pointer-events:none}
+.pl-pit-label{font-family:var(--ak-font-mono);font-size:9px;fill:var(--dim);letter-spacing:.2em;pointer-events:none}
+.pl-curtain{fill:color-mix(in srgb,var(--ak-accent-strong) 52%,var(--ak-bg-page-dark));stroke:var(--gold-deep);stroke-width:1;transition:transform 520ms var(--ak-ease-mech)}
+.pl-curtain--l{transform:translate(0,0)}
+.pl-curtain--r{transform:translate(0,0)}
+.is-open .pl-curtain--l{transform:translate(-222px,0)}
+.is-open .pl-curtain--r{transform:translate(222px,0)}
+.pl-zone-bg{fill:rgba(241,235,221,.025);stroke:rgba(241,235,221,.16);stroke-width:1;transition:fill 150ms var(--ak-ease-snap),stroke 150ms var(--ak-ease-snap);cursor:pointer}
+.pl-zone:hover .pl-zone-bg{fill:rgba(179,140,82,.08);stroke:var(--gold-deep)}
+.pl-zone.is-active .pl-zone-bg{fill:rgba(179,140,82,.11);stroke:var(--gold);stroke-width:1.6}
+.pl-zone-label{font-family:var(--ak-font-display);font-size:12px;font-weight:700;fill:var(--text);letter-spacing:.06em;pointer-events:none}
+.pl-box-label{font-family:var(--ak-font-mono);font-size:10px;fill:var(--muted);pointer-events:none}
+.seat{stroke:none;cursor:pointer}
+.seat--sold{fill:var(--gold);fill-opacity:.56}
+.seat--res{fill:var(--ak-text-inverse-muted);fill-opacity:.5}
+.seat--free{fill:rgba(241,235,221,.12)}
+.pl-zone.is-active .seat--sold{fill-opacity:.82}
+.pl-zone.is-active .seat--free{fill:rgba(241,235,221,.22)}
+.seat:hover{fill:var(--gold-hi);fill-opacity:1;stroke:var(--ak-text-inverse);stroke-width:1.4}
+.seat-tip{position:fixed;z-index:90;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity 100ms,transform 100ms;background:rgba(18,16,14,.96);border:1px solid var(--gold);padding:clamp(5px,0.2604vw,8.75px) clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);line-height:1.5;color:var(--text);white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.seat-tip.is-show{opacity:1;transform:none}
+.seat-tip b{font-family:var(--ak-font-display);font-size:clamp(12px,0.625vw,21px);color:var(--gold-hi);letter-spacing:.04em}
+.seat-tip em{font-style:normal;font-family:var(--ak-font-mono);color:var(--muted)}
+.seat-tip .st{display:inline-block;margin-left:clamp(6px,0.3125vw,10.5px);font-weight:700}
+.st--sold{color:var(--gold-hi)}
+.st--res{color:var(--muted)}
+.st--free{color:var(--ok)}
+/* 分区详情条 */
+.zone-strip{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(5px,0.2604vw,8.75px) clamp(14px,0.7292vw,24.5px);padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px) clamp(7px,0.3646vw,12.25px);border-top:1px solid var(--line);background:rgba(18,16,14,.78)}
+.zs-name{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.zs-name b{font-family:var(--ak-font-display);font-size:clamp(17px,0.8854vw,29.75px);font-weight:700;letter-spacing:.06em;color:var(--gold-hi);white-space:nowrap}
+.zs-name span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+.zs-stats{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px) clamp(14px,0.7292vw,24.5px);flex-wrap:wrap;min-width:0}
+.zs-stat{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.zs-stat span{font-size:clamp(12px,0.625vw,21px);color:var(--dim);white-space:nowrap}
+.zs-stat b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:nowrap}
+.zs-right{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);margin-left:auto;flex-wrap:wrap}
+.zs-hint{font-size:clamp(12px,0.625vw,21px);color:var(--dim);white-space:nowrap}
+.zs-bar{flex-basis:100%;height:clamp(4px,0.2083vw,7px);background:rgba(241,235,221,.1);position:relative;overflow:hidden}
+.zs-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width 320ms var(--ak-ease-out)}
+/* ===== 右列 ===== */
+.rcol{display:flex;flex-direction:column;gap:1px;min-width:0;min-height:0;overflow:hidden;background:var(--line)}
+.box-top{display:flex;align-items:center;gap:clamp(12px,0.625vw,21px);min-width:0}
+.box-pct{display:flex;align-items:baseline;gap:2px;font-family:var(--ak-font-mono);font-size:clamp(48px,2.5vw,84px);font-weight:700;line-height:1;color:var(--gold-hi);flex:none}
+.box-pct small{font-size:clamp(14px,0.7292vw,24.5px);color:var(--muted)}
+.box-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+.box-meta b{font-family:var(--ak-font-mono);font-size:clamp(15px,0.7812vw,26.25px);color:var(--text);white-space:nowrap}
+.box-meta span{font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:clamp(6px,0.3125vw,10.5px);background:rgba(241,235,221,.1);position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width 360ms var(--ak-ease-out)}
+.bar--lg{height:clamp(8px,0.4167vw,14px)}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.mix div{background:rgba(18,16,14,.55);padding:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px);display:flex;flex-direction:column;gap:0;min-width:0}
+.mix span{font-size:clamp(12px,0.625vw,21px);color:var(--dim);white-space:nowrap}
+.mix b{font-family:var(--ak-font-mono);font-size:clamp(14px,0.7292vw,24.5px);font-weight:600;color:var(--text);white-space:nowrap}
+.mix div:last-child b{color:var(--ok)}
+.channels{display:flex;flex-direction:column;gap:clamp(4px,0.2083vw,7px)}
+.ch{display:grid;grid-template-columns:clamp(62px,3.2292vw,108.5px) minmax(0,1fr) clamp(34px,1.7708vw,59.5px);align-items:center;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(12px,0.625vw,21px);color:var(--muted)}
+.ch-bar{height:clamp(4px,0.2083vw,7px);background:rgba(241,235,221,.1);position:relative;overflow:hidden}
+.ch-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold-deep)}
+.ch b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--text);text-align:right}
+/* 舞台机械 */
+.mech{display:flex;flex-direction:column}
+.mech-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(8px,0.4167vw,14px);padding:clamp(5px,0.2604vw,8.75px) 0;border-bottom:1px solid var(--line);min-width:0}
+.mech-row:last-child{border-bottom:0;padding-bottom:0}
+.mech-row:first-child{padding-top:0}
+.mech-name{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.mech-name b{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:nowrap}
+.mech-name em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.08em;color:var(--dim);white-space:nowrap}
+.mech-val{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--gold-hi);white-space:nowrap}
+/* 异常情报 */
+.alerts{display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.alert-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(6px,0.3125vw,10.5px);background:var(--panel);padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);min-width:0;transition:opacity var(--ak-dur-base)}
+.alert-main{display:flex;flex-direction:column;gap:1px;line-height:1.35;min-width:0}
+.alert-head{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.alert-time{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--muted);flex:none}
+.alert-head b{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--text);white-space:normal;min-width:0}
+.alert-desc{font-size:clamp(12px,0.625vw,21px);color:var(--muted);white-space:normal;line-height:1.45}
+.alert-lv{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;white-space:nowrap}
+.alert-lv--high{color:var(--danger)}
+.alert-lv--mid{color:var(--warn)}
+.alert-lv--low{color:var(--muted)}
+.alert-row.is-done{opacity:.48}
+.alert-row.is-done .alert-main b{text-decoration:line-through}
+.alert-row.is-done .alert-lv{color:var(--ok)}
+.empty{padding:clamp(14px,0.7292vw,24.5px) clamp(10px,0.5208vw,17.5px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,0.2604vw,8.75px)}
+.empty-ico{width:clamp(32px,1.6667vw,56px);height:clamp(32px,1.6667vw,56px);color:var(--gold-deep)}
+.empty b{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);color:var(--text)}
+.empty p{font-size:clamp(12px,0.625vw,21px);color:var(--muted);line-height:1.6;max-width:clamp(300px,15.625vw,525px)}
+/* ===== footer ===== */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--line);background:rgba(18,16,14,.86);font-size:clamp(12px,0.625vw,21px);color:var(--muted)}
+.foot b{font-family:var(--ak-font-mono);color:var(--gold-hi);font-weight:600}
+/* ===== drawer ===== */
+.drawer-scrim{position:fixed;inset:0;z-index:60;background:rgba(11,11,13,.62);opacity:0;pointer-events:none;transition:opacity var(--ak-dur-base) var(--ak-ease-snap)}
+.drawer-scrim.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(clamp(430px,22.3958vw,752.5px),100vw);display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--gold-deep);box-shadow:-14px 0 36px rgba(11,11,13,.55);transform:translateX(102%);visibility:hidden;transition:transform 260ms var(--ak-ease-out),visibility 0s linear 260ms;outline:none}
+.drawer.is-open{transform:none;visibility:visible;transition:transform 260ms var(--ak-ease-out),visibility 0s}
+.drawer-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px) clamp(9px,0.4688vw,15.75px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--gold-deep);background:linear-gradient(90deg,rgba(179,140,82,.2),rgba(179,140,82,.02))}
+.drawer-body{flex:1;min-height:0;overflow:auto}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.kv div{padding:clamp(8px,0.4167vw,14px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--line);min-width:0}
+.kv div:nth-child(odd){border-right:1px solid var(--line)}
+.kv dt{font-size:clamp(12px,0.625vw,21px);color:var(--dim);letter-spacing:.04em;margin-bottom:1px}
+.kv dd{font-size:clamp(13px,0.6771vw,22.75px);font-weight:600;color:var(--text);word-break:break-word}
+.kv dd.mono{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px)}
+.d-block{padding:clamp(10px,0.5208vw,17.5px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--line)}
+.d-block:last-child{border-bottom:0}
+.d-block-top{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);margin-bottom:clamp(5px,0.2604vw,8.75px)}
+.d-block-top span{font-size:clamp(12px,0.625vw,21px);color:var(--muted)}
+.d-block-top b{font-family:var(--ak-font-mono);font-size:clamp(13px,0.6771vw,22.75px);color:var(--text)}
+.d-note{font-size:clamp(12px,0.625vw,21px);color:var(--muted);line-height:1.65;background:rgba(18,16,14,.6);border-left:3px solid var(--gold);padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px)}
+.tiers{display:flex;flex-wrap:wrap;gap:clamp(5px,0.2604vw,8.75px);margin-top:clamp(6px,0.3125vw,10.5px)}
+.tier{display:inline-flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(24px,1.25vw,42px);padding:0 clamp(8px,0.4167vw,14px);border:1px solid var(--line-hi);font-size:clamp(12px,0.625vw,21px);color:var(--text);font-family:var(--ak-font-mono);white-space:nowrap}
+.tier b{color:var(--gold-hi)}
+/* ===== toast ===== */
+.toast{position:fixed;left:50%;bottom:clamp(18px,0.9375vw,31.5px);z-index:80;transform:translate(-50%,12px);max-width:92vw;background:var(--gold);color:var(--ak-accent-contrast);padding:clamp(8px,0.4167vw,14px) clamp(14px,0.7292vw,24.5px);font-size:clamp(12px,0.625vw,21px);font-weight:700;opacity:0;pointer-events:none;transition:opacity 180ms,transform 180ms;box-shadow:0 8px 24px rgba(11,11,13,.4)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+/* ===== boot · 幕布拉开 + 乐池灯逐排点亮 ===== */
+.boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--ak-bg-page-dark);overflow:hidden;transition:transform 520ms var(--ak-ease-mech),opacity 520ms var(--ak-ease-mech)}
+.boot.is-done{transform:translateY(-102%);opacity:.2;pointer-events:none}
+.boot-head{position:relative;z-index:4;flex:none;display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:clamp(9px,1.5vw,20px) clamp(12px,2.4vw,36px);font-family:var(--ak-font-mono);font-size:clamp(9px,.72vw,12px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid rgba(179,140,82,.35)}
+.boot-head b{color:var(--gold-hi);font-weight:700}
+.boot-arch{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 108%,rgba(179,140,82,.26),rgba(18,16,14,0) 62%)}
+.boot-prosc{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(940px,94vw);height:100%;border:1px solid rgba(179,140,82,.32);border-bottom:0;clip-path:polygon(0 100%,0 36%,13% 13%,50% 0,87% 13%,100% 36%,100% 100%);pointer-events:none;z-index:1}
+.boot-pit{position:relative;z-index:4;width:min(780px,88vw);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,.8vw,12px);padding:0 clamp(6px,2vw,22px) clamp(20px,5vh,54px)}
+.boot-lamp{height:clamp(9px,1.3vw,16px);border:1px solid rgba(241,235,221,.16);background:rgba(241,235,221,.04);transition:background-color 200ms var(--ak-ease-snap),border-color 200ms,box-shadow 200ms}
+.boot-lamp.is-on{background:var(--gold);border-color:var(--gold-hi);box-shadow:0 0 12px rgba(179,140,82,.6)}
+.boot-curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;pointer-events:none;transition:transform 780ms var(--ak-ease-mech);background:repeating-linear-gradient(90deg,rgba(241,235,221,.055) 0 2px,rgba(18,16,14,0) 2px 24px),linear-gradient(180deg,color-mix(in srgb,var(--ak-accent-strong) 50%,var(--ak-bg-page-dark)),color-mix(in srgb,var(--ak-accent-deep) 58%,var(--ak-bg-page-dark)))}
+.boot-curtain--l{left:0;border-right:2px solid var(--gold);box-shadow:inset -26px 0 46px rgba(0,0,0,.5)}
+.boot-curtain--r{right:0;border-left:2px solid var(--gold);box-shadow:inset 26px 0 46px rgba(0,0,0,.5)}
+.boot.is-open .boot-curtain--l{transform:translateX(-101%)}
+.boot.is-open .boot-curtain--r{transform:translateX(101%)}
+.boot-title{position:absolute;left:0;right:0;top:34%;z-index:2;text-align:center;padding:0 12px;opacity:0;transition:opacity 420ms 460ms;pointer-events:none}
+.boot.is-open .boot-title{opacity:1}
+.boot-kicker{display:inline-flex;align-items:center;gap:7px;font-family:var(--ak-font-mono);font-size:clamp(9px,.72vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi)}
+.boot-kicker i{width:7px;height:7px;border-radius:var(--ak-radius-circle);background:var(--gold);animation:breath 1.4s ease-in-out infinite}
+.boot-title b{display:block;margin-top:6px;font-family:var(--ak-font-display);font-weight:700;font-size:clamp(34px,5.2vw,86px);line-height:1.06;letter-spacing:.12em;color:var(--text);white-space:nowrap}
+.boot-title b em{font-style:normal;color:var(--gold-hi)}
+.boot-sub{display:block;margin-top:6px;font-size:clamp(11px,.95vw,14px);letter-spacing:.14em;color:var(--muted)}
+.boot-console{position:relative;z-index:4;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:clamp(9px,1.4vw,18px) clamp(12px,2.4vw,36px);border-top:1px solid rgba(179,140,82,.35);background:rgba(18,16,14,.88)}
+.boot-counter{display:flex;align-items:baseline;gap:6px}
+.boot-counter b{font-family:var(--ak-font-mono);font-size:clamp(28px,3vw,46px);font-weight:700;line-height:1;color:var(--gold-hi)}
+.boot-counter span{font-family:var(--ak-font-mono);font-size:11px;color:var(--dim);letter-spacing:.08em;white-space:nowrap}
+.boot-mid{display:flex;flex-direction:column;gap:6px;min-width:0}
+.boot-meter{height:5px;background:rgba(241,235,221,.1);overflow:hidden}
+.boot-meter i{display:block;height:100%;width:0;background:var(--gold)}
+.boot-steps{display:flex;gap:4px 14px;flex-wrap:wrap}
+.boot-step{display:inline-flex;align-items:center;gap:6px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+.boot-step i{width:7px;height:7px;border:1px solid rgba(241,235,221,.3);flex:none}
+.boot-step.is-active{color:var(--text)}
+.boot-step.is-active i{background:var(--gold);border-color:var(--gold)}
+.boot-step.is-done{color:var(--muted)}
+.boot-step.is-done i{background:var(--gold-deep);border-color:var(--gold-deep)}
+.boot-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boot-phase{font-family:var(--ak-font-mono);font-size:11px;color:var(--gold-hi);white-space:nowrap}
+.boot-hint{font-family:var(--ak-font-mono);font-size:10px;color:var(--dim);letter-spacing:.1em;white-space:nowrap}
+/* ===== 刷新过渡 ===== */
+.is-refreshing .stat-num,.is-refreshing .plan-svg,.is-refreshing .box-pct{opacity:.4;transition:opacity 180ms}
+.stat-num,.plan-svg,.box-pct{transition:opacity 180ms}
+/* ===== 桌面固定高度（面板内部滚动，页面不纵向溢出） ===== */
+@media (min-width:1181px){
+  .wrap{flex:none;height:calc(100vh - var(--tb-h));min-height:clamp(560px,29.1667vw,980px)}
+}
+/* ===== 响应式 ===== */
+@media (max-width:1240px){
+  .brand-txt .micro{display:none}
+}
+@media (max-width:1180px){
+  .wrap{height:auto;min-height:0}
+  .console{grid-template-columns:minmax(0,1fr)}
+  .col,.rcol{overflow:visible}
+  .schedule{max-height:clamp(296px,15.4167vw,518px);flex:none}
+  .plan-wrap{flex:none;height:auto;aspect-ratio:1000/540}
+  .panel--fill .panel-body{overflow:visible}
+  .term-chip{display:none}
+}
+@media (max-width:900px){
+  .topbar{height:auto;min-height:var(--tb-h);flex-wrap:wrap;padding:3px 2px;gap:3px}
+  .seg button{height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(10px,0.5208vw,17.5px)}
+  .btn--sm{height:clamp(34px,1.7708vw,59.5px)}
+  .top-mid{order:6;flex-basis:100%;margin-left:0;padding-top:3px;border-top:1px solid var(--line);justify-content:space-between;overflow:visible}
+  .top-status span{overflow:visible}
+  .brand-txt .micro{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px) clamp(6px,0.3125vw,10.5px) clamp(13px,0.6771vw,22.75px)}
+  .stat-num{font-size:clamp(34px,9vw,46px)}
+  .pagehead{padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px)}
+  .title-line h1{font-size:clamp(26px,1.3542vw,45.5px)}
+  .title-sub{font-size:clamp(12px,0.625vw,21px)}
+  .head-actions{width:100%}
+  .head-actions .btn{flex:1}
+  .zs-right{margin-left:0}
+  .kv{grid-template-columns:1fr}
+  .kv div:nth-child(odd){border-right:0}
+  .boot-console{grid-template-columns:minmax(0,1fr);gap:8px}
+  .boot-foot{justify-content:flex-start}
+  .boot-pit{padding-bottom:clamp(12px,4vh,30px)}
+  .boot-title{top:26%}
+  .boot-title b{font-size:clamp(28px,9.4vw,46px)}
+}
+@media (max-width:520px){
+  .brand-mark{display:none}
+  .brand-txt b{font-size:clamp(14px,0.7292vw,24.5px)}
+  .iconbtn{width:clamp(36px,1.875vw,63px);height:clamp(36px,1.875vw,63px)}
+  .amb-btn,.btn--sm{height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(8px,0.4167vw,14px)}
+  .user-chip span:last-child{display:none}
+  .user-chip{padding:0 clamp(4px,0.2083vw,7px);height:clamp(36px,1.875vw,63px)}
+  .bell-btn{display:none}
+  .clock{font-size:clamp(12px,0.625vw,21px)}
+  .zs-stats{gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px)}
+}
+@media (max-width:720px){
+  .ak-bg__img{display:none}
+  .ak-bg__mask{background:var(--ak-bg-page-dark)}
+  .pagehead{background:linear-gradient(90deg,rgba(27,24,21,.96),rgba(27,24,21,.84))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .boot{display:none!important}
+  .live-dot,.boot-kicker i{animation:none!important}
+}
+
+
+/* ===== P0 精修层 A：状态色语义 / 演示设置弹层 / 右栏信息顺序 / 数字等宽 ===== */
+:root{--ui-sel:var(--ak-gray-100);--ui-sel-2:var(--ak-blue-200);--ui-sel-soft:rgba(83,166,225,.15);--ui-ink-on-sel:var(--ak-ink-1000)}
+body{font-variant-numeric:tabular-nums}
+/* 演示设置：把「重播加载 / 氛围特效 / 设计说明」收进右上角弹层，不再与业务操作同级 */
+.demo-set{position:relative;display:inline-flex;align-items:center;flex:none}
+.demo-btn{display:inline-flex;align-items:center;gap:clamp(5px,.32vw,10px);height:clamp(30px,1.75vw,52px);padding:0 clamp(9px,.6vw,18px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}
+.demo-btn::after{content:"\25BE";font-size:.86em;opacity:.7}
+.demo-btn:hover,.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100);background:var(--ui-sel-soft)}
+.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100)}
+.demo-pop{position:absolute;right:0;top:calc(100% + clamp(6px,.4vw,12px));z-index:90;display:none;flex-direction:column;gap:clamp(9px,.65vw,18px);width:clamp(260px,17vw,460px);padding:clamp(11px,.85vw,22px) clamp(12px,.95vw,24px);background:color-mix(in srgb,var(--ak-ink-900) 96%,transparent);border:1px solid var(--ak-border-inverse);border-top:2px solid var(--ak-blue-200);box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:left;white-space:normal}
+.demo-set.is-open .demo-pop{display:flex}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);color:var(--ak-gray-300)}
+.demo-row .demo-k{white-space:nowrap}
+.demo-row .demo-ctl{height:clamp(26px,1.55vw,46px)!important;min-width:0;padding:0 clamp(8px,.5vw,16px)!important;font-size:clamp(12px,0.625vw,21px)!important;white-space:nowrap;flex:none}
+.demo-note-t{padding-top:clamp(6px,.45vw,13px);border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:clamp(10px,.55vw,17px);letter-spacing:.12em;color:var(--ak-gray-400)}
+.demo-note{display:block;margin:0;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);line-height:1.65;color:var(--ak-gray-400);text-align:left}
+/* 右栏：告警置顶 → 当前任务 → 日志（默认折叠，可展开） */
+.rc-flow{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;grid-template-columns:none!important;gap:1px!important}
+.rc-flow>.panel{flex:1 1 0!important;min-height:0!important}
+.rc-flow>.panel.rc-alerts{flex:0 1 auto!important;max-height:46%!important}
+.rc-flow>.panel.rc-log{flex:0 0 auto!important}
+.panel.rc-folded{flex:0 0 auto!important;height:auto!important;min-height:0!important}
+.panel.rc-folded>*:not(.panel-head):not(.ph):not(header){display:none!important}
+.rc-fold-btn{margin-left:auto;flex:none;height:clamp(22px,1.3vw,38px);padding:0 clamp(7px,.5vw,15px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(10px,.56vw,18px);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.rc-fold-btn:hover,.rc-fold-btn:focus-visible{border-color:var(--ak-blue-200);color:var(--ak-gray-100);outline:none}
+
+/* 选中 / 当前查看 = 高亮中性 + 冰蓝描边（与琥珀预警、红色异常、阵营主色分开） */
+
+.seg button.is-active{background:var(--ui-sel)!important;border-color:var(--ui-sel)!important;color:var(--ui-ink-on-sel)!important}
+.show-row.is-active{background:var(--ui-sel-soft)!important;box-shadow:inset 3px 0 0 var(--ui-sel-2)!important}
+.pl-zone.is-active .pl-zone-bg{fill:rgba(83,166,225,.10)!important;stroke:var(--ui-sel-2)!important}
+
+
+
+/* ===== P1 精修层：背景图压暗降饱和 · 辅助文字下限 12px ===== */
+.ak-bg__img{filter:saturate(.72) brightness(.68)}
+
+
+/* ===== bg-visibility：蒙版减淡 + 面板/主舞台半透明玻璃，让实景背景透出） ===== */
+.ak-bg__img{opacity:.92!important;filter:saturate(.86) contrast(1.02)!important}
+.ak-bg__mask{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.10) 3px 4px),radial-gradient(120% 80% at 50% 28%,rgba(18,16,14,.18) 0%,rgba(18,16,14,.34) 55%,rgba(18,16,14,.56) 100%),linear-gradient(180deg,rgba(18,16,14,.26),rgba(18,16,14,.42))!important}
+
+.panel{background:color-mix(in srgb,var(--panel) 84%,transparent)!important;backdrop-filter:blur(2px)}
+.plan-body{background:radial-gradient(ellipse at 50% 0%,rgba(179,140,82,.14),rgba(18,16,14,0) 62%)!important}
+
+
+
+/* 中央主舞台透景窗：座席分区图面板降到 34% 不透明，哥特塔楼实景从座席背后透出 */
+.panel.plan-panel{background:color-mix(in srgb,var(--panel) 66%,transparent)!important}
+</style>
+</head>
+<body class="ak-ui ak-ui--dark" data-ak-faction="leithanien">
+<!-- 背景图层：哥特塔楼夜景（B 模式已有背景图，整页低对比环境底图；数据面板为实底） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/莱塔尼亚/leithanien-05-gothic-towers.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+
+<!-- ===== 加载动画：幕布拉开 + 乐池灯逐排点亮 ===== -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="莱塔尼亚歌剧院开场序列">
+  <div class="boot-head">
+    <span><b>LEITHANIEN</b> // NATIONAL OPERA HOUSE</span>
+    <span>SEASON 2026–27 · TERMINAL LTH-OPERA-01 · OVERTURE</span>
+  </div>
+  <div class="boot-arch">
+    <div class="boot-prosc" aria-hidden="true"></div>
+    <div class="boot-pit" id="bootPit" role="progressbar" aria-label="乐池灯点亮进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <div class="boot-title">
+      <span class="boot-kicker"><i aria-hidden="true"></i> LEITHANIEN // SEASON OPENING <span>/</span> 演出季总控</span>
+      <b>莱塔尼亚<em>歌剧院</em></b>
+      <span class="boot-sub">乐池灯逐排点亮 · 大幕提升 · 票务中台接入</span>
+    </div>
+    <div class="boot-curtain boot-curtain--l" aria-hidden="true"></div>
+    <div class="boot-curtain boot-curtain--r" aria-hidden="true"></div>
+  </div>
+  <div class="boot-console">
+    <div class="boot-counter"><b id="bootCount">00</b><span>/ 60 盏乐池灯点亮</span></div>
+    <div class="boot-mid">
+      <div class="boot-meter"><i id="bootMeter"></i></div>
+      <ol class="boot-steps" id="bootSteps" aria-hidden="true"></ol>
+    </div>
+    <div class="boot-foot">
+      <span class="boot-phase" id="bootPhase">乐池供电</span>
+      <span class="boot-hint">CLICK / ESC 跳过</span>
+      <button class="btn btn--ghost btn--sm" type="button" id="btnBootSkip">跳过开场</button>
+    </div>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}</style></noscript>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-arch" viewBox="0 0 32 32"><path d="M6 28V14C6 8 10.5 4 16 4s10 4 10 10v14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 28V15c0-3.6 2.2-6.4 5-6.4s5 2.8 5 6.4v13" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 12v14M12.5 21h7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<header class="topbar">
+  <button class="iconbtn" type="button" aria-label="返回" data-toast="返回歌剧院总览">
+    <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+  </button>
+  <button class="iconbtn" type="button" aria-label="首页" data-toast="返回演出季首页">
+    <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+  </button>
+  <div class="brand">
+    <svg class="brand-mark" aria-hidden="true"><use href="#i-arch"/></svg>
+    <div class="brand-txt">
+      <b>莱塔尼亚国家歌剧院</b>
+      <span class="micro">LEITHANIEN NATIONAL OPERA // SEASON CONTROL</span>
+    </div>
+  </div>
+  <div class="top-mid">
+    <span class="term-chip"><i aria-hidden="true"></i>LTH-OPERA-01</span>
+    <span class="top-status"><i class="live-dot" aria-hidden="true"></i><span id="linkText">票务中台在线 · 今晚 19:30 开演 · 上次同步 18:05</span></span>
+    <span class="clock" id="clock" aria-label="当前时间">18:05:00</span>
+  </div>
+  <div class="top-right">
+    <button class="btn btn--ghost btn--sm" type="button" id="btnReplayBoot" title="重播开场加载动画">重播加载</button>
+    <button class="amb-btn" type="button" id="btnAmbient" aria-pressed="true" title="开关扫描线与氛围效果">氛围 开</button>
+    <button class="iconbtn bell-btn" type="button" aria-label="通知，2 条未读" data-toast="2 条待办：1 场待彩排 · 1 批退票待结算">
+      <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+    </button>
+    <button class="user-chip" type="button" aria-label="当前值班员：演出季总监 01" data-toast="账号：演出季总监 01 · 票务中台">
+      <span class="avatar" aria-hidden="true">01</span>
+      <span>演出季总监</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="pagehead">
+    <div class="title-block">
+      <div class="title-line">
+        <h1>演出季总览</h1>
+        <span class="title-sep" aria-hidden="true"></span>
+        <span class="title-code">LTH-OPERA-01</span>
+      </div>
+      <div class="title-sub">
+        <span>SEASON 2026–27</span><span class="sep" aria-hidden="true">/</span>
+        <span>大歌剧院厅 · 室内乐厅 · 排练剧场</span><span class="sep" aria-hidden="true">/</span>
+        <span>本季票房 1,284.6 万元 · 平均上座 94.2% · 在售 46 场</span><span class="sep" aria-hidden="true">/</span>
+        <span id="syncNote">数据同步于 18:05</span>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="btn btn--ghost" type="button" id="btnExport">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出票房日报
+      </button>
+      <button class="btn btn--primary" type="button" id="btnRefresh">
+        <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新票务
+      </button>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="当前场次关键读数">
+    <article class="stat stat--hero">
+      <div class="stat-top"><span class="stat-label">本场票房</span><span class="micro">GROSS</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdGross" data-final="58.4" data-decimals="1" aria-hidden="true">58.4</span><span class="sr-only">58.4</span><small>万元</small></div>
+      <div class="stat-delta" id="rdGrossD"><b>▲ +12.4%</b><span>较上季同期 · 已结算 52.1 万元</span></div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">上座率</span><span class="micro">ATTENDANCE</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdPct" data-final="93.7" data-decimals="1" aria-hidden="true">93.7</span><span class="sr-only">93.7</span><small>%</small></div>
+      <div class="stat-delta is-ok" id="rdPctD"><b>已售 1,742 席</b><span>余票 56 张 · 包厢余票 0</span></div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">已售席位</span><span class="micro">SEATS SOLD</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdSold" data-final="1742" data-decimals="0" aria-hidden="true">1,742</span><span class="sr-only">1,742</span><small>席</small></div>
+      <div class="stat-delta" id="rdSoldD"><b>占全场 93.7%</b><span>保留 62 席待核销</span></div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">余票</span><span class="micro">REMAINING</span></div>
+      <div class="stat-num"><span class="num-anim" id="rdFree" data-final="56" data-decimals="0" aria-hidden="true">56</span><span class="sr-only">56</span><small>张</small></div>
+      <div class="stat-delta" id="rdFreeD"><b>临场余票</b><span>开演前 2 小时释放</span></div>
+    </article>
+  </section>
+
+  <div class="console">
+    <!-- ===== 左栏：演出日程 / 场次列表 ===== -->
+    <div class="col">
+      <section class="panel panel--fill" aria-labelledby="h-schedule">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-schedule">演出日程</h2><span class="micro">SEASON SCHEDULE</span></div>
+          <div class="panel-extra"><span class="micro">9 场 · 本周 7 场</span></div>
+        </div>
+        <div class="schedule" id="schedule" role="group" aria-label="演出场次列表"></div>
+      </section>
+    </div>
+
+    <!-- ===== 中央主可视化：观众厅座席分区图 ===== -->
+    <div class="col">
+      <section class="panel panel--fill plan-panel" aria-labelledby="h-plan">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-plan">观众厅座席分区图</h2><span class="micro">AUDITORIUM SEATING PLAN · 1,860 席</span></div>
+          <div class="panel-extra">
+            <div class="seg" id="showTabs" role="group" aria-label="切换场次"></div>
+          </div>
+        </div>
+        <div class="plan-toolbar">
+          <div class="seg" id="zoneChips" role="group" aria-label="选择座席分区">
+            <button type="button" data-zone="stalls" class="is-active" aria-pressed="true">池座</button>
+            <button type="button" data-zone="balcony" aria-pressed="false">楼座</button>
+            <button type="button" data-zone="boxes" aria-pressed="false">包厢</button>
+            <button type="button" data-zone="upper" aria-pressed="false">顶层楼座</button>
+          </div>
+          <div class="legend" aria-label="图例">
+            <span><i class="sw sw--sold" aria-hidden="true"></i>已售</span>
+            <span><i class="sw sw--res" aria-hidden="true"></i>保留</span>
+            <span><i class="sw sw--free" aria-hidden="true"></i>空置</span>
+            <span><i class="sw sw--act" aria-hidden="true"></i>选中分区</span>
+          </div>
+        </div>
+        <div class="plan-body">
+          <div class="plan-wrap">
+            <svg class="plan-svg" id="planSvg" viewBox="0 0 1000 540" role="img" aria-label="莱塔尼亚国家歌剧院大歌剧院厅观众厅座席分区平面图：池座、楼座、两侧包厢、顶层楼座"></svg>
+          </div>
+          <div class="zone-strip" id="zoneStrip" aria-live="polite">
+            <div class="zs-name"><b id="zsName">池座</b><span id="zsEn">STALLS</span></div>
+            <div class="zs-stats">
+              <div class="zs-stat"><span>票价区间</span><b id="zsPrice">280–880 元</b></div>
+              <div class="zs-stat"><span>上座率</span><b id="zsPct">98.3%</b></div>
+              <div class="zs-stat"><span>已售 / 保留 / 余票</span><b id="zsMix">952 / 10 / 6</b></div>
+              <div class="zs-stat"><span>分区票房</span><b id="zsGross">约 51.2 万元</b></div>
+            </div>
+            <div class="zs-right">
+              <span class="zs-hint" id="zsHint">点击分区看票价与上座 · 悬停座位看排号座号</span>
+              <button class="btn btn--ghost btn--sm" type="button" id="btnZoneDetail">分区详情</button>
+            </div>
+            <div class="zs-bar" aria-hidden="true"><i id="zsBar" style="width:98.3%"></i></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 右列：票房进度 / 舞台机械与幕布 / 异常情报 ===== -->
+    <div class="rcol">
+      <section class="panel" aria-labelledby="h-box">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-box">票房进度</h2><span class="micro">BOX OFFICE</span></div>
+          <span class="micro" id="boxShow">A 场 · 今晚 19:30</span>
+        </div>
+        <div class="panel-body">
+          <div class="box-top">
+            <div class="box-pct"><span id="boxPct">93.7</span><small>%</small></div>
+            <div class="box-meta"><b id="boxGross">58.4 万元</b><span id="boxSub">目标 60.0 万元 · 已回款 52.1 万元</span></div>
+          </div>
+          <div class="bar bar--lg" aria-hidden="true"><i id="boxBar" style="width:93.7%"></i></div>
+          <div class="mix">
+            <div><span>已售</span><b id="boxSold">1,742</b></div>
+            <div><span>保留</span><b id="boxRes">62</b></div>
+            <div><span>余票</span><b id="boxFree">56</b></div>
+          </div>
+          <div class="channels" aria-label="售票渠道占比">
+            <div class="ch"><span>线上渠道</span><span class="ch-bar" aria-hidden="true"><i style="width:68%"></i></span><b>68%</b></div>
+            <div class="ch"><span>票房窗口</span><span class="ch-bar" aria-hidden="true"><i style="width:21%"></i></span><b>21%</b></div>
+            <div class="ch"><span>会员预留</span><span class="ch-bar" aria-hidden="true"><i style="width:11%"></i></span><b>11%</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-stage">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-stage">舞台机械与幕布</h2><span class="micro">STAGE RIGGING</span></div>
+          <button class="btn btn--ghost btn--sm" type="button" id="btnCurtain" aria-pressed="false">幕布预演</button>
+        </div>
+        <div class="panel-body">
+          <div class="mech">
+            <div class="mech-row">
+              <span class="mech-name"><b>大幕</b><em>MAIN CURTAIN · 对开</em></span>
+              <span class="mech-val" id="mechCurtainVal">0%</span>
+              <span class="tag tag--on" id="mechCurtainTag">闭合</span>
+            </div>
+            <div class="mech-row">
+              <span class="mech-name"><b>乐池升降台</b><em>PIT LIFT</em></span>
+              <span class="mech-val">-1.2 m</span>
+              <span class="tag tag--on">就位</span>
+            </div>
+            <div class="mech-row">
+              <span class="mech-name"><b>吊杆 1 号 · 布景</b><em>FLY BAR 01</em></span>
+              <span class="mech-val">+8.4 m</span>
+              <span class="tag tag--on">就位</span>
+            </div>
+            <div class="mech-row">
+              <span class="mech-name"><b>吊杆 3 号 · 灯光</b><em>FLY BAR 03</em></span>
+              <span class="mech-val">+6.0 m</span>
+              <span class="tag tag--reh">检修中</span>
+            </div>
+            <div class="mech-row">
+              <span class="mech-name"><b>旋转台</b><em>TURNTABLE</em></span>
+              <span class="mech-val">0°</span>
+              <span class="tag tag--on">待机</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--fill" aria-labelledby="h-alert">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-alert">异常情报</h2><span class="micro">HOUSE ALERTS</span></div>
+          <span class="tag tag--out" id="alertCount">3 项待处理</span>
+        </div>
+        <div class="panel-body">
+          <div class="alerts" id="alertList">
+            <div class="alert-row" data-alert>
+              <div class="alert-main">
+                <div class="alert-head"><span class="alert-time">18:02</span><b>迟到入场引导 · 2 批观众</b></div>
+                <span class="alert-desc">北侧 3 号门 · 第 1 幕开始后由引座员带入</span>
+              </div>
+              <span class="alert-lv alert-lv--mid">[B]</span>
+              <button class="btn btn--ghost btn--sm" type="button">处理</button>
+            </div>
+            <div class="alert-row" data-alert>
+              <div class="alert-main">
+                <div class="alert-head"><span class="alert-time">17:48</span><b>吊杆 3 号编码器检修</b></div>
+                <span class="alert-desc">灯光组 · 预计 18:40 完成，已挂检修牌</span>
+              </div>
+              <span class="alert-lv alert-lv--high">[A]</span>
+              <button class="btn btn--ghost btn--sm" type="button">处理</button>
+            </div>
+            <div class="alert-row" data-alert>
+              <div class="alert-main">
+                <div class="alert-head"><span class="alert-time">17:21</span><b>退票待结算 · 2 笔</b></div>
+                <span class="alert-desc">财务复核 · 合计 1,160 元，开演前完成</span>
+              </div>
+              <span class="alert-lv alert-lv--low">[C]</span>
+              <button class="btn btn--ghost btn--sm" type="button">处理</button>
+            </div>
+          </div>
+          <div class="empty" id="alertEmpty" hidden>
+            <svg class="empty-ico" aria-hidden="true"><use href="#i-check"/></svg>
+            <b>当前没有待处理异常</b>
+            <p>本场演出相关的迟到引导、设备检修与退票结算均已处理完毕。新异常上报后将自动出现在此处。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>证据标注：配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值；背景图：leithanien-05-gothic-towers.png。本页为演示页面，机构、编号与数据均为演示内容。</span>
+    <span><b>LEITHANIEN NATIONAL OPERA</b> // LTH-OPERA-01</span>
+  </footer>
+</main>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <div class="panel-title"><h2 id="drawerTitle">分区详情</h2><span class="micro" id="drawerMicro">ZONE DETAIL</span></div>
+    <button class="iconbtn" type="button" id="btnDrawerClose" aria-label="关闭详情">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="seat-tip" id="seatTip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  /* ================= data ================= */
+  var STATUS_LABEL = { on_sale: '售票中', soon: '即将开演', soldout: '售罄', rehearsal: '彩排', ended: '已结束' };
+  var SHOWS = [
+    { id: 'LTH-2627-041', title: '琥珀变奏曲', composer: '艾德蒙·瓦尔特', conductor: '卢卡斯·维恩', cast: '女高音 伊莎贝尔·克劳斯', hall: '大歌剧院厅', md: '12-24', time: '19:30', date: '2026-12-24', duration: '2 小时 35 分（含中场）', price: '120–680 元', total: 1860, sold: 1742, res: 62, gross: '58.4 万元', status: 'soon', plan: 'A', note: '今晚开演，18:45 开放检票；余票 56 张，其中顶层楼座余票 30 张，包厢已无余票。' },
+    { id: 'LTH-2627-044', title: '双塔挽歌', composer: '塞西莉亚·朗', conductor: '卢卡斯·维恩', cast: '男中音 马库斯·霍夫', hall: '大歌剧院厅', md: '12-26', time: '19:30', date: '2026-12-26', duration: '2 小时 20 分', price: '100–620 元', total: 1860, sold: 1451, res: 74, gross: '46.2 万元', status: 'on_sale', plan: 'B', note: '售票中，本周新增售出 186 席；合唱团声部席位已全部预留，顶层楼座余票最多。' },
+    { id: 'LTH-2627-039', title: '无词歌 · 钢琴独奏夜', composer: '卡尔·冯·霍恩', conductor: '无（独奏）', cast: '钢琴 安娜·魏斯', hall: '室内乐厅', md: '12-25', time: '20:00', date: '2026-12-25', duration: '1 小时 45 分', price: '120–480 元', total: 620, sold: 620, res: 0, gross: '21.8 万元', status: 'soldout', plan: null, note: '已售罄，候补登记 34 人；12-25 18:30 开放入场。' },
+    { id: 'LTH-2627-047', title: '玻璃钟楼', composer: '艾德蒙·瓦尔特', conductor: '诺拉·贝克尔', cast: '女中音 索菲亚·朗', hall: '大歌剧院厅', md: '12-31', time: '19:30', date: '2026-12-31', duration: '2 小时 50 分', price: '110–660 元', total: 1860, sold: 1637, res: 84, gross: '54.6 万元', status: 'on_sale', plan: 'C', note: '跨年夜场次，售票中；顶层楼座余票 48 张，池座仅余 51 张。' },
+    { id: 'LTH-2627-036', title: '冬夜协奏曲', composer: '玛蒂尔德·罗森', conductor: '卢卡斯·维恩', cast: '小提琴 丹尼尔·科尔', hall: '室内乐厅', md: '12-24', time: '15:00', date: '2026-12-24', duration: '1 小时 50 分', price: '120–480 元', total: 620, sold: 620, res: 0, gross: '22.4 万元', status: 'ended', plan: null, note: '已结束，实际入场 604 人，上座率 97.4%；场刊已归档。' },
+    { id: 'LTH-2627-049', title: '第七封信', composer: '塞西莉亚·朗', conductor: '诺拉·贝克尔', cast: '男高音 朱利安·莫尔', hall: '排练剧场', md: '12-27', time: '18:00', date: '2026-12-27', duration: '1 小时 30 分', price: '80–260 元', total: 240, sold: 0, res: 24, gross: '0 万元', status: 'rehearsal', plan: null, note: '彩排中，公开售票将于 12-25 10:00 开启；舞台机械联排进行至第 2 幕。' },
+    { id: 'LTH-2627-051', title: '铜管与夜莺', composer: '卡尔·冯·霍恩', conductor: '诺拉·贝克尔', cast: '圆号 菲利普·杜兰', hall: '大歌剧院厅', md: '01-03', time: '19:30', date: '2027-01-03', duration: '2 小时 15 分', price: '160–820 元', total: 1860, sold: 1190, res: 96, gross: '38.8 万元', status: 'on_sale', plan: null, note: '售票中，早鸟票已结束；企业包场预留 120 席待确认。' },
+    { id: 'LTH-2627-033', title: '暮色弥撒', composer: '玛蒂尔德·罗森', conductor: '卢卡斯·维恩', cast: '女高音 伊莎贝尔·克劳斯', hall: '大歌剧院厅', md: '12-20', time: '19:30', date: '2026-12-20', duration: '2 小时 40 分', price: '180–880 元', total: 1860, sold: 1860, res: 0, gross: '62.1 万元', status: 'ended', plan: null, note: '已结束，满座；演出录像已归档至资料室，可供内部调阅。' },
+    { id: 'LTH-2627-053', title: '琴键上的海', composer: '塞西莉亚·朗', conductor: '无（室内乐编制）', cast: '钢琴 安娜·魏斯', hall: '室内乐厅', md: '01-06', time: '20:00', date: '2027-01-06', duration: '1 小时 55 分', price: '120–480 元', total: 620, sold: 322, res: 20, gross: '10.9 万元', status: 'on_sale', plan: null, note: '售票中，开票首周售出 52%；乐评人预留席 20 张。' }
+  ];
+  var SCHED_ORDER = [0, 2, 1, 5, 3, 6, 8, 4, 7];
+
+  /* 三场带座席图的大歌剧院厅场次 */
+  var SEAT_SHOWS = [
+    { key: 'A', showId: 'LTH-2627-041', label: 'A 场', short: '今晚 19:30', gross: '58.4', target: '60.0', paid: '52.1',
+      zones: { stalls: { sold: 952, res: 10, tiers: [680, 340, 160] }, balcony: { sold: 556, res: 24, tiers: [340, 220, 120] }, boxes: { sold: 84, res: 12, tiers: [680] }, upper: { sold: 150, res: 16, tiers: [200, 150, 120] } },
+      rd: { grossB: '▲ +12.4%', grossS: '较上季同期 · 已结算 52.1 万元', pctB: '已售 1,742 席', pctS: '余票 56 张 · 包厢余票 0', soldB: '占全场 93.7%', soldS: '保留 62 席待核销', freeB: '临场余票', freeS: '开演前 2 小时释放' } },
+    { key: 'B', showId: 'LTH-2627-044', label: 'B 场', short: '12-26 19:30', gross: '46.2', target: '58.0', paid: '41.8',
+      zones: { stalls: { sold: 812, res: 14, tiers: [620, 320, 150] }, balcony: { sold: 462, res: 26, tiers: [320, 200, 110] }, boxes: { sold: 62, res: 10, tiers: [620] }, upper: { sold: 115, res: 24, tiers: [180, 130, 100] } },
+      rd: { grossB: '▲ +6.8%', grossS: '较上季同期 · 已结算 41.8 万元', pctB: '已售 1,451 席', pctS: '余票 335 张 · 顶层余票 57', soldB: '占全场 78.0%', soldS: '保留 74 席待核销', freeB: '临场余票', freeS: '开演前 2 小时释放' } },
+    { key: 'C', showId: 'LTH-2627-047', label: 'C 场', short: '12-31 19:30', gross: '54.6', target: '62.0', paid: '49.3',
+      zones: { stalls: { sold: 905, res: 12, tiers: [660, 340, 160] }, balcony: { sold: 538, res: 28, tiers: [340, 220, 120] }, boxes: { sold: 78, res: 12, tiers: [660] }, upper: { sold: 116, res: 32, tiers: [200, 140, 110] } },
+      rd: { grossB: '▲ +9.5%', grossS: '较上季同期 · 已结算 49.3 万元', pctB: '已售 1,637 席', pctS: '余票 139 张 · 包厢余票 6', soldB: '占全场 88.0%', soldS: '保留 84 席待核销', freeB: '临场余票', freeS: '跨年场 · 候补登记 96 人' } }
+  ];
+  var ZONE_KEYS = ['stalls', 'balcony', 'boxes', 'upper'];
+  var ZONE_META = {
+    stalls: { name: '池座', en: 'STALLS', rows: 22, per: 44, tierNames: ['A 档 · 1–6 排', 'B 档 · 7–14 排', 'C 档 · 15–22 排'], gate: '东侧 A 门（1–11 排）· 西侧 B 门（12–22 排）', desc: '池座位于乐池正后方，共 22 排 44 座，正对舞台中轴，为全场票价最高、视线最佳的区域。' },
+    balcony: { name: '楼座', en: 'BALCONY', rows: 12, per: 50, tierNames: ['A 档 · 1–4 排', 'B 档 · 5–8 排', 'C 档 · 9–12 排'], gate: '二层 C 门 · 沿环廊两侧入场', desc: '二层楼座共 12 排 50 座，视线略高，适合观看整体舞台调度与群舞场面。' },
+    boxes: { name: '包厢', en: 'BOXES', tierNames: ['包厢统一票价'], gate: '包厢专用通道 · 由礼宾引导入场', desc: '两侧共 12 间包厢（左 1–6 号、右 1–6 号），每间 8 座，设独立入场通道与衣帽寄存。' },
+    upper: { name: '顶层楼座', en: 'UPPER CIRCLE', rows: 4, per: 49, tierNames: ['A 档 · 1–2 排', 'B 档 · 3 排', 'C 档 · 4 排'], gate: '三层 D 门 · 经东侧楼梯上行', desc: '三层顶层楼座共 4 排 49 座，票价最低，学生票与候补观众优先开放。' }
+  };
+  var GEOM = {
+    stalls: { x: 226, y: 112, w: 548, h: 218, lx: 234, ly: 132 },
+    balcony: { x: 212, y: 340, w: 576, h: 122, lx: 218, ly: 360 },
+    upper: { x: 204, y: 474, w: 592, h: 48, lx: 207, ly: 496 }
+  };
+
+  /* ================= state ================= */
+  var state = { show: 0, zone: 'stalls', curtain: false, status: null };
+
+  /* ================= helpers ================= */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtNum(v, dec) { return dec ? Number(v).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : fmt(v); }
+  function findShow(id) { for (var i = 0; i < SHOWS.length; i++) if (SHOWS[i].id === id) return SHOWS[i]; return SHOWS[0]; }
+  function seatShowIndex(showId) { for (var i = 0; i < SEAT_SHOWS.length; i++) if (SEAT_SHOWS[i].showId === showId) return i; return 0; }
+  function lcg(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2300);
+  }
+
+  /* ================= seat geometry ================= */
+  var SEATS = { stalls: [], balcony: [], boxes: [], upper: [] };
+  function buildSeats() {
+    var r, n, k, side, b, m;
+    m = ZONE_META.stalls;
+    for (r = 1; r <= m.rows; r++) for (n = 1; n <= m.per; n++) SEATS.stalls.push({ row: r, num: n, x: 276.4 + (n - 1) * 10.4, y: 122 + (r - 1) * 9.2 });
+    m = ZONE_META.balcony;
+    for (r = 1; r <= m.rows; r++) for (n = 1; n <= m.per; n++) SEATS.balcony.push({ row: r, num: n, x: 255 + (n - 1) * 10, y: 352 + (r - 1) * 9.2 });
+    m = ZONE_META.upper;
+    for (r = 1; r <= m.rows; r++) for (n = 1; n <= m.per; n++) SEATS.upper.push({ row: r, num: n, x: 260 + (n - 1) * 10, y: 486 + (r - 1) * 9.2 });
+    for (side = 0; side < 2; side++) {
+      for (b = 1; b <= 6; b++) {
+        var by = 126 + (b - 1) * 60;
+        for (k = 0; k < 8; k++) {
+          var rr = Math.floor(k / 4), cc = k % 4;
+          SEATS.boxes.push({ row: b, side: side ? 'R' : 'L', num: k + 1, x: (side ? 816 : 88) + cc * 26, y: by + 18 + rr * 18 });
+        }
+      }
+    }
+  }
+  function zoneCounts(si, z) {
+    var c = SEAT_SHOWS[si].zones[z], total = SEATS[z].length;
+    return { total: total, sold: c.sold, res: c.res, free: total - c.sold - c.res };
+  }
+  function buildStatus(si) {
+    var res = {};
+    ZONE_KEYS.forEach(function (z, zi) {
+      var c = zoneCounts(si, z), arr = [], i;
+      for (i = 0; i < c.sold; i++) arr.push(1);
+      for (i = 0; i < c.res; i++) arr.push(2);
+      while (arr.length < c.total) arr.push(0);
+      var rnd = lcg((si + 1) * 977 + (zi + 1) * 131 + 17);
+      for (i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+      res[z] = arr;
+    });
+    return res;
+  }
+  function seatStatus(z, r, n, side) {
+    var arr = state.status[z], idx;
+    if (z === 'boxes') idx = (side === 'R' ? 48 : 0) + (r - 1) * 8 + (n - 1);
+    else idx = (r - 1) * ZONE_META[z].per + (n - 1);
+    return arr[idx] || 0;
+  }
+  function seatPrice(cfg, z, row) {
+    var t = cfg.zones[z].tiers;
+    if (t.length === 1) return t[0];
+    if (z === 'stalls') return row <= 6 ? t[0] : row <= 14 ? t[1] : t[2];
+    if (z === 'balcony') return row <= 4 ? t[0] : row <= 8 ? t[1] : t[2];
+    return row <= 2 ? t[0] : row <= 3 ? t[1] : t[2];
+  }
+  function priceRange(cfg, z) {
+    var t = cfg.zones[z].tiers;
+    if (t.length === 1) return t[0] + ' 元';
+    return Math.min.apply(null, t) + '–' + Math.max.apply(null, t) + ' 元';
+  }
+  function zoneGross(si, z) {
+    var cfg = SEAT_SHOWS[si], arr = state.status[z], seats = SEATS[z], sum = 0;
+    for (var i = 0; i < seats.length; i++) if (arr[i] === 1) sum += seatPrice(cfg, z, seats[i].row);
+    return sum / 10000;
+  }
+  function showAgg(si) {
+    var sold = 0, res = 0, total = 0;
+    ZONE_KEYS.forEach(function (z) { var c = zoneCounts(si, z); sold += c.sold; res += c.res; total += c.total; });
+    return { sold: sold, res: res, total: total, free: total - sold - res, pct: sold / total * 100 };
+  }
+
+  /* ================= render: seat plan SVG ================= */
+  function seatClass(st) { return st === 1 ? 'seat seat--sold' : st === 2 ? 'seat seat--res' : 'seat seat--free'; }
+  function renderPlan() {
+    var si = state.show, out = '';
+    out += '<defs><clipPath id="stageClip"><rect x="280" y="16" width="440" height="58"/></clipPath></defs>';
+    out += '<rect class="pl-stage" x="280" y="16" width="440" height="58"/>';
+    out += '<path class="pl-arc" d="M246 106 Q500 54 754 106"/>';
+    out += '<text class="pl-pit-label" x="500" y="97" text-anchor="middle">ORCHESTRA PIT · 乐池</text>';
+    out += '<g clip-path="url(#stageClip)" class="pl-curtains' + (state.curtain ? ' is-open' : '') + '">';
+    out += '<rect class="pl-curtain pl-curtain--l" x="282" y="18" width="218" height="54"/>';
+    out += '<rect class="pl-curtain pl-curtain--r" x="500" y="18" width="218" height="54"/>';
+    out += '</g>';
+    out += '<text class="pl-stage-label" x="500" y="51" text-anchor="middle">舞台 · STAGE</text>';
+    /* 池座 / 楼座 / 顶层楼座 */
+    ['stalls', 'balcony', 'upper'].forEach(function (z) {
+      var g = GEOM[z], meta = ZONE_META[z], seats = SEATS[z], arr = state.status[z], i;
+      out += '<g class="pl-zone' + (state.zone === z ? ' is-active' : '') + '" data-zone="' + z + '">';
+      out += '<rect class="pl-zone-bg" x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '"/>';
+      for (i = 0; i < seats.length; i++) {
+        out += '<circle class="' + seatClass(arr[i]) + '" data-z="' + z + '" data-r="' + seats[i].row + '" data-n="' + seats[i].num + '" cx="' + seats[i].x.toFixed(1) + '" cy="' + seats[i].y.toFixed(1) + '" r="3"/>';
+      }
+      out += '<text class="pl-zone-label" x="' + g.lx + '" y="' + g.ly + '">' + meta.name + '</text>';
+      out += '</g>';
+    });
+    /* 包厢：左右各 6 间，每间 8 座 */
+    out += '<g class="pl-zone' + (state.zone === 'boxes' ? ' is-active' : '') + '" data-zone="boxes">';
+    for (var side = 0; side < 2; side++) {
+      for (var b = 1; b <= 6; b++) {
+        var bx = side ? 806 : 36, by = 126 + (b - 1) * 60;
+        out += '<rect class="pl-zone-bg" x="' + bx + '" y="' + by + '" width="158" height="52"/>';
+        out += '<text class="pl-box-label" x="' + (side ? 954 : 44) + '" y="' + (by + 31) + '" text-anchor="' + (side ? 'end' : 'start') + '">' + (side ? '右 ' : '左 ') + b + '</text>';
+        for (var k = 0; k < 8; k++) {
+          var idx = side * 48 + (b - 1) * 8 + k, s = SEATS.boxes[idx];
+          out += '<circle class="' + seatClass(state.status.boxes[idx]) + '" data-z="boxes" data-r="' + b + '" data-n="' + s.num + '" data-s="' + (side ? 'R' : 'L') + '" cx="' + s.x + '" cy="' + s.y + '" r="3"/>';
+        }
+      }
+    }
+    out += '</g>';
+    $('#planSvg').innerHTML = out;
+  }
+
+  /* ================= update: zone strip / readouts / box office ================= */
+  function updateStrip() {
+    var si = state.show, cfg = SEAT_SHOWS[si], z = state.zone, m = ZONE_META[z], c = zoneCounts(si, z), pct = c.sold / c.total * 100;
+    $('#zsName').textContent = m.name;
+    $('#zsEn').textContent = m.en;
+    $('#zsPrice').textContent = priceRange(cfg, z);
+    $('#zsPct').textContent = pct.toFixed(1) + '%';
+    $('#zsMix').textContent = fmt(c.sold) + ' / ' + fmt(c.res) + ' / ' + fmt(c.free);
+    $('#zsGross').textContent = '约 ' + zoneGross(si, z).toFixed(1) + ' 万元';
+    $('#zsBar').style.width = pct.toFixed(1) + '%';
+    $('#zsHint').textContent = m.name + '共 ' + c.total + ' 席 · 悬停座位看排号座号';
+  }
+  var countToken = 0;
+  function runCountUp(instant) {
+    var token = ++countToken;
+    $$('.num-anim').forEach(function (el) {
+      var target = parseFloat(el.getAttribute('data-final')), dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (instant || reduceMotion.matches) { el.textContent = fmtNum(target, dec); return; }
+      var start = null, dur = 380;
+      el.textContent = fmtNum(0, dec);
+      function step(ts) {
+        if (token !== countToken) return;
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmtNum(target * e, dec);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function updateReadouts(instant) {
+    var cfg = SEAT_SHOWS[state.show], a = showAgg(state.show), rd = cfg.rd;
+    var vals = [['#rdGross', cfg.gross, 1], ['#rdPct', a.pct.toFixed(1), 1], ['#rdSold', a.sold, 0], ['#rdFree', a.free, 0]];
+    vals.forEach(function (x) {
+      var el = $(x[0]), sr = el.nextElementSibling;
+      el.setAttribute('data-final', x[1]);
+      el.setAttribute('data-decimals', String(x[2]));
+      if (sr && sr.classList.contains('sr-only')) sr.textContent = fmtNum(parseFloat(x[1]), x[2]);
+    });
+    $('#rdGrossD').innerHTML = '<b>' + rd.grossB + '</b><span>' + rd.grossS + '</span>';
+    $('#rdPctD').innerHTML = '<b>' + rd.pctB + '</b><span>' + rd.pctS + '</span>';
+    $('#rdSoldD').innerHTML = '<b>' + rd.soldB + '</b><span>' + rd.soldS + '</span>';
+    $('#rdFreeD').innerHTML = '<b>' + rd.freeB + '</b><span>' + rd.freeS + '</span>';
+    runCountUp(instant);
+  }
+  function updateBox() {
+    var cfg = SEAT_SHOWS[state.show], a = showAgg(state.show), pct = a.pct.toFixed(1);
+    $('#boxPct').textContent = pct;
+    $('#boxBar').style.width = pct + '%';
+    $('#boxGross').textContent = cfg.gross + ' 万元';
+    $('#boxSub').textContent = '目标 ' + cfg.target + ' 万元 · 已回款 ' + cfg.paid + ' 万元';
+    $('#boxSold').textContent = fmt(a.sold);
+    $('#boxRes').textContent = fmt(a.res);
+    $('#boxFree').textContent = fmt(a.free);
+    $('#boxShow').textContent = cfg.label + ' · ' + cfg.short;
+  }
+
+  /* ================= render: tabs / schedule ================= */
+  function renderTabs() {
+    var html = '';
+    SEAT_SHOWS.forEach(function (c, i) {
+      var on = state.show === i;
+      html += '<button type="button" data-show-i="' + i + '" class="' + (on ? 'is-active' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + c.label + '</b>' + c.short + '</button>';
+    });
+    $('#showTabs').innerHTML = html;
+  }
+  function renderSchedule() {
+    var curId = SEAT_SHOWS[state.show].showId, html = '';
+    SCHED_ORDER.forEach(function (si) {
+      var s = SHOWS[si], pct = s.total ? Math.round(s.sold / s.total * 100) : 0;
+      var active = s.id === curId;
+      html += '<button class="show-row' + (active ? ' is-active' : '') + '" type="button" data-show="' + s.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">';
+      html += '<span class="show-date"><b>' + s.md + '</b><span>' + s.time + '</span></span>';
+      html += '<span class="show-main">';
+      html += '<span class="show-title"><b>' + s.title + '</b>' + (s.plan ? '<span class="show-plan">座席图</span>' : '') + '</span>';
+      html += '<span class="show-meta">' + s.composer + ' · ' + s.hall + '</span>';
+      html += '<span class="show-foot"><span class="show-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span><span class="show-pct">' + pct + '%</span><span class="tag tag--' + s.status + '">' + STATUS_LABEL[s.status] + '</span></span>';
+      html += '</span></button>';
+    });
+    $('#schedule').innerHTML = html;
+  }
+
+  /* ================= interactions ================= */
+  function selectShow(i, instant) {
+    if (i === state.show) { renderTabs(); return; }
+    state.show = i;
+    state.status = buildStatus(i);
+    renderPlan();
+    updateStrip();
+    updateReadouts(instant);
+    updateBox();
+    renderTabs();
+    renderSchedule();
+  }
+  function selectZone(z) {
+    if (!ZONE_META[z]) return;
+    state.zone = z;
+    $$('#zoneChips button').forEach(function (b) {
+      var on = b.getAttribute('data-zone') === z;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#planSvg g.pl-zone').forEach(function (g) { g.classList.toggle('is-active', g.getAttribute('data-zone') === z); });
+    updateStrip();
+  }
+
+  /* ================= drawer ================= */
+  var drawerOpen = false, drawerReturn = null;
+  function kv(k, v, mono) { return '<div><dt>' + k + '</dt><dd' + (mono ? ' class="mono"' : '') + '>' + v + '</dd></div>'; }
+  function openDrawer(title, micro, html, opener) {
+    $('#drawerTitle').textContent = title;
+    $('#drawerMicro').textContent = micro;
+    $('#drawerBody').innerHTML = html;
+    var active = document.activeElement;
+    drawerReturn = opener || (active && active !== document.body ? active : $('#btnZoneDetail'));
+    $('#drawer').classList.add('is-open');
+    $('#drawer').setAttribute('aria-hidden', 'false');
+    $('#drawerScrim').classList.add('is-open');
+    document.addEventListener('keydown', drawerKey, true);
+    drawerOpen = true;
+    try { $('#drawer').focus({ preventScroll: true }); } catch (e) { $('#drawer').focus(); }
+  }
+  function closeDrawer() {
+    if (!drawerOpen) return;
+    drawerOpen = false;
+    $('#drawer').classList.remove('is-open');
+    $('#drawer').setAttribute('aria-hidden', 'true');
+    $('#drawerScrim').classList.remove('is-open');
+    document.removeEventListener('keydown', drawerKey, true);
+    if (drawerReturn && drawerReturn.focus) { try { drawerReturn.focus({ preventScroll: true }); } catch (e) { drawerReturn.focus(); } }
+    drawerReturn = null;
+  }
+  function drawerKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === 'Tab') {
+      var f = $$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])', $('#drawer')).filter(function (el) { return el.offsetParent !== null && !el.disabled; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === $('#drawer'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function openZoneDrawer(opener) {
+    var si = state.show, cfg = SEAT_SHOWS[si], z = state.zone, m = ZONE_META[z], c = zoneCounts(si, z), pct = c.sold / c.total * 100, s = findShow(cfg.showId);
+    var tiers = cfg.zones[z].tiers, tierHtml = '';
+    tiers.forEach(function (p, i) { tierHtml += '<span class="tier">' + (m.tierNames[i] || ('档位 ' + (i + 1))) + ' <b>' + p + ' 元</b></span>'; });
+    var html = '<dl class="kv">';
+    html += kv('所属场次', cfg.label + ' · ' + s.title);
+    html += kv('分区', m.name + ' · ' + m.en);
+    html += kv('座位数', fmt(c.total) + ' 席', true);
+    html += kv('票价区间', priceRange(cfg, z));
+    html += kv('已售', fmt(c.sold) + ' 席', true);
+    html += kv('保留', fmt(c.res) + ' 席', true);
+    html += kv('余票', fmt(c.free) + ' 席', true);
+    html += kv('上座率', pct.toFixed(1) + '%', true);
+    html += '</dl>';
+    html += '<div class="d-block"><div class="d-block-top"><span>分区上座进度</span><b>' + fmt(c.sold) + ' / ' + fmt(c.total) + ' 席</b></div><div class="bar" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%"></i></div></div>';
+    html += '<div class="d-block"><div class="d-block-top"><span>分区票房估算</span><b>约 ' + zoneGross(si, z).toFixed(1) + ' 万元</b></div><div class="tiers">' + tierHtml + '</div></div>';
+    html += '<div class="d-block"><div class="d-note">' + m.desc + ' 入场通道：' + m.gate + '。</div></div>';
+    openDrawer(m.name + ' · 分区详情', m.en + ' / ZONE DETAIL', html, opener);
+  }
+  function openSeatDrawer(c, opener) {
+    var z = c.getAttribute('data-z'), r = parseInt(c.getAttribute('data-r'), 10), n = parseInt(c.getAttribute('data-n'), 10), side = c.getAttribute('data-s');
+    var st = seatStatus(z, r, n, side), cfg = SEAT_SHOWS[state.show], m = ZONE_META[z], s = findShow(cfg.showId);
+    var isBox = z === 'boxes';
+    var label = isBox ? ((side === 'R' ? '右 ' : '左 ') + r + ' 号包厢 · ' + pad2(n) + ' 座') : (m.name + ' ' + r + ' 排 ' + pad2(n) + ' 座');
+    var stTxt = st === 1 ? '已售' : st === 2 ? '保留（待核销）' : '空置可售';
+    var price = seatPrice(cfg, z, r);
+    var html = '<dl class="kv">';
+    html += kv('所属场次', cfg.label + ' · ' + s.title);
+    html += kv('分区', m.name + ' · ' + m.en);
+    html += kv('座位', label);
+    html += kv('票面价', price + ' 元', true);
+    html += kv('座位状态', stTxt);
+    html += kv('入场通道', m.gate);
+    html += '</dl>';
+    html += '<div class="d-block"><div class="d-note">' + (st === 1 ? '该座位已售出，票务中台已锁定；如需改签或退票，请前往票务窗口办理并同步更新座席图。' : st === 2 ? '该座位为保留席（赞助商 / 乐评人 / 企业包场），开演前 4 小时未核销将自动释放为可售。' : '该座位当前空置可售，可在票务窗口或线上渠道直接出票。') + '</div></div>';
+    openDrawer(label, 'SEAT DETAIL / 座位详情', html, opener);
+  }
+  function openShowDrawer(s, opener) {
+    var pct = s.total ? s.sold / s.total * 100 : 0;
+    var html = '<dl class="kv">';
+    html += kv('场次编号', s.id, true);
+    html += kv('剧目', s.title);
+    html += kv('作曲', s.composer);
+    html += kv('指挥', s.conductor);
+    html += kv('主演', s.cast);
+    html += kv('演出厅', s.hall);
+    html += kv('开演时间', s.date + ' ' + s.time, true);
+    html += kv('时长', s.duration);
+    html += kv('票价', s.price, true);
+    html += kv('售票进度', fmt(s.sold) + ' / ' + fmt(s.total) + ' 席', true);
+    html += kv('票房', s.gross, true);
+    html += kv('状态', STATUS_LABEL[s.status]);
+    html += '</dl>';
+    html += '<div class="d-block"><div class="d-block-top"><span>售票进度</span><b>' + pct.toFixed(1) + '%</b></div><div class="bar" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%"></i></div></div>';
+    html += '<div class="d-block"><div class="d-note">' + s.note + (s.plan ? '' : ' 该场次未接入观众厅座席图，可在「大歌剧院厅」A / B / C 三场中查看座席分区。') + '</div></div>';
+    openDrawer(s.title + ' · 场次详情', 'PERFORMANCE RECORD', html, opener);
+  }
+
+  /* ================= seat tooltip ================= */
+  var tipEl = $('#seatTip');
+  function hideTip() { tipEl.classList.remove('is-show'); }
+  function positionTip(x, y) {
+    var w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    var left = x + 14, top = y - h - 12;
+    if (left + w > window.innerWidth - 6) left = x - w - 14;
+    if (left < 4) left = 4;
+    if (top < 4) top = y + 18;
+    tipEl.style.left = left + 'px';
+    tipEl.style.top = top + 'px';
+  }
+  function showSeatTip(c, x, y) {
+    var z = c.getAttribute('data-z'), r = parseInt(c.getAttribute('data-r'), 10), n = parseInt(c.getAttribute('data-n'), 10), side = c.getAttribute('data-s');
+    var st = seatStatus(z, r, n, side), cfg = SEAT_SHOWS[state.show], m = ZONE_META[z];
+    var label = z === 'boxes' ? ((side === 'R' ? '右 ' : '左 ') + r + ' 号包厢 ' + pad2(n) + ' 座') : (m.name + ' ' + r + ' 排 ' + pad2(n) + ' 座');
+    var stCls = st === 1 ? 'st--sold' : st === 2 ? 'st--res' : 'st--free', stTxt = st === 1 ? '已售' : st === 2 ? '保留' : '空置';
+    tipEl.innerHTML = '<b>' + label + '</b><em> · ' + seatPrice(cfg, z, r) + ' 元</em><span class="st ' + stCls + '">' + stTxt + '</span>';
+    tipEl.classList.add('is-show');
+    positionTip(x, y);
+  }
+
+  /* ================= events ================= */
+  var planSvg = $('#planSvg');
+  planSvg.addEventListener('mousemove', function (e) {
+    var c = e.target && e.target.closest ? e.target.closest('circle[data-r]') : null;
+    if (!c) { hideTip(); return; }
+    showSeatTip(c, e.clientX, e.clientY);
+  });
+  planSvg.addEventListener('mouseleave', hideTip);
+  planSvg.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    hideTip();
+    var seat = t.closest('circle[data-r]');
+    if (seat) {
+      selectZone(seat.getAttribute('data-z'));
+      openSeatDrawer(seat, $('#btnZoneDetail'));
+      return;
+    }
+    var g = t.closest('g[data-zone]');
+    if (g) selectZone(g.getAttribute('data-zone'));
+  });
+  $('#zoneChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-zone]') : null;
+    if (b) selectZone(b.getAttribute('data-zone'));
+  });
+  $('#showTabs').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-show-i]') : null;
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-show-i'), 10);
+    if (i === state.show) return;
+    selectShow(i, false);
+    toast('已切换至 ' + SEAT_SHOWS[i].label + ' · ' + findShow(SEAT_SHOWS[i].showId).title + ' 座席图');
+  });
+  $('#schedule').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.show-row') : null;
+    if (!b) return;
+    var s = findShow(b.getAttribute('data-show'));
+    if (s.plan) {
+      var i = seatShowIndex(s.id);
+      if (i !== state.show) { selectShow(i, false); toast('已切换至 ' + SEAT_SHOWS[i].label + ' · ' + s.title + ' 座席图'); }
+      else toast('当前已是 ' + SEAT_SHOWS[i].label + ' · ' + s.title + ' 座席图');
+    } else {
+      openShowDrawer(s, b);
+    }
+  });
+  $('#btnZoneDetail').addEventListener('click', function () { openZoneDrawer(this); });
+  $('#btnDrawerClose').addEventListener('click', closeDrawer);
+  $('#drawerScrim').addEventListener('click', closeDrawer);
+
+  $('#btnCurtain').addEventListener('click', function () {
+    state.curtain = !state.curtain;
+    this.setAttribute('aria-pressed', state.curtain ? 'true' : 'false');
+    this.textContent = state.curtain ? '幕布复位' : '幕布预演';
+    var grp = $('#planSvg .pl-curtains');
+    if (grp) grp.classList.toggle('is-open', state.curtain);
+    $('#mechCurtainVal').textContent = state.curtain ? '100%' : '0%';
+    var tag = $('#mechCurtainTag');
+    tag.textContent = state.curtain ? '预演开启' : '闭合';
+    tag.className = 'tag ' + (state.curtain ? 'tag--soon' : 'tag--on');
+    toast(state.curtain ? '大幕预演：已提升至 +9.0 m，乐池灯同步点亮' : '大幕复位：已闭合，等待 19:25 正式提升');
+  });
+
+  $('#alertList').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    var row = btn.closest('.alert-row');
+    if (!row || row.classList.contains('is-done')) return;
+    row.classList.add('is-done');
+    btn.disabled = true;
+    btn.textContent = '已处理';
+    var lv = row.querySelector('.alert-lv');
+    if (lv) { lv.textContent = '[OK]'; lv.className = 'alert-lv alert-lv--low'; }
+    var left = $$('#alertList .alert-row:not(.is-done)').length;
+    var cnt = $('#alertCount');
+    cnt.textContent = left ? left + ' 项待处理' : '全部已处理';
+    cnt.className = 'tag ' + (left ? 'tag--out' : 'tag--ok');
+    if (!left) { $('#alertList').hidden = true; $('#alertEmpty').hidden = false; }
+    toast('已处理：' + row.querySelector('.alert-main b').textContent);
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-toast]') : null;
+    if (t) toast(t.getAttribute('data-toast'));
+  });
+
+  /* 顶栏 / 标题行操作 */
+  var clockEl = $('#clock');
+  function clockTick() {
+    var d = new Date();
+    clockEl.textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function markSync() {
+    var d = new Date(), t = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    $('#syncNote').textContent = '数据同步于 ' + t;
+    $('#linkText').textContent = '票务中台在线 · 今晚 19:30 开演 · 上次同步 ' + t;
+  }
+  $('#btnExport').addEventListener('click', function () { toast('票房日报已生成：LTH-OPERA-01_2026-12-24.csv（演示数据）'); });
+  $('#btnRefresh').addEventListener('click', function () {
+    var main = $('#main');
+    main.classList.add('is-refreshing');
+    setTimeout(function () { main.classList.remove('is-refreshing'); }, 520);
+    markSync();
+    updateReadouts(true);
+    updateStrip();
+    toast('票务数据已同步 · 中台响应 142 ms');
+  });
+  var btnAmb = $('#btnAmbient');
+  btnAmb.addEventListener('click', function () {
+    var on = btnAmb.getAttribute('aria-pressed') !== 'true';
+    btnAmb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnAmb.textContent = on ? '氛围 开' : '氛围 关';
+    document.body.classList.toggle('amb-off', !on);
+    toast(on ? '氛围效果已开启：扫描线 + 背景场景' : '氛围效果已关闭：仅保留纯色底');
+  });
+
+  /* ================= boot：幕布拉开 + 乐池灯逐排点亮 ================= */
+  var bootEl = $('#boot'), bootPit = $('#bootPit'), bootActive = false, bootRaf = 0;
+  var BOOT_STEPS = [{ p: 0, label: '乐池供电' }, { p: 26, label: '灯光编组' }, { p: 52, label: '大幕提升' }, { p: 78, label: '票务中台接入' }];
+  function buildBoot() {
+    var h = '', i, s = '';
+    for (i = 0; i < 60; i++) h += '<span class="boot-lamp"></span>';
+    bootPit.innerHTML = h;
+    BOOT_STEPS.forEach(function (st) { s += '<li class="boot-step"><i></i>' + st.label + '</li>'; });
+    $('#bootSteps').innerHTML = s;
+  }
+  function setBootProgress(p) {
+    var pct = Math.round(p * 100);
+    $('#bootMeter').style.width = pct + '%';
+    bootPit.setAttribute('aria-valuenow', String(pct));
+    if (pct >= 52) bootEl.classList.add('is-open');
+    var lit = Math.round(p * 60), lamps = bootPit.children;
+    for (var i = 0; i < 60; i++) lamps[i].classList.toggle('is-on', i < lit);
+    $('#bootCount').textContent = pad2(lit);
+    var steps = $$('#bootSteps .boot-step'), phase = '';
+    steps.forEach(function (el, idx) {
+      var st = BOOT_STEPS[idx], next = BOOT_STEPS[idx + 1];
+      var done = next ? pct >= next.p : pct >= 100;
+      var active = pct >= st.p && !done;
+      el.classList.toggle('is-done', done);
+      el.classList.toggle('is-active', active);
+      if (active) phase = st.label;
+    });
+    if (pct >= 100) phase = '就绪 · 进入演出季终端';
+    $('#bootPhase').textContent = phase || BOOT_STEPS[0].label;
+  }
+  function finishBoot() {
+    bootActive = false;
+    cancelAnimationFrame(bootRaf);
+    setBootProgress(1);
+    setTimeout(function () {
+      bootEl.classList.add('is-done');
+      setTimeout(function () { bootEl.hidden = true; }, 560);
+    }, 140);
+  }
+  function skipBoot() {
+    if (!bootActive) return;
+    bootActive = false;
+    cancelAnimationFrame(bootRaf);
+    bootEl.classList.add('is-open', 'is-done');
+    setTimeout(function () { bootEl.hidden = true; }, 420);
+  }
+  function runBoot(force) {
+    if (reduceMotion.matches) { bootEl.hidden = true; if (force) toast('已按减弱动态设置跳过开场动画'); return; }
+    var skip = location.search.indexOf('skipintro') >= 0;
+    if (!force && skip) { bootEl.hidden = true; return; }
+    bootEl.hidden = false;
+    bootEl.classList.remove('is-done', 'is-open');
+    setBootProgress(0);
+    bootActive = true;
+    var start = null, dur = 2100;
+    function frame(ts) {
+      if (!bootActive) return;
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      setBootProgress(p);
+      if (p < 1) bootRaf = requestAnimationFrame(frame);
+      else finishBoot();
+    }
+    bootRaf = requestAnimationFrame(frame);
+  }
+  bootEl.addEventListener('click', function () { skipBoot(); });
+  document.addEventListener('keydown', function (e) { if (bootActive) { e.preventDefault(); skipBoot(); } });
+  $('#btnReplayBoot').addEventListener('click', function () { runBoot(true); });
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', function (ev) { if (ev.matches && bootActive) skipBoot(); });
+  if (reduceMotion.addListener) reduceMotion.addListener(function (ev) { if (ev.matches && bootActive) skipBoot(); });
+
+  /* ================= init ================= */
+  buildSeats();
+  buildBoot();
+  state.status = buildStatus(0);
+  renderTabs();
+  renderSchedule();
+  renderPlan();
+  updateStrip();
+  updateBox();
+  updateReadouts(false);
+  clockTick();
+  setInterval(clockTick, 1000);
+  runBoot(false);
+})();
+</script>
+
+<script id="ak-ui-p0">
+/* ===== P0 精修层 B：右栏重排 + 日志折叠 + 演示设置弹层（渐进增强，无依赖） ===== */
+(function () {
+  var CFG = { rc: ".rcol" };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function kids(el, sel) {
+    var out = [], i, c;
+    for (i = 0; i < el.children.length; i++) { c = el.children[i]; if (c.matches && c.matches(sel)) out.push(c); }
+    return out;
+  }
+
+  /* 1) 右栏：告警置顶 → 当前任务 → 日志（默认折叠） */
+  (function () {
+    var rc = CFG.rc ? $(CFG.rc) : null;
+    if (!rc) return;
+    var panels = kids(rc, ".panel");
+    if (panels.length < 2) return;
+    var alerts = [], logs = [], tasks = [];
+    panels.forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (/异常|告警/.test(title)) { alerts.push(p); p.classList.add("rc-alerts"); }
+      else if (/日志/.test(title)) { logs.push(p); p.classList.add("rc-log"); }
+      else { tasks.push(p); }
+    });
+    if (!alerts.length && !logs.length) return;
+    alerts.concat(tasks, logs).forEach(function (p) { rc.appendChild(p); });
+    rc.classList.add("rc-flow");
+    /* 日志默认折叠：右栏的 + 其他栏（如左栏底部）的日志面板一并处理 */
+    $$(".panel").forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (!/日志|签章校验/.test(title) || p.classList.contains("rc-folded")) return;
+      var head = p.querySelector(":scope > .panel-head, :scope > .ph, :scope > header");
+      if (!head) return;
+      p.classList.add("rc-folded");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rc-fold-btn"; btn.textContent = "展开日志";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var folded = p.classList.toggle("rc-folded");
+        btn.setAttribute("aria-expanded", String(!folded));
+        btn.textContent = folded ? "展开日志" : "收起日志";
+      });
+      head.appendChild(btn);
+    });
+  })();
+
+  /* 2) 演示设置弹层：氛围 / 重播加载 / 设计说明 */
+  (function () {
+    var replay = $("#btnReplayBoot");
+    var amb = $("#btnAmbient") || $("#btnAmb");
+    if (!replay && !amb) return;
+    var host = (replay || amb).parentElement;
+    var wrap = document.createElement("div"); wrap.className = "demo-set";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "demo-btn"; btn.textContent = "演示设置";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    var pop = document.createElement("div"); pop.className = "demo-pop"; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "演示设置");
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    host.insertBefore(wrap, replay || amb);
+    function addRow(k, el) {
+      var r = document.createElement("div"); r.className = "demo-row";
+      var s = document.createElement("span"); s.className = "demo-k"; s.textContent = k;
+      r.appendChild(s); if (el) { el.classList.add("demo-ctl"); r.appendChild(el); }
+      pop.appendChild(r);
+    }
+    if (amb) addRow("氛围特效", amb);
+    if (replay) addRow("开场序列", replay);
+    var note = null, spans = $$("span");
+    for (var i = 0; i < spans.length; i++) {
+      var par = spans[i].parentElement;
+      var pc = par ? (par.className || "") + " " + par.tagName : "";
+      if (/foot/i.test(pc) && /PV 帧实测|证据标注/.test(spans[i].textContent || "")) { note = spans[i]; break; }
+    }
+    if (note) {
+      note.classList.add("demo-note");
+      var t = document.createElement("div"); t.className = "demo-note-t"; t.textContent = "设计说明 / 证据标注";
+      pop.appendChild(t); pop.appendChild(note);
+    }
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+})();
+</script>
+</body>
+</html>

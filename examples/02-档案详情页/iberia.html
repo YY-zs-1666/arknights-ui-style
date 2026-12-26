@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科瓦角导灯塔 · 档案详情 | 伊比利亚海事档案馆</title>
+<meta name="description" content="伊比利亚海事档案馆（演示）：科瓦角导灯塔全宗 IBA-LH-1847-023 的档案详情，含概况、沿革、卷内条目检索、海图与航道、技术参数与档案备注。演示页面，非官方设定。">
+<link rel="preload" as="image" href="../../assets/bg/伊比利亚/iberia-03-chart-archive.webp">
+<style>
+/* ============================================================
+   伊比利亚 · 海事档案馆 · 档案详情（reading-detail · 浅色）
+   羊皮纸白 + 石板蓝 + 黄铜细部；衬线展示字；单文件无外链
+   阵营 token 块复制自 assets/factions.css [data-ak-faction="iberia"]
+   配色证据：PV 帧实测（非实机 UI）；动效时长：推断值
+   ============================================================ */
+
+/* ---------- Layer 1 primitive（与 assets/tokens.css 同源） ---------- */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-500:#0795D5;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-track-micro:.14em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-mark:280ms;--ak-dur-mark-edge:300ms;--ak-dur-press:100ms;--ak-dur-mark-read:420ms;--ak-dur-mark-read-delay:420ms;
+  --ak-dur-reveal:500ms;--ak-dur-scramble:600ms;--ak-dur-toast-in:280ms;--ak-dur-toast-out:160ms;
+  --ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;--ak-dur-notice:280ms;--ak-dur-row:320ms;--ak-dur-row-step:38ms;
+}
+/* ---------- Layer 2 阵营皮肤：伊比利亚（factions.css 同源块） ---------- */
+[data-ak-faction="iberia"]{
+  --ak-bg-page:#F0E9DA;--ak-bg-page-dark:#1A1D22;
+  --ak-bg-panel:#F8F3E7;--ak-bg-panel-dark:#23262C;
+  --ak-bg-glass:rgba(20,23,28,.78);
+  --ak-text-primary:#24211C;--ak-text-secondary:#746B5C;
+  --ak-text-inverse:#F4EFE3;--ak-text-inverse-muted:#C3BBA9;
+  --ak-border-hairline:rgba(36,33,28,.16);--ak-border-inverse:rgba(244,239,227,.2);
+  --ak-accent:#3B6387;--ak-accent-strong:#2C4C6A;--ak-accent-deep:#203A52;--ak-accent-soft:rgba(67,104,137,.16);
+  --ak-accent-contrast:#FFFFFF;
+  --ak-font-display:var(--ak-font-serif);
+}
+/* ---------- 页面语义（必须声明在阵营节点上：var() 在声明元素处完成替换，
+   :root 拿不到 body[data-ak-faction] 覆盖的 --ak-*，会把别名解析成无效值） ---------- */
+body[data-ak-faction="iberia"]{
+  --bg:var(--ak-bg-page);--panel:var(--ak-bg-panel);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);--ink-3:var(--ak-gray-500);
+  --inv:var(--ak-text-inverse);--inv-2:var(--ak-text-inverse-muted);
+  --acc:var(--ak-accent);--acc-strong:var(--ak-accent-strong);--acc-deep:var(--ak-accent-deep);--acc-soft:var(--ak-accent-soft);
+  --brass:var(--ak-gold-500);--brass-hi:var(--ak-gold-400);--brass-deep:var(--ak-gold-600);--brass-ink:var(--ak-gold-700);
+  --ok:var(--ak-green-500);--danger:var(--ak-red-500);--warn:var(--ak-orange-500);
+  --line:var(--ak-border-hairline);--line-soft:rgba(36,33,28,.09);--line-strong:rgba(36,33,28,.3);
+  --nav-h:60px;--pad:clamp(16px,3vw,52px);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 82% -4%,rgba(59,99,135,.07),transparent 62%),
+    linear-gradient(90deg,rgba(36,33,28,.035) 1px,transparent 1px),
+    linear-gradient(rgba(36,33,28,.03) 1px,transparent 1px);
+  background-size:auto,72px 72px,72px 72px;
+  font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- 背景图层（B 模式 · 已有背景图：iberia-03-chart-archive.png） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-color:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:radial-gradient(ellipse 36% 40% at 80% 24%,rgba(240,233,218,.3) 0%,rgba(240,233,218,.32) 42%,rgba(240,233,218,.9) 72%,rgba(240,233,218,.945) 100%),linear-gradient(90deg,rgba(36,33,28,.035) 1px,transparent 1px),linear-gradient(rgba(36,33,28,.03) 1px,transparent 1px);background-size:auto,72px 72px,72px 72px}
+.ak-page{position:relative;z-index:1}
+@media (max-width:1100px){.ak-bg__mask{background:linear-gradient(180deg,rgba(240,233,218,.93) 0%,rgba(240,233,218,.95) 100%),linear-gradient(90deg,rgba(36,33,28,.035) 1px,transparent 1px),linear-gradient(rgba(36,33,28,.03) 1px,transparent 1px);background-size:auto,72px 72px,72px 72px}}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+::selection{background:var(--brass);color:var(--ak-ink-1000)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mono{font-family:var(--ak-font-mono);letter-spacing:.08em}
+.micro{font-family:var(--ak-font-condensed);font-size:10px;font-weight:500;letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--ink-2)}
+.num{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+em{font-style:normal}
+svg{display:block}
+.ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+
+/* ---------- 可复用动效套件（内联自 assets/motion.css，色随阵营） ---------- */
+.ak-mk-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:.7em 1.4em;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;letter-spacing:.06em;white-space:nowrap;
+  --mk:var(--acc);--mk-fg:var(--ak-accent-contrast,#FFFFFF);
+  transition:color 120ms var(--ak-ease-mech),border-color 180ms var(--ak-ease-mech),background-color 180ms var(--ak-ease-mech),transform 100ms var(--ak-ease-mech);}
+.ak-mk-btn::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:-12%;right:-24%;background:linear-gradient(90deg,var(--mk) calc(100% - 22px),color-mix(in srgb,var(--mk) 38%,transparent) 100%);transform:translateX(-118%) skewX(-14deg);transform-origin:left center;transition:transform var(--ak-dur-mark) var(--ak-ease-mech);pointer-events:none;will-change:transform}
+.ak-mk-btn::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(var(--mk-fg),var(--mk-fg)) left / 3px 100% no-repeat;opacity:0;pointer-events:none}
+.ak-mk-btn:is(:hover,:focus-visible){color:var(--mk-fg)}
+.ak-mk-btn:is(:hover,:focus-visible)::before{transform:translateX(0) skewX(-14deg)}
+.ak-mk-btn:hover:not([disabled])::after{animation:akEdge var(--ak-dur-mark-edge) var(--ak-ease-mech)}
+.ak-mk-btn:active:not([disabled]){transform:translateY(1px) scale(.985)}
+.ak-mk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ak-mk-btn[disabled]::before{display:none}
+.ak-mk-btn--primary{--mk:var(--inv);--mk-fg:var(--ink);background:var(--acc);border-color:var(--acc);color:var(--inv)}
+.ak-mk-btn--dark{--mk:var(--acc);--mk-fg:var(--inv);background:var(--ink);border-color:var(--ink);color:var(--inv)}
+.ak-mk-btn.is-done::before{animation:akDone 600ms var(--ak-ease-mech)}
+@keyframes akEdge{0%{transform:none;opacity:1}90%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes akDone{0%{transform:translateX(-118%) skewX(-14deg)}45%,60%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(118%) skewX(-14deg)}}
+.ak-mk{position:relative;z-index:0;color:var(--ink)}
+.ak-mk::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.12em;bottom:.08em;background:linear-gradient(90deg,var(--mk,var(--brass-hi)) 0%,var(--mk,var(--brass-hi)) calc(100% - 16px),color-mix(in srgb,var(--mk,var(--brass-hi)) 58%,transparent) 100%);transform:skewX(-9deg) scaleX(1);transform-origin:left center;pointer-events:none;will-change:transform}
+.ak-mk--tight::before{top:.34em;bottom:.2em;left:-.1em;right:-.08em}
+.ak-mk.is-reading::before{animation:akMarkRead var(--ak-dur-mark-read) var(--ak-ease-mech) var(--ak-dur-mark-read-delay) both}
+@keyframes akMarkRead{from{transform:skewX(-9deg) scaleX(0)}to{transform:skewX(-9deg) scaleX(1)}}
+.ak-scramble{display:inline-block;min-width:var(--sc-ch,2ch);font-variant-numeric:tabular-nums;transition:color 200ms var(--ak-ease-mech)}
+.ak-scramble.is-scramble{color:var(--acc)}
+.ak-reveal-in{animation:akCircleIn var(--rv-d,500ms) var(--ak-ease-mech) both;will-change:clip-path}
+@keyframes akCircleIn{from{clip-path:circle(0px at var(--rv-x,50%) var(--rv-y,50%))}to{clip-path:circle(var(--rv-r,150%) at var(--rv-x,50%) var(--rv-y,50%))}}
+.ak-toast{position:fixed;left:50%;bottom:28px;z-index:190;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ink);color:var(--inv);font-weight:600;font-size:13px;letter-spacing:.04em;box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
+.ak-toast::before{content:"";width:6px;height:6px;background:var(--brass-hi);flex:none}
+.ak-toast.is-show{visibility:visible;animation:akWipeIn var(--ak-dur-toast-in) var(--ak-ease-mech)}
+.ak-toast.is-closing{animation:akWipeOut var(--ak-dur-toast-out) var(--ak-ease-mech) both}
+@keyframes akWipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes akWipeOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+.ak-dialog-scrim{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(36,33,28,.55)}
+.ak-dialog{position:relative;width:min(640px,100%);max-height:min(88vh,860px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--ink);box-shadow:6px 6px 0 rgba(36,33,28,.28),0 32px 90px rgba(11,11,13,.25)}
+.ak-dialog-scrim.is-opening{animation:akFadeIn 200ms linear both}
+.ak-dialog-scrim.is-opening .ak-dialog{animation:akPower var(--ak-dur-dialog-in) var(--ak-ease-mech) both}
+.ak-dialog-scrim.is-closing{animation:akFadeOut 160ms linear both}
+.ak-dialog-scrim.is-closing .ak-dialog{animation:akShut var(--ak-dur-dialog-out) var(--ak-ease-mech) both}
+@keyframes akFadeIn{from{opacity:0}}
+@keyframes akFadeOut{to{opacity:0}}
+@keyframes akPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes akShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.ak-notice{display:flex;align-items:baseline;gap:8px;margin-top:8px;padding:6px 10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:13px;line-height:1.6}
+.ak-notice::before{content:"注意";flex:none;padding:0 .5em;background:var(--brass);color:var(--ak-ink-1000);font-size:.78em;font-weight:700;line-height:1.6}
+.ak-notice:not([hidden]){animation:akWipeIn var(--ak-dur-notice) var(--ak-ease-mech) both}
+.ak-rows{display:flex;flex-direction:column}
+.ak-rows > *{position:relative;border-bottom:1px solid var(--line-soft)}
+.ak-rows > *::before{content:"";position:absolute;left:-9px;top:8px;bottom:8px;width:3px;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform 200ms var(--ak-ease-snap)}
+.ak-rows > * > *{transition:transform 250ms var(--ak-ease-snap)}
+.ak-rows > *:hover::before{transform:none}
+.ak-rows > *:hover > *{transform:translateX(6px)}
+.ak-rows.is-stagger > *{animation:akCome var(--ak-dur-row) var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step))}
+@keyframes akCome{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 -2% 0 0)}}
+.ak-tab-expand{transition:background-color 180ms var(--ak-ease-snap),color 180ms var(--ak-ease-snap),border-color 180ms var(--ak-ease-snap),transform 400ms var(--ak-ease-mech)}
+.ak-tab-expand:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .boot{display:none!important}
+  .ak-mk.is-reading::before{animation:none;transform:skewX(-9deg) scaleX(1)}
+  .ak-reveal-in{animation:none;clip-path:none}
+}
+
+/* ---------- 加载动画：卷宗抽匣 · 索书号核验 · 上滑入匣 ---------- */
+.boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px);padding:clamp(16px,2vw,34px) var(--pad);color:var(--ink);overflow:hidden;background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 62% 52% at 50% 44%,rgba(59,99,135,.1),transparent 66%),
+    linear-gradient(90deg,rgba(36,33,28,.045) 1px,transparent 1px),
+    linear-gradient(rgba(36,33,28,.04) 1px,transparent 1px);
+  background-size:auto,48px 48px,48px 48px}
+.boot.is-exit{clip-path:inset(0);animation:bootSlideUp 420ms var(--ak-ease-mech) forwards}
+@keyframes bootSlideUp{to{transform:translateY(-100%);opacity:.6}}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.6vw,12px);letter-spacing:.16em;color:var(--ink-3);border-bottom:1px solid var(--line-soft);padding-bottom:10px;text-transform:uppercase}
+.boot-top b{color:var(--acc-strong);font-weight:600}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,84px);padding:clamp(8px,1.5vh,18px) 0}
+.boot-cab{flex:none;width:clamp(200px,28vw,380px);max-height:60vh}
+.boot-cab svg{width:100%;height:auto;overflow:visible}
+.boot-cab .slot{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.boot-cab .tab{fill:var(--ak-gray-300)}
+.boot-cab .tab.is-on{fill:var(--brass-hi)}
+.boot-cab #bootSpine.is-pull{fill:color-mix(in srgb,var(--panel) 68%,var(--brass-hi))}
+.boot-copy{min-width:0;max-width:clamp(300px,44vw,620px)}
+.boot-kicker{font-family:var(--ak-font-mono);font-size:clamp(10px,.66vw,13px);letter-spacing:.18em;color:var(--acc-strong)}
+.boot-title{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(32px,4.4vw,68px);line-height:1.1;margin-top:6px;letter-spacing:.05em}
+.boot-title em{color:var(--acc-deep)}
+.boot-sub{font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,12px);letter-spacing:.16em;color:var(--ink-3);margin-top:6px}
+.boot-count{display:flex;align-items:baseline;gap:10px;margin-top:clamp(14px,2.2vh,24px);font-family:var(--ak-font-mono);letter-spacing:.1em;color:var(--ink-2);font-size:clamp(10px,.62vw,12px)}
+.boot-count b{font-family:var(--ak-font-display);font-size:clamp(26px,2.6vw,44px);font-weight:800;color:var(--acc-deep);font-variant-numeric:tabular-nums;line-height:1}
+.boot-call{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;font-family:var(--ak-font-mono);font-size:clamp(11px,.86vw,16px);letter-spacing:.04em}
+.boot-call i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.9em;padding:0 3px;border:1px solid var(--line);color:var(--ink-3);transition:color 160ms linear,border-color 160ms linear,background-color 160ms linear}
+.boot-call i.is-ok{color:var(--acc-deep);border-color:var(--acc);background:var(--acc-soft);font-weight:700}
+.boot-call i.sep{border-color:transparent;background:transparent;min-width:.8em;padding:0}
+.boot-steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:var(--ak-font-mono);font-size:clamp(10px,.62vw,13px);letter-spacing:.1em;color:var(--ink-3)}
+.boot-steps li{display:flex;align-items:center;gap:7px;transition:color 160ms linear}
+.boot-steps li::before{content:"";width:7px;height:7px;border:1px solid var(--line-strong);transform:rotate(45deg)}
+.boot-steps li.is-on{color:var(--ink)}
+.boot-steps li.is-on::before{border-color:var(--acc);background:var(--acc-soft)}
+.boot-steps li.is-done{color:var(--acc-strong)}
+.boot-steps li.is-done::before{background:var(--brass);border-color:var(--brass)}
+.boot-phase{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--ak-font-mono);font-size:clamp(11px,.7vw,14px);letter-spacing:.1em}
+.boot-bar{height:3px;background:rgba(36,33,28,.14);margin-top:10px}
+.boot-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc-strong));transform:scaleX(0);transform-origin:left}
+.boot-pct{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(18px,1.8vw,30px);color:var(--acc-deep);font-variant-numeric:tabular-nums}
+.boot-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.56vw,12px);letter-spacing:.12em;color:var(--ink-3);border-top:1px solid var(--line-soft);padding-top:10px}
+.boot-skip{min-height:40px;padding:0 14px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-family:var(--ak-font-mono);font-size:12px;letter-spacing:.08em;transition:background-color 150ms linear,color 150ms linear,border-color 150ms linear}
+.boot-skip:hover{background:var(--acc);border-color:var(--acc);color:var(--inv)}
+
+/* ---------- 滚动进度 + 顶栏 ---------- */
+.scroll-prog{position:fixed;left:0;top:0;z-index:70;width:100%;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.top{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:clamp(6px,1vw,14px);padding:0 var(--pad);background:rgba(36,33,28,.92);color:var(--inv);border-bottom:1px solid var(--line-soft);transition:background-color 220ms linear,border-color 220ms linear;backdrop-filter:blur(10px)}
+.top.is-scrolled{background:var(--ink);border-bottom-color:var(--brass)}
+.tb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;border:1px solid transparent;background:transparent;color:var(--inv-2);font-size:12px;letter-spacing:.06em;transition:color 150ms linear,border-color 150ms linear,background-color 150ms linear,transform 100ms linear}
+.tb-btn:hover{color:var(--inv);border-color:rgba(244,239,227,.24)}
+.tb-btn:active{transform:translateY(1px)}
+.tb-sep{width:1px;height:24px;background:rgba(244,239,227,.2);flex:none}
+.top-brand{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.top-brand b{font-family:var(--ak-font-display);font-weight:800;font-size:15px;letter-spacing:.08em;white-space:nowrap}
+.top-brand span{font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.2em;color:var(--inv-2);white-space:nowrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.top-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--inv-2);white-space:nowrap}
+.top-status i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:stPulse 2.4s ease-in-out infinite}
+@keyframes stPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.top-export{min-height:40px;padding:0 14px;border:1px solid rgba(216,180,67,.65);background:transparent;color:var(--brass-hi);font-size:12px;font-weight:700;letter-spacing:.08em;transition:background-color 150ms linear,color 150ms linear,transform 100ms linear}
+.top-export:hover{background:var(--brass);color:var(--ak-ink-1000)}
+.top-export:active{transform:translateY(1px)}
+
+/* ---------- 入场 ---------- */
+body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;animation-delay:calc(var(--i,0) * 38ms)}
+@keyframes akEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 档案封面（首屏） ---------- */
+.hero{position:relative;max-width:1440px;margin:0 auto;padding:calc(var(--nav-h) + clamp(34px,5.4vw,76px)) var(--pad) clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-ghost{position:absolute;right:clamp(8px,2.6vw,44px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(88px,12vw,190px);line-height:1;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px rgba(36,33,28,.08);pointer-events:none;user-select:none;z-index:0}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.18em;color:var(--acc-strong);text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:2px;background:var(--brass);flex:none}
+.hero h1{margin-top:14px;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(42px,5.8vw,86px);line-height:1.08;letter-spacing:.03em;text-wrap:balance}
+.hero h1 .h1-en{display:block;font-family:var(--ak-font-mono);font-weight:600;font-size:clamp(10px,.9vw,14px);letter-spacing:.3em;color:var(--ink-3);margin-top:clamp(10px,1.2vw,16px)}
+.hero h1 .ak-mk::before{left:-.14em;right:-.16em;top:.38em;bottom:.22em;background:linear-gradient(90deg,var(--mk,var(--brass-hi)) 0%,var(--mk,var(--brass-hi)) calc(100% - 26px),color-mix(in srgb,var(--mk,var(--brass-hi)) 46%,transparent) 100%)}
+.hero h1 .h1-sub{display:block;font-family:var(--ak-font-display);font-weight:600;font-size:clamp(15px,1.4vw,22px);letter-spacing:.1em;color:var(--ak-ink-500);margin-top:6px}
+.hero-lead{margin-top:clamp(14px,1.6vw,22px);max-width:42em;color:var(--ak-ink-500);font-size:clamp(14px,.92vw,16px);line-height:1.85}
+.hero-stats{margin-top:clamp(20px,2.4vw,32px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-stats>div{padding:clamp(10px,1vw,14px) clamp(8px,.7vw,12px);border-left:1px solid var(--line-soft);min-width:0}
+.hero-stats>div:first-child{border-left:0;padding-left:0}
+.hero-stats b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(24px,2.5vw,40px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-stats b i{font-style:normal;font-size:.5em;color:var(--ink-2);margin-left:3px}
+.hero-stats span.lbl{display:block;margin-top:6px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(18px,2.2vw,28px)}
+.hero-emblem{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.hero-emblem .em-svg{width:min(100%,420px);height:auto;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(248,243,231,.82) 0%,rgba(248,243,231,.68) 62%,rgba(240,233,218,.5) 100%)}
+.emblem-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase;border:1px solid var(--line);background:var(--panel);padding:9px 12px;width:min(100%,420px)}
+.emblem-cap b{color:var(--acc-strong);font-weight:600}
+/* 签名细节：光特性节拍图（全站仅此一处） */
+.char-bar{display:flex;align-items:center;gap:10px;width:min(100%,420px);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--ink-2);border:1px solid var(--line);background:var(--panel);padding:8px 12px}
+.char-bar .rhythm{display:flex;flex:1;height:10px;border:1px solid var(--line);background:var(--panel)}
+.char-bar .rhythm i{border-right:1px solid var(--line-soft)}
+.char-bar .rhythm .fl{background:var(--brass-hi)}
+.char-bar .rhythm .oc{background:transparent}
+.char-bar b{color:var(--acc-strong);font-weight:600;white-space:nowrap}
+.char-bar .rhythm{transform:translateY(1px)}
+
+/* ---------- 主体：左目录 + 内容 ---------- */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1440px;margin:0 auto;padding:clamp(8px,1.5vw,20px) var(--pad) clamp(52px,6.5vw,92px)}
+.side{position:sticky;top:calc(var(--nav-h) + 22px);align-self:start;display:flex;flex-direction:column;gap:20px;min-width:0}
+.side-title{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.side-nav{display:flex;flex-direction:column}
+.side-nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 4px 6px 12px;border-left:2px solid transparent;color:var(--ink-2);font-size:14px;transition:color 160ms linear,border-color 160ms linear,background-color 160ms linear}
+.side-nav a .no{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-3);flex:none;width:18px}
+.side-nav a:hover{color:var(--ink);border-left-color:var(--line-strong)}
+.side-nav a.is-active{color:var(--ink);border-left-color:var(--acc);background:linear-gradient(90deg,var(--acc-soft),transparent);font-weight:700}
+.side-nav a.is-active .no{color:var(--acc-strong)}
+.side-card{border:1px solid var(--line);background:var(--panel);padding:14px 14px 18px;position:relative;box-shadow:var(--ak-shadow-hard)}
+.side-card::before{content:"";position:absolute;left:-1px;top:-1px;width:22px;height:3px;background:var(--acc)}
+.side-card h3{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.16em;color:var(--acc-strong);font-weight:600;text-transform:uppercase}
+.side-card dl{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.side-card dl>div{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.5}
+.side-card dt{color:var(--ink-3);flex:none}
+.side-card dd{color:var(--ink);font-family:var(--ak-font-mono);font-size:11px;text-align:right;word-break:break-all}
+.dg-track{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.dg-track .row{display:flex;justify-content:space-between;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-3)}
+.dg-track .row b{color:var(--acc-strong);font-weight:600}
+.dg-bar{height:4px;background:rgba(36,33,28,.14);margin-top:6px}
+.dg-bar i{display:block;height:100%;background:var(--acc);transform-origin:left;animation:dgIn 600ms var(--ak-ease-out) both}
+@keyframes dgIn{from{transform:scaleX(0)}}
+
+.main{min-width:0}
+.sec{padding:clamp(30px,3.8vw,52px) 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--nav-h) + 20px)}
+.sec:first-child{border-top:0;padding-top:clamp(4px,1vw,14px)}
+.sec-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px)}
+.sec-no{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(42px,4.4vw,64px);line-height:.9;color:transparent;-webkit-text-stroke:1px var(--brass);flex:none}
+.sec-titles{min-width:0}
+.sec-titles .kicker{margin-bottom:4px}
+.sec-titles .kicker::before{display:none}
+.sec-titles h2{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(23px,2.5vw,34px);line-height:1.2;letter-spacing:.04em}
+.sec-lead{color:var(--ink-2);font-size:14px;line-height:1.8;max-width:64ch;margin:-4px 0 20px}
+
+/* 01 档案概况 */
+.fields{border-top:1px solid var(--line)}
+.fields .f{display:grid;grid-template-columns:clamp(110px,14vw,180px) minmax(0,1fr);gap:12px;padding:11px 2px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.fields dt{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+.fields dd{font-size:14px;color:var(--ink);line-height:1.7}
+.fields dd .alt{color:var(--ink-3);font-family:var(--ak-font-mono);font-size:12px;margin-left:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:var(--ak-radius-pill);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;font-weight:700;border:1px solid transparent}
+.pill i{width:7px;height:7px;border-radius:50%;flex:none}
+.pill--open{background:rgba(78,172,114,.14);color:var(--ak-green-700);border-color:rgba(78,172,114,.4)}
+.pill--open i{background:var(--ok)}
+.pill--sealed{background:rgba(179,55,46,.12);color:var(--ak-red-600);border-color:rgba(179,55,46,.4)}
+.pill--sealed i{background:var(--danger)}
+.pill--dig{background:rgba(247,154,0,.14);color:var(--ak-ink-600);border-color:rgba(247,154,0,.45)}
+.pill--dig i{background:var(--warn)}
+
+/* 02 沿革记录 */
+.timeline{position:relative;border-left:1px solid var(--line);margin-left:4px}
+.timeline li{position:relative;padding:0 0 26px 26px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;background:var(--bg);border:1px solid var(--acc);transform:rotate(45deg)}
+.timeline li.is-latest::before{background:var(--acc);border-color:var(--acc-strong)}
+.timeline .yr{font-family:var(--ak-font-mono);font-weight:700;font-size:clamp(14px,1.1vw,17px);color:var(--acc-strong);letter-spacing:.06em;white-space:nowrap}
+.timeline h3{font-family:var(--ak-font-display);font-size:17px;font-weight:700;letter-spacing:.03em;margin-top:2px}
+.timeline p{color:var(--ink-2);font-size:14px;line-height:1.8;margin-top:2px;max-width:64ch}
+
+/* 03 卷内条目 */
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.search-form{display:flex;gap:8px;flex-wrap:wrap}
+.search-field{position:relative;flex:1 1 240px;min-width:0}
+.search-field>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3);pointer-events:none}
+.search-field input{width:100%;height:44px;padding:0 12px 0 40px;background:var(--panel);border:1px solid var(--line-strong);color:var(--ink);font-size:14px}
+.search-field input::placeholder{color:var(--ink-3)}
+.search-field input[aria-invalid="true"]{border-color:var(--brass-deep)}
+.search-submit{height:44px;padding:0 22px;font-size:14px;flex:none}
+.filter-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);font-size:13px;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--inv);font-weight:700}
+.chip .cnt{font-family:var(--ak-font-mono);font-size:10px;opacity:.8}
+.seg{position:relative;display:inline-flex;width:min(100%,360px);border:1px solid var(--line-strong);background:var(--panel);padding:3px;flex:none}
+.seg button{position:relative;z-index:1;flex:1 1 0;min-height:38px;border:0;background:transparent;color:var(--ink-2);font-size:13px;white-space:nowrap;transition:color 150ms linear}
+.seg button[aria-pressed="true"]{color:var(--inv);font-weight:700}
+.seg-thumb{position:absolute;top:3px;left:3px;bottom:3px;width:calc((100% - 6px)/4);background:var(--acc);transition:transform 220ms var(--ak-ease-snap);pointer-events:none}
+.seg-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(244,239,227,.35),transparent);transform:translateX(-100%)}
+.seg.is-switching .seg-thumb::after{animation:segSheen 280ms var(--ak-ease-mech)}
+@keyframes segSheen{to{transform:translateX(100%)}}
+.seg[data-idx="1"] .seg-thumb{transform:translateX(100%)}
+.seg[data-idx="2"] .seg-thumb{transform:translateX(200%)}
+.seg[data-idx="3"] .seg-thumb{transform:translateX(300%)}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:2px}
+.item-meta{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
+.item-meta b{color:var(--acc-strong);font-weight:700}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);font-size:12px;transition:color 150ms linear,border-color 150ms linear,background-color 150ms linear,transform 100ms linear}
+.btn-ghost:hover{color:var(--ink);border-color:var(--acc)}
+.btn-ghost:active{transform:translateY(1px)}
+.btn-ghost[disabled]{opacity:.45;cursor:not-allowed}
+.list-head{display:grid;grid-template-columns:96px minmax(0,1.7fr) 64px minmax(0,1fr) 88px 16px;gap:12px;align-items:center;padding:0 12px 8px;border-bottom:1px solid var(--line);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.item-list{padding-left:12px;margin-left:-12px}
+.item-row{display:grid;grid-template-columns:96px minmax(0,1.7fr) 64px minmax(0,1fr) 88px 16px;gap:12px;align-items:center;width:100%;min-height:56px;padding:10px 12px;background:transparent;border:0;color:inherit;text-align:left;transition:background-color 150ms linear}
+.item-row:hover{background:var(--acc-soft)}
+.i-no{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong);white-space:nowrap}
+.i-name{font-size:14px;font-weight:600;min-width:0}
+.i-name small{display:block;font-family:var(--ak-font-mono);font-size:10px;font-weight:400;color:var(--ink-3);letter-spacing:.06em;margin-top:1px}
+.i-cat,.i-date{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.i-cat{font-family:var(--ak-font-mono);letter-spacing:.06em}
+.i-date{font-family:var(--ak-font-mono)}
+.i-go{font-family:var(--ak-font-mono);color:var(--ink-3);text-align:right}
+.state{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:26px 20px;border:1px dashed var(--line-strong);color:var(--ink-2);font-size:14px;line-height:1.75}
+.state strong{color:var(--ink);font-family:var(--ak-font-display);font-size:16px;font-weight:700}
+.state-loading{flex-direction:row;align-items:center;gap:12px;border-style:solid;border-color:var(--line);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3);padding:22px 16px}
+.load-bar{position:relative;width:110px;height:2px;background:rgba(36,33,28,.14);overflow:hidden;flex:none}
+.load-bar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;animation:loadScan 900ms linear infinite}
+@keyframes loadScan{0%{transform:translateX(-100%) scaleX(.4)}100%{transform:translateX(100%) scaleX(.4)}}
+
+/* 04 海图与航道 */
+.chart-wrap{border:1px solid var(--line);background:var(--panel);padding:clamp(8px,1.2vw,14px);margin-bottom:14px;overflow-x:auto;box-shadow:var(--ak-shadow-hard)}
+.chart-map{width:100%;min-width:620px;height:auto}
+.chart-map .clabel{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;fill:var(--ink-3)}
+.chart-map .cname{font-family:var(--ak-font-display);font-size:14px;font-weight:700;fill:var(--ink)}
+.chart-map .cdist{font-family:var(--ak-font-mono);font-size:11px;fill:var(--acc-strong);letter-spacing:.06em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:16px}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px dashed var(--acc);vertical-align:middle;margin-right:6px}
+.legend .l2 i{border-top-style:solid;border-top-color:var(--brass);height:8px;border:1px solid var(--brass);transform:rotate(45deg)}
+.legend span{display:inline-flex;align-items:center}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.site{border:1px solid var(--line);background:var(--panel);padding:16px;position:relative;min-width:0;box-shadow:var(--ak-shadow-hard)}
+.site::before{content:"";position:absolute;left:-1px;top:-1px;width:20px;height:3px;background:var(--brass)}
+.site h3{font-family:var(--ak-font-display);font-size:17px;font-weight:700;letter-spacing:.03em}
+.site .en{font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.14em;color:var(--ink-3);margin-top:3px;text-transform:uppercase}
+.site dl{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.site dl>div{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.5}
+.site dt{color:var(--ink-3);flex:none}
+.site dd{color:var(--ink);font-family:var(--ak-font-mono);font-size:11px;text-align:right}
+
+/* 05 技术参数 */
+.spec-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--panel);box-shadow:var(--ak-shadow-hard);margin-bottom:16px}
+.spec-stats>div{padding:14px 14px 12px;border-left:1px solid var(--line-soft);min-width:0}
+.spec-stats>div:first-child{border-left:0}
+.spec-stats b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:clamp(22px,2.1vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec-stats b i{font-style:normal;font-size:.52em;color:var(--ink-2);margin-left:3px}
+.spec-stats span.lbl{display:block;margin-top:5px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap}
+.spec-table{width:100%;border-collapse:collapse;font-size:14px}
+.spec-table th{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.spec-table td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.6}
+.spec-table td.v{font-family:var(--ak-font-mono);font-size:13px;color:var(--acc-deep);white-space:nowrap}
+.spec-table td.n{color:var(--ink-2);font-size:13px}
+.spec-table tr:hover td{background:var(--acc-soft)}
+
+/* 06 档案备注 */
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.note{border:1px solid var(--line);background:var(--panel);padding:14px;position:relative}
+.note::before{content:"";position:absolute;left:-1px;top:-1px;width:18px;height:3px;background:var(--acc)}
+.note h3{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--acc-strong);text-transform:uppercase}
+.note p{margin-top:8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+.note p b{color:var(--ink)}
+.cite{border:1px solid var(--line-strong);background:var(--ak-bg-panel-dark);color:var(--inv);font-family:var(--ak-font-mono);font-size:12px;letter-spacing:.04em;line-height:1.9;padding:12px 14px;position:relative}
+.cite .micro{color:var(--inv-2)}
+.cite button{position:absolute;right:8px;top:8px;min-height:32px;padding:0 10px;border:1px solid rgba(244,239,227,.3);background:transparent;color:var(--inv-2);font-family:var(--ak-font-mono);font-size:11px;transition:color 150ms linear,border-color 150ms linear}
+.cite button:hover{color:var(--inv);border-color:var(--inv-2)}
+.notes-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.disclaimer{margin-top:14px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);line-height:1.7}
+
+/* ---------- 弹窗 ---------- */
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--ink);color:var(--inv)}
+.dlg-head .t{min-width:0}
+.dlg-head b{font-family:var(--ak-font-display);font-size:16px;font-weight:800;letter-spacing:.04em;display:block;line-height:1.35}
+.dlg-head span{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--inv-2);text-transform:uppercase}
+.dlg-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid transparent;background:transparent;color:var(--inv-2);transition:color 150ms linear,border-color 150ms linear}
+.dlg-x:hover{color:var(--inv);border-color:rgba(244,239,227,.3)}
+.dlg-body{padding:18px 20px 6px}
+.dlg-fields{border-top:1px solid var(--line)}
+.dlg-fields .f{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:9px 2px;border-bottom:1px solid var(--line-soft);font-size:13px}
+.dlg-fields dt{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;padding-top:3px}
+.dlg-fields dd{color:var(--ink);line-height:1.65}
+.dlg-note{margin:12px 0 14px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--acc-soft);font-size:13px;line-height:1.7;color:var(--ink)}
+.err{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px;padding:12px;border:1px solid rgba(179,55,46,.5);background:rgba(179,55,46,.07)}
+.err .code{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.1em;color:var(--ak-red-600);font-weight:700}
+.err p{font-size:13px;color:var(--ink);line-height:1.7}
+.err .ops{display:flex;gap:8px;flex-wrap:wrap}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 20px 18px;border-top:1px solid var(--line)}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line);background:var(--ink);color:var(--inv-2)}
+.foot-in{max-width:1440px;margin:0 auto;padding:clamp(28px,4vw,52px) var(--pad);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.foot-brand b{display:block;font-family:var(--ak-font-display);font-size:18px;font-weight:800;color:var(--inv);letter-spacing:.08em}
+.foot-brand .hdr{margin-top:8px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.18em;color:var(--inv-2);text-transform:uppercase;line-height:2}
+.foot-col h4{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.16em;color:var(--brass-hi);text-transform:uppercase;margin-bottom:10px}
+.foot-col a{display:flex;align-items:center;min-height:34px;font-size:13px;color:var(--inv-2);transition:color 150ms linear}
+.foot-col a:hover{color:var(--inv)}
+.foot-note{font-size:12px;line-height:1.8;color:var(--inv-2)}
+.foot-bar{border-top:1px solid rgba(244,239,227,.14);padding:12px var(--pad);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:rgba(195,187,169,.8);text-transform:uppercase}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-emblem{align-items:flex-start}
+  .layout{grid-template-columns:1fr}
+  .side{position:static;flex-direction:row;flex-wrap:wrap;gap:12px}
+  .side .side-block{flex:1 1 100%}
+  .side-nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side-nav a{border-left:0;border-bottom:2px solid transparent;padding:6px 10px}
+  .side-nav a.is-active{border-left:0;border-bottom-color:var(--acc);background:transparent}
+  .side-nav a.is-active::before{display:none}
+  .notes,.spec-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .list-head{grid-template-columns:84px minmax(0,1.6fr) 88px 16px}
+  .list-head .h-cat,.list-head .h-date{display:none}
+  .item-row{grid-template-columns:84px minmax(0,1.6fr) 88px 16px}
+  .item-row .i-cat,.item-row .i-date{display:none}
+  .sites{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr 1fr}
+  .foot-note{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .top .tb-label{display:none}
+  .top-status{display:none}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats>div:nth-child(2n+1){border-left:0;padding-left:0}
+  .hero-stats>div:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
+  .fields .f{grid-template-columns:1fr;gap:2px}
+  .boot-main{flex-direction:column;gap:14px;overflow:auto}
+  .boot-cab{width:min(62vw,260px)}
+}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="iberia">
+<noscript><style>.boot{display:none!important}</style></noscript>
+
+<!-- ============ 背景图层（B 模式 · 已有背景图：iberia-03-chart-archive.png） ============ -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/伊比利亚/iberia-03-chart-archive.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+
+<!-- 图标 sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9Z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M7 9.5l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10.5V7a5 5 0 0 1 10 0v3.5"/><rect x="5" y="10.5" width="14" height="10"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 21.5 20h-19Z"/><path d="M12 9v5"/><path d="M12 17.2v.6" stroke-width="2.6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l3.5 2.5"/></symbol>
+</svg>
+
+<div class="ak-page">
+<div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+
+<!-- ============ 顶栏 ============ -->
+<header class="top" id="top">
+  <button class="tb-btn" id="topBack" aria-label="返回上一页"><svg class="ic"><use href="#i-back"/></svg></button>
+  <button class="tb-btn" id="topHome" aria-label="回到页首"><svg class="ic"><use href="#i-home"/></svg></button>
+  <span class="tb-sep" aria-hidden="true"></span>
+  <div class="top-brand">
+    <b>伊比利亚海事档案馆</b>
+    <span>IBERIA MARITIME ARCHIVE</span>
+  </div>
+  <div class="top-right">
+    <span class="top-status"><i aria-hidden="true"></i>在线检索 · 全馆 1,482 卷</span>
+    <button class="tb-btn" id="replayBoot"><svg class="ic"><use href="#i-refresh"/></svg><span class="tb-label">重播加载</span></button>
+    <button class="top-export" id="topExport"><svg class="ic" style="vertical-align:-2px"><use href="#i-download"/></svg> 导出档案</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 档案封面 ============ -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-copy enter-item" style="--i:0">
+      <span class="kicker">档案封面 · IBA-LH-1847-023</span>
+      <h1 id="h1">科瓦角<em class="ak-mk ak-mk--tight">导灯塔</em>
+        <span class="h1-en">FARO DE CABO COVA — LIGHTHOUSE FOND</span>
+        <span class="h1-sub">伊比利亚南海岸 · 法罗斯湾西岬 · 1847–1974</span>
+      </h1>
+      <p class="hero-lead">本全宗收纳科瓦角导灯塔自建成至退役移交期间的海图、守灯日志、测绘记录、往来函件与底片影像，共 212 件。灯塔退役后由伊比利亚海事局灯标科整体移交本馆，其中 132 件已完成数字化扫描，受控条目经授权后可调阅完整卷宗。</p>
+      <div class="hero-stats" id="heroStats">
+        <div><b class="ak-scramble" data-final="1847">1847</b><span class="lbl">始建年份 BUILD</span></div>
+        <div><b><span class="ak-scramble" data-final="24">24</span><i>n mile</i></b><span class="lbl">有效光程 RANGE</span></div>
+        <div><b><span class="ak-scramble" data-final="38">38</span><i>次</i></b><span class="lbl">沿革记录 SERVICE</span></div>
+        <div><b><span class="ak-scramble" data-final="212">212</span><i>件</i></b><span class="lbl">卷内条目 ITEMS</span></div>
+      </div>
+      <div class="hero-cta">
+        <button class="ak-mk-btn ak-mk-btn--primary" id="heroApply">申请调阅</button>
+        <button class="ak-mk-btn" id="heroJump">浏览卷内条目</button>
+      </div>
+    </div>
+    <div class="hero-emblem enter-item" style="--i:2" aria-hidden="false">
+      <!-- FIG. 01 罗盘灯标徽记（SVG 重绘，非游戏素材） -->
+      <svg class="em-svg" viewBox="0 0 380 380" role="img" aria-label="科瓦角导灯塔线描徽记：罗盘环内灯塔图形">
+        <circle cx="190" cy="190" r="168" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+        <circle cx="190" cy="190" r="152" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 5"/>
+        <circle cx="190" cy="190" r="118" fill="none" stroke="var(--line)" stroke-width="1"/>
+        <g stroke="var(--brass)" stroke-width="1">
+          <path d="M190 22v18M190 340v18M22 190h18M340 190h18"/>
+          <path d="M88.6 88.6l12.7 12.7M278.7 278.7l12.7 12.7M88.6 291.4l12.7-12.7M278.7 101.3l12.7-12.7" opacity=".7"/>
+        </g>
+        <text x="190" y="58" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:13px;letter-spacing:.3em" fill="var(--acc-strong)">N</text>
+        <!-- 光束扇面（静态） -->
+        <path d="M190 150 120 118v64Z" fill="var(--acc)" opacity=".1"/>
+        <path d="M190 150l70-32v64Z" fill="var(--acc)" opacity=".1"/>
+        <path d="M190 150 120 118M190 150l70-32M190 150l-70 48M190 150l70 48" stroke="var(--acc)" stroke-width="1" opacity=".45"/>
+        <!-- 塔身 -->
+        <g fill="var(--panel)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="miter">
+          <path d="M172 300h36l-6-108h-24Z"/>
+          <path d="M168 192h44l-4-12h-36Z"/>
+          <rect x="176" y="150" width="28" height="30"/>
+          <path d="M172 150h36l-18-14Z"/>
+          <path d="M186 136h8v-10h-8Z"/>
+        </g>
+        <g stroke="var(--ink)" stroke-width="1" opacity=".8">
+          <path d="M176 214h28M174 244h32M172 274h36" opacity=".35"/>
+        </g>
+        <rect x="180" y="156" width="20" height="18" fill="var(--brass-hi)" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M152 300h76" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M144 310h92M158 320h64" stroke="var(--ink)" stroke-width="1" opacity=".45"/>
+        <!-- 十字定位 -->
+        <g stroke="var(--acc)" stroke-width="1" opacity=".7">
+          <path d="M58 190h24M298 190h24"/>
+          <path d="M70 182v16M310 182v16"/>
+        </g>
+      </svg>
+      <div class="emblem-cap">
+        <span>FIG. 01 · 灯标徽记（线描）</span>
+        <b class="num">1:400</b>
+      </div>
+      <!-- 签名细节：光特性节拍图，全站仅一处 -->
+      <div class="char-bar" title="光特性节拍图（示意，非装饰）">
+        <b class="num">Fl(2) W 15s</b>
+        <span class="rhythm" aria-hidden="true">
+          <i class="fl" style="width:9%"></i><i class="oc" style="width:15%"></i>
+          <i class="fl" style="width:9%"></i><i class="oc" style="width:67%"></i>
+        </span>
+        <span>0—15s</span>
+      </div>
+    </div>
+    <span class="hero-ghost" aria-hidden="true">FAROL</span>
+  </section>
+
+  <!-- ============ 主体 ============ -->
+  <div class="layout">
+    <aside class="side">
+      <div class="side-block enter-item" style="--i:1">
+        <div class="side-title"><span>目录 · CONTENTS</span><span class="num">06</span></div>
+        <nav class="side-nav" aria-label="档案目录">
+          <a href="#sec-overview"><span class="no">01</span>档案概况</a>
+          <a href="#sec-service"><span class="no">02</span>沿革记录</a>
+          <a href="#sec-items"><span class="no">03</span>卷内条目</a>
+          <a href="#sec-chart"><span class="no">04</span>海图与航道</a>
+          <a href="#sec-spec"><span class="no">05</span>技术参数</a>
+          <a href="#sec-notes"><span class="no">06</span>档案备注</a>
+        </nav>
+      </div>
+      <div class="side-card enter-item" style="--i:2">
+        <h3>卷宗信息 · REEL</h3>
+        <dl>
+          <div><dt>档案号</dt><dd>IBA-LH-1847-023</dd></div>
+          <div><dt>类别</dt><dd>灯塔 / 南海岸分馆</dd></div>
+          <div><dt>查阅状态</dt><dd>受控（需授权）</dd></div>
+          <div><dt>入藏日期</dt><dd>1974-11-02</dd></div>
+          <div><dt>保管位置</dt><dd>东区 A-14 柜</dd></div>
+        </dl>
+        <div class="dg-track">
+          <div class="row"><span>数字化进度 DIGITIZED</span><b class="num">62%</b></div>
+          <div class="dg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="数字化进度 62%"><i style="width:62%"></i></div>
+          <div class="row"><span class="num">132 / 212 件</span><span class="num">第 9 批</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <!-- 01 档案概况 -->
+      <section class="sec enter-item" id="sec-overview" style="--i:1">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">01</span>
+          <div class="sec-titles">
+            <span class="kicker">档案概况 · OVERVIEW</span>
+            <h2>全宗基本状况</h2>
+          </div>
+        </div>
+        <p class="sec-lead">本卷为单件全宗目录首页，字段以入藏清点与馆藏核对为准。原始载体以纸本与玻璃底片为主，电子件为第 9 批扫描产物。</p>
+        <dl class="fields">
+          <div class="f"><dt>题名</dt><dd>科瓦角导灯塔全宗<span class="alt">FARO DE CABO COVA</span></dd></div>
+          <div class="f"><dt>位置</dt><dd>伊比利亚南海岸 · 法罗斯湾西岬</dd></div>
+          <div class="f"><dt>年代跨度</dt><dd class="num">1847–1974</dd></div>
+          <div class="f"><dt>来源</dt><dd>伊比利亚海事局灯标科 · 科瓦角灯站</dd></div>
+          <div class="f"><dt>载体</dt><dd>纸本 / 玻璃底片 / 铜版图纸 / 扫描电子件</dd></div>
+          <div class="f"><dt>件数</dt><dd>全卷 212 件 · 已数字化 132 件 · 本目次载入 12 条</dd></div>
+          <div class="f"><dt>开放状态</dt><dd><span class="pill pill--sealed"><i aria-hidden="true"></i>受控查阅</span><span class="alt" style="font-size:12px;color:var(--ink-3);margin-left:8px">部分条目需授权</span></dd></div>
+          <div class="f"><dt>核对记录</dt><dd>2026-11-18 完成第 9 批扫描件抽检，缺页 0，模糊件 3 已重扫</dd></div>
+        </dl>
+      </section>
+
+      <!-- 02 沿革记录 -->
+      <section class="sec enter-item" id="sec-service" style="--i:1">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">02</span>
+          <div class="sec-titles">
+            <span class="kicker">沿革记录 · SERVICE RECORD</span>
+            <h2>灯塔大事记</h2>
+          </div>
+        </div>
+        <p class="sec-lead">以下大事记摘自海事局灯标科卷内日志与函件的交叉核对结果，条目编号见「卷内条目」。</p>
+        <ol class="timeline">
+          <li><div class="yr num">1847-11-02</div><h3>建成并首次点亮</h3><p>花岗岩塔身竣工，一级菲涅尔透镜组投入使用，归属法罗斯湾航道管理处值守。</p></li>
+          <li><div class="yr num">1889-05-14</div><h3>加装气动雾号</h3><p>西岬多雾季通航事故率上升，海事局批准加装压缩空气雾号，由锅炉房独立供汽。</p></li>
+          <li><div class="yr num">1912-08-30</div><h3>更换水银浮托旋转装置</h3><p>旧齿轮组磨损导致光周期偏差，改为水银浮托承载，光特性核定为 Fl(2) W 15s。</p></li>
+          <li><div class="yr num">1946-03</div><h3>战损停光</h3><p>灯室玻璃与透镜组受损，灯塔临时停用；守灯日志转入受控管理（见条目 007、008）。</p></li>
+          <li><div class="yr num">1949-06-12</div><h3>临时修复复光</h3><p>以库存透镜代用件复光，照射扇面收窄至原设计的三分之二。</p></li>
+          <li><div class="yr num">1965-10</div><h3>雾号退役</h3><p>无线电导航覆盖航道，气动雾号停用，设备图纸归档本馆。</p></li>
+          <li><div class="yr num">1974-11-02</div><h3>退役移交入藏</h3><p>灯塔由自动化岸标接替，全宗 212 件移交伊比利亚海事档案馆，编为 IBA-LH-1847-023。</p></li>
+          <li class="is-latest"><div class="yr num">2019-04 起</div><h3>数字化工程</h3><p>第 9 批扫描于 2026-11 完成，进度 62%；铜版图纸拟于 2027 年采用多光谱翻拍。</p></li>
+        </ol>
+      </section>
+
+      <!-- 03 卷内条目 -->
+      <section class="sec enter-item" id="sec-items" style="--i:1">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">03</span>
+          <div class="sec-titles">
+            <span class="kicker">卷内条目 · ITEMS</span>
+            <h2>数字化条目检索</h2>
+          </div>
+        </div>
+        <p class="sec-lead">已数字化条目 12 条在此可检（全卷 212 件，未数字化部分见库房调阅单）。点击行内条目查看详情与调阅状态。</p>
+        <div class="tools">
+          <form class="search-form" id="searchForm" role="search">
+            <div class="search-field">
+              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <label class="sr-only" for="searchInput">检索卷内条目</label>
+              <input id="searchInput" type="text" placeholder="按编号、题名或类别检索" autocomplete="off" aria-describedby="searchNotice">
+            </div>
+            <button class="ak-mk-btn ak-mk-btn--primary search-submit" id="searchBtn" type="submit">检索</button>
+            <p class="ak-notice" id="searchNotice" hidden>请输入检索词后再提交，或直接使用下方筛选条件。</p>
+          </form>
+          <div class="filter-row">
+            <div class="chips" role="group" aria-label="类别筛选">
+              <button class="chip ak-tab-expand" type="button" data-cat="all" aria-pressed="true">全部 <span class="cnt">12</span></button>
+              <button class="chip ak-tab-expand" type="button" data-cat="海图" aria-pressed="false">海图 <span class="cnt">3</span></button>
+              <button class="chip ak-tab-expand" type="button" data-cat="日志" aria-pressed="false">日志 <span class="cnt">3</span></button>
+              <button class="chip ak-tab-expand" type="button" data-cat="测绘" aria-pressed="false">测绘 <span class="cnt">2</span></button>
+              <button class="chip ak-tab-expand" type="button" data-cat="信函" aria-pressed="false">信函 <span class="cnt">2</span></button>
+              <button class="chip ak-tab-expand" type="button" data-cat="影像" aria-pressed="false">影像 <span class="cnt">2</span></button>
+            </div>
+            <div class="seg" id="statusSeg" data-idx="0" role="group" aria-label="调阅状态筛选">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button type="button" data-status="all" aria-pressed="true">全部</button>
+              <button type="button" data-status="open" aria-pressed="false">可查阅</button>
+              <button type="button" data-status="dig" aria-pressed="false">数字化中</button>
+              <button type="button" data-status="sealed" aria-pressed="false">受控</button>
+            </div>
+          </div>
+          <div class="meta-row">
+            <p class="item-meta" id="itemMeta">共 <b>12</b> 条 · 可查阅 8 · 数字化中 2 · 受控 2</p>
+            <button class="btn-ghost" id="resetFilters" type="button"><svg class="ic"><use href="#i-refresh"/></svg>清除筛选</button>
+          </div>
+        </div>
+        <div class="list-head" aria-hidden="true">
+          <span>编号</span><span>题名</span><span class="h-cat">类别</span><span class="h-date">成文年代</span><span>状态</span><span></span>
+        </div>
+        <div class="state state-loading" id="stateLoading" hidden>
+          <span class="load-bar" aria-hidden="true"><i></i></span>正在检索馆藏索引 · QUERYING CATALOGUE
+        </div>
+        <div class="state" id="stateEmpty" hidden>
+          <strong>当前筛选组合没有匹配的卷内条目</strong>
+          <span>调整类别或调阅状态，或清除检索词后可重新载入结果。</span>
+          <button class="btn-ghost" id="clearEmpty" type="button"><svg class="ic"><use href="#i-refresh"/></svg>清除筛选</button>
+        </div>
+        <ul class="ak-rows item-list" id="itemList" aria-label="卷内条目列表"></ul>
+      </section>
+
+      <!-- 04 海图与航道 -->
+      <section class="sec enter-item" id="sec-chart" style="--i:1">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">04</span>
+          <div class="sec-titles">
+            <span class="kicker">海图与航道 · CHART &amp; PASSAGE</span>
+            <h2>法罗斯湾灯质分布</h2>
+          </div>
+        </div>
+        <p class="sec-lead">下图依据条目 011 复刻稿绘制，扇面为设计照射方向示意。科瓦角导灯塔与两座附属灯标共同覆盖法罗斯湾进港航道。</p>
+        <div class="chart-wrap">
+          <svg class="chart-map" viewBox="0 0 1000 420" role="img" aria-label="法罗斯湾航道示意图：科瓦角导灯塔、圣玛丽亚岛灯桩与帕洛斯湾后标沿进港主航道分布">
+            <rect x="0" y="0" width="1000" height="420" fill="var(--panel)"/>
+            <g stroke="var(--line-soft)" stroke-width="1">
+              <path d="M0 60h1000M0 130h1000M0 200h1000M0 270h1000M0 340h1000"/>
+              <path d="M90 0v420M250 0v420M410 0v420M570 0v420M730 0v420M890 0v420"/>
+            </g>
+            <path d="M0 340c120-30 200-10 288 30 92 42 150 50 262 44 96-5 140 14 190 46l0 60H0Z" fill="var(--ak-bg-page)" stroke="var(--brass)" stroke-width="1.5"/>
+            <path d="M640 0c26 52 24 96-8 140-28 40-30 78 6 116 26 28 32 46 30 64" fill="none" stroke="var(--brass)" stroke-width="1.5" stroke-dasharray="1 0"/>
+            <path d="M640 0h360v420h-664c-2-18 4-36 30-64 36-38 34-76 6-116-32-44-34-88-8-140Z" fill="var(--ak-bg-page)" stroke="var(--brass)" stroke-width="1.5" opacity=".9"/>
+            <text class="clabel" x="40" y="392">法罗斯湾 · BAY OF FALOS（示意图形为虚构演示）</text>
+            <path d="M120 300 350 232 620 196 840 120" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="8 6"/>
+            <text class="cdist" x="470" y="180">进港主航道 · 18.4 n mile</text>
+            <g>
+              <path d="M120 292l8 14h-16Z" fill="var(--acc)" stroke="var(--acc-deep)"/><circle cx="120" cy="300" r="16" fill="none" stroke="var(--acc)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text class="cname" x="104" y="270">科瓦角导灯塔</text>
+              <text class="clabel" x="104" y="286">Fl(2) W 15s · 24 n mile</text>
+              <path d="M350 224l8 14h-16Z" fill="var(--acc)" stroke="var(--acc-deep)"/>
+              <text class="cname" x="334" y="204">圣玛丽亚岛灯桩</text>
+              <text class="clabel" x="334" y="220">Fl W 6s · 12 n mile</text>
+              <path d="M620 188l8 14h-16Z" fill="var(--acc)" stroke="var(--acc-deep)"/>
+              <text class="cname" x="604" y="168">帕洛斯湾后标</text>
+              <text class="clabel" x="604" y="184">Oc W 4s · 9 n mile</text>
+              <circle cx="840" cy="120" r="5" fill="none" stroke="var(--brass-deep)" stroke-width="1.5"/>
+              <text class="cname" x="822" y="100">湾口引水登船点</text>
+            </g>
+            <g stroke="var(--brass-deep)" stroke-width="1.2" fill="none">
+              <circle cx="930" cy="330" r="34"/><circle cx="930" cy="330" r="26" stroke-dasharray="2 4"/>
+              <path d="M930 288v84M888 330h84"/><path d="M930 296l7 14h-14Z" fill="var(--brass-deep)" stroke="none"/>
+            </g>
+            <text class="clabel" x="930" y="386" text-anchor="middle">S</text>
+            <text class="clabel" x="930" y="282" text-anchor="middle">N</text>
+            <g stroke="var(--ink-3)" stroke-width="1.5">
+              <path d="M840 60h120M840 54v12M900 54v12M960 54v12"/>
+            </g>
+            <text class="clabel" x="840" y="48">0—6 n mile</text>
+          </svg>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i></i>进港主航道</span>
+          <span class="l2"><i></i>建成岸线（1947 修正稿）</span>
+          <span>三角灯标＝灯塔 / 灯桩 · 空心圆＝引水点</span>
+        </div>
+        <div class="sites">
+          <div class="site">
+            <h3>科瓦角导灯塔</h3>
+            <p class="en">FARO DE CABO COVA — MAIN LIGHT</p>
+            <dl><div><dt>灯质</dt><dd>Fl(2) W 15s</dd></div><div><dt>光程</dt><dd>24 n mile</dd></div><div><dt>状态</dt><dd>1974 退役 · 自动化岸标接替</dd></div></dl>
+          </div>
+          <div class="site">
+            <h3>圣玛丽亚岛灯桩</h3>
+            <p class="en">STA. MARIA ISLET BEACON</p>
+            <dl><div><dt>灯质</dt><dd>Fl W 6s</dd></div><div><dt>光程</dt><dd>12 n mile</dd></div><div><dt>关联</dt><dd>条目 001 水深图附注</dd></div></dl>
+          </div>
+          <div class="site">
+            <h3>帕洛斯湾后标</h3>
+            <p class="en">PALOS BAY REAR RANGE</p>
+            <dl><div><dt>灯质</dt><dd>Oc W 4s</dd></div><div><dt>光程</dt><dd>9 n mile</dd></div><div><dt>关联</dt><dd>条目 006 航道修正图</dd></div></dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 技术参数 -->
+      <section class="sec enter-item" id="sec-spec" style="--i:1">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">05</span>
+          <div class="sec-titles">
+            <span class="kicker">技术参数 · SPECIFICATIONS</span>
+            <h2>灯塔工程参数</h2>
+          </div>
+        </div>
+        <p class="sec-lead">参数取自 1912 年复核定编（条目 004 附件）与 1947 年战损后修正稿，两者差异见备注列。</p>
+        <div class="spec-stats">
+          <div><b><span class="ak-scramble" data-final="31.4">31.4</span><i>m</i></b><span class="lbl">塔高 TOWER</span></div>
+          <div><b><span class="ak-scramble" data-final="42.6">42.6</span><i>m</i></b><span class="lbl">灯高 FOCAL PLANE</span></div>
+          <div><b><span class="ak-scramble" data-final="24">24</span><i>n mile</i></b><span class="lbl">光程 RANGE</span></div>
+          <div><b><span class="ak-scramble" data-final="12.8">12.8</span><i>m</i></b><span class="lbl">基础直径 FOOTING</span></div>
+        </div>
+        <table class="spec-table">
+          <thead><tr><th>项目</th><th>参数</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>塔体结构</td><td class="v">花岗岩砌体 · 铜制灯室</td><td class="n">1946 年后灯室穹顶更换过一次</td></tr>
+            <tr><td>透镜组</td><td class="v">一级菲涅尔 · 水银浮托旋转</td><td class="n">1912 由齿轮驱动改制（条目 004）</td></tr>
+            <tr><td>光源沿革</td><td class="v">煤油灯 → 白炽油罩 → 电灯</td><td class="n">供电接入岸线为 1923 年</td></tr>
+            <tr><td>雾号</td><td class="v">气动雾号 1889–1965</td><td class="n">停用后图纸随卷归档</td></tr>
+            <tr><td>照射扇面</td><td class="v">设计 216° / 复光后 142°</td><td class="n">战损后未恢复全扇面</td></tr>
+            <tr><td>值守编制</td><td class="v">主守 1 名 · 助手 2 名</td><td class="n">守灯日志见条目 002、007</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 06 档案备注 -->
+      <section class="sec enter-item" id="sec-notes" style="--i:1">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">06</span>
+          <div class="sec-titles">
+            <span class="kicker">档案备注 · CURATOR NOTES</span>
+            <h2>保管与利用说明</h2>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="note"><h3>修复记录 · REPAIR</h3><p>1946 战损页共 <b>11 张</b>，1998 年完成脱酸与托裱；<b>3 张</b>玻璃底片碎裂，仅存翻拍件。</p></div>
+          <div class="note"><h3>待办事项 · TODO</h3><p>2027 Q1 对铜版图纸进行<b>多光谱翻拍</b>；条目 010 肖像组照待补充人物考订。</p></div>
+          <div class="note"><h3>权限说明 · CLEARANCE</h3><p>全宗整体为<b>受控查阅</b>；1946–1949 停光期卷内条目须经海事局授权（见条目 007 提示）。</p></div>
+          <div class="note"><h3>利用统计 · USE</h3><p>近 12 个月调阅 <b>26 次</b>，其中航道史课题 14 次；复制件申请 <b>9 件</b>。</p></div>
+        </div>
+        <div class="cite" id="citeBlock">
+          <span class="micro">引用格式 · CITATION</span><br>
+          伊比利亚海事档案馆：科瓦角导灯塔全宗，IBA-LH-1847-023，第 9 批数字化目次，检索于本页。<br>
+          <button class="btn-ghost" id="citeCopy" style="min-height:32px;border-color:rgba(244,239,227,.3);color:var(--inv-2)">复制引用</button>
+        </div>
+        <div class="notes-cta">
+          <button class="ak-mk-btn ak-mk-btn--primary" id="notesApply">申请调阅本卷</button>
+          <button class="btn-ghost" id="notesExport"><svg class="ic"><use href="#i-download"/></svg>导出档案摘要</button>
+        </div>
+        <p class="disclaimer">本页为演示页面：机构、灯塔、卷宗编号与数据均为虚构演示用途，与任何真实机构无关，亦非官方设定。</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <b>伊比利亚海事档案馆</b>
+      <p class="hdr">IBERIA MARITIME ARCHIVE<br>FALOS BAY DIVISION · CATALOGUE ACCESS<br>EST. 1902</p>
+    </div>
+    <div class="foot-col">
+      <h4>馆藏入口 · SECTIONS</h4>
+      <a href="#sec-overview">档案概况</a>
+      <a href="#sec-items">卷内条目</a>
+      <a href="#sec-chart">海图与航道</a>
+      <a href="#sec-spec">技术参数</a>
+    </div>
+    <div class="foot-col">
+      <h4>利用提示 · ACCESS</h4>
+      <p class="foot-note">受控条目需提交调阅申请并经海事局授权。检索结果以馆藏核对为准；本页数据为演示用途，不构成真实馆藏记录。</p>
+    </div>
+  </div>
+  <div class="foot-bar">IBA-LH-1847-023 · 演示页面，非官方设定 · 配色：伊比利亚 PV 帧实测（非实机 UI）｜动效时长为推断值｜背景图：海图档案室（iberia-03-chart-archive.png）</div>
+</footer>
+</div>
+
+<!-- ============ 条目详情弹窗 ============ -->
+<div class="ak-dialog-scrim" id="dlg" hidden>
+  <div class="ak-dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dlg-head">
+      <div class="t">
+        <b id="dlgTitle">—</b>
+        <span id="dlgKicker">—</span>
+      </div>
+      <button class="dlg-x" id="dlgClose" aria-label="关闭详情"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <dl class="dlg-fields">
+        <div class="f"><dt>条目号</dt><dd class="num" id="dNo">—</dd></div>
+        <div class="f"><dt>类别</dt><dd id="dCat">—</dd></div>
+        <div class="f"><dt>成文年代</dt><dd class="num" id="dYear">—</dd></div>
+        <div class="f"><dt>载体</dt><dd id="dMedia">—</dd></div>
+        <div class="f"><dt>数量</dt><dd class="num" id="dCount">—</dd></div>
+        <div class="f"><dt>调阅状态</dt><dd id="dStatus">—</dd></div>
+        <div class="f"><dt>数字化批次</dt><dd class="num" id="dBatch">—</dd></div>
+        <div class="f"><dt>保管位置</dt><dd class="num" id="dShelf">—</dd></div>
+      </dl>
+      <p class="dlg-note" id="dNote">—</p>
+      <div class="err" id="dlgError" hidden>
+        <span class="code"><svg class="ic" style="vertical-align:-4px"><use href="#i-alert"/></svg> ARCH-403 · 调阅通道未授权</span>
+        <p>该条目为受控卷宗，本终端权限不足，无法调取完整扫描件。可重试调阅，或向海事局提交授权申请。</p>
+        <div class="ops">
+          <button class="btn-ghost" id="dlgRetry" type="button"><svg class="ic"><use href="#i-refresh"/></svg>重试调阅</button>
+          <button class="btn-ghost" id="dlgAuth" type="button"><svg class="ic"><use href="#i-lock"/></svg>申请授权</button>
+        </div>
+      </div>
+      <div style="margin-top:4px">
+        <button class="ak-mk-btn" id="dlgFetch" hidden><svg class="ic"><use href="#i-file"/></svg>调取完整卷宗</button>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn-ghost" id="dlgExport">导出条目摘要</button>
+      <button class="ak-mk-btn" id="dlgCloseFoot">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="ak-toast" id="toast" role="status"></div>
+
+<!-- ============ 加载动画：卷宗抽匣 · 索书号核验 · 上滑入匣 ============ -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="卷宗调取加载">
+  <div class="boot-top">
+    <span>IBERIA MARITIME ARCHIVE // FOLDER RETRIEVAL</span>
+    <span>卷宗 <b>IBA-LH-1847-023</b> · 东区 A-14 柜</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-cab" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <rect x="18" y="18" width="384" height="384" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+        <text x="210" y="48" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.2em" fill="var(--ink-3)">EAST WING · SHELF A-14</text>
+        <!-- 档案柜柜体 -->
+        <rect x="44" y="64" width="332" height="312" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+        <path d="M44 168 H376 M44 272 H376" stroke="var(--ink)" stroke-width="1.6"/>
+        <!-- 上层：卷宗脊背 -->
+        <rect class="slot" x="62" y="82" width="40" height="86"/>
+        <rect class="tab" x="72" y="148" width="20" height="7"/>
+        <rect class="slot" x="110" y="82" width="40" height="86"/>
+        <rect class="tab" x="120" y="148" width="20" height="7"/>
+        <rect class="slot" x="206" y="82" width="40" height="86"/>
+        <rect class="tab" x="216" y="148" width="20" height="7"/>
+        <rect class="slot" x="254" y="82" width="40" height="86"/>
+        <rect class="tab" x="264" y="148" width="20" height="7"/>
+        <rect class="slot" x="302" y="82" width="40" height="86"/>
+        <rect class="tab" x="312" y="148" width="20" height="7"/>
+        <!-- 中层 / 下层抽屉 -->
+        <rect x="60" y="182" width="300" height="76" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.2"/>
+        <rect x="180" y="228" width="60" height="10" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+        <text x="72" y="200" style="font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.12em" fill="var(--ink-2)">LH · 灯塔卷宗</text>
+        <rect x="60" y="286" width="300" height="76" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.2"/>
+        <rect x="180" y="332" width="60" height="10" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+        <text x="72" y="304" style="font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.12em" fill="var(--ink-2)">BAY OF FALOS · 法罗斯湾</text>
+        <!-- 目标卷宗：抽出时绘制在最上层 -->
+        <g id="bootPull">
+          <rect id="bootSpine" class="slot" x="158" y="78" width="40" height="92"/>
+          <rect class="tab is-on" x="168" y="148" width="20" height="8"/>
+          <path d="M166 98 H190 M166 108 H190 M166 118 H182" stroke="var(--ink)" stroke-width="1" opacity=".45"/>
+        </g>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <p class="boot-kicker">海事档案调阅序列 · FOLDER RETRIEVAL</p>
+      <p class="boot-title">伊比利亚<em>海事档案馆</em></p>
+      <p class="boot-sub">FARO DE CABO COVA · 卷宗 IBA-LH-1847-023</p>
+      <div class="boot-count">
+        <span>索书号字符已核验 VERIFIED</span>
+        <b><span id="bootChars">0</span>/15</b>
+      </div>
+      <div class="boot-call" id="bootCall" aria-hidden="true"><i>I</i><i>B</i><i>A</i><i class="sep">-</i><i>L</i><i>H</i><i class="sep">-</i><i>1</i><i>8</i><i>4</i><i>7</i><i class="sep">-</i><i>0</i><i>2</i><i>3</i></div>
+      <ol class="boot-steps">
+        <li>调取档案柜</li><li>核验索书号</li><li>展开卷内目录</li><li>卷宗就绪</li>
+      </ol>
+      <div class="boot-phase">
+        <span>阶段 · <b id="bootPhase">调取档案柜</b></span>
+        <span class="boot-pct"><span id="bootPct">0%</span></span>
+      </div>
+      <div class="boot-bar" id="bootBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="档案接入进度"><i id="bootFill"></i></div>
+    </div>
+  </div>
+  <div class="boot-foot">
+    <span>点击任意处 / 按任意键 / ESC 可立即收束</span>
+    <button class="boot-skip" id="bootSkip" type="button">跳过序列</button>
+    <span style="margin-left:auto">演示数据 · DEMO</span>
+  </div>
+</div>
+
+<script>
+/* ---------- 可复用动效套件（内联自 assets/motion.js，window.AKMotion） ---------- */
+(function (global) {
+  'use strict';
+  var reduce = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function randGlyph(ch) {
+    if (/\d/.test(ch)) return String(Math.floor(Math.random() * 10));
+    if (/[A-Za-z]/.test(ch)) return String.fromCharCode((ch < 'a' ? 65 : 97) + Math.floor(Math.random() * 26));
+    return ch;
+  }
+  function scramble(el, final, opts) {
+    opts = opts || {};
+    var ms = opts.ms == null ? 600 : opts.ms;
+    var delay = opts.delay || 0;
+    var cls = opts.cls === undefined ? 'is-scramble' : opts.cls;
+    var token = (el._akScr = (el._akScr || 0) + 1);
+    if (cls) el.classList.remove(cls);
+    if (reduce.matches) { el.textContent = final; return; }
+    var len = final.length, startAt = null;
+    el.setAttribute('aria-label', final);
+    if (cls) el.classList.add(cls);
+    function finish() {
+      el.textContent = final;
+      el.removeAttribute('aria-label');
+      if (cls) el.classList.remove(cls);
+      el._akScr = token + 1;
+    }
+    function frame(ts) {
+      if (el._akScr !== token) return;
+      if (startAt === null) startAt = ts + delay;
+      var t = ts < startAt ? 0 : Math.min(1, (ts - startAt) / ms);
+      var locked = Math.floor(t * len);
+      var out = final.slice(0, locked);
+      for (var i = locked; i < len; i++) out += randGlyph(final.charAt(i));
+      if (out !== el.textContent) el.textContent = out;
+      if (t < 1) { requestAnimationFrame(frame); return; }
+      finish();
+    }
+    requestAnimationFrame(frame);
+    setTimeout(function () { if (el._akScr === token) finish(); }, delay + ms + 120);
+  }
+  function scrambleAll(root, opts) {
+    opts = opts || {};
+    root = root || document;
+    var els = Array.prototype.slice.call(root.querySelectorAll(opts.selector || '[data-final]'));
+    var gap = els.length > 1 ? Math.min(40, 180 / (els.length - 1)) : 0;
+    els.forEach(function (el, i) {
+      var f = el.getAttribute('data-final');
+      if (f == null) f = el.textContent.trim();
+      el.style.setProperty('--sc-ch', f.length + 'ch');
+      if (!reduce.matches) el.textContent = f.split('').map(randGlyph).join('');
+      scramble(el, f, { ms: opts.ms == null ? 600 : opts.ms, delay: i * gap, cls: opts.cls });
+    });
+  }
+  function reveal(els, origin, opts) {
+    opts = opts || {};
+    if (!els) return;
+    if (!els.length) els = [els];
+    if (reduce.matches) return;
+    var dur = opts.duration || 500;
+    Array.prototype.forEach.call(els, function (el) {
+      if (!el) return;
+      var rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var ox = origin && origin.x != null ? origin.x : rect.left;
+      var oy = origin && origin.y != null ? origin.y : rect.top;
+      var cx = clamp(ox, rect.left, rect.right) - rect.left;
+      var cy = clamp(oy, rect.top, rect.bottom) - rect.top;
+      var rad = Math.max(
+        Math.hypot(cx, cy), Math.hypot(rect.width - cx, cy),
+        Math.hypot(cx, rect.height - cy), Math.hypot(rect.width - cx, rect.height - cy)
+      );
+      el.style.setProperty('--rv-x', cx.toFixed(1) + 'px');
+      el.style.setProperty('--rv-y', cy.toFixed(1) + 'px');
+      el.style.setProperty('--rv-r', Math.ceil(rad + 6) + 'px');
+      el.style.setProperty('--rv-d', dur + 'ms');
+      el.classList.remove('ak-reveal-in');
+      void el.offsetWidth;
+      el.classList.add('ak-reveal-in');
+      var clean = function () { el.classList.remove('ak-reveal-in'); el.removeEventListener('animationend', clean); };
+      el.addEventListener('animationend', clean);
+      setTimeout(clean, dur + 80);
+    });
+  }
+  function toast(el, opts) {
+    if (!el) return;
+    opts = opts || {};
+    var hold = opts.hold == null ? 2000 : opts.hold;
+    clearTimeout(el._akToastIn); clearTimeout(el._akToastOut);
+    el.classList.remove('is-show', 'is-closing');
+    void el.offsetWidth;
+    el.classList.add('is-show');
+    el._akToastIn = setTimeout(function () {
+      el.classList.add('is-closing');
+      el._akToastOut = setTimeout(function () { el.classList.remove('is-show', 'is-closing'); }, 160);
+    }, hold);
+  }
+  function openDialog(scrim) {
+    if (!scrim) return;
+    clearTimeout(scrim._akDialogTimer);
+    scrim.classList.remove('is-closing');
+    scrim.hidden = false;
+    if (reduce.matches) return;
+    scrim.classList.remove('is-opening');
+    void scrim.offsetWidth;
+    scrim.classList.add('is-opening');
+    scrim._akDialogTimer = setTimeout(function () { scrim.classList.remove('is-opening'); }, 300);
+  }
+  function closeDialog(scrim, done) {
+    if (!scrim || scrim.hidden || scrim.classList.contains('is-closing')) return;
+    clearTimeout(scrim._akDialogTimer);
+    scrim.classList.remove('is-opening');
+    var restore = function () {
+      scrim.hidden = true;
+      scrim.classList.remove('is-closing');
+      if (typeof done === 'function') done();
+    };
+    if (reduce.matches) { restore(); return; }
+    scrim.classList.add('is-closing');
+    scrim._akDialogTimer = setTimeout(restore, 190);
+  }
+  function markReading(root, selector) {
+    root = root || document;
+    var els = root.querySelectorAll(selector || '.ak-mk');
+    Array.prototype.forEach.call(els, function (el) {
+      el.classList.remove('is-reading');
+      void el.offsetWidth;
+      el.classList.add('is-reading');
+    });
+  }
+  global.AKMotion = { reduce: reduce, scramble: scramble, scrambleAll: scrambleAll, reveal: reveal, toast: toast, openDialog: openDialog, closeDialog: closeDialog, markReading: markReading };
+})(window);
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function isReduce() { return !!(reduceMQ && reduceMQ.matches); }
+
+  /* ---------------- 演示数据：卷内条目（虚构） ---------------- */
+  var ITEMS = [
+    { no: '001', name: '科瓦角至圣玛丽亚岛近岸水深图', cat: '海图', year: '1889', status: 'open',  media: '铜版图纸', count: '1 幅', batch: '第 4 批', shelf: 'A-14-01', note: '加装雾号前的实测水深底图，附灯位照射扇面注记，图角有测校签名。' },
+    { no: '002', name: '主灯守灯日志（第 4 卷）', cat: '日志', year: '1901–1908', status: 'open', media: '纸本', count: '212 页', batch: '第 2 批', shelf: 'A-14-06', note: '逐日记录灯时、天气与航道过船数，含 1904 风暴夜连续值守页。' },
+    { no: '003', name: '塔基沉降观测记录', cat: '测绘', year: '1923–1931', status: 'open', media: '纸本', count: '86 页', batch: '第 5 批', shelf: 'A-14-11', note: '供电接入施工前后对照观测，最大沉降 4 mm，判定塔体安全。' },
+    { no: '004', name: '海事局关于更换旋转装置的往来函', cat: '信函', year: '1911–1912', status: 'open', media: '纸本', count: '17 件', batch: '第 2 批', shelf: 'A-14-09', note: '含水银浮托方案核定件与复核定编参数表，技术参数一节即引自该附件。' },
+    { no: '005', name: '灯室旋转装置竣工照', cat: '影像', year: '1912', status: 'open', media: '玻璃底片', count: '6 张', batch: '第 7 批', shelf: 'D-02-18', note: '竣工合影与透镜组特写，2 张底片有银镜现象，以翻拍件替代。' },
+    { no: '006', name: '法罗斯湾航道修正图', cat: '海图', year: '1947', status: 'dig', media: '纸本', count: '2 幅', batch: '第 9 批', shelf: 'A-14-02', note: '战损后新航道与临时灯位标注，海图一节底稿。扫描已完成，待质检放行。' },
+    { no: '007', name: '停光期值守日志', cat: '日志', year: '1946–1949', status: 'sealed', media: '纸本', count: '140 页', batch: '—', shelf: 'S-01-03', note: '涉及战时岸防观测记录，受海事局管制，调阅需授权。' },
+    { no: '008', name: '战损勘察报告与残骸分布', cat: '测绘', year: '1946', status: 'sealed', media: '纸本', count: '1 册', batch: '—', shelf: 'S-01-04', note: '灯室受损程度评估与残骸位置草图，受管制卷宗，未数字化。' },
+    { no: '009', name: '退役移交决议附件', cat: '信函', year: '1974', status: 'open', media: '纸本', count: '4 件', batch: '第 1 批', shelf: 'A-14-12', note: '含全宗 212 件移交清点单，本目录编号以清点单为准。' },
+    { no: '010', name: '守灯人家族肖像组照', cat: '影像', year: '1935', status: 'dig', media: '玻璃底片', count: '11 张', batch: '第 9 批', shelf: 'D-02-21', note: '三代守灯人同框照片，人物考订待补充后随第 10 批放行。' },
+    { no: '011', name: '灯塔照射扇面覆盖分析（复刻）', cat: '海图', year: '2021', status: 'open', media: '扫描电子件', count: '3 幅', batch: '第 8 批', shelf: 'E-07-02', note: '按 1889 底图与 1912 核定参数复刻的扇面覆盖分析，本页示意图依据。' },
+    { no: '012', name: '数字化工作台记录（第 9 批）', cat: '日志', year: '2026', status: 'open', media: '扫描电子件', count: '1 册', batch: '第 9 批', shelf: 'E-07-09', note: '逐件扫描参数与抽检结论，缺页 0、模糊件 3 已重扫。' }
+  ];
+  var ST_LABEL = { open: '可查阅', dig: '数字化中', sealed: '受控' };
+
+  /* ---------------- 加载动画：卷宗抽匣 · 索书号核验 · 上滑入匣 ---------------- */
+  var BOOT_MS = 1500;
+  var STEPS = [
+    { t: 0,    label: '调取档案柜' },
+    { t: 0.24, label: '核验索书号' },
+    { t: 0.54, label: '展开卷内目录' },
+    { t: 0.84, label: '卷宗就绪' }
+  ];
+  var boot = $('#boot'), bootFill = $('#bootFill'), bootPct = $('#bootPct'), bootPhase = $('#bootPhase');
+  var bootBar = $('#bootBar'), bootSteps = $$('.boot-steps li'), bootCountEl = $('#bootChars');
+  var bootCallChars = $$('#bootCall i:not(.sep)'), bootPull = $('#bootPull'), bootSpine = $('#bootSpine');
+  var CALL_T = bootCallChars.map(function (_, i) { return 0.14 + (i / bootCallChars.length) * 0.74; });
+  var bootRaf = null, bootStart = 0, bootDone = false, bootTimer = null;
+
+  function setBoot(p) {
+    p = Math.max(0, Math.min(1, p));
+    bootFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    bootPct.textContent = Math.round(p * 100) + '%';
+    bootBar.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    var lit = 0;
+    bootCallChars.forEach(function (c, idx) { var on = p >= CALL_T[idx]; c.classList.toggle('is-ok', on); if (on) lit++; });
+    bootCountEl.textContent = String(lit);
+    if (bootPull) bootPull.setAttribute('transform', 'translate(' + (p * 58).toFixed(1) + ' 0)');
+    if (bootSpine) bootSpine.classList.toggle('is-pull', p >= 0.1);
+    var cur = 0;
+    for (var j = 0; j < STEPS.length; j++) if (p >= STEPS[j].t) cur = j;
+    bootPhase.textContent = STEPS[cur].label;
+    bootSteps.forEach(function (li, idx) {
+      li.classList.toggle('is-on', idx === cur && p < 1);
+      li.classList.toggle('is-done', idx < cur || p >= 1);
+    });
+  }
+
+  function afterBoot() {
+    document.body.classList.add('is-enter');
+    if (window.AKMotion) {
+      window.AKMotion.scrambleAll($('.hero-stats'), { selector: '.ak-scramble' });
+      window.AKMotion.markReading(document, '.hero h1 .ak-mk');
+    }
+    setTimeout(function () { document.body.classList.remove('is-enter'); }, 1000);
+  }
+
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    if (bootRaf) { cancelAnimationFrame(bootRaf); bootRaf = null; }
+    setBoot(1);
+    function hideBoot() {
+      boot.hidden = true;
+      boot.classList.remove('is-exit');
+      afterBoot();
+    }
+    clearTimeout(bootTimer);
+    if (isReduce()) { hideBoot(); return; }
+    boot.classList.add('is-exit');
+    bootTimer = setTimeout(hideBoot, 420);
+  }
+
+  function startBoot() {
+    if (isReduce()) { boot.hidden = true; bootDone = true; afterBoot(); return; }
+    bootDone = false;
+    boot.hidden = false;
+    boot.classList.remove('is-exit');
+    setBoot(0);
+    bootStart = 0;
+    if (bootRaf) { cancelAnimationFrame(bootRaf); bootRaf = null; }
+    function frame(ts) {
+      if (bootDone) return;
+      if (!bootStart) bootStart = ts;
+      var t = Math.min(1, (ts - bootStart) / BOOT_MS);
+      setBoot(1 - Math.pow(1 - t, 1.5));
+      if (t < 1) { bootRaf = requestAnimationFrame(frame); }
+      else { finishBoot(); }
+    }
+    bootRaf = requestAnimationFrame(frame);
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function () { if (!bootDone) finishBoot(); }, BOOT_MS + 260);
+  }
+
+  boot.addEventListener('click', function () { if (!bootDone) finishBoot(); });
+  $('#bootSkip').addEventListener('click', function (e) { e.stopPropagation(); if (!bootDone) finishBoot(); });
+  document.addEventListener('keydown', function (e) {
+    if (!bootDone && boot && !boot.hidden) { e.preventDefault(); finishBoot(); }
+  });
+  $('#replayBoot').addEventListener('click', startBoot);
+  if (reduceMQ && reduceMQ.addEventListener) {
+    reduceMQ.addEventListener('change', function () { if (reduceMQ.matches && !bootDone) finishBoot(); });
+  }
+
+  /* ---------------- 提示条 ---------------- */
+  var toastEl = $('#toast');
+  function showToast(msg) {
+    if (!window.AKMotion) return;
+    toastEl.textContent = msg;
+    window.AKMotion.toast(toastEl, { hold: 2000 });
+  }
+
+  /* ---------------- 卷内条目：检索 / 筛选 / 渲染 ---------------- */
+  var state = { q: '', cat: 'all', status: 'all' };
+  var listEl = $('#itemList'), emptyEl = $('#stateEmpty'), loadingEl = $('#stateLoading');
+  var metaEl = $('#itemMeta'), noticeEl = $('#searchNotice'), searchInput = $('#searchInput'), searchForm = $('#searchForm');
+  var seg = $('#statusSeg');
+  var renderTimer = null, inputTimer = null;
+
+  function matches(it) {
+    if (state.cat !== 'all' && it.cat !== state.cat) return false;
+    if (state.status !== 'all' && it.status !== state.status) return false;
+    if (state.q) {
+      var q = state.q.toLowerCase();
+      if ((it.no + ' ' + it.name + ' ' + it.cat + ' ' + it.year).toLowerCase().indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function rowHTML(it, i) {
+    return '<li style="--i:' + i + '">' +
+      '<button class="item-row" type="button" data-no="' + it.no + '" aria-haspopup="dialog">' +
+        '<span class="i-no">·' + it.no + '</span>' +
+        '<span class="i-name">' + it.name + '<small>' + it.media + ' · ' + it.count + '</small></span>' +
+        '<span class="i-cat">' + it.cat + '</span>' +
+        '<span class="i-date">' + it.year + '</span>' +
+        '<span class="pill pill--' + it.status + '"><i aria-hidden="true"></i>' + ST_LABEL[it.status] + '</span>' +
+        '<span class="i-go" aria-hidden="true">›</span>' +
+      '</button></li>';
+  }
+
+  function doRender(origin) {
+    loadingEl.hidden = true;
+    var rows = ITEMS.filter(matches);
+    var c = { open: 0, dig: 0, sealed: 0 };
+    rows.forEach(function (it) { c[it.status]++; });
+    metaEl.innerHTML = '共 <b>' + rows.length + '</b> 条 · 可查阅 ' + c.open + ' · 数字化中 ' + c.dig + ' · 受控 ' + c.sealed;
+    if (!rows.length) {
+      listEl.hidden = true;
+      listEl.innerHTML = '';
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+    listEl.innerHTML = rows.map(rowHTML).join('');
+    listEl.hidden = false;
+    listEl.classList.remove('is-stagger');
+    void listEl.offsetWidth;
+    listEl.classList.add('is-stagger');
+    setTimeout(function () { listEl.classList.remove('is-stagger'); }, 900);
+    if (origin && window.AKMotion) window.AKMotion.reveal([listEl], origin);
+    $$('.item-row', listEl).forEach(function (btn) {
+      btn.addEventListener('click', function () { openDetail(btn.getAttribute('data-no'), btn); });
+    });
+  }
+
+  function renderItems(opts) {
+    opts = opts || {};
+    clearTimeout(renderTimer);
+    if (opts.loading && !isReduce()) {
+      loadingEl.hidden = false;
+      emptyEl.hidden = true;
+      listEl.hidden = true;
+      renderTimer = setTimeout(function () { doRender(opts.origin); }, 320);
+    } else {
+      doRender(opts.origin);
+    }
+  }
+
+  function originOf(e, el) {
+    if (e && e.clientX && e.clientY) return { x: e.clientX, y: e.clientY };
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  searchForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = searchInput.value.trim();
+    if (!v) {
+      noticeEl.hidden = true;
+      void noticeEl.offsetWidth;
+      noticeEl.hidden = false;
+      searchInput.setAttribute('aria-invalid', 'true');
+      searchInput.focus();
+      return;
+    }
+    noticeEl.hidden = true;
+    searchInput.removeAttribute('aria-invalid');
+    state.q = v;
+    renderItems({ loading: true, origin: originOf(null, $('#searchBtn')) });
+  });
+
+  searchInput.addEventListener('input', function () {
+    if (searchInput.value.trim()) {
+      noticeEl.hidden = true;
+      searchInput.removeAttribute('aria-invalid');
+    }
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(function () {
+      state.q = searchInput.value.trim();
+      renderItems({ loading: false });
+    }, 180);
+  });
+
+  $$('.chip[data-cat]').forEach(function (chip) {
+    chip.addEventListener('click', function (e) {
+      state.cat = chip.getAttribute('data-cat');
+      $$('.chip[data-cat]').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      renderItems({ loading: true, origin: originOf(e, chip) });
+    });
+  });
+
+  $$('button[data-status]', seg).forEach(function (btn, idx) {
+    btn.addEventListener('click', function (e) {
+      state.status = btn.getAttribute('data-status');
+      $$('button[data-status]', seg).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      seg.setAttribute('data-idx', String(idx));
+      seg.classList.remove('is-switching');
+      void seg.offsetWidth;
+      seg.classList.add('is-switching');
+      setTimeout(function () { seg.classList.remove('is-switching'); }, 300);
+      renderItems({ loading: true, origin: originOf(e, btn) });
+    });
+  });
+
+  function resetFilters() {
+    state = { q: '', cat: 'all', status: 'all' };
+    searchInput.value = '';
+    searchInput.removeAttribute('aria-invalid');
+    noticeEl.hidden = true;
+    $$('.chip[data-cat]').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
+    $$('button[data-status]', seg).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-status') === 'all' ? 'true' : 'false'); });
+    seg.setAttribute('data-idx', '0');
+    renderItems({ loading: true });
+  }
+  $('#resetFilters').addEventListener('click', resetFilters);
+  $('#clearEmpty').addEventListener('click', resetFilters);
+
+  /* ---------------- 条目详情弹窗 ---------------- */
+  var scrim = $('#dlg'), lastFocus = null, activeItem = null, fetchTimer = null;
+
+  function openDetail(no, trigger) {
+    var it = ITEMS.filter(function (x) { return x.no === no; })[0];
+    if (!it) return;
+    activeItem = it;
+    lastFocus = trigger || document.activeElement;
+    $('#dlgTitle').textContent = it.name;
+    $('#dlgKicker').textContent = 'IBA-LH-1847-023 · 条目 ' + it.no;
+    $('#dNo').textContent = '·' + it.no + ' / 012';
+    $('#dCat').textContent = it.cat;
+    $('#dYear').textContent = it.year;
+    $('#dMedia').textContent = it.media;
+    $('#dCount').textContent = it.count;
+    $('#dBatch').textContent = it.batch;
+    $('#dShelf').textContent = it.shelf;
+    var st = document.createElement('span');
+    st.className = 'pill pill--' + it.status;
+    st.innerHTML = '<i aria-hidden="true"></i>' + ST_LABEL[it.status];
+    var dd = $('#dStatus');
+    dd.innerHTML = '';
+    dd.appendChild(st);
+    $('#dNote').textContent = it.note;
+    var sealed = it.status === 'sealed';
+    $('#dlgFetch').hidden = !sealed;
+    $('#dlgFetch').disabled = false;
+    $('#dlgFetch').innerHTML = '<svg class="ic"><use href="#i-file"/></svg>调取完整卷宗';
+    $('#dlgError').hidden = true;
+    $('#dlgAuth').disabled = false;
+    $('#dlgAuth').innerHTML = '<svg class="ic"><use href="#i-lock"/></svg>申请授权';
+    clearTimeout(fetchTimer);
+    window.AKMotion.openDialog(scrim);
+    setTimeout(function () { $('#dlgClose').focus(); }, 0);
+  }
+
+  function closeDetail() {
+    clearTimeout(fetchTimer);
+    window.AKMotion.closeDialog(scrim, function () {
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    });
+  }
+
+  function runFetch() {
+    var btn = $('#dlgFetch'), err = $('#dlgError');
+    err.hidden = true;
+    btn.disabled = true;
+    btn.textContent = '调取中…';
+    clearTimeout(fetchTimer);
+    fetchTimer = setTimeout(function () {
+      btn.disabled = false;
+      btn.innerHTML = '<svg class="ic"><use href="#i-file"/></svg>调取完整卷宗';
+      err.hidden = true;
+      void err.offsetWidth;
+      err.hidden = false;
+    }, 520);
+  }
+
+  $('#dlgClose').addEventListener('click', closeDetail);
+  $('#dlgCloseFoot').addEventListener('click', closeDetail);
+  $('#dlgFetch').addEventListener('click', runFetch);
+  $('#dlgRetry').addEventListener('click', runFetch);
+  $('#dlgAuth').addEventListener('click', function () {
+    this.disabled = true;
+    this.innerHTML = '已申请';
+    showToast('授权申请已记录，受理编号 AUTH-20261222-0417');
+  });
+  $('#dlgExport').addEventListener('click', function () {
+    if (activeItem) showToast('已导出条目 ·' + activeItem.no + ' 摘要（演示）');
+  });
+  scrim.addEventListener('click', function (e) { if (e.target === scrim) closeDetail(); });
+  document.addEventListener('keydown', function (e) {
+    if (scrim.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeDetail(); return; }
+    if (e.key === 'Tab') {
+      var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', scrim).filter(function (el) {
+        return !el.disabled && !el.hidden && el.offsetParent !== null;
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------------- 顶栏与页内操作 ---------------- */
+  $('#heroApply').addEventListener('click', function () {
+    this.classList.remove('is-done'); void this.offsetWidth; this.classList.add('is-done');
+    setTimeout((function (b) { return function () { b.classList.remove('is-done'); }; })(this), 700);
+    showToast('调阅申请已记录，受理编号 AUTH-20261222-0417 · 馆员将于 2 个工作日内复核');
+  });
+  $('#notesApply').addEventListener('click', function () {
+    showToast('调阅申请已记录，受理编号 AUTH-20261222-0417');
+  });
+  $('#heroJump').addEventListener('click', function () {
+    var el = $('#sec-items');
+    el.scrollIntoView({ behavior: isReduce() ? 'auto' : 'smooth', block: 'start' });
+  });
+  $('#topExport').addEventListener('click', function () { showToast('已导出全宗摘要 IBA-LH-1847-023（演示）'); });
+  $('#notesExport').addEventListener('click', function () { showToast('已导出全宗摘要 IBA-LH-1847-023（演示）'); });
+  $('#citeCopy').addEventListener('click', function () {
+    var txt = '伊比利亚海事档案馆：科瓦角导灯塔全宗，IBA-LH-1847-023，第 9 批数字化目次。';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { showToast('引用格式已复制到剪贴板'); }, function () { showToast('剪贴板不可用，请手动复制引用行'); });
+    } else { showToast('剪贴板不可用，请手动复制引用行'); }
+  });
+  $('#topHome').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: isReduce() ? 'auto' : 'smooth' }); });
+  $('#topBack').addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.scrollTo({ top: 0, behavior: isReduce() ? 'auto' : 'smooth' });
+  });
+
+  /* ---------------- 滚动进度与目录联动 ---------------- */
+  var topbar = $('#top'), prog = $('#scrollProg');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    prog.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    topbar.classList.toggle('is-scrolled', h.scrollTop > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var links = $$('.side-nav a');
+    var linkMap = {};
+    links.forEach(function (a) { linkMap[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        var a = linkMap[en.target.id];
+        if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'location'); }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+    $$('.sec[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  renderItems();
+  if (isReduce()) {
+    boot.hidden = true;
+    bootDone = true;
+    afterBoot();
+  } else {
+    startBoot();
+  }
+})();
+</script>
+</body>
+</html>

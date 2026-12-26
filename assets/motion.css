@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Arknights UI Style · 可复用动效套件（assets/motion.css + assets/motion.js）
+   节拍来源：references/06-motion.md 第 12 节 / 12-mistake-log.md
+   依赖：assets/tokens.css（--ak-ease-mech / --ak-dur-* / 语义色）
+   用法：<link> 或内联本文件；类名以 .ak-mk-* / .ak-fx-* / .ak-row* 开头
+   ========================================================================== */
+
+/* ---------- 1. 马克笔按钮：擦入 280ms mech + 亮边 300ms mech + 按下 100ms ---------- */
+.ak-mk-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:.7em 1.4em;border:1px solid var(--ak-ink-800,#1D1E20);background:transparent;color:var(--ak-ink-800,#1D1E20);font-weight:700;letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer;
+  --mk:var(--ak-accent,#E27414);--mk-fg:var(--ak-paper-0,#FDFDFD);
+  transition:color 120ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),border-color 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),box-shadow 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),transform 100ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1));}
+.ak-mk-btn::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:-12%;right:-24%;background:linear-gradient(90deg,var(--mk) calc(100% - 22px),color-mix(in srgb,var(--mk) 38%,transparent) 100%);transform:translateX(-118%) skewX(-14deg);transform-origin:left center;transition:transform var(--ak-dur-mark,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1));pointer-events:none;will-change:transform}
+.ak-mk-btn::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(var(--mk-fg),var(--mk-fg)) left / 3px 100% no-repeat;opacity:0;pointer-events:none}
+.ak-mk-btn:is(:hover,:focus-visible){color:var(--mk-fg);transition:color 120ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) 80ms,border-color 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),box-shadow 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),transform var(--ak-dur-press,100ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-mk-btn:is(:hover,:focus-visible)::before{transform:translateX(0) skewX(-14deg);transition:transform var(--ak-dur-mark,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-mk-btn:hover:not([disabled])::after{animation:akEdge var(--ak-dur-mark-edge,300ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-mk-btn:active:not([disabled]){transform:translateY(1px) scale(.985)}
+.ak-mk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ak-mk-btn[disabled]::before{display:none}
+.ak-mk-btn--primary{--mk:var(--ak-paper-0,#FDFDFD);--mk-fg:var(--ak-ink-1000,#0B0B0D);background:var(--ak-accent,#E27414);border-color:var(--ak-accent,#E27414);color:var(--ak-ink-1000,#0B0B0D)}
+.ak-mk-btn--dark{--mk:var(--ak-accent,#E27414);--mk-fg:var(--ak-ink-1000,#0B0B0D);background:var(--ak-ink-1000,#0B0B0D);border-color:var(--ak-ink-1000,#0B0B0D);color:var(--ak-paper-0,#FDFDFD)}
+.ak-mk-btn.is-done::before{animation:akDone 600ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+@keyframes akEdge{0%{transform:none;opacity:1}90%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes akDone{0%{transform:translateX(-118%) skewX(-14deg)}45%,60%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(118%) skewX(-14deg)}}
+
+/* ---------- 2. 马克笔阅读高亮：延迟 420ms + 420ms mech 自左向右扫过 ---------- */
+.ak-mk{position:relative;z-index:0;color:var(--ak-ink-1000,#0B0B0D);font-style:normal}
+.ak-mk::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.12em;bottom:.08em;background:linear-gradient(90deg,var(--mk,var(--ak-accent,#E27414)) 0%,var(--mk,var(--ak-accent,#E27414)) calc(100% - 16px),color-mix(in srgb,var(--mk,var(--ak-accent,#E27414)) 58%,transparent) 100%);transform:skewX(-9deg) scaleX(1);transform-origin:left center;pointer-events:none;will-change:transform}
+/* 大字号紧行距标题用修饰类收窄，避免盖住上一行 */
+.ak-mk--tight::before{top:.34em;bottom:.2em;left:-.1em;right:-.08em}
+.ak-mk.is-reading::before{animation:akMarkRead var(--ak-dur-mark-read,420ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) var(--ak-dur-mark-read-delay,420ms) both}
+@keyframes akMarkRead{from{transform:skewX(-9deg) scaleX(0)}to{transform:skewX(-9deg) scaleX(1)}}
+
+/* ---------- 3. 乱码后落定（由 AKMotion.scramble 驱动，600ms 线性逐位锁定） ---------- */
+.ak-scramble{display:inline-block;min-width:var(--sc-ch,2ch);font-variant-numeric:tabular-nums;transition:color 200ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-scramble.is-scramble{color:var(--ak-accent,#E27414)}
+
+/* ---------- 4. 点击切换圆形扩散揭开（由 AKMotion.reveal 写入 --rv-*） ---------- */
+.ak-reveal-in{animation:akCircleIn var(--rv-d,500ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both;will-change:clip-path}
+@keyframes akCircleIn{from{clip-path:circle(0px at var(--rv-x,50%) var(--rv-y,50%))}to{clip-path:circle(var(--rv-r,150%) at var(--rv-x,50%) var(--rv-y,50%))}}
+
+/* ---------- 5. 提示条 toast：左擦入 280ms mech → 停 2s → 右擦出 160ms mech ---------- */
+.ak-toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ak-ink-1000,#0B0B0D);color:var(--ak-paper-0,#FDFDFD);font-weight:600;box-shadow:var(--ak-shadow-float,0 8px 24px rgba(11,11,13,.28));visibility:hidden;pointer-events:none}
+.ak-toast.is-show{visibility:visible;animation:akWipeIn var(--ak-dur-toast-in,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-toast.is-closing{animation:akWipeOut var(--ak-dur-toast-out,160ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+@keyframes akWipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes akWipeOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+
+/* ---------- 6. 对话框：通电 280ms mech，关上 180ms mech；遮罩淡入 200 / 淡出 160 ---------- */
+.ak-dialog-scrim{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,11,13,.78)}
+.ak-dialog{position:relative;background:var(--ak-paper-0,#FDFDFD);color:var(--ak-ink-800,#1D1E20);border:1px solid var(--ak-ink-800,#1D1E20);box-shadow:6px 6px 0 var(--ak-ink-800,#1D1E20),0 32px 90px rgba(11,11,13,.35)}
+.ak-dialog-scrim.is-opening{animation:akFadeIn 200ms linear both}
+.ak-dialog-scrim.is-opening .ak-dialog{animation:akPower var(--ak-dur-dialog-in,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+.ak-dialog-scrim.is-closing{animation:akFadeOut 160ms linear both}
+.ak-dialog-scrim.is-closing .ak-dialog{animation:akShut var(--ak-dur-dialog-out,180ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+@keyframes akFadeIn{from{opacity:0}}
+@keyframes akFadeOut{to{opacity:0}}
+@keyframes akPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes akShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+
+/* ---------- 7. 提示擦入：出错/需要注意，带橙旗墨线提示条，280ms mech 左擦入，不抖动不变红 ---------- */
+.ak-notice{display:flex;align-items:baseline;gap:6px;margin-top:6px;padding:4px 8px;border:1px solid var(--ak-ink-800,#1D1E20);background:var(--ak-paper-0,#FDFDFD);color:var(--ak-ink-800,#1D1E20);font-size:.86em;line-height:1.5}
+.ak-notice::before{content:"注意";flex:none;padding:0 .5em;background:var(--ak-accent,#E27414);color:var(--ak-ink-1000,#0B0B0D);font-size:.78em;font-weight:700;line-height:1.6}
+.ak-notice:not([hidden]){animation:akWipeIn var(--ak-dur-notice,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+[data-ak-faction] .ak-notice{--ak-ink-800:var(--ak-text-primary);--ak-paper-0:var(--ak-bg-panel)}
+
+/* ---------- 8. 列表行：悬停色条落下 200ms snap + 整行右移 250ms snap ---------- */
+.ak-rows{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.ak-rows > *{position:relative;padding:10px 0;border-bottom:1px solid var(--ak-border-hairline,rgba(19,17,20,.16))}
+.ak-rows > *::before{content:"";position:absolute;left:-9px;top:5px;bottom:5px;width:3px;background:var(--ak-accent,#E27414);transform:scaleY(0);transform-origin:top;transition:transform 200ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1))}
+.ak-rows > * > *{transition:transform 250ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1))}
+.ak-rows > *:hover::before{transform:none}
+.ak-rows > *:hover > *{transform:translateX(6px)}
+/* 列表内容切换：逐行亮起 320ms snap，每行晚 38ms（行上写 --i） */
+.ak-rows.is-stagger > *{animation:akCome var(--ak-dur-row,320ms) var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step,38ms))}
+@keyframes akCome{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 -2% 0 0)}}
+
+/* ---------- 9. 页签伸开：悬停上移 2px 400ms mech ---------- */
+.ak-tab-expand{transition:background-color 180ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)),color 180ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)),border-color 180ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)),transform 400ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-tab-expand:hover{transform:translateY(-2px)}
+
+/* ---------- 10. 减少动态效果：全部瞬时、延迟归零 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .ak-mk-btn,.ak-mk-btn::before,.ak-mk-btn::after,.ak-mk::before,.ak-scramble,.ak-reveal-in,.ak-toast,.ak-dialog,.ak-dialog-scrim,.ak-notice,.ak-rows > *,.ak-rows > *::before,.ak-rows > * > *,.ak-tab-expand{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .ak-mk.is-reading::before{animation:none;transform:skewX(-9deg) scaleX(1)}
+  .ak-reveal-in{animation:none;clip-path:none}
+  .ak-toast.is-show,.ak-toast.is-closing,.ak-dialog-scrim.is-opening,.ak-dialog-scrim.is-closing,.ak-dialog-scrim.is-opening .ak-dialog,.ak-dialog-scrim.is-closing .ak-dialog{animation:none}
+}

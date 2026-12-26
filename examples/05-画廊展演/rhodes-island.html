@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN" data-ak-faction="rhodes-island">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>罗德岛 · 基地开放日设施图版与历史展陈</title>
+<meta name="description" content="罗德岛基地开放日设施图版与历史展陈：五件设施图版、三件文献节选。演示页面，内容为虚构展示用途。">
+<style>
+:root{
+  --ink-900:#0B0B0D;--ink-800:#131114;--ink-700:#1D1E20;--ink-600:#2D2C2F;--ink-500:#323132;
+  --g-600:#565961;--g-500:#7B818A;--g-400:#9599A1;--g-300:#C0C2C6;--g-200:#D8D8D6;--g-100:#E9EAEB;--paper:#FDFDFD;
+  --hz:#F7C600;--org:#F2A23A;--cy:#22C8E6;--red:#E23B2E;--grn:#4EAC72;--rh:#0795D5;
+  --line:rgba(253,253,253,.16);--line2:rgba(253,253,253,.30);--hair:rgba(253,253,253,.09);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-display:var(--ak-font-sans);
+  --pad:clamp(20px,4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink-900);color:var(--paper);font-family:var(--ak-font-sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+svg{display:block}
+::selection{background:var(--hz);color:var(--ink-900)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+
+/* bar */
+.top{position:sticky;top:0;z-index:30;background:var(--ink-800);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:56px}
+.mark{width:26px;height:26px;background:var(--hz);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.bt{font-weight:900;font-size:16.5px;letter-spacing:.06em}
+.bs{font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.2em;color:var(--g-500);text-transform:uppercase;padding-left:12px;border-left:1px solid var(--line2)}
+.top-in .r{margin-left:auto;display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--line2);font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--hz);font-variant-numeric:tabular-nums}
+
+/* head */
+.head{padding:clamp(32px,4.4vw,60px) 0 26px;border-bottom:1px solid var(--line2);
+  background-color:var(--ink-900);background-image:linear-gradient(rgba(253,253,253,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(253,253,253,.035) 1px,transparent 1px);background-size:56px 56px}
+.head-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,4vw,52px);align-items:end}
+.micro{display:flex;align-items:center;gap:10px;font-family:var(--ak-font-condensed);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--hz);margin-bottom:16px}
+.micro::before{content:"";width:22px;height:2px;background:var(--hz)}
+.micro em{font-style:normal;color:var(--g-500)}
+h1{font-weight:900;font-size:clamp(34px,4.6vw,64px);line-height:1.1;letter-spacing:.01em;transform:skewX(-6deg);transform-origin:left bottom;margin-left:.1em}
+h1 b{color:var(--hz);font-weight:900}
+.lead{margin-top:18px;max-width:34em;color:var(--g-300);font-size:14.5px}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line)}
+.hstats div{padding:12px 12px 12px 0}
+.hstats div+div{border-left:1px solid var(--hair);padding-left:16px}
+.hstats b{display:block;font-family:var(--ak-font-condensed);font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:.95;font-variant-numeric:tabular-nums;transform:skewX(-6deg);transform-origin:left bottom}
+.hstats b i{font-style:normal;font-size:.42em;color:var(--g-400);margin-left:2px}
+.hstats span{display:block;font-size:11.5px;color:var(--g-500);margin-top:4px;letter-spacing:.05em}
+
+/* filters */
+.fbar{display:flex;align-items:center;gap:0;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.fbar button{font:inherit;font-family:var(--ak-font-condensed);font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--g-300);background:var(--ink-800);border:0;border-right:1px solid var(--hair);padding:14px 22px;cursor:pointer;display:flex;align-items:center;gap:8px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.fbar button:first-child{border-left:1px solid var(--hair)}
+.fbar button b{font-family:var(--ak-font-mono);font-size:11.5px;font-weight:500;color:var(--g-600);font-variant-numeric:tabular-nums}
+.fbar button:hover{color:var(--paper);background:var(--ink-800)}
+.fbar button[aria-pressed="true"]{color:var(--ink-900);background:var(--hz)}
+.fbar button[aria-pressed="true"] b{color:var(--ink-900)}
+.fbar .cnt{margin-left:auto;font-size:12px;color:var(--g-500);font-family:var(--ak-font-condensed);letter-spacing:.16em;text-transform:uppercase}
+
+/* grid */
+section{padding:28px 0 clamp(30px,4vw,50px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plate{background:var(--ink-800);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.plate:hover{border-color:var(--line2);transform:translateY(-3px)}
+.plate figure{position:relative;aspect-ratio:4/2.9;overflow:hidden;background:var(--ink-700);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.plate img{width:100%;height:100%;object-fit:cover;filter:grayscale(.28) contrast(1.08) brightness(.84);transition:transform .5s,filter .3s}
+.plate:hover img{transform:scale(1.04);filter:grayscale(.05) contrast(1.06) brightness(.92)}
+.plate figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(11,11,13,.80) 100%)}
+.plate .no{position:absolute;left:12px;top:12px;z-index:2;background:var(--hz);color:var(--ink-900);font-family:var(--ak-font-condensed);font-weight:700;font-size:13px;letter-spacing:.1em;padding:2px 9px;font-variant-numeric:tabular-nums;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+.plate .kind{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--ink-900);padding:6px 12px;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g-200)}
+.plate .body{padding:14px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.plate h3{font-weight:900;font-size:17px;letter-spacing:.03em}
+.plate p{font-size:12.5px;color:var(--g-400);line-height:1.65}
+.plate .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-600);font-variant-numeric:tabular-nums}
+.plate[hidden]{display:none}
+.doc-plate{padding:20px 18px 16px;background:var(--ink-800);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:clamp(260px,32vw,432px);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.doc-plate .wm{position:absolute;right:16px;top:14px;font-family:var(--ak-font-condensed);font-weight:700;font-size:clamp(84px,9vw,128px);line-height:1;color:rgba(253,253,253,.07);font-variant-numeric:tabular-nums;pointer-events:none}
+.doc-plate .glyph{width:40px;height:40px;border:1px solid var(--line2);display:grid;place-items:center;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));margin-bottom:6px;position:relative}
+.doc-plate .dk{font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);position:relative}
+.doc-plate h3{font-weight:900;font-size:18px;letter-spacing:.03em;position:relative}
+.doc-plate p{font-size:12.5px;color:var(--g-400);position:relative}
+.doc-plate .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--hair);font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-600);position:relative}
+
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.info div{padding:22px 22px 22px 0}
+.info div+div{border-left:1px solid var(--hair);padding-left:22px}
+.info span{display:block;white-space:nowrap;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--g-500)}
+.info b{display:block;font-weight:900;font-size:19px;letter-spacing:.03em;margin:6px 0 4px}
+.info p{font-size:12.5px;color:var(--g-400)}
+.info .note{margin-top:16px;font-size:12.5px;color:var(--g-500);max-width:52em}
+
+/* footer */
+.ft{border-top:1px solid var(--line);background:var(--ink-800)}
+.ft .strip{height:10px;background:repeating-linear-gradient(-45deg,var(--hz) 0 10px,var(--ink-900) 10px 20px)}
+.ft-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0 24px;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--g-500)}
+@media(max-width:960px){.head-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.info{grid-template-columns:1fr}.info div+div{border-left:0;padding-left:0;border-top:1px solid var(--hair)}.bs{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+
+/* header bg image layer */
+.head{position:relative;overflow:hidden}
+.head-bg{position:absolute;right:0;top:0;bottom:0;width:58%;z-index:0;background:url("../../assets/bg/罗德岛/rhodes-03-dispatch-hall.webp") center/cover no-repeat;opacity:.22;filter:grayscale(.45) contrast(1.05);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#0B0B0D 46%);mask-image:linear-gradient(90deg,transparent 0,#0B0B0D 46%)}
+.head>.wrap{position:relative;z-index:1}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px)}
+.js.ready .rv{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,0,0,1),transform .5s cubic-bezier(.2,0,0,1);transition-delay:calc(var(--i,0)*70ms)}
+
+/* replay */
+.top-in .replay{font:inherit;font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--g-300);background:transparent;border:1px solid var(--line);height:28px;padding:0 10px;cursor:pointer;margin-left:12px}
+.top-in .replay:hover{color:var(--hz);border-color:var(--hz)}
+
+/* plates clickable + lightbox */
+.plate{cursor:pointer}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(11,11,13,.86);display:grid;place-items:center;padding:clamp(16px,4vw,48px)}
+.lb[hidden]{display:none}
+.lb-in{width:min(920px,92vw);max-height:90vh;overflow:auto;background:var(--ink-800);border:1px solid var(--line2);position:relative;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.lb-img{display:none;width:100%;height:min(46vh,420px);object-fit:cover;filter:grayscale(.2) contrast(1.06) brightness(.88)}
+.lb-img.on{display:block}
+.lb-body{padding:22px 26px 24px;display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:start}
+.lb-no{font-family:var(--ak-font-condensed);font-weight:700;font-size:52px;line-height:.9;color:var(--hz);font-variant-numeric:tabular-nums}
+.lb-k{font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy)}
+.lb h3{font-weight:900;font-size:24px;letter-spacing:.03em;margin:4px 0 8px}
+.lb p{font-size:13.5px;color:var(--g-300)}
+.lb-x{position:absolute;right:14px;top:14px;z-index:2;font:inherit;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-900);background:var(--hz);border:0;padding:6px 12px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+
+/* boot: exhibit boards hang + rotate in */
+.boot{position:fixed;inset:0;z-index:100;background:var(--ink-900);color:var(--paper);display:grid;place-items:center;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.boot.is-out{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);opacity:0;transition:clip-path .42s cubic-bezier(.7,0,.2,1),opacity .42s linear}
+.boot-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;width:min(880px,88vw)}
+.bwall{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;perspective:600px}
+.bp{aspect-ratio:4/3;border:1px solid var(--line2);position:relative;transform:rotateY(-86deg);opacity:.15;transition:transform .28s cubic-bezier(.7,0,.2,1),opacity .2s;background:var(--ink-700)}
+.bp.on{background:var(--ink-600)}
+.bp.on{transform:none;opacity:1;border-color:var(--hz)}
+.bp span{position:absolute;left:6px;bottom:4px;font-family:var(--ak-font-condensed);font-weight:700;font-size:12px;color:var(--g-300);letter-spacing:.1em}
+.bp.on span{color:var(--hz)}
+.bwall-lb{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--hair);font-family:var(--ak-font-condensed);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--g-500)}
+.boot-r .bk{font-family:var(--ak-font-condensed);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--hz)}
+.boot-r .bt1{font-family:var(--ak-font-condensed);font-weight:700;font-size:76px;line-height:.95;letter-spacing:.01em;margin-top:6px}
+.boot-r .bsub{font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g-500);margin-top:6px}
+.bnum{display:flex;align-items:baseline;gap:10px;margin-top:20px;font-family:var(--ak-font-condensed);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bnum span{font-size:56px}
+.bnum i{font-style:normal;font-size:22px;color:var(--g-500)}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:1px solid var(--line2)}
+.stg li{font-size:11.5px;color:var(--g-600);padding:8px 6px 0 8px;border-left:1px solid var(--hair)}
+.stg li:first-child{border-left:0;padding-left:0}
+.stg li.on{color:var(--paper)}
+.stg li.on::before{content:"//";color:var(--hz);margin-right:5px}
+.bmeta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--g-500)}
+.bmeta #bPct{color:var(--hz);font-size:16px;font-variant-numeric:tabular-nums}
+.bskip{font:inherit;font-family:var(--ak-font-condensed);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-900);background:var(--hz);border:0;padding:7px 16px;margin-top:14px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+@media (prefers-reduced-motion: reduce){.boot{display:none}.js.ready .rv{transition:none}.js .rv{opacity:1;transform:none}}
+@media(max-width:820px){.boot-in{grid-template-columns:1fr}.bwall{display:none}}
+
+</style>
+<noscript><style>.boot{display:none!important}</style></noscript>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<div class="boot" id="boot" role="dialog" aria-label="加载中：布展序列" aria-live="polite">
+  <div class="boot-in">
+    <div aria-hidden="true">
+      <div class="bwall" id="bWall"></div>
+      <div class="bwall-lb"><span>EXHIBITION WALL // A 区 · B 区</span><span>8 BOARDS</span></div>
+    </div>
+    <div class="boot-r">
+      <div class="bk">// OPEN DAY // INSTALLATION SEQUENCE</div>
+      <div class="bt1">EXH 01</div>
+      <div class="bsub">基地开放日 · 图版布展</div>
+      <div class="bnum"><span id="bCount">00</span><i>/ 08</i></div>
+      <ul class="stg" id="bStg"><li>清场布灯</li><li>悬挂展板</li><li>校对展签</li><li>开启射灯</li></ul>
+      <div class="bmeta"><span id="bPct" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span><span>CLICK / ESC 跳过</span></div>
+      <button type="button" class="bskip" id="bSkip">跳过加载 &gt;&gt;</button>
+    </div>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap top-in">
+    <i class="mark" aria-hidden="true"></i>
+    <span class="bt">罗德岛 · 基地开放日</span>
+    <span class="bs">Open Day Exhibition 01</span>
+    <button type="button" class="replay" id="replay">重播加载</button>
+    <span class="r">Nov 08 – 15 // 09:00–18:00</span>
+  </div>
+</header>
+
+<main>
+  <div class="head">
+    <div class="head-bg" aria-hidden="true"></div>
+    <div class="wrap head-grid">
+      <div class="rv" style="--i:0">
+        <div class="micro">// 00 <em>Rhodes Island · Open Day Exhibition</em></div>
+        <h1>看见基地的<br><b>另一条日常</b></h1>
+        <p class="lead">开放日期间，后勤与设施管理局把平时不对外开放的仓储大厅、接驳泊位与调度中心做成图版，搬到展厅里。五件设施图版与三件文献节选，记录一座移动基地如何被照看。</p>
+      </div>
+      <div class="hstats rv" style="--i:2">
+        <div><b>05</b><span>设施图版 / Facility Plates</span></div>
+        <div><b>03</b><span>文献节选 / Documents</span></div>
+        <div><b>08<i>天</i></b><span>展期 / Days</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="plates">
+    <div class="wrap">
+      <div class="fbar" role="group" aria-label="专题筛选">
+        <button type="button" data-f="all" aria-pressed="true">全部 <b>08</b></button>
+        <button type="button" data-f="facility" aria-pressed="false">设施图版 <b>05</b></button>
+        <button type="button" data-f="doc" aria-pressed="false">档案文献 <b>03</b></button>
+        <span class="cnt" id="cnt">Showing 08 // 08</span>
+      </div>
+      <div class="grid rv" id="grid" style="margin-top:20px">
+        <article class="plate" data-cat="facility">
+          <figure><span class="no">01</span><img src="../../assets/bg/罗德岛/rhodes-01-warehouse-hall.webp" alt="主仓储大厅" width="640" height="464"><span class="kind">Plate 01 // 设施图版 · 现场</span></figure>
+          <div class="body"><h3>主仓储大厅</h3><p>开放日第一站。恒温与冷链库区沿通道两侧排开，顶灯在夜间补给时调暗一半。</p><div class="foot"><span>RI-PL-01</span><span>A-03 // 现场</span></div></div>
+        </article>
+        <article class="plate" data-cat="facility">
+          <figure><span class="no">02</span><img src="../../assets/bg/罗德岛/rhodes-02-logistics-bay.webp" alt="物流接驳区" width="640" height="464"><span class="kind">Plate 02 // 设施图版 · 现场</span></figure>
+          <div class="body"><h3>物流接驳区</h3><p>外环泊位与舰内轨道的交汇点，卸货、复核、转运在这里同时发生。</p><div class="foot"><span>RI-PL-02</span><span>D-02 // 现场</span></div></div>
+        </article>
+        <article class="plate" data-cat="facility">
+          <figure><span class="no">03</span><img src="../../assets/bg/罗德岛/rhodes-03-dispatch-hall.webp" alt="调度大厅" width="640" height="464"><span class="kind">Plate 03 // 设施图版 · 现场</span></figure>
+          <div class="body"><h3>调度大厅</h3><p>所有库区、干线车次与能源负荷在这里汇总成一张排程表。</p><div class="foot"><span>RI-PL-03</span><span>PRTS // 现场</span></div></div>
+        </article>
+        <article class="plate" data-cat="facility">
+          <figure><span class="no">04</span><img src="../../assets/bg/罗德岛/rhodes-04-rack-aisle.webp" alt="货架通道" width="640" height="464"><span class="kind">Plate 04 // 设施图版 · 现场</span></figure>
+          <div class="body"><h3>货架通道</h3><p>B3 库区东侧通道。每托货物都有编号，冷柜位于通道尽头。</p><div class="foot"><span>RI-PL-04</span><span>B3 // 现场</span></div></div>
+        </article>
+        <article class="plate" data-cat="facility">
+          <figure><span class="no">05</span><img src="../../assets/bg/罗德岛/rhodes-command-center.webp" alt="舰内调度中枢" width="640" height="464"><span class="kind">Plate 05 // 设施图版 · 现场</span></figure>
+          <div class="body"><h3>舰内调度中枢</h3><p>舰内各系统的实时状态在此汇合，是本次开放日最晚熄灯的一间。</p><div class="foot"><span>RI-PL-05</span><span>CMD // 现场</span></div></div>
+        </article>
+        <article class="doc-plate" data-cat="doc">
+          <span class="wm" aria-hidden="true">D1</span>
+          <span class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDFDFD" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg></span>
+          <span class="dk">DOC 01 // 文献节选</span>
+          <h3>后勤章程节选</h3>
+          <p>「物资的次序，就是人的次序。」—— 第一次全体后勤会议记录摘录。</p>
+          <div class="foot"><span>RI-DOC-01</span><span>展厅 B 区</span></div>
+        </article>
+        <article class="doc-plate" data-cat="doc">
+          <span class="wm" aria-hidden="true">D2</span>
+          <span class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDFDFD" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span class="dk">DOC 02 // 文献节选</span>
+          <h3>B3 库区启用记录</h3>
+          <p>第一张入库单与第一批冷链柜的温控曲线，编号 0001 的托盘位仍在使用。</p>
+          <div class="foot"><span>RI-DOC-02</span><span>展厅 B 区</span></div>
+        </article>
+        <article class="doc-plate" data-cat="doc">
+          <span class="wm" aria-hidden="true">D3</span>
+          <span class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDFDFD" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+          <span class="dk">DOC 03 // 文献节选</span>
+          <h3>夜班交接日志</h3>
+          <p>开放日前夜的值班表与交接留言：「一切正常，冷柜 4.6 度。」</p>
+          <div class="foot"><span>RI-DOC-03</span><span>展厅 B 区</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="info rv" style="--i:1">
+        <div><span>展期 // Date</span><b>11.08 – 11.15</b><p>每日 09:00 – 18:00 · 定时讲解 10:30 / 14:00</p></div>
+        <div><span>地点 // Venue</span><b>舰内 · 中央展厅</b><p>A 区设施图版 · B 区文献展柜（限流参观）</p></div>
+        <div><span>入场 // Entry</span><b>开放日通行证</b><p>凭通行证与舰内登记入场 · 无需预约图版区</p></div>
+      </div>
+      <p class="note">提示：展厅内请勿触摸展柜；开放日当日物流接驳区照常作业，请勿进入作业通道。本文为演示页面，机构、人物与数据均为虚构展示用途。</p>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="展品详情">
+  <div class="lb-in">
+    <button type="button" class="lb-x" id="lbX">关闭 ESC</button>
+    <img class="lb-img" id="lbImg" alt="">
+    <div class="lb-body">
+      <div class="lb-no" id="lbNo">01</div>
+      <div><div class="lb-k" id="lbK">PLATE</div><h3 id="lbT">—</h3><p id="lbP">—</p></div>
+    </div>
+  </div>
+</div>
+
+<footer class="ft">
+  <div class="strip" aria-hidden="true"></div>
+  <div class="wrap ft-in"><span>RHODES ISLAND // LOGISTICS &amp; FACILITIES BUREAU</span><span>OPEN DAY EXHIBITION 01 // DEMO ONLY</span></div>
+</footer>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.fbar button'));
+  var items=[].slice.call(document.querySelectorAll('#grid [data-cat]'));
+  var cnt=document.getElementById('cnt');
+  function pad(n){return (n<10?'0':'')+n;}
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f'), shown=0;
+      btns.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+      items.forEach(function(it){
+        var ok=(f==='all'||it.getAttribute('data-cat')===f);
+        it.hidden=!ok; if(ok) shown++;
+      });
+      cnt.textContent='Showing '+pad(shown)+' // 08';
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var boot=document.getElementById('boot'), wall=document.getElementById('bWall'), cnt=document.getElementById('bCount'), pct=document.getElementById('bPct'), skip=document.getElementById('bSkip'), replay=document.getElementById('replay');
+  var stg=[].slice.call(document.querySelectorAll('#bStg li')), boards=[], TOTAL=8, BOOT=1500, raf=0, done=false;
+  for(var i=0;i<TOTAL;i++){ var d=document.createElement('div'); d.className='bp'; d.innerHTML='<span>'+('0'+(i+1)).slice(-2)+'</span>'; wall.appendChild(d); boards.push(d); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function paint(p){
+    var k=Math.min(TOTAL,Math.floor(p*TOTAL+0.0001));
+    boards.forEach(function(b,i){ b.className = i<k ? 'bp on' : 'bp'; });
+    cnt.textContent=pad(k);
+    var s=k<2?0 : k<6?1 : k<8?2 : 3;
+    stg.forEach(function(li,i){ li.className = i<=s ? 'on' : ''; });
+    var pc=Math.round(p*100); pct.textContent=pc+'%'; pct.setAttribute('aria-valuenow', pc);
+  }
+  function finish(instant){
+    if(done) return; done=true; clearTimeout(window.__bf); cancelAnimationFrame(raf); paint(1);
+    if(instant || matchMedia('(prefers-reduced-motion: reduce)').matches){ boot.hidden=true; document.documentElement.classList.add('ready'); return; }
+    boot.classList.add('is-out'); setTimeout(function(){ boot.hidden=true; document.documentElement.classList.add('ready'); }, 440);
+  }
+  function startBoot(){
+    done=false; boot.hidden=false; clearTimeout(window.__bf); window.__bf=setTimeout(function(){ if(!done) finish(false); }, BOOT+800); boot.classList.remove('is-out'); document.documentElement.classList.remove('ready'); cancelAnimationFrame(raf);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ finish(true); return; }
+    paint(0);
+    var t0=performance.now();
+    (function step(t){ var p=Math.min(1,(t-t0)/BOOT); paint(p); if(p<1){ raf=requestAnimationFrame(step); } else { setTimeout(function(){ finish(false); }, 110); } })(t0);
+  }
+  boot.addEventListener('click', function(){ finish(false); });
+  document.addEventListener('keydown', function(e){ if(!boot.hidden && (e.key==='Escape'||e.key==='Enter'||e.key===' ')){ finish(false); } });
+  skip.addEventListener('click', function(e){ e.stopPropagation(); finish(false); });
+  if(replay) replay.addEventListener('click', function(e){ e.stopPropagation(); startBoot(); });
+
+  // filter
+  var btns=[].slice.call(document.querySelectorAll('.fbar button')), items=[].slice.call(document.querySelectorAll('#grid [data-cat]')), count=document.getElementById('cnt');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f=b.getAttribute('data-f'), shown=0;
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      items.forEach(function(it){ var ok=(f==='all'||it.getAttribute('data-cat')===f); it.hidden=!ok; if(ok) shown++; });
+      count.textContent='Showing '+pad(shown)+' // 08';
+    });
+  });
+
+  // lightbox
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbNo=document.getElementById('lbNo'), lbK=document.getElementById('lbK'), lbT=document.getElementById('lbT'), lbP=document.getElementById('lbP'), lbX=document.getElementById('lbX');
+  function openLb(card){
+    var img=card.querySelector('img');
+    if(img){ lbImg.src=img.getAttribute('src'); lbImg.alt=img.getAttribute('alt')||''; lbImg.classList.add('on'); }
+    else { lbImg.classList.remove('on'); lbImg.removeAttribute('src'); }
+    var no=card.querySelector('.no'), kind=card.querySelector('.kind');
+    lbNo.textContent = no ? no.textContent.trim() : (card.querySelector('.wm') ? card.querySelector('.wm').textContent.replace('D','0') : '—');
+    lbK.textContent = kind ? kind.textContent.trim() : (card.querySelector('.dk') ? card.querySelector('.dk').textContent.trim() : 'DOC');
+    lbT.textContent = card.querySelector('h3').textContent;
+    lbP.textContent = card.querySelector('p').textContent;
+    lb.hidden=false; lbX.focus();
+  }
+  function closeLb(){ lb.hidden=true; }
+  items.forEach(function(card){ card.addEventListener('click', function(){ openLb(card); }); });
+  lbX.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !lb.hidden) closeLb(); });
+
+  if(/[?&]skipintro/.test(location.search)){ finish(true); } else { startBoot(); }
+})();
+</script>
+
+</body>
+</html>

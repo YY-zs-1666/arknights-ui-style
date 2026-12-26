@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大炎文渊博物院 · 典籍为舟，渡千年文脉</title>
+<meta name="description" content="大炎文渊博物院官网首页：古籍典藏、文物修复、学术出版与国风文创，含展陈导览、馆藏检索与参访预约。演示页面，非官方设定。">
+<link rel="preload" as="image" href="../../assets/bg/大炎/yan-01-museum-bronze.webp">
+<noscript><style>.boot{display:none!important}.js .reveal{opacity:1;transform:none}</style></noscript>
+<style>
+/* ============================================================
+   大炎 · 文渊博物院 · 官网首页（showcase-home · 浅色）
+   旧纸 + 墨黑 + 赭红；古典衬线展示字；单文件无外链
+   阵营 token 块复制自 assets/factions.css [data-ak-faction="yan"]
+   配色证据：PV 帧实测（非实机 UI）；动效时长：推断值
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;
+  --ak-orange-500:#F79A00;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;
+}
+/* ---------- Layer 2 阵营皮肤：大炎（factions.css 同源块） ---------- */
+[data-ak-faction="yan"]{
+  --ak-bg-page:#EDE6D8;--ak-bg-page-dark:#141210;
+  --ak-bg-panel:#F7F2E6;--ak-bg-panel-dark:#1D1916;
+  --ak-bg-glass:rgba(20,18,16,.78);
+  --ak-text-primary:#1F1B17;--ak-text-secondary:#6E6558;
+  --ak-text-inverse:#F3EDE0;--ak-text-inverse-muted:#C2B9A8;
+  --ak-border-hairline:rgba(31,27,23,.16);--ak-border-inverse:rgba(243,237,224,.2);
+  --ak-accent:#B5542C;--ak-accent-strong:#8E3F1E;--ak-accent-deep:#6D2F15;--ak-accent-soft:rgba(187,92,45,.16);
+  --ak-accent-contrast:#FFFFFF;
+  --ak-font-display:var(--ak-font-serif);
+}
+/* ---------- 页面语义（声明在阵营节点上，var() 在声明元素处完成替换） ---------- */
+body[data-ak-faction="yan"]{
+  --bg:var(--ak-bg-page);--panel:var(--ak-bg-panel);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);--ink-3:var(--ak-gray-500);
+  --inv:var(--ak-text-inverse);--inv-2:var(--ak-text-inverse-muted);
+  --acc:var(--ak-accent);--acc-strong:var(--ak-accent-strong);--acc-deep:var(--ak-accent-deep);--acc-soft:var(--ak-accent-soft);--acc-contrast:var(--ak-accent-contrast);
+  --brass:var(--ak-gold-600);--brass-hi:var(--ak-gold-500);--brass-deep:var(--ak-gold-700);--brass-ink:var(--ak-gold-700);
+  --jade:var(--ak-green-700);--ok:var(--ak-green-600);--danger:var(--ak-red-600);--warn:var(--ak-orange-500);
+  --line:var(--ak-border-hairline);--line-soft:rgba(31,27,23,.09);--line-strong:rgba(31,27,23,.3);
+  --nav-h:64px;--pad:clamp(16px,3vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 70% 46% at 84% -6%,rgba(181,84,44,.08),transparent 62%),
+    linear-gradient(90deg,rgba(31,27,23,.028) 1px,transparent 1px),
+    linear-gradient(rgba(31,27,23,.024) 1px,transparent 1px);
+  background-size:auto,72px 72px,72px 72px;
+  font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+em{font-style:normal}
+svg{display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+::selection{background:var(--brass-hi);color:var(--ak-ink-1000)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.micro{font-family:var(--ak-font-condensed);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.wrap{width:min(1280px,calc(100% - clamp(32px,6vw,96px)));margin:0 auto}
+.ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-strong);font-weight:700}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:1px solid transparent;border-radius:0;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--acc);color:var(--acc-contrast)}
+.btn--primary:hover{background:var(--acc-strong)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--inv)}
+.btn--sm{min-height:36px;padding:0 16px;font-size:13px}
+.btn[disabled]{background:var(--ak-gray-300);color:var(--ak-gray-500);border-color:transparent;cursor:not-allowed}
+.iconbtn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--ink);cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform 90ms var(--ak-ease-snap)}
+.iconbtn:hover{border-color:var(--acc);background:var(--acc-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn svg{width:20px;height:20px}
+
+/* ---------- 背景图层（B 模式 · 已有背景图 yan-01-museum-bronze.png，仅首屏可见场景） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-color:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(100deg,rgba(237,230,216,.975) 0%,rgba(237,230,216,.955) 46%,rgba(237,230,216,.62) 76%,rgba(237,230,216,.38) 100%)}
+.ak-page{position:relative;z-index:1}
+@media (max-width:980px){.ak-bg__mask{background:linear-gradient(180deg,rgba(237,230,216,.975) 0%,rgba(237,230,216,.96) 58%,rgba(237,230,216,.62) 100%)}}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+
+/* ---------- 滚动进度发丝线 ---------- */
+.scroll-prog{position:fixed;top:0;left:0;right:0;z-index:70;height:2px;background:var(--brass-hi);transform:scaleX(0);transform-origin:left;pointer-events:none;will-change:transform}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:24px;padding:0 var(--pad);
+  background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar.is-scrolled{box-shadow:0 2px 0 rgba(31,27,23,.08)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:var(--acc);color:var(--acc-contrast);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 2px 0 rgba(11,11,13,.18)}
+.brand-mark svg{width:24px;height:24px}
+.brand-name{font-family:var(--ak-font-display);font-size:19px;font-weight:800;white-space:nowrap;line-height:1.1;letter-spacing:.04em}
+.brand-sub{display:block;margin-top:3px;letter-spacing:.16em}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 14px;font-size:14px;font-weight:600;color:var(--ink-2);transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.top-actions{display:flex;align-items:center;gap:8px}
+@media (max-width:1020px){.nav{display:none}}
+@media (max-width:640px){.brand-sub{display:none}.topbar{gap:12px}}
+
+/* ---------- 区块骨架 ---------- */
+.section{position:relative;padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line);background-color:var(--bg)}
+.section--alt{background-color:var(--panel)}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:end;margin-bottom:clamp(24px,4vw,48px)}
+.sec-no{font-family:var(--ak-font-display);font-size:clamp(40px,5vw,64px);font-weight:800;line-height:.9;color:var(--acc);letter-spacing:.02em}
+.sec-title{font-family:var(--ak-font-display);font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.18;letter-spacing:.02em;margin-top:8px;text-wrap:balance}
+.sec-title em{color:var(--acc-strong)}
+.sec-desc{max-width:44ch;font-size:14px;color:var(--ink-2);line-height:1.75}
+.sec-aside{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em;text-align:right;white-space:nowrap}
+@media (max-width:860px){.sec-head{grid-template-columns:auto 1fr}.sec-desc{grid-column:1/-1}.sec-aside{display:none}}
+
+/* ---------- 页脚（深色反衬区） ---------- */
+.footer{position:relative;background-color:var(--ak-bg-page-dark);color:var(--inv);padding:clamp(40px,5vw,64px) 0 28px;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(243,237,224,.05) 1px,transparent 1px),linear-gradient(rgba(243,237,224,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.footer .wrap{position:relative}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.footer h3{font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--inv-2);font-weight:700;margin-bottom:14px}
+.footer p,.footer li{font-size:13px;color:var(--inv-2);line-height:1.85}
+.footer li b{color:var(--inv);font-weight:600}
+.footer-brand{font-family:var(--ak-font-display);font-size:23px;font-weight:800;letter-spacing:.06em;line-height:1.2}
+.footer-brand span{display:block;margin-top:6px;font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.18em;color:var(--inv-2);font-weight:600}
+.footer-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);padding-top:18px;border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--inv-2)}
+.footer-note{margin-top:14px;font-size:11px;color:var(--inv-2);line-height:1.7;max-width:96ch}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---------- 弹窗 ---------- */
+.scrim{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,18,16,.62)}
+.dlg{position:relative;width:min(640px,100%);max-height:min(88vh,820px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--ink);box-shadow:6px 6px 0 rgba(31,27,23,.28),0 32px 90px rgba(11,11,13,.25)}
+.scrim.is-opening{animation:fadeIn 200ms linear both}
+.scrim.is-opening .dlg{animation:dlgPower var(--ak-dur-dialog-in) var(--ak-ease-mech) both}
+.scrim.is-closing{animation:fadeOut 160ms linear both}
+.scrim.is-closing .dlg{animation:dlgShut var(--ak-dur-dialog-out) var(--ak-ease-mech) both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes dlgPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes dlgShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 16px;border-bottom:1px solid var(--line);background:var(--ak-bg-panel)}
+.dlg-kicker{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.12em;color:var(--acc-strong)}
+.dlg-title{font-family:var(--ak-font-display);font-size:24px;font-weight:800;line-height:1.25;margin-top:6px;letter-spacing:.03em}
+.dlg-body{padding:20px 24px 24px}
+.dlg-close{width:40px;height:40px;flex:none;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.dlg-close:hover{border-color:var(--acc);background:var(--acc-soft)}
+.dlg-close svg{width:18px;height:18px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.kv dt{color:var(--ink-2)}
+.kv dd{font-family:var(--ak-font-mono);font-size:12px;text-align:right}
+.dlg-lead{margin-top:16px;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.dlg-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+@media (max-width:560px){.kv{grid-template-columns:1fr}}
+
+/* ---------- 入场 / 滚动揭示 / 提示 ---------- */
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity var(--ak-dur-slow) var(--ak-ease-out),transform var(--ak-dur-slow) var(--ak-ease-out)}
+.js .reveal.is-in{opacity:1;transform:none}
+body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes introIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:28px;z-index:190;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ink);color:var(--inv);font-weight:600;font-size:13px;letter-spacing:.04em;box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none;max-width:min(92vw,560px)}
+.toast::before{content:"";width:6px;height:6px;background:var(--brass-hi);flex:none}
+.toast.is-show{visibility:visible;animation:wipeIn 280ms var(--ak-ease-mech)}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .boot{display:none!important}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  body.is-ready .intro{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+/* ============ 加载动画：榫卯斗拱拼合 · 朱印落定 · 折屏合拢（大炎独立变体） ============ */
+.boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;padding:clamp(16px,2vw,32px) var(--pad);color:var(--ink);overflow:hidden;background-color:var(--bg);
+  background-image:radial-gradient(ellipse 62% 52% at 50% 44%,rgba(181,84,44,.09),transparent 66%),linear-gradient(90deg,rgba(31,27,23,.045) 1px,transparent 1px),linear-gradient(rgba(31,27,23,.04) 1px,transparent 1px);
+  background-size:auto,48px 48px,48px 48px}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.6vw,12px);letter-spacing:.16em;color:var(--ink-3);border-bottom:1px solid var(--line-soft);padding-bottom:10px;text-transform:uppercase}
+.boot-top b{color:var(--acc-strong);font-weight:600}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,84px);padding:clamp(8px,1.5vh,18px) 0}
+.boot-craft{flex:none;width:clamp(200px,27vw,340px);max-height:58vh}
+.boot-craft svg{width:100%;height:auto;overflow:visible}
+.boot-pc{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px));transition:opacity 180ms linear,transform 280ms var(--ak-ease-mech)}
+.boot-pc.is-in{opacity:1;transform:none}
+.boot-seal{opacity:0;transform-box:view-box;transform-origin:180px 118px;transform:scale(1.8) rotate(-6deg);transition:opacity 140ms linear,transform 260ms var(--ak-ease-mech)}
+.boot-seal.is-in{opacity:1;transform:scale(1) rotate(0deg)}
+.boot-copy{min-width:0;max-width:clamp(300px,42vw,580px)}
+.boot-kicker{font-family:var(--ak-font-mono);font-size:clamp(10px,.66vw,13px);letter-spacing:.18em;color:var(--acc-strong)}
+.boot-title{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,3.8vw,56px);line-height:1.15;margin-top:6px;letter-spacing:.06em;white-space:nowrap}
+.boot-title em{color:var(--acc-strong)}
+.boot-en{font-family:var(--ak-font-condensed);font-size:clamp(10px,.8vw,13px);letter-spacing:.24em;color:var(--ink-2);margin-top:8px}
+.boot-readout{display:flex;align-items:baseline;gap:10px;margin-top:clamp(14px,2.4vh,28px);padding-bottom:clamp(8px,1.4vh,14px);border-bottom:1px solid var(--line-soft)}
+.boot-readout b{font-family:var(--ak-font-display);font-size:clamp(40px,5vw,72px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.boot-readout span{font-family:var(--ak-font-mono);font-size:clamp(11px,.8vw,14px);color:var(--ink-2);letter-spacing:.08em}
+.boot-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(8px,1.4vh,14px);font-size:13px;color:var(--ink-2)}
+.boot-meta b{font-family:var(--ak-font-mono);font-weight:600;color:var(--acc-strong);font-size:15px}
+.boot-bar{height:3px;margin-top:8px;background:rgba(31,27,23,.14);overflow:hidden}
+.boot-bar i{display:block;height:100%;background:var(--brass-hi);transform:scaleX(0);transform-origin:left}
+.boot-note{margin-top:12px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
+.boot-skip{position:absolute;bottom:clamp(20px,3vh,36px);right:var(--pad);z-index:2;min-height:36px;padding:0 16px;background:transparent;border:1px solid var(--line);color:var(--ink-2);font-size:12px;letter-spacing:.08em}
+.boot-skip:hover{border-color:var(--acc);color:var(--acc-strong)}
+.boot.is-exit{animation:bootFold 520ms var(--ak-ease-mech) forwards}
+@keyframes bootFold{to{clip-path:inset(0 50% 0 50%);opacity:.35}}
+@media (max-width:860px){.boot-main{flex-direction:column;gap:14px}.boot-craft{width:min(46vw,220px)}.boot-readout b{font-size:clamp(32px,9vw,48px)}}
+
+/* ============ Hero ============ */
+.hero{position:relative;padding-top:calc(var(--nav-h) + clamp(40px,6vw,72px));padding-bottom:clamp(40px,6vw,72px);min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 52% at 78% 40%,rgba(181,84,44,.1),transparent 62%),radial-gradient(ellipse 42% 40% at 10% 88%,rgba(141,115,34,.1),transparent 60%);pointer-events:none}
+.hero-mount{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(90px,11vw,170px);color:var(--ink);opacity:.06;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-family:var(--ak-font-display);font-size:clamp(44px,6.2vw,78px);font-weight:800;line-height:1.16;letter-spacing:.04em;margin-top:18px;text-wrap:balance}
+.hero h1 em{position:relative;color:var(--acc-strong);white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.1em;background:var(--brass-hi);opacity:.5}
+.hero-lead{max-width:54ch;margin-top:22px;font-size:16px;line-height:1.85;color:var(--ink-2)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line-strong)}
+.hero-stat{padding:14px 16px 0 0;border-right:1px solid var(--line)}
+.hero-stat:last-child{border-right:0}
+.hero-stat b{display:flex;align-items:baseline;gap:4px;font-family:var(--ak-font-display);font-size:clamp(26px,2.8vw,36px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.hero-stat b i{font-family:var(--ak-font-mono);font-size:11px;font-style:normal;font-weight:500;color:var(--ink-2);letter-spacing:.06em}
+.hero-stat > span{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.hero-visual{position:relative}
+.hero-visual > svg{width:100%;height:auto}
+.hv-plate{fill:var(--panel);stroke:var(--line-strong);stroke-width:1}
+.hv-orbit{transform-box:view-box;transform-origin:280px 268px;animation:orbitSpin 26s linear infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.hero-vertical{position:absolute;right:-6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-display);font-size:13px;letter-spacing:.4em;color:var(--ink-2)}
+.hero-caption{display:block;margin-top:10px;text-align:center;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3)}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:520px;margin:0 auto}.hero-vertical{display:none}}
+@media (max-width:620px){.hero-stats{grid-template-columns:1fr 1fr}.hero-stat:nth-child(2){border-right:0}.hero-stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:14px}}
+
+/* ============ 01 典藏与出版 ============ */
+.col-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.col-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px 20px 20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);transition:transform var(--ak-dur-base) var(--ak-ease-snap),border-color var(--ak-dur-base) var(--ak-ease-snap)}
+.col-card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.col-top{display:flex;align-items:center;justify-content:space-between}
+.col-disc{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--bg);border:2px solid var(--acc);color:var(--acc-strong)}
+.col-disc svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
+.col-no{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em}
+.col-card h3{font-family:var(--ak-font-display);font-size:21px;font-weight:800;line-height:1.25;letter-spacing:.04em}
+.col-card .micro{display:block;margin-top:2px}
+.col-card p{font-size:13px;line-height:1.8;color:var(--ink-2);flex:1}
+.col-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-2)}
+.col-meta b{font-family:var(--ak-font-display);font-size:17px;color:var(--acc-strong);font-weight:800}
+@media (max-width:1080px){.col-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.col-grid{grid-template-columns:1fr}}
+
+/* ============ 02 展陈导览（页签 + 展厅平面） ============ */
+.hall-tabs{display:flex;gap:0;border-bottom:1px solid var(--line-strong);flex-wrap:wrap}
+.hall-tab{position:relative;display:flex;align-items:baseline;gap:10px;padding:14px 22px 13px 0;margin-right:22px;background:transparent;border:0;color:var(--ink-2);text-align:left;transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.hall-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform var(--ak-dur-base) var(--ak-ease-snap)}
+.hall-tab:hover{color:var(--ink)}
+.hall-tab[aria-selected="true"]{color:var(--ink)}
+.hall-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.hall-tab .h-no{font-family:var(--ak-font-mono);font-size:11px;color:var(--acc-strong)}
+.hall-tab .h-name{font-family:var(--ak-font-display);font-size:19px;font-weight:800;letter-spacing:.04em}
+.hall-tab .micro{margin-left:2px}
+.hall-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);margin-top:24px;align-items:start}
+.hall-fig{background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);padding:12px}
+.hall-fig svg{width:100%;height:auto}
+.zone{fill:var(--bg);stroke:var(--ink-2);stroke-width:1.4;transition:fill 240ms var(--ak-ease-out),stroke 240ms var(--ak-ease-out)}
+.zone.is-on{fill:var(--acc-soft);stroke:var(--acc-strong);stroke-width:2}
+.zone-label{font-family:var(--ak-font-display);font-size:13px;font-weight:700;fill:var(--ink);letter-spacing:.06em}
+.hall-info.is-swap{animation:swapIn 240ms var(--ak-ease-out)}
+@keyframes swapIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hall-info h3{font-family:var(--ak-font-display);font-size:26px;font-weight:800;letter-spacing:.04em;line-height:1.25}
+.hall-info .micro{display:block;margin-top:4px}
+.hall-info p{margin-top:12px;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.hall-kv{margin-top:16px;border-top:1px solid var(--line)}
+.hall-kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.hall-kv dt{color:var(--ink-2)}
+.hall-kv dd{font-family:var(--ak-font-mono);font-size:12px}
+@media (max-width:900px){.hall-body{grid-template-columns:1fr}.hall-tab{padding-right:12px;margin-right:12px}}
+
+/* ============ 03 馆藏检索 ============ */
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;background:transparent;border:1px solid var(--line);border-radius:0;font-size:13px;font-weight:600;color:var(--ink-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-contrast)}
+.search{position:relative;margin-left:auto;min-width:min(260px,100%);flex:0 1 300px}
+.search input{width:100%;height:36px;padding:0 36px 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:0;font-size:13px}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{border-color:var(--acc);outline:none;box-shadow:inset 0 0 0 1px var(--acc)}
+.search svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-3);fill:none;stroke-width:2;pointer-events:none}
+.result-bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+.result-bar b{font-family:var(--ak-font-mono);color:var(--ink);font-weight:700}
+.st-list{display:flex;flex-direction:column}
+.st-row{display:grid;grid-template-columns:126px minmax(0,1.6fr) 104px 80px 104px 76px;align-items:center;gap:12px;width:100%;padding:13px 8px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line-soft);color:var(--ink);font-size:13px;position:relative;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.st-row::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform 200ms var(--ak-ease-snap)}
+.st-row:hover{background:var(--acc-soft)}
+.st-row:hover::before{transform:none}
+.st-row.is-come{animation:rowCome 320ms var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * 38ms)}
+@keyframes rowCome{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.st-id{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong);letter-spacing:.04em}
+.st-name b{display:block;font-family:var(--ak-font-display);font-weight:800;font-size:15px;letter-spacing:.03em}
+.st-name span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.st-depth,.st-date{font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:var(--ak-radius-pill);font-size:11px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill--ok{background:rgba(63,143,92,.14);color:var(--ak-green-700)}
+.pill--work{background:rgba(141,115,34,.16);color:var(--ak-gold-700)}
+.pill--off{background:rgba(123,129,138,.18);color:var(--ak-gray-600)}
+.st-go{font-family:var(--ak-font-mono);font-size:11px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.st-row:hover .st-go{color:var(--acc-strong)}
+.empty{padding:36px 20px;text-align:center;border:1px dashed var(--line-strong);background:var(--panel)}
+.empty b{display:block;font-family:var(--ak-font-display);font-size:19px;font-weight:800;letter-spacing:.04em}
+.empty p{margin:6px auto 0;max-width:44ch;font-size:13px;color:var(--ink-2)}
+.empty .btn{margin-top:14px}
+@media (max-width:900px){.st-row{grid-template-columns:112px minmax(0,1fr) 96px 104px}.st-depth,.st-date{display:none}}
+@media (max-width:600px){.st-row{grid-template-columns:104px minmax(0,1fr) 104px}.st-go{display:none}.search{margin-left:0;flex:1 1 100%}}
+
+/* ============ 04 出版书目 ============ */
+.press{border-top:1px solid var(--line-strong)}
+.press-row{display:grid;grid-template-columns:84px minmax(0,1.5fr) minmax(0,1fr) 130px 100px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.press-row:hover{background:var(--acc-soft)}
+.press-year{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong)}
+.press-title b{display:block;font-family:var(--ak-font-display);font-size:18px;font-weight:800;letter-spacing:.04em}
+.press-title span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.press-author{font-size:13px;color:var(--ink-2)}
+.press-format{font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-2)}
+.press-tag{justify-self:end}
+@media (max-width:860px){.press-row{grid-template-columns:70px minmax(0,1fr) 110px}.press-author,.press-format{display:none}}
+@media (max-width:560px){.press-row{grid-template-columns:64px minmax(0,1fr)}.press-tag{display:none}}
+
+/* ============ 05 参访预约 ============ */
+.book{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px);align-items:start}
+.form{background:var(--panel);border:1px solid var(--line);box-shadow:var(--ak-shadow-hard);padding:clamp(18px,2.4vw,28px)}
+.seg{display:inline-flex;border:1px solid var(--line);background:var(--bg);padding:2px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 16px;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--ink-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--acc-contrast)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field--full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+.field label i{font-style:normal;color:var(--danger);margin-left:3px}
+.field input,.field select,.field textarea{width:100%;min-height:40px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:0;font-size:14px;color:var(--ink)}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc);outline:none;box-shadow:inset 0 0 0 1px var(--acc)}
+.field.is-error input,.field.is-error select,.field.is-error textarea{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.field-err{min-height:16px;font-size:11px;color:var(--danger);line-height:1.4}
+.form-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.form-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+.receipt{margin-top:18px;padding:18px;border:1px solid var(--ok);background:rgba(63,143,92,.08)}
+.receipt-head{display:flex;align-items:center;gap:8px;font-family:var(--ak-font-display);font-size:19px;font-weight:800;letter-spacing:.04em}
+.receipt-head::before{content:"";width:8px;height:8px;background:var(--ok)}
+.receipt p{margin-top:6px;font-size:13px;color:var(--ink-2);line-height:1.75}
+.receipt .kv{margin-top:12px}
+.book-side{display:flex;flex-direction:column;gap:16px}
+.side-card{padding:20px;background:var(--panel);border:1px solid var(--line)}
+.side-card h3{font-family:var(--ak-font-display);font-size:19px;font-weight:800;letter-spacing:.04em}
+.side-card p{margin-top:8px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.side-list{margin-top:12px;border-top:1px solid var(--line)}
+.side-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.side-list b{font-family:var(--ak-font-mono);font-size:12px;color:var(--acc-strong);font-weight:600}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+@media (max-width:560px){.f-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="ak-ui js" data-ak-faction="yan">
+<!-- ============ 背景图层（B 模式 · 已有背景图） ============ -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/大炎/yan-01-museum-bronze.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+<!-- ============ 加载遮罩：榫卯斗拱拼合 · 朱印落定 · 折屏合拢 ============ -->
+<div class="boot" id="boot" role="status" aria-label="斗拱构件拼合中">
+  <button class="boot-skip" id="bootSkip" type="button">跳过载入</button>
+  <div class="boot-top" aria-hidden="true">
+    <span>WENYUAN MUSEUM &amp; PRESS</span>
+    <span>斗拱 · 五铺作 / <b>藏经阁正殿</b></span>
+    <span>BOOT SEQUENCE 02</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-craft" aria-hidden="true">
+      <svg viewBox="0 0 360 360">
+        <circle cx="180" cy="184" r="160" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+        <circle cx="180" cy="184" r="136" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 7"/>
+        <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".35"><path d="M180 18V40M180 326V348M18 184H40M320 184H342"/></g>
+        <path d="M48 300H312" stroke="var(--ink)" stroke-width="1.6"/>
+        <g stroke="var(--ink)" stroke-width="1" opacity=".4"><path d="M64 300l-8 10M100 300l-8 10M136 300l-8 10M172 300l-8 10M208 300l-8 10M244 300l-8 10M280 300l-8 10M312 300l-8 10"/></g>
+        <g class="boot-pc" data-pc="0" style="--dx:-72px;--dy:0px">
+          <rect x="138" y="256" width="84" height="30" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M150 256v-8h60v8M158 286v-12M202 286v-12" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+        </g>
+        <g class="boot-pc" data-pc="1" style="--dx:0px;--dy:56px">
+          <rect x="96" y="226" width="168" height="20" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M128 226v20M232 226v20M112 236h24M224 236h24" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+        </g>
+        <g class="boot-pc" data-pc="2" style="--dx:0px;--dy:-56px">
+          <rect x="62" y="196" width="236" height="20" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M104 196v20M256 196v20M80 206h24M256 206h24" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+        </g>
+        <g class="boot-pc" data-pc="3" style="--dx:-60px;--dy:0px">
+          <path d="M62 196 L30 180 L30 196 L62 216 Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="miter"/>
+          <path d="M298 196 L330 180 L330 196 L298 216 Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="miter"/>
+          <path d="M40 186v20M320 186v20" stroke="var(--ink)" stroke-width="1.2"/>
+        </g>
+        <g class="boot-pc" data-pc="4" style="--dx:0px;--dy:-64px">
+          <rect x="112" y="170" width="136" height="16" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M96 170H264M126 186v10M234 186v10" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+        </g>
+        <g class="boot-seal" id="bootSeal">
+          <rect x="148" y="86" width="64" height="64" fill="var(--acc)" stroke="var(--acc-deep)" stroke-width="2"/>
+          <rect x="154" y="92" width="52" height="52" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1"/>
+          <text x="180" y="114" text-anchor="middle" style="font-family:var(--ak-font-serif);font-size:22px;font-weight:900" fill="var(--acc-contrast)">文</text>
+          <text x="180" y="138" text-anchor="middle" style="font-family:var(--ak-font-serif);font-size:22px;font-weight:900" fill="var(--acc-contrast)">渊</text>
+        </g>
+        <text x="180" y="336" text-anchor="middle" style="font-family:var(--ak-font-serif);font-size:12px;letter-spacing:.3em" fill="var(--ink-2)">斗拱 · 五铺作</text>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <div class="boot-kicker">WENYUAN MUSEUM &amp; PRESS</div>
+      <div class="boot-title">大炎<em>文渊博物院</em></div>
+      <div class="boot-en">ARCHIVE HALL 02 · DOUGONG ASSEMBLY · FIVE-STEP</div>
+      <div class="boot-readout"><b id="bootCnt">0 / 5</b><span>构件 已拼合</span></div>
+      <div class="boot-meta"><span id="bootPhase">备料选材</span><b id="bootPct">0%</b></div>
+      <div class="boot-bar" id="bootBarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="载入进度"><i id="bootBar"></i></div>
+      <div class="boot-note" aria-hidden="true">点击任意处或按 Esc 跳过</div>
+    </div>
+  </div>
+</div>
+
+<div class="ak-page">
+<!-- ============ 图标符号 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="ico-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2Z"/><path d="M5 17a2 2 0 0 1 2-2h12M9 8h6M9 11h4"/></symbol>
+    <symbol id="ico-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l5-1 10-10-4-4L5 15Z"/><path d="M13 6l4 4M9 19l-4-4"/></symbol>
+    <symbol id="ico-press" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M7 9h1M7 12h1M16 9h1M16 12h1M16 15h1"/></symbol>
+    <symbol id="ico-craft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5h14v14H5z"/><path d="M9 9h6v6H9zM12 5v4M12 15v4M5 12h4M15 12h4"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="大炎文渊博物院 首页">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-mark"/></svg></span>
+    <span class="brand-name">大炎文渊博物院<span class="brand-sub micro">WENYUAN MUSEUM &amp; PRESS</span></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#top">总览</a>
+    <a href="#collections">典藏出版</a>
+    <a href="#halls">展陈导览</a>
+    <a href="#catalogue">馆藏检索</a>
+    <a href="#visit">参访预约</a>
+  </nav>
+  <div class="top-actions">
+    <button class="iconbtn" id="replayBoot" type="button" aria-label="重播载入动画" title="重播载入动画"><svg aria-hidden="true"><use href="#ico-replay"/></svg></button>
+    <a class="btn btn--primary btn--sm" href="#visit">预约参访</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ Hero ============ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <svg class="hero-mount" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160 L120 96 L210 128 L330 64 L450 116 L580 82 L700 132 L840 72 L960 120 L1080 86 L1200 126 L1320 94 L1440 130 V160 Z" fill="currentColor"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow intro" style="--i:0">WENYUAN MUSEUM &amp; PRESS · 文渊总览</div>
+      <h1 id="heroTitle" class="intro" style="--i:1">典籍为舟，<br><em>渡千年文脉</em></h1>
+      <p class="hero-lead intro" style="--i:2">大炎文渊博物院兼营古籍典藏、文物修复与学术出版，下设典藏部、修复所、文渊出版与文创中心，向研究者与公众开放馆藏检索、展陈导览与参访预约。</p>
+      <div class="hero-cta intro" style="--i:3">
+        <a class="btn btn--primary" href="#catalogue">检索馆藏</a>
+        <a class="btn btn--ghost" href="#halls">查看展陈</a>
+      </div>
+      <div class="hero-stats intro" style="--i:4" role="list" aria-label="博物院关键读数">
+        <div class="hero-stat" role="listitem"><b><span data-count="86400">86,400</span><i>册</i></b><span>馆藏古籍</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="2310">2,310</span><i>件</i></b><span>累计修复文物</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="148">148</span><i>种</i></b><span>年出版图书</span></div>
+        <div class="hero-stat" role="listitem"><b><span data-count="126">126</span><i>万人次</i></b><span>年接待观众</span></div>
+      </div>
+    </div>
+    <div class="hero-visual intro" style="--i:2">
+      <svg viewBox="0 0 560 560" role="img" aria-label="玉璧、飞檐、卷轴与朱印线描主视觉">
+        <defs><clipPath id="hvClip"><circle cx="280" cy="280" r="200"/></clipPath></defs>
+        <circle class="hv-plate" cx="280" cy="280" r="236"/>
+        <circle cx="280" cy="280" r="212" fill="none" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="2 8" opacity=".85"/>
+        <g clip-path="url(#hvClip)">
+          <g stroke="var(--ink)" stroke-width="1" opacity=".1"><path d="M80 120H480M80 180H480M80 240H480M80 300H480M80 360H480M80 420H480"/><path d="M120 80V480M180 80V480M240 80V480M300 80V480M360 80V480M420 80V480"/></g>
+          <!-- 飞檐 -->
+          <g fill="none" stroke="var(--ink)" stroke-width="1.8">
+            <path d="M118 142 Q190 112 280 112 Q370 112 442 142"/>
+            <path d="M118 142 Q104 134 96 114M442 142 Q456 134 464 114"/>
+            <path d="M136 128 Q280 96 424 128" opacity=".55"/>
+            <path d="M206 116v-12M280 110v-14M354 116v-12"/>
+          </g>
+          <path d="M136 128 Q280 96 424 128" fill="none" stroke="var(--brass)" stroke-width="1" opacity=".7"/>
+          <!-- 玉璧 -->
+          <g class="hv-orbit">
+            <circle cx="280" cy="268" r="126" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3 9" opacity=".7"/>
+          </g>
+          <circle cx="280" cy="268" r="112" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.2"/>
+          <circle cx="280" cy="268" r="78" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".5"/>
+          <circle cx="280" cy="268" r="60" fill="none" stroke="var(--brass)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13" opacity=".85"/>
+          <circle cx="280" cy="268" r="94" fill="none" stroke="var(--brass)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 16" opacity=".55"/>
+          <circle cx="280" cy="268" r="34" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M280 234v68M246 268h68" stroke="var(--ink)" stroke-width="1" opacity=".4"/>
+          <!-- 云纹 -->
+          <g fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".55">
+            <path d="M140 214 c10-14 26-14 32 0 c4 10-6 16-14 12"/>
+            <path d="M388 214 c10-14 26-14 32 0 c4 10-6 16-14 12"/>
+            <path d="M150 320 c10-14 26-14 32 0 c4 10-6 16-14 12"/>
+            <path d="M378 320 c10-14 26-14 32 0 c4 10-6 16-14 12"/>
+          </g>
+          <!-- 卷轴 -->
+          <g>
+            <rect x="108" y="392" width="344" height="46" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>
+            <rect x="96" y="384" width="12" height="62" fill="var(--brass-hi)" stroke="var(--ink)" stroke-width="1.4"/>
+            <rect x="452" y="384" width="12" height="62" fill="var(--brass-hi)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M126 402h30v26h-30z" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1"/>
+            <g stroke="var(--ink)" stroke-width="1.4" opacity=".55"><path d="M172 402v26M184 402v26M196 402v26M208 402v26M220 402v26M232 402v26M244 402v26M256 402v26M268 402v26M280 402v26M292 402v26M304 402v26M316 402v26M328 402v26M340 402v26M352 402v26M364 402v26M376 402v26M388 402v26M400 402v26M412 402v26"/></g>
+          </g>
+          <!-- 朱印 -->
+          <g>
+            <rect x="420" y="446" width="56" height="56" fill="var(--acc)" stroke="var(--acc-deep)" stroke-width="2"/>
+            <rect x="426" y="452" width="44" height="44" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+            <text x="448" y="469" text-anchor="middle" style="font-family:var(--ak-font-serif);font-size:19px;font-weight:900" fill="var(--acc-contrast)">文</text>
+            <text x="448" y="490" text-anchor="middle" style="font-family:var(--ak-font-serif);font-size:19px;font-weight:900" fill="var(--acc-contrast)">渊</text>
+          </g>
+          <text x="122" y="382" style="font-family:var(--ak-font-serif);font-size:12px;letter-spacing:.24em" fill="var(--ink-2)">藏经阁 · 卷三</text>
+        </g>
+        <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".45"><path d="M52 280H88M472 280H508M280 52V88M280 472V508"/><path d="M64 64L86 86M496 64L474 86M64 496L86 474M496 496L474 474"/></g>
+        <rect x="84" y="58" width="60" height="44" fill="none" stroke="var(--brass)" stroke-width="1.4"/>
+        <text x="114" y="86" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.1em" fill="var(--brass-deep)">FIG.01</text>
+        <text x="476" y="86" text-anchor="end" style="font-family:var(--ak-font-condensed);font-size:11px;letter-spacing:.2em" fill="var(--ink-2)">WENYUAN · 01</text>
+      </svg>
+      <span class="hero-vertical" aria-hidden="true">文渊藏 · 典籍春秋</span>
+      <span class="hero-caption">主视觉：玉璧、飞檐、卷轴与朱印线描（原创 SVG 重绘）</span>
+    </div>
+  </div>
+</section>
+<!-- ============ 01 典藏与出版 ============ -->
+<section class="section section--alt" id="collections" aria-labelledby="colTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">01</div>
+      <div>
+        <div class="eyebrow">COLLECTIONS &amp; PRESS</div>
+        <h2 class="sec-title" id="colTitle">藏、修、编、创，<em>四事相承</em></h2>
+      </div>
+      <p class="sec-desc">典藏提供底本，修复延续纸寿，出版与文创把馆藏转化为可读、可用的内容；四部共用一套藏品编号与著录规范。</p>
+    </div>
+    <div class="col-grid">
+      <article class="col-card reveal">
+        <div class="col-top"><span class="col-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-book"/></svg></span><span class="col-no">C-01</span></div>
+        <div><h3>古籍典藏</h3><span class="micro">ANCIENT BOOKS</span></div>
+        <p>入藏宋元善本 312 种、明清方志 1,480 部，恒温恒湿库房按经史子集四部分架，善本单册单柜。</p>
+        <div class="col-meta"><span>馆藏古籍</span><b>86,400 册</b></div>
+      </article>
+      <article class="col-card reveal">
+        <div class="col-top"><span class="col-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-restore"/></svg></span><span class="col-no">C-02</span></div>
+        <div><h3>文物修复</h3><span class="micro">CONSERVATION</span></div>
+        <p>设纸本、织物、青铜与漆木四类修复室共 6 间，每件文物建立修复档案与影像对照，方案经三人复核。</p>
+        <div class="col-meta"><span>累计修复</span><b>2,310 件</b></div>
+      </article>
+      <article class="col-card reveal">
+        <div class="col-top"><span class="col-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-press"/></svg></span><span class="col-no">C-03</span></div>
+        <div><h3>学术出版</h3><span class="micro">ACADEMIC PRESS</span></div>
+        <p>出版《文渊集刊》季刊、馆藏图录与普及读本，图版全部据原件重新摄制，书后附藏品编号索引。</p>
+        <div class="col-meta"><span>年出版图书</span><b>148 种</b></div>
+      </article>
+      <article class="col-card reveal">
+        <div class="col-top"><span class="col-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ico-craft"/></svg></span><span class="col-no">C-04</span></div>
+        <div><h3>国风文创</h3><span class="micro">DESIGN &amp; CRAFT</span></div>
+        <p>与 24 位手作匠人合作，以馆藏纹样、装帧与拓片为题开发文具、织物与茶器，每季更新一次。</p>
+        <div class="col-meta"><span>在售款式</span><b>96 款</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 展陈导览 ============ -->
+<section class="section" id="halls" aria-labelledby="hallsTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">02</div>
+      <div>
+        <div class="eyebrow">EXHIBITION HALLS</div>
+        <h2 class="sec-title" id="hallsTitle">三处展厅，<em>一条观展动线</em></h2>
+      </div>
+      <p class="sec-desc">一层东厅为常设典籍展，二层西厅为特展，地下一层为数字长卷；建议按 A、B、C 顺序参观，全程约 90 分钟。</p>
+    </div>
+    <div class="hall-tabs reveal" role="tablist" aria-label="展厅切换">
+      <button class="hall-tab" id="htab-a" role="tab" aria-selected="true" aria-controls="hpane-a" data-hall="a" type="button"><span class="h-no">A</span><span class="h-name">典籍春秋</span><span class="micro">PERMANENT</span></button>
+      <button class="hall-tab" id="htab-b" role="tab" aria-selected="false" aria-controls="hpane-b" data-hall="b" type="button" tabindex="-1"><span class="h-no">B</span><span class="h-name">丹青千里</span><span class="micro">SPECIAL</span></button>
+      <button class="hall-tab" id="htab-c" role="tab" aria-selected="false" aria-controls="hpane-c" data-hall="c" type="button" tabindex="-1"><span class="h-no">C</span><span class="h-name">文脉长卷</span><span class="micro">DIGITAL</span></button>
+    </div>
+    <div class="hall-body reveal">
+      <div class="hall-fig">
+        <svg viewBox="0 0 560 360" role="img" aria-label="文渊博物院展厅平面图：A 厅位于一层东侧，B 厅位于二层西侧，C 厅位于地下一层">
+          <rect x="0" y="0" width="560" height="360" fill="var(--panel)"/>
+          <g stroke="var(--ink)" stroke-width="1" opacity=".1"><path d="M40 72H520M40 108H520M40 144H520M40 180H520M40 216H520M40 252H520M40 288H520"/><path d="M80 36V324M120 36V324M160 36V324M200 36V324M240 36V324M280 36V324M320 36V324M360 36V324M400 36V324M440 36V324M480 36V324"/></g>
+          <rect x="40" y="36" width="480" height="288" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <g class="zone is-on" data-zone="a"><rect x="64" y="60" width="204" height="112" stroke-width="2"/><text class="zone-label" x="166" y="112" text-anchor="middle">展厅 A</text><text x="166" y="132" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink-2)">一层 · 东厅</text></g>
+          <g class="zone" data-zone="b"><rect x="292" y="60" width="204" height="112"/><text class="zone-label" x="394" y="112" text-anchor="middle">展厅 B</text><text x="394" y="132" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink-2)">二层 · 西厅</text></g>
+          <g class="zone" data-zone="c"><rect x="64" y="196" width="432" height="98"/><text class="zone-label" x="280" y="242" text-anchor="middle">展厅 C · 数字长卷</text><text x="280" y="262" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink-2)">地下一层 · 32 m 互动长屏</text></g>
+          <g fill="none" stroke="var(--acc)" stroke-width="1.4" stroke-dasharray="5 5" opacity=".85"><path d="M280 304 V280 H394 V172"/><path d="M280 280 H166 V172"/></g>
+          <rect x="248" y="304" width="64" height="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="280" y="318" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--ink)">入口</text>
+          <g fill="var(--ink-2)" opacity=".7"><rect x="80" y="76" width="10" height="10"/><rect x="98" y="76" width="10" height="10"/><rect x="308" y="76" width="10" height="10"/><rect x="326" y="76" width="10" height="10"/></g>
+          <text x="48" y="28" style="font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.16em" fill="var(--ink-2)">FLOOR PLAN · WENYUAN</text>
+          <text x="512" y="28" text-anchor="end" style="font-family:var(--ak-font-mono);font-size:10px" fill="var(--acc-strong)">A / B / C</text>
+          <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".5"><path d="M40 344h24M40 340v8M64 340v8"/></g>
+          <text x="72" y="348" style="font-family:var(--ak-font-mono);font-size:9px" fill="var(--ink-3)">0</text>
+          <text x="112" y="348" style="font-family:var(--ak-font-mono);font-size:9px" fill="var(--ink-3)">10 m</text>
+        </svg>
+      </div>
+      <div class="hall-info" id="hallInfo">
+        <div class="hall-pane" id="hpane-a" role="tabpanel" aria-labelledby="htab-a">
+          <h3>常设 · 典籍春秋</h3><span class="micro">PERMANENT · BOOKS THROUGH AGES</span>
+          <p>以经史子集四部为序，展出宋元善本、写经与雕版工具，配恒温恒湿展柜；每日 10:30 与 14:30 各有一场定时讲解。</p>
+          <dl class="hall-kv"><div><dt>位置</dt><dd>一层东厅 A</dd></div><div><dt>展品数量</dt><dd>186 件</dd></div><div><dt>展期</dt><dd>常设</dd></div><div><dt>建议停留</dt><dd>35 分钟</dd></div></dl>
+        </div>
+        <div class="hall-pane" id="hpane-b" role="tabpanel" aria-labelledby="htab-b" hidden>
+          <h3>特展 · 丹青千里</h3><span class="micro">SPECIAL · LANDSCAPE IN INK</span>
+          <p>汇集元明清山水长卷与扇面 64 件，按“游、居、望、行”四题布展；因纸本畏光，每两周轮换一次卷首段落。</p>
+          <dl class="hall-kv"><div><dt>位置</dt><dd>二层西厅 B</dd></div><div><dt>展品数量</dt><dd>64 件</dd></div><div><dt>展期</dt><dd>2026-11-18 至 2027-03-14</dd></div><div><dt>建议停留</dt><dd>30 分钟</dd></div></dl>
+        </div>
+        <div class="hall-pane" id="hpane-c" role="tabpanel" aria-labelledby="htab-c" hidden>
+          <h3>数字 · 文脉长卷</h3><span class="micro">DIGITAL · SCROLL OF HERITAGE</span>
+          <p>以 32 米互动长屏呈现古籍从拆装、补纸到装订的完整修复流程，可按年代检索 2,400 帧高清工序影像。</p>
+          <dl class="hall-kv"><div><dt>位置</dt><dd>地下一层 C</dd></div><div><dt>影像帧数</dt><dd>2,400 帧</dd></div><div><dt>展期</dt><dd>常设</dd></div><div><dt>建议停留</dt><dd>25 分钟</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 03 馆藏检索 ============ -->
+<section class="section section--alt" id="catalogue" aria-labelledby="catTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">03</div>
+      <div>
+        <div class="eyebrow">CATALOGUE SEARCH</div>
+        <h2 class="sec-title" id="catTitle">馆藏检索，<em>按部类翻阅</em></h2>
+      </div>
+      <p class="sec-desc">下列为近期完成著录的馆藏条目示例；点击任意条目可查看版本、尺寸、来源与调阅方式等完整著录信息。</p>
+    </div>
+    <div class="filters reveal">
+      <div class="chips" id="catChips" role="group" aria-label="按类别筛选馆藏">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">全部类别</button>
+        <button class="chip" type="button" data-cat="rare" aria-pressed="false">善本</button>
+        <button class="chip" type="button" data-cat="gazetteer" aria-pressed="false">方志</button>
+        <button class="chip" type="button" data-cat="painting" aria-pressed="false">书画</button>
+        <button class="chip" type="button" data-cat="bronze" aria-pressed="false">金石</button>
+      </div>
+      <label class="search"><span class="sr-only">搜索藏品编号或题名</span><input id="catQuery" type="search" placeholder="搜索编号或题名" autocomplete="off"><svg aria-hidden="true"><use href="#ico-search"/></svg></label>
+    </div>
+    <div class="result-bar"><span id="catCount" aria-live="polite">显示 8 / 8 条著录</span><span class="mono">著录批次 WY-CAT-2026-Q4</span></div>
+    <div class="st-list" id="catList" aria-label="馆藏条目列表"></div>
+    <div class="empty" id="catEmpty" hidden>
+      <b>没有符合条件的馆藏条目</b>
+      <p>当前类别与关键词下没有已著录条目。请更换类别或清空关键词后重试。</p>
+      <button class="btn btn--ghost btn--sm" id="catClear" type="button">清空筛选</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 出版书目 ============ -->
+<section class="section" id="press" aria-labelledby="pressTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">04</div>
+      <div>
+        <div class="eyebrow">PUBLICATIONS</div>
+        <h2 class="sec-title" id="pressTitle">文渊出版，<em>近期书目</em></h2>
+      </div>
+      <p class="sec-desc">馆刊、图录与普及读本每年出版 148 种，图版均据馆藏原件重新摄制；以下为 2025–2026 年重点书目。</p>
+    </div>
+    <div class="press reveal">
+      <div class="press-row">
+        <span class="press-year">2026 / 12</span>
+        <span class="press-title"><b>《文渊集刊》第 12 辑</b><span>WENYUAN JOURNAL · ISSUE 12</span></span>
+        <span class="press-author">文渊博物院 编</span>
+        <span class="press-format">16 开 · 168 页</span>
+        <span class="press-tag pill pill--work">新刊</span>
+      </div>
+      <div class="press-row">
+        <span class="press-year">2026 / 10</span>
+        <span class="press-title"><b>《典籍春秋：馆藏善本图录》</b><span>RARE BOOKS CATALOGUE</span></span>
+        <span class="press-author">典藏部 编</span>
+        <span class="press-format">8 开 · 320 页</span>
+        <span class="press-tag pill pill--work">新刊</span>
+      </div>
+      <div class="press-row">
+        <span class="press-year">2026 / 09</span>
+        <span class="press-title"><b>《丹青千里：山水长卷特展图录》</b><span>SPECIAL EXHIBITION CATALOGUE</span></span>
+        <span class="press-author">策展组 编</span>
+        <span class="press-format">16 开 · 204 页</span>
+        <span class="press-tag pill pill--ok">在售</span>
+      </div>
+      <div class="press-row">
+        <span class="press-year">2025 / 06</span>
+        <span class="press-title"><b>《纸寿千年：古籍修复工序图解》</b><span>CONSERVATION ILLUSTRATED</span></span>
+        <span class="press-author">修复所 编</span>
+        <span class="press-format">16 开 · 240 页</span>
+        <span class="press-tag pill pill--off">重印</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 参访预约 ============ -->
+<section class="section section--alt" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no" aria-hidden="true">05</div>
+      <div>
+        <div class="eyebrow">VISIT &amp; BOOKING</div>
+        <h2 class="sec-title" id="visitTitle">参访预约与<em>学术调阅</em></h2>
+      </div>
+      <p class="sec-desc">个人参观可预约 7 日内时段；团体导览与学术调阅需填写机构信息，工作人员将在 2 个工作日内电话确认。</p>
+    </div>
+    <div class="book">
+      <form class="form reveal" id="bookForm" novalidate>
+        <div class="seg" role="group" aria-label="参访类型">
+          <button type="button" data-kind="visit" aria-pressed="true">个人参观</button>
+          <button type="button" data-kind="group" aria-pressed="false">团体导览</button>
+          <button type="button" data-kind="study" aria-pressed="false">学术调阅</button>
+        </div>
+        <div class="f-grid">
+          <div class="field">
+            <label for="bName">姓名<i>*</i></label>
+            <input id="bName" name="name" type="text" placeholder="联系人姓名" autocomplete="name">
+            <span class="field-err" id="eName"></span>
+          </div>
+          <div class="field">
+            <label for="bOrg">机构 / 单位<i id="orgReq" hidden>*</i></label>
+            <input id="bOrg" name="org" type="text" placeholder="选填，团体与调阅需填写">
+            <span class="field-err" id="eOrg"></span>
+          </div>
+          <div class="field">
+            <label for="bPhone">联系手机<i>*</i></label>
+            <input id="bPhone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号">
+            <span class="field-err" id="ePhone"></span>
+          </div>
+          <div class="field">
+            <label for="bDate">到访日期<i>*</i></label>
+            <input id="bDate" name="date" type="date" min="2026-12-24">
+            <span class="field-err" id="eDate"></span>
+          </div>
+          <div class="field">
+            <label for="bSlot">时段<i>*</i></label>
+            <select id="bSlot" name="slot">
+              <option value="">请选择时段</option>
+              <option value="am">上午 09:00–12:00</option>
+              <option value="pm">下午 13:30–17:00</option>
+              <option value="night">夜场 18:30–21:00（仅每月最后一个周六）</option>
+            </select>
+            <span class="field-err" id="eSlot"></span>
+          </div>
+          <div class="field">
+            <label for="bCount">人数<i>*</i></label>
+            <input id="bCount" name="count" type="number" min="1" max="9" value="2">
+            <span class="field-err" id="eCount"></span>
+          </div>
+          <div class="field field--full">
+            <label for="bNote">需求说明</label>
+            <textarea id="bNote" name="note" placeholder="如讲解预约、无障碍通道、拟调阅藏品编号等"></textarea>
+            <span class="field-err" id="eNote"></span>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn--primary" id="bookSubmit" type="submit">提交预约</button>
+          <span class="form-hint">提交后生成预约编号，到馆或调阅时出示；夜场仅每月最后一个周六开放。</span>
+        </div>
+        <div class="receipt" id="bookReceipt" hidden>
+          <div class="receipt-head">预约已提交</div>
+          <p id="rcLead">请保存预约编号，到馆时在前台出示。</p>
+          <dl class="kv" id="rcKv"></dl>
+          <div class="dlg-foot"><button class="btn btn--ghost btn--sm" id="rcAgain" type="button">再约一次</button></div>
+        </div>
+      </form>
+      <aside class="book-side reveal" aria-label="开放与须知信息">
+        <div class="side-card">
+          <h3>开放与受理时间</h3>
+          <ul class="side-list">
+            <li><span>常设展与特展（周二至周日）</span><b>09:00–17:00</b></li>
+            <li><span>夜场（每月最后一个周六）</span><b>18:30–21:00</b></li>
+            <li><span>学术调阅受理（工作日）</span><b>09:30–16:30</b></li>
+            <li><span>闭馆日</span><b>每周一</b></li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>参访须知</h3>
+          <p>展厅内请勿使用闪光灯与三脚架；学术调阅需提前 3 个工作日提交藏品编号，善本每次限调 2 种，调阅区禁止饮水。</p>
+          <ul class="side-list">
+            <li><span>团体导览（20 人以上）</span><b>提前 7 天</b></li>
+            <li><span>定时讲解场次</span><b>10:30 / 14:30</b></li>
+            <li><span>咨询电话</span><b>010-8820-0148</b></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">大炎文渊博物院<span>WENYUAN MUSEUM &amp; PRESS</span></div>
+        <p style="margin-top:14px">古籍典藏 · 文物修复 · 学术出版 · 国风文创</p>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>地址：大炎 京畿 文渊街 9 号</li>
+          <li>电话：010-8820-0148</li>
+          <li>邮箱：visit@wenyuan-museum.example</li>
+        </ul>
+      </div>
+      <div>
+        <h3>开放信息</h3>
+        <ul>
+          <li><b>展厅</b> 周二至周日 09:00–17:00</li>
+          <li><b>夜场</b> 每月最后一个周六 18:30–21:00</li>
+          <li><b>修复所</b> 纸本 / 织物 / 青铜 / 漆木</li>
+        </ul>
+      </div>
+      <div>
+        <h3>登记与许可</h3>
+        <ul>
+          <li>机构备案：WY-INST-2026-031</li>
+          <li>文物登记：WY-RELIC-2026-009</li>
+          <li>出版许可：大炎出字第 148 号</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar"><span>WENYUAN MUSEUM &amp; PRESS · DEMO SITE</span><span>2026-12 / REV.03</span></div>
+    <p class="footer-note">证据标注：配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值。背景图：大炎博物院青铜展厅场景（yan-01-museum-bronze.png）。本页为演示页面，机构名称、藏品与数据均为演示内容，非官方设定。</p>
+  </div>
+</footer>
+</div>
+
+<!-- ============ 馆藏著录弹窗 ============ -->
+<div class="scrim" id="catScrim" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="catDlgTitle">
+    <div class="dlg-head">
+      <div><div class="dlg-kicker" id="catDlgCode">WY-0000 / 善本</div><div class="dlg-title" id="catDlgTitle">藏品题名</div></div>
+      <button class="dlg-close" id="catDlgClose" type="button" aria-label="关闭馆藏著录"><svg aria-hidden="true"><use href="#ico-close"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <dl class="kv" id="catDlgKv"></dl>
+      <p class="dlg-lead" id="catDlgLead"></p>
+      <div class="dlg-foot">
+        <button class="btn btn--primary btn--sm" id="catDlgBook" type="button">预约学术调阅</button>
+        <button class="btn btn--ghost btn--sm" id="catDlgOk" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function reduced(){ return mq.matches; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(n, dec){
+    var s = dec ? Number(n).toFixed(dec) : Math.round(n).toString();
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  /* ---------- 数字滚动（仅真实读数） ---------- */
+  function countUp(el){
+    if (el._done) return;
+    el._done = true;
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var finalText = el.textContent;
+    if (reduced() || isNaN(target)) { el.textContent = finalText; return; }
+    var t0 = 0, dur = 900;
+    function step(now){
+      if (!t0) t0 = now;
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(target * e, dec);
+      if (t < 1) requestAnimationFrame(step); else el.textContent = finalText;
+    }
+    requestAnimationFrame(step);
+  }
+  function countAll(scope){ $$('[data-count]', scope || document).forEach(countUp); }
+
+  /* ---------- 提示条 ---------- */
+  var toastEl = $('#toast'), toastTimer = 0;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.remove('is-show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- 加载动画：榫卯斗拱拼合 · 朱印落定 · 折屏合拢 ---------- */
+  var boot = $('#boot'), bootBar = $('#bootBar'), bootPct = $('#bootPct'), bootPhase = $('#bootPhase');
+  var bootCnt = $('#bootCnt'), pcs = $$('.boot-pc'), seal = $('#bootSeal');
+  var PC_AT = [0.08, 0.24, 0.4, 0.56, 0.72];
+  var PHASES = [[0, '备料选材'], [0.24, '开榫凿卯'], [0.48, '斗拱拼合'], [0.76, '朱印落定']];
+  var BOOT_MS = 1500, bootRaf = 0, bootStart = 0, bootDone = false, bootTimer = 0;
+  function paintBoot(p){
+    p = Math.max(0, Math.min(1, p));
+    bootBar.style.transform = 'scaleX(' + p + ')';
+    var pct = Math.round(p * 100);
+    bootPct.textContent = pct + '%';
+    $('#bootBarTrack').setAttribute('aria-valuenow', String(pct));
+    var n = 0;
+    pcs.forEach(function(el, i){ var on = p >= PC_AT[i]; el.classList.toggle('is-in', on); if (on) n++; });
+    bootCnt.textContent = n + ' / ' + pcs.length;
+    seal.classList.toggle('is-in', p >= 0.88);
+    for (var i = 0; i < PHASES.length; i++) { if (p >= PHASES[i][0]) bootPhase.textContent = PHASES[i][1]; }
+  }
+  function bootFrame(now){
+    if (bootDone) return;
+    var t = Math.min(1, (now - bootStart) / BOOT_MS);
+    paintBoot(1 - Math.pow(1 - t, 1.5));
+    if (t < 1) bootRaf = requestAnimationFrame(bootFrame); else finishBoot(false);
+  }
+  function finishBoot(skip){
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    if (skip) paintBoot(1);
+    boot.classList.add('is-exit');
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function(){
+      boot.hidden = true;
+      boot.classList.remove('is-exit');
+      document.body.classList.add('is-ready');
+      countAll($('.hero-stats'));
+    }, reduced() ? 0 : 520);
+  }
+  function startBoot(){
+    if (reduced()) { boot.hidden = true; bootDone = true; document.body.classList.add('is-ready'); countAll($('.hero-stats')); return; }
+    clearTimeout(bootTimer); cancelAnimationFrame(bootRaf);
+    bootDone = false; boot.hidden = false; boot.classList.remove('is-exit');
+    document.body.classList.remove('is-ready');
+    paintBoot(0);
+    bootStart = performance.now();
+    bootRaf = requestAnimationFrame(bootFrame);
+  }
+  $('#bootSkip').addEventListener('click', function(e){ e.stopPropagation(); finishBoot(true); });
+  boot.addEventListener('click', function(){ finishBoot(true); });
+  document.addEventListener('keydown', function(e){ if (!boot.hidden && !bootDone) { e.preventDefault(); finishBoot(true); } });
+  $('#replayBoot').addEventListener('click', startBoot);
+  if (reduced() || location.search.indexOf('skipintro') > -1) {
+    boot.hidden = true; bootDone = true; document.body.classList.add('is-ready'); countAll($('.hero-stats'));
+  } else { startBoot(); }
+
+  /* ---------- 滚动揭示 ---------- */
+  var revealEls = $$('.reveal');
+  if (reduced() || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var revealIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        revealIo.unobserve(en.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ revealIo.observe(el); });
+  }
+
+  /* ---------- 滚动进度 + 顶栏 + 导航当前项 ---------- */
+  var scrollProg = $('#scrollProg'), topbar = $('#topbar');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    scrollProg.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    topbar.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var navLinks = $$('.nav a'), secMap = {};
+  navLinks.forEach(function(a){ secMap[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){ a.removeAttribute('aria-current'); });
+        var link = secMap[en.target.id];
+        if (link) link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', 'collections', 'halls', 'catalogue', 'visit'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) navIo.observe(el);
+    });
+  }
+
+  /* ---------- 02 展陈导览页签 ---------- */
+  var hTabs = $$('.hall-tab'), hPanes = $$('.hall-pane'), zones = $$('.zone'), hallInfo = $('#hallInfo');
+  function selectHall(key, focus){
+    hTabs.forEach(function(t){
+      var on = t.getAttribute('data-hall') === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    hPanes.forEach(function(p){ p.hidden = p.id !== 'hpane-' + key; });
+    zones.forEach(function(z){ z.classList.toggle('is-on', z.getAttribute('data-zone') === key); });
+    if (!reduced()) {
+      hallInfo.classList.remove('is-swap');
+      void hallInfo.offsetWidth;
+      hallInfo.classList.add('is-swap');
+    }
+  }
+  hTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectHall(t.getAttribute('data-hall'), false); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % hTabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + hTabs.length) % hTabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = hTabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectHall(hTabs[n].getAttribute('data-hall'), true); }
+    });
+  });
+  /* ---------- 03 馆藏数据（演示数据） ---------- */
+  var CAT = { rare: '善本', gazetteer: '方志', painting: '书画', bronze: '金石' };
+  var STATUS = { ok: { label: '在库', cls: 'ok' }, work: { label: '展出中', cls: 'work' }, off: { label: '修复中', cls: 'off' } };
+  var ITEMS = [
+    { id: 'WY-0001', title: '资治通鉴 残卷（卷一百八十二）', sub: '宋绍兴刻本 · 存一册', cat: 'rare', era: '宋', date: '2026-11-04', status: 'ok', edition: '宋绍兴两浙东路茶盐司刻本', size: '30.2 × 19.4 cm', source: '民国二十六年征集', access: '善本阅览室 · 限调 1 册', note: '存卷一百八十二，半页十行、行二十字，白口单鱼尾，版心有刻工名；纸色黄褐，局部虫蛀已修补。' },
+    { id: 'WY-0018', title: '海宁州志 十卷', sub: '明嘉靖刻本 · 存六册', cat: 'gazetteer', era: '明', date: '2026-10-22', status: 'ok', edition: '明嘉靖三十六年刻本', size: '28.6 × 18.1 cm', source: '1958 年旧藏移交', access: '方志阅览室 · 可调 6 册', note: '记海宁州沿革、水利与人物，卷三附海塘图一幅，为现存较早的海塘实测图。' },
+    { id: 'WY-0042', title: '千里江山图 摹本', sub: '清乾隆设色绢本 · 手卷', cat: 'painting', era: '清', date: '2026-09-16', status: 'work', edition: '清宫旧藏摹本', size: '51.5 × 486 cm', source: '1952 年入藏', access: '展出中 · 暂不调阅', note: '据北宋原作摹绘，青绿设色保存完好；现于二层西厅 B 特展“丹青千里”第一单元展出。' },
+    { id: 'WY-0057', title: '金石录 拓本', sub: '清嘉道间拓 · 存四册', cat: 'bronze', era: '清', date: '2026-08-30', status: 'ok', edition: '清嘉道间蝉翼拓', size: '33.0 × 22.5 cm', source: '1984 年购藏', access: '金石阅览室 · 可调 4 册', note: '收商周至隋唐碑刻拓片二百余种，册首有前人朱笔校记，钤“文渊”藏印。' },
+    { id: 'WY-0063', title: '永乐大典 抄本（卷二千三百四十一）', sub: '明嘉靖内府抄本 · 存一册', cat: 'rare', era: '明', date: '2026-11-12', status: 'off', edition: '明嘉靖内府重录本', size: '50.4 × 30.0 cm', source: '1956 年入藏', access: '修复中 · 暂不调阅', note: '朱格红栏，楷书恭录；封面与首叶有霉蚀，修复所正在补纸并制作影像对照档案。' },
+    { id: 'WY-0071', title: '江南通志 七十六卷', sub: '清乾隆刻本 · 存二十四册', cat: 'gazetteer', era: '清', date: '2026-10-18', status: 'ok', edition: '清乾隆元年刻本', size: '29.4 × 18.8 cm', source: '1959 年旧藏移交', access: '方志阅览室 · 可调 24 册', note: '记江南省舆地、河渠、赋役与艺文，卷首附舆图十二幅，为研究运河水利的基础文献。' },
+    { id: 'WY-0088', title: '董其昌 秋兴赋 册页', sub: '明 纸本行书 · 十二开', cat: 'painting', era: '明', date: '2026-09-28', status: 'work', edition: '明末原装册页', size: '27.8 × 16.2 cm', source: '1963 年入藏', access: '展出中 · 暂不调阅', note: '十二开行书录潘岳《秋兴赋》，后有题跋两开；现于“丹青千里”特展第二单元展出。' },
+    { id: 'WY-0094', title: '青铜簋', sub: '西周晚期 · 食器', cat: 'bronze', era: '西周', date: '2026-08-12', status: 'ok', edition: '西周晚期礼器', size: '高 21.4 cm · 口径 19.6 cm', source: '1978 年考古移交', access: '库房提看 · 需预约', note: '双耳垂珥，腹饰窃曲纹与瓦纹，内底铸铭文三行十八字，为研究西周册命制度的重要材料。' }
+  ];
+  var catList = $('#catList'), catEmpty = $('#catEmpty'), catCount = $('#catCount'), catQuery = $('#catQuery');
+  var catState = { cat: 'all', q: '' };
+  function renderCat(){
+    var q = catState.q.trim().toLowerCase();
+    var list = ITEMS.filter(function(it){
+      if (catState.cat !== 'all' && it.cat !== catState.cat) return false;
+      if (q && (it.id + ' ' + it.title + ' ' + it.sub + ' ' + CAT[it.cat]).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    catCount.textContent = '显示 ' + list.length + ' / ' + ITEMS.length + ' 条著录';
+    catEmpty.hidden = list.length > 0;
+    catList.hidden = list.length === 0;
+    catList.innerHTML = list.map(function(it, i){
+      var st = STATUS[it.status];
+      return '<button class="st-row' + (reduced() ? '' : ' is-come') + '" type="button" style="--i:' + i + '" data-id="' + it.id + '" aria-label="' + esc(it.id + ' ' + it.title + '，' + it.era + '，' + CAT[it.cat] + '，' + st.label + '，查看著录') + '">' +
+        '<span class="st-id">' + it.id + '</span>' +
+        '<span class="st-name"><b>' + esc(it.title) + '</b><span>' + esc(it.sub) + '</span></span>' +
+        '<span class="st-depth">' + it.era + '</span>' +
+        '<span class="st-date">' + CAT[it.cat] + '</span>' +
+        '<span><span class="pill pill--' + st.cls + '">' + st.label + '</span></span>' +
+        '<span class="st-go">查看著录 ›</span>' +
+      '</button>';
+    }).join('');
+  }
+  $$('#catChips .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      catState.cat = c.getAttribute('data-cat');
+      $$('#catChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      renderCat();
+    });
+  });
+  catQuery.addEventListener('input', function(){ catState.q = catQuery.value; renderCat(); });
+  $('#catClear').addEventListener('click', function(){
+    catState.cat = 'all'; catState.q = ''; catQuery.value = '';
+    $$('#catChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
+    renderCat();
+  });
+
+  /* ---------- 馆藏著录弹窗 ---------- */
+  var catScrim = $('#catScrim'), catDlgKv = $('#catDlgKv'), catDlgCode = $('#catDlgCode'), catDlgTitle = $('#catDlgTitle'), catDlgLead = $('#catDlgLead');
+  var lastFocus = null, dlgTimer = 0, curItem = null;
+  function openCat(id){
+    var it = ITEMS.filter(function(x){ return x.id === id; })[0];
+    if (!it) return;
+    curItem = it;
+    var st = STATUS[it.status];
+    catDlgCode.textContent = it.id + ' / ' + CAT[it.cat];
+    catDlgTitle.textContent = it.title;
+    catDlgKv.innerHTML =
+      '<div><dt>藏品编号</dt><dd>' + it.id + '</dd></div>' +
+      '<div><dt>类别</dt><dd>' + CAT[it.cat] + '</dd></div>' +
+      '<div><dt>年代</dt><dd>' + it.era + '</dd></div>' +
+      '<div><dt>现状</dt><dd>' + st.label + '</dd></div>' +
+      '<div><dt>版本</dt><dd>' + esc(it.edition) + '</dd></div>' +
+      '<div><dt>尺寸</dt><dd>' + esc(it.size) + '</dd></div>' +
+      '<div><dt>来源</dt><dd>' + esc(it.source) + '</dd></div>' +
+      '<div><dt>著录日期</dt><dd>' + it.date + '</dd></div>' +
+      '<div><dt>调阅方式</dt><dd>' + esc(it.access) + '</dd></div>' +
+      '<div><dt>著录批次</dt><dd>WY-CAT-2026-Q4</dd></div>';
+    catDlgLead.textContent = it.note;
+    lastFocus = document.activeElement;
+    clearTimeout(dlgTimer);
+    catScrim.hidden = false;
+    catScrim.classList.remove('is-closing');
+    catScrim.classList.add('is-opening');
+    $('#catDlgClose').focus();
+  }
+  function closeCat(){
+    if (catScrim.hidden) return;
+    catScrim.classList.remove('is-opening');
+    catScrim.classList.add('is-closing');
+    clearTimeout(dlgTimer);
+    dlgTimer = setTimeout(function(){
+      catScrim.hidden = true;
+      catScrim.classList.remove('is-closing');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }, reduced() ? 0 : 180);
+  }
+  catList.addEventListener('click', function(e){
+    var row = e.target.closest ? e.target.closest('.st-row') : null;
+    if (row) openCat(row.getAttribute('data-id'));
+  });
+  $('#catDlgClose').addEventListener('click', closeCat);
+  $('#catDlgOk').addEventListener('click', closeCat);
+  catScrim.addEventListener('click', function(e){ if (e.target === catScrim) closeCat(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !catScrim.hidden) closeCat(); });
+
+  /* ---------- 05 参访预约表单 ---------- */
+  var bookForm = $('#bookForm'), bookKind = 'visit';
+  var kindBtns = $$('.seg button', bookForm);
+  var bCount = $('#bCount'), bNote = $('#bNote'), bookReceipt = $('#bookReceipt');
+  var KIND = {
+    visit: { name: '个人参观', min: 1, max: 9, org: false, ph: '如讲解预约、无障碍通道等' },
+    group: { name: '团体导览', min: 10, max: 60, org: true, ph: '请注明团体名称、到馆时间与讲解语种' },
+    study: { name: '学术调阅', min: 1, max: 2, org: true, ph: '请填写拟调阅藏品编号与研究用途' }
+  };
+  function setKind(k){
+    bookKind = k;
+    var cfg = KIND[k];
+    kindBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-kind') === k ? 'true' : 'false'); });
+    bCount.min = String(cfg.min); bCount.max = String(cfg.max);
+    bNote.placeholder = cfg.ph;
+    $('#orgReq').hidden = !cfg.org;
+  }
+  kindBtns.forEach(function(b){ b.addEventListener('click', function(){ setKind(b.getAttribute('data-kind')); }); });
+  function goBook(kind, note){
+    setKind(kind);
+    if (note) bNote.value = note;
+    var visit = $('#visit');
+    if (visit && visit.scrollIntoView) visit.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function(){ $('#bName').focus({ preventScroll: true }); }, reduced() ? 60 : 620);
+  }
+  $('#catDlgBook').addEventListener('click', function(){
+    var id = curItem ? curItem.id : '';
+    closeCat();
+    goBook('study', '拟调阅藏品：' + id);
+  });
+  function setErr(id, errId, msg){
+    var f = document.getElementById(id);
+    var wrap = f.closest('.field');
+    wrap.classList.toggle('is-error', !!msg);
+    f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById(errId).textContent = msg || '';
+    return !msg;
+  }
+  function validate(){
+    var ok = true;
+    var cfg = KIND[bookKind];
+    var name = $('#bName').value.trim();
+    if (name.length < 2) { ok = setErr('bName', 'eName', '请填写联系人姓名（至少 2 个字）') && ok; } else setErr('bName', 'eName', '');
+    var org = $('#bOrg').value.trim();
+    if (cfg.org && org.length < 2) { ok = setErr('bOrg', 'eOrg', KIND[bookKind].name + '需填写机构或单位名称') && ok; } else setErr('bOrg', 'eOrg', '');
+    var phone = $('#bPhone').value.trim();
+    if (!/^1\d{10}$/.test(phone)) { ok = setErr('bPhone', 'ePhone', '请填写 11 位手机号') && ok; } else setErr('bPhone', 'ePhone', '');
+    var date = $('#bDate').value;
+    if (!date) { ok = setErr('bDate', 'eDate', '请选择到访日期') && ok; } else setErr('bDate', 'eDate', '');
+    var slot = $('#bSlot').value;
+    if (!slot) {
+      ok = setErr('bSlot', 'eSlot', '请选择时段') && ok;
+    } else if (slot === 'night' && date) {
+      var day = new Date(date + 'T00:00:00').getDay();
+      if (day !== 6) { ok = setErr('bSlot', 'eSlot', '夜场仅每月最后一个周六开放，请改选其他时段') && ok; }
+      else setErr('bSlot', 'eSlot', '');
+    } else setErr('bSlot', 'eSlot', '');
+    var cnt = parseInt(bCount.value, 10);
+    if (isNaN(cnt) || cnt < cfg.min || cnt > cfg.max) {
+      ok = setErr('bCount', 'eCount', '人数需在 ' + cfg.min + '–' + cfg.max + ' 之间（' + cfg.name + '）') && ok;
+    } else setErr('bCount', 'eCount', '');
+    return ok;
+  }
+  bookForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validate()) {
+      var firstErr = $('.field.is-error input, .field.is-error select', bookForm);
+      if (firstErr) firstErr.focus();
+      toast('表单有 ' + $$('.field.is-error', bookForm).length + ' 处待补正');
+      return;
+    }
+    var d = $('#bDate').value.replace(/-/g, '').slice(2);
+    var cnt = parseInt(bCount.value, 10);
+    var no = 'WY-BK-' + d + '-' + (cnt < 10 ? '0' + cnt : cnt);
+    var slotSel = $('#bSlot');
+    var slotText = slotSel.options[slotSel.selectedIndex].text;
+    $('#rcKv').innerHTML =
+      '<div><dt>预约编号</dt><dd>' + no + '</dd></div>' +
+      '<div><dt>参访类型</dt><dd>' + KIND[bookKind].name + '</dd></div>' +
+      '<div><dt>联系人</dt><dd>' + esc($('#bName').value.trim()) + '</dd></div>' +
+      '<div><dt>机构 / 单位</dt><dd>' + esc($('#bOrg').value.trim() || '个人') + '</dd></div>' +
+      '<div><dt>到访日期</dt><dd>' + $('#bDate').value + '</dd></div>' +
+      '<div><dt>时段</dt><dd>' + slotText + '</dd></div>' +
+      '<div><dt>人数</dt><dd>' + cnt + ' 人</dd></div>' +
+      '<div><dt>受理状态</dt><dd>待电话确认</dd></div>';
+    $('#rcLead').textContent = bookKind === 'study'
+      ? '调阅申请已受理，请在 3 个工作日前到善本阅览室完成登记。'
+      : '预约已受理，到馆时请在前台出示预约编号。';
+    bookReceipt.hidden = false;
+    $('#bookSubmit').disabled = true;
+    $('#bookSubmit').textContent = '已提交';
+    toast('预约 ' + no + ' 已提交');
+    bookReceipt.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  $('#rcAgain').addEventListener('click', function(){
+    bookForm.reset();
+    setKind(bookKind);
+    bookReceipt.hidden = true;
+    $('#bookSubmit').disabled = false;
+    $('#bookSubmit').textContent = '提交预约';
+    $$('.field', bookForm).forEach(function(f){ f.classList.remove('is-error'); });
+    $$('.field-err', bookForm).forEach(function(el){ el.textContent = ''; });
+    $('#bName').focus();
+  });
+
+  setKind('visit');
+  renderCat();
+})();
+</script>
+</body>
+</html>

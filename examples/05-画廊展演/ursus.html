@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冻土纪年 · 乌萨斯北境电影资料馆黑白影像与宣传画展映</title>
+<meta name="description" content="乌萨斯北境电影资料馆当季展映：黑白档案纪录片与政务宣传画目录。演示页面，数据为虚构演示用途。">
+<link rel="preload" as="image" href="../../assets/bg/乌萨斯/ursus-05-prison-corridor.webp">
+<style>
+/* ============================================================
+   冻土纪年 · 黑白档案纪录片影像展映 / 政务宣传画展（媒体 / 画廊页 gallery · system 强度 · 浅色）
+   阵营皮肤：乌萨斯 ursus（炭黑 + 钢灰蓝 + 警示红 · 粗黑无衬线）
+   配色证据：阵营 PV 帧实测（非实机 UI）；动效时长：推断值
+   token 块复制自 assets/tokens.css 与 assets/factions.css
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-500:#4EAC72;--ak-orange-500:#F79A00;
+  --ak-bg-scrim:rgba(11,11,13,.78);--ak-border-strong:var(--ak-ink-700);--ak-text-muted:var(--ak-gray-400);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:.14em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-btn-h:36px;--ak-btn-h-lg:44px;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);--ak-ease-mech:cubic-bezier(.7,0,.2,1);
+  --ak-dur-row:320ms;--ak-dur-row-step:38ms;--ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;
+}
+/* ---------- Layer 2 阵营皮肤：乌萨斯（factions.css 同源块 + 页面语义） ---------- */
+body[data-ak-faction="ursus"]{
+  --ak-bg-page:#E7E5E1;--ak-bg-page-dark:#121010;--ak-bg-panel:#F4F2EE;--ak-bg-panel-dark:#1C1A19;--ak-bg-glass:rgba(18,16,16,.78);
+  --ak-text-primary:#1A1716;--ak-text-secondary:#6E6862;--ak-text-inverse:#E9E6E1;--ak-text-inverse-muted:#B8B2A8;
+  --ak-border-hairline:rgba(26,23,22,.16);--ak-border-inverse:rgba(233,230,225,.2);
+  --ak-accent:#C23A1F;--ak-accent-strong:#9A2B15;--ak-accent-deep:#75200F;--ak-accent-soft:rgba(212,49,17,.14);--ak-accent-contrast:#FFFFFF;
+  --bg:var(--ak-bg-page);--panel:var(--ak-bg-panel);--plate-2:var(--ak-paper-0);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-text-secondary);--ink-3:rgba(26,23,22,.5);
+  --line:var(--ak-border-hairline);--line-2:rgba(26,23,22,.3);
+  --acc:var(--ak-accent);--acc-strong:var(--ak-accent-strong);--acc-deep:var(--ak-accent-deep);--acc-soft:var(--ak-accent-soft);--acc-contrast:var(--ak-accent-contrast);
+  --steel:rgba(96,115,125,.75);--steel-soft:rgba(96,115,125,.14);
+  --film:var(--ak-bg-page-dark);--film-ink:var(--ak-text-inverse);
+  --nav-h:48px;--pad:clamp(16px,3vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);
+  background-image:linear-gradient(90deg,var(--steel-soft) 1px,transparent 1px),linear-gradient(var(--steel-soft) 1px,transparent 1px);
+  background-size:80px 80px;
+  font-family:var(--ak-font-sans);font-size:var(--ak-text-body);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::selection{background:var(--acc);color:var(--acc-contrast)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;z-index:130;padding:12px 16px;background:var(--acc);color:var(--acc-contrast);font-weight:700}
+.skip:focus{left:8px;top:8px}
+.wrap{width:min(1360px,calc(100% - var(--pad) * 2));margin:0 auto}
+.micro{font-family:var(--ak-font-condensed);font-size:var(--ak-text-micro);font-weight:600;letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--ink-2)}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:0;font-size:var(--ak-text-body);font-weight:700;letter-spacing:.02em;cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--acc);color:var(--acc-contrast)}
+.btn--primary:hover{background:var(--acc-strong)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{border-color:var(--acc);color:var(--acc-strong)}
+.btn--sm{min-height:36px;padding:0 14px;font-size:13px}
+.btn[disabled]{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2);cursor:not-allowed;transform:none}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;background:var(--ak-bg-page-dark);color:var(--film-ink);border-bottom:1px solid var(--ak-border-inverse)}
+.tb-btn{width:44px;height:100%;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-right:1px solid var(--ak-border-inverse);color:inherit;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.tb-btn:hover{background:var(--ak-bg-panel-dark)}
+.tb-btn:active{transform:translateY(1px)}
+.tb-btn--text{width:auto;padding:0 14px;font-size:13px;font-weight:700;border-right:0;border-left:1px solid var(--ak-border-inverse)}
+.tb-title{display:flex;align-items:baseline;gap:10px;margin-left:var(--ak-space-4);min-width:0}
+.tb-title__zh{font-family:var(--ak-font-display);font-size:16px;font-weight:900;white-space:nowrap}
+.tb-title__en{font-family:var(--ak-font-condensed);font-size:var(--ak-text-micro);letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--ak-text-inverse-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-spacer{flex:1}
+.tb-actions{display:flex;align-items:center;gap:var(--ak-space-2);padding-right:var(--ak-space-2)}
+.tb-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:11px;color:var(--ak-text-inverse-muted);white-space:nowrap}
+.tb-tag i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+
+/* ============ 背景层：乌萨斯监廊展厅（低对比环境底图 + 展头场景窗，z-index:0，不拦截交互） ============ */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(231,229,225,.93) 0%,rgba(231,229,225,.94) 100%)}
+.pagehead > .ak-bg--cover{position:absolute;inset:0;z-index:0;background:var(--panel)}
+.ak-bg--cover .ak-bg__img{object-position:center 42%}
+.ak-bg--cover .ak-bg__mask{background:linear-gradient(100deg,rgba(231,229,225,.96) 0%,rgba(231,229,225,.92) 46%,rgba(231,229,225,.74) 72%,rgba(231,229,225,.40) 100%)}
+main#main,footer.foot{position:relative;z-index:1}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}.pagehead > .ak-bg--cover{display:none}}
+
+/* ---------- 首屏 ---------- */
+.pagehead{position:relative;padding:calc(var(--nav-h) + var(--ak-space-10)) 0 var(--ak-space-8);background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
+.pagehead::before{content:"";position:absolute;right:-80px;top:calc(var(--nav-h) - 40px);width:420px;height:420px;border-radius:50%;background:var(--steel-soft);pointer-events:none;z-index:1}
+.pagehead::after{content:"";position:absolute;right:120px;top:calc(var(--nav-h) + 44px);width:64px;height:64px;background:var(--acc);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:.9;pointer-events:none;z-index:1}
+.pagehead > .wrap{position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--ak-font-condensed);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+.pagehead__title{margin-top:var(--ak-space-3);font-family:var(--ak-font-display);font-size:clamp(40px,5.4vw,70px);font-weight:900;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.pagehead__en{margin-top:var(--ak-space-3);font-family:var(--ak-font-condensed);font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.pagehead__lede{max-width:58ch;margin-top:var(--ak-space-4);font-size:15px;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ak-space-4);margin-top:var(--ak-space-8);max-width:880px}
+.stat{padding:var(--ak-space-4) var(--ak-space-5);background:var(--plate-2);border:1px solid var(--line);border-top:3px solid var(--ak-ink-900);box-shadow:var(--ak-shadow-hard)}
+.stat:nth-child(2){border-top-color:var(--acc)}
+.stat:nth-child(3){border-top-color:var(--steel)}
+.stat__k{font-size:var(--ak-text-caption);font-weight:700;color:var(--ink-2)}
+.stat__v{margin-top:var(--ak-space-1);font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums;font-size:clamp(36px,4vw,48px);font-weight:700;line-height:1.05;color:var(--ink)}
+.stat__v .unit{margin-left:6px;font-family:var(--ak-font-sans);font-size:var(--ak-text-caption);font-weight:600;color:var(--ink-2)}
+.stat__n{margin-top:var(--ak-space-1);font-size:11px;color:var(--ink-3)}
+
+/* ---------- 筛选工具条 ---------- */
+.toolbar{position:relative;z-index:5;border-bottom:1px solid var(--line);background:var(--panel)}
+.toolbar__in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ak-space-3);padding:var(--ak-space-4) 0}
+.search{position:relative;display:flex;align-items:center;flex:1 1 280px;min-width:0}
+.search__ic{position:absolute;left:12px;color:var(--ink-3);pointer-events:none}
+.input{width:100%;height:var(--ak-btn-h-lg);padding:0 12px 0 40px;border:1px solid var(--line-2);border-radius:0;background:var(--plate-2);color:var(--ink);font-size:var(--ak-text-body);transition:border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--ak-space-2)}
+.chip{height:var(--ak-btn-h);padding:0 14px;border:1px solid var(--line-2);border-radius:0;background:transparent;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;
+  transition:background-color 180ms var(--ak-ease-snap),color 180ms var(--ak-ease-snap),border-color 180ms var(--ak-ease-snap),transform var(--ak-dur-fast) var(--ak-ease-snap)}
+.chip:hover{transform:translateY(-2px);border-color:var(--acc)}
+.chip:active{transform:translateY(1px)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-contrast)}
+.seg{position:relative;display:inline-flex;border:1px solid var(--line-2);background:transparent}
+.seg__thumb{position:absolute;top:0;bottom:0;left:0;width:calc(100% / var(--n,2));background:var(--ak-ink-900);transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--ak-dur-base) var(--ak-ease-snap);overflow:hidden}
+.seg__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(233,230,225,.35),transparent);transform:translateX(-101%)}
+.seg.is-switching .seg__thumb::after{animation:segSweep 280ms var(--ak-ease-mech)}
+@keyframes segSweep{to{transform:translateX(101%)}}
+.seg__opt{position:relative;z-index:1;flex:1 1 0;min-width:0;height:var(--ak-btn-h);padding:0 14px;border:0;background:transparent;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg__opt.is-active{color:var(--film-ink);font-weight:700}
+.toolbar__row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ak-space-3)}
+.count{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ak-space-3);padding-top:var(--ak-space-1);font-size:var(--ak-text-caption);color:var(--ink-2)}
+.count strong{color:var(--ink);font-family:var(--ak-font-mono);font-size:15px}
+.count__reset{margin-left:auto;min-height:32px;padding:0 12px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-size:12px;font-weight:600;cursor:pointer;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.count__reset:hover{border-color:var(--acc);color:var(--acc-strong)}
+.count__reset[disabled]{opacity:.4;cursor:not-allowed}
+
+/* ---------- 图版网格 ---------- */
+.grid-sec{padding:var(--ak-space-8) 0 var(--ak-space-12)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ak-space-4);margin-bottom:var(--ak-space-5)}
+.sec-head__t{font-family:var(--ak-font-display);font-size:var(--ak-text-heading);font-weight:900}
+.sec-head__t small{display:block;margin-top:2px;font-family:var(--ak-font-condensed);font-size:var(--ak-text-micro);font-weight:600;letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ak-space-4)}
+.card{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:0;background:var(--panel);box-shadow:var(--ak-shadow-hard);text-align:left;color:var(--ink);overflow:hidden;
+  transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-base) var(--ak-ease-snap)}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card:active{transform:translateY(1px)}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card__media{position:relative;display:block;aspect-ratio:4/3;background:var(--film);color:var(--film-ink);border-bottom:1px solid var(--line);overflow:hidden}
+.card__media::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(233,230,225,.07) 1px,transparent 1px),linear-gradient(rgba(233,230,225,.07) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.card__media::after{content:"";position:absolute;left:0;top:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(233,230,225,.22) 10px 18px);pointer-events:none}
+.card .plate{position:absolute;inset:12% 8% 8% 8%;width:84%;height:80%}
+.card__body{display:flex;flex-direction:column;gap:4px;padding:var(--ak-space-4)}
+.card__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card__no{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--acc-strong)}
+.card__cat{padding:1px 6px;background:var(--ak-ink-900);color:var(--film-ink);font-size:10px;font-weight:700;letter-spacing:.08em}
+.card__title{font-family:var(--ak-font-display);font-size:17px;font-weight:900;line-height:1.3;text-wrap:balance}
+.card__en{font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.card__meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.card__meta .yr{font-family:var(--ak-font-mono);font-weight:600;color:var(--ink)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700}
+.st i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.st--open{color:var(--ink-2)}
+.st--limit{color:var(--acc-strong)}
+.grid.is-stagger .card{animation:cardCome var(--ak-dur-row) var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step))}
+@keyframes cardCome{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 图版 SVG 笔画（深底影像风格） */
+.plate svg{width:100%;height:100%}
+.p-line{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+.p-thin{fill:none;stroke:currentColor;stroke-width:1;opacity:.6;vector-effect:non-scaling-stroke}
+.p-dash{stroke-dasharray:5 5}
+.p-acc{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.p-accf{fill:var(--acc);stroke:none}
+.p-soft{fill:none;stroke:currentColor;stroke-width:1;opacity:.24;vector-effect:non-scaling-stroke}
+.p-text{font-family:var(--ak-font-mono);font-size:12px;fill:currentColor;letter-spacing:.08em}
+
+/* ---------- 空态 ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ak-space-3);padding:var(--ak-space-12) var(--ak-space-6);border:1px dashed var(--line-2);background:var(--panel);text-align:center}
+.empty svg{width:56px;height:56px;stroke:var(--acc);fill:none;stroke-width:1.5}
+.empty__t{font-family:var(--ak-font-display);font-size:20px;font-weight:900}
+.empty__d{max-width:46ch;font-size:13px;color:var(--ink-2)}
+.empty__d b{color:var(--ink);font-weight:700}
+
+/* ---------- 详情弹窗 ---------- */
+.dlg-wrap{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--ak-bg-scrim)}
+.dlg-wrap.is-opening{animation:fadeIn 200ms linear both}
+.dlg-wrap.is-closing{animation:fadeOut 160ms linear both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+.dlg{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);width:min(1020px,100%);max-height:min(88vh,760px);background:var(--panel);border:1px solid var(--ak-ink-900);box-shadow:10px 10px 0 var(--ak-ink-1000);overflow:hidden}
+.dlg-wrap.is-opening .dlg{animation:dlgIn var(--ak-dur-dialog-in) var(--ak-ease-mech) both}
+.dlg-wrap.is-closing .dlg{animation:dlgOut var(--ak-dur-dialog-out) var(--ak-ease-mech) both}
+@keyframes dlgIn{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes dlgOut{to{opacity:0;clip-path:inset(0 0 0 100%)}}
+.dlg__media{position:relative;display:flex;align-items:center;justify-content:center;padding:var(--ak-space-8) var(--ak-space-6);background:var(--film);border-right:1px solid var(--line);color:var(--film-ink);min-height:320px;overflow:hidden}
+.dlg__media::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(233,230,225,.07) 1px,transparent 1px),linear-gradient(rgba(233,230,225,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.dlg__media::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(233,230,225,.22) 12px 22px);pointer-events:none}
+.dlg__media .plate{position:relative;width:min(100%,440px);aspect-ratio:4/3}
+.dlg__fig{position:absolute;left:var(--ak-space-4);bottom:var(--ak-space-3);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--ak-text-inverse-muted)}
+.dlg__no{position:absolute;right:var(--ak-space-4);bottom:var(--ak-space-3);font-family:var(--ak-font-mono);font-size:12px;letter-spacing:.1em;color:var(--acc)}
+.dlg__side{display:flex;flex-direction:column;min-height:0}
+.dlg__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--ak-space-5);border-bottom:1px solid var(--line);background:var(--ak-ink-900);color:var(--film-ink)}
+.dlg__kicker{font-family:var(--ak-font-condensed);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.dlg__close{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ak-border-inverse);background:transparent;color:inherit;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.dlg__close:hover{border-color:var(--acc);color:var(--acc)}
+.dlg__body{padding:var(--ak-space-5);overflow-y:auto}
+.dlg__title{font-family:var(--ak-font-display);font-size:clamp(22px,2.4vw,30px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.dlg__en{margin-top:6px;font-family:var(--ak-font-condensed);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--ak-space-4);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.fields div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fields dt{font-size:10px;letter-spacing:.08em;color:var(--ink-3);font-weight:600}
+.fields dd{font-size:13px;font-weight:600;word-break:break-word}
+.fields dd.mono{font-size:12px;letter-spacing:.04em}
+.fields dd.warn{color:var(--acc-strong)}
+.dlg__desc{margin-top:var(--ak-space-4);font-size:14px;line-height:1.75;color:var(--ink-2)}
+.dlg__desc b{color:var(--ink);font-weight:700}
+.dlg__foot{display:flex;align-items:center;gap:var(--ak-space-2);padding:12px var(--ak-space-5);border-top:1px solid var(--line);background:var(--bg)}
+.dlg__pos{margin-right:auto;font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-2)}
+
+/* ---------- 提示条 ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:190;transform:translateX(-50%);padding:10px 18px;background:var(--ak-ink-900);color:var(--film-ink);font-size:13px;font-weight:700;box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none}
+.toast.is-show{visibility:visible;animation:toastIn 280ms var(--ak-ease-mech) both}
+@keyframes toastIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line);background:var(--ak-bg-page-dark);color:var(--ak-text-inverse-muted)}
+.foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ak-space-3);padding:var(--ak-space-6) 0;font-size:12px}
+.foot__brand{font-family:var(--ak-font-display);font-size:14px;font-weight:900;color:var(--film-ink)}
+.foot__ev{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.04em}
+
+/* ---------- 入场序列 ---------- */
+.rv{opacity:0;transform:translateY(6px)}
+body.is-ready .rv{animation:rvIn 520ms var(--ak-ease-out) both;animation-delay:calc(var(--i,0) * 80ms)}
+@keyframes rvIn{to{opacity:1;transform:none}}
+
+/* ---------- 加载动画：透视钢轨 + 枕木点亮 + 红星旋转 + 画面右滑退场 ---------- */
+.boot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--ak-bg-page-dark);color:var(--film-ink);overflow:hidden;
+  transition:transform 480ms var(--ak-ease-mech),opacity 120ms linear}
+.boot.is-out{transform:translateX(103%);opacity:.6}
+.boot__rail{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.boot__rail svg{width:100%;height:100%}
+.boot__star{transform-origin:400px 96px;animation:starSpin 6s linear infinite}
+@keyframes starSpin{to{transform:rotate(360deg)}}
+.boot__in{position:relative;z-index:1;width:min(520px,calc(100% - 48px));margin-top:120px;text-align:center}
+.boot__ttl{margin-top:var(--ak-space-2);font-family:var(--ak-font-display);font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.boot__bar2{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:var(--ak-space-4)}
+.boot__no{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums;font-size:clamp(48px,7vw,72px);font-weight:700;line-height:.9;color:var(--acc)}
+.boot__of{font-family:var(--ak-font-mono);font-size:12px;color:var(--ak-text-inverse-muted)}
+.boot__cells{display:flex;justify-content:center;gap:5px;margin-top:var(--ak-space-4)}
+.boot__cells i{width:22px;height:6px;background:rgba(233,230,225,.16);transition:background-color var(--ak-dur-instant) linear}
+.boot__cells i.is-on{background:var(--acc)}
+.boot__stage{margin-top:var(--ak-space-3);font-size:var(--ak-text-body);font-weight:700;letter-spacing:.04em}
+.boot__foot{display:flex;align-items:center;gap:var(--ak-space-3);margin-top:var(--ak-space-5);max-width:360px;margin-left:auto;margin-right:auto}
+.boot__prog{flex:1;height:4px;background:rgba(233,230,225,.16);overflow:hidden}
+.boot__prog i{display:block;height:100%;width:0;background:var(--film-ink)}
+.boot__hint{margin-top:var(--ak-space-3);color:var(--ak-text-inverse-muted)}
+.boot .btn--ghost{color:var(--film-ink);border-color:var(--ak-border-inverse)}
+.boot .btn--ghost:hover{border-color:var(--acc);color:var(--acc)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dlg{grid-template-columns:minmax(0,1fr);max-height:92vh;overflow-y:auto}
+  .dlg__media{border-right:0;border-bottom:1px solid var(--line);min-height:220px;padding:var(--ak-space-6)}
+  .stat{padding:var(--ak-space-3) var(--ak-space-4)}
+  .pagehead::before{width:260px;height:260px;right:-100px}
+  .pagehead::after{display:none}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .tb-title__en{display:none}
+  .tb-tag{display:none}
+  .seg{width:100%}
+  .seg__opt{padding:0 6px;font-size:12px}
+  .chip,.seg__opt,.btn--sm{min-height:44px;height:44px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .boot__in{margin-top:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .boot{display:none}
+  .boot__star{animation:none}
+  .seg.is-switching .seg__thumb::after{animation:none}
+}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="ursus">
+<!-- ============ 背景层：乌萨斯监廊展厅（低对比环境底图，装饰性，不拦截交互） ============ -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/乌萨斯/ursus-05-prison-corridor.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+<a class="skip" href="#main">跳到展映目录</a>
+
+<header class="topbar">
+  <button class="tb-btn" id="btnBack" type="button" aria-label="返回上一页">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+  </button>
+  <button class="tb-btn" id="btnHome" type="button" aria-label="返回展映首页">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg>
+  </button>
+  <div class="tb-title">
+    <span class="tb-title__zh">乌萨斯北境电影资料馆</span>
+    <span class="tb-title__en">Ursus Northern Film Archive · Screening Gallery</span>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="tb-actions">
+    <span class="tb-tag"><i aria-hidden="true"></i>展映 2026.04 — 2026.10</span>
+    <button class="tb-btn tb-btn--text" id="btnReplay" type="button">重播加载</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="pagehead">
+    <div class="ak-bg ak-bg--cover" aria-hidden="true">
+      <img class="ak-bg__img" src="../../assets/bg/乌萨斯/ursus-05-prison-corridor.webp" alt="" decoding="async">
+      <div class="ak-bg__mask"></div>
+    </div>
+    <div class="wrap">
+      <p class="eyebrow rv" style="--i:0">Season Screening · Monochrome Documentary &amp; Poster</p>
+      <h1 class="pagehead__title rv" style="--i:1">冻土纪年</h1>
+      <p class="pagehead__en rv" style="--i:2">Permafrost Chronicle — Documentary Films &amp; State Posters, 1928–1974</p>
+      <p class="pagehead__lede rv" style="--i:3">本季展映从馆藏黑白纪录片、新闻简报与政务宣传画中编选十二件，按形式与年代分三单元轮映，呈现北境重工与铁路建设时期的影像生产方式。</p>
+      <dl class="stats rv" style="--i:4" id="stats">
+        <div class="stat">
+          <dt class="stat__k">展映件数</dt>
+          <dd class="stat__v"><span class="num" data-count="12">12</span><span class="unit">件</span></dd>
+          <dd class="stat__n">纪录片 4 · 简报 2 · 宣传画 4 · 铁路 2</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__k">年代跨度</dt>
+          <dd class="stat__v"><span class="num" data-count="46">46</span><span class="unit">年</span></dd>
+          <dd class="stat__n">1928 — 1974 · 三个单元</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__k">馆藏胶片</dt>
+          <dd class="stat__v"><span class="num" data-count="186">186</span><span class="unit">盘</span></dd>
+          <dd class="stat__n">35 mm 黑白 · 已完成数字化 164 盘</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="筛选与搜索">
+    <div class="wrap">
+      <div class="toolbar__in">
+        <form class="search" id="searchForm" role="search" novalidate>
+          <svg class="ic search__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>
+          <input class="input" id="q" type="search" placeholder="搜索片名、编号或形式" autocomplete="off" aria-label="搜索展映">
+        </form>
+        <div class="toolbar__row">
+          <div class="chips" id="catChips" role="group" aria-label="类别"></div>
+          <div class="seg" id="eraSeg" role="group" aria-label="年代分段" style="--n:4"></div>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-sec" aria-label="展映目录">
+    <div class="wrap">
+      <div class="sec-head rv" style="--i:5">
+        <h2 class="sec-head__t">展映目录<small>Screening Catalogue · 12 Items</small></h2>
+      </div>
+      <div class="grid" id="grid" aria-busy="false"></div>
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="14" width="40" height="28"/><path d="M8 20h40M8 36h40M16 14v6M28 14v6M40 14v6M16 36v6M28 36v6M40 36v6"/></svg>
+        <p class="empty__t">当前筛选下没有展映件</p>
+        <p class="empty__d" id="emptyDesc">没有同时符合所选类别、年代与关键词的展映件，可清除筛选后查看全部十二件。</p>
+        <button class="btn btn--ghost btn--sm" id="btnClear" type="button">清除筛选</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="foot__brand">乌萨斯北境电影资料馆 · 展映部</span>
+    <span class="foot__ev">展映编号 US-SC-2026-04 · 配色为阵营 PV 帧实测（非实机 UI）· 动效时长为推断值</span>
+  </div>
+</footer>
+
+<div class="dlg-wrap" id="dlg" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dlg__media">
+      <div class="plate" id="dlgPlate"></div>
+      <span class="dlg__fig" id="dlgFig">FRAME 01 / 12</span>
+      <span class="dlg__no mono" id="dlgNo">US-001</span>
+    </div>
+    <div class="dlg__side">
+      <div class="dlg__head">
+        <span class="dlg__kicker" id="dlgKicker">Documentary</span>
+        <button class="dlg__close" id="dlgClose" type="button" aria-label="关闭详情">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="dlg__body">
+        <h3 class="dlg__title" id="dlgTitle"></h3>
+        <p class="dlg__en" id="dlgEn"></p>
+        <dl class="fields" id="dlgFields"></dl>
+        <p class="dlg__desc" id="dlgDesc"></p>
+      </div>
+      <div class="dlg__foot">
+        <span class="dlg__pos" id="dlgPos">01 / 12</span>
+        <button class="btn btn--ghost btn--sm" id="dlgPrev" type="button">上一件</button>
+        <button class="btn btn--ghost btn--sm" id="dlgNext" type="button">下一件</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="正在载入展映目录">
+  <div class="boot__rail" aria-hidden="true">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
+      <path class="p-line" d="M60 400L372 120M740 400L428 120" opacity=".55"/>
+      <path class="p-thin" d="M120 400L384 120M680 400L416 120"/>
+      <g id="bootSleepers"></g>
+      <g class="boot__star"><path d="M400 54l11 26 28 2-21 18 6 28-24-15-24 15 6-28-21-18 28-2z" fill="#C23A1F"/></g>
+      <path class="p-thin" d="M400 120v230" stroke-dasharray="6 8"/>
+    </svg>
+  </div>
+  <div class="boot__in">
+    <p class="micro">Ursus Northern Film Archive</p>
+    <p class="boot__ttl">北境影像目录 · 走带校验</p>
+    <p class="boot__bar2"><span class="boot__no" id="bootNo">00</span><span class="boot__of">/ 12 格</span></p>
+    <div class="boot__cells" id="bootCells" aria-hidden="true"></div>
+    <p class="boot__stage" id="bootStage">装片</p>
+    <div class="boot__foot">
+      <div class="boot__prog" id="bootBar" role="progressbar" aria-label="载入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bootFill"></i></div>
+      <button class="btn btn--ghost btn--sm" id="bootSkip" type="button">跳过</button>
+    </div>
+    <p class="boot__hint micro">点击任意位置或按 Esc 跳过</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  var CATS = [
+    ['all', '全部类别', 'All'],
+    ['doc', '纪录片', 'Documentary'],
+    ['news', '新闻简报', 'Newsreel'],
+    ['poster', '宣传画', 'Poster'],
+    ['rail', '铁路专题', 'Railway']
+  ];
+  var ERAS = [['all', '全部年代'], ['e1', '1928–1945'], ['e2', '1946–1960'], ['e3', '1961–1974']];
+  var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = { zh: c[1], en: c[2] }; });
+  var ST = { open: '已公开', limit: '限内部查阅' };
+
+  var DATA = [
+    { id: 'US-001', title: '冻土上的第一炉钢', en: 'First Furnace on Permafrost', cat: 'doc', year: 1932, era: 'e1', plate: 'furnace', status: 'open', form: '35 mm 黑白纪录片', spec: '片长 18 分 30 秒 · 2 盘', holder: 'US-FL-0112', desc: '记录北境第一座高炉的出铁过程，镜头从料车提升机一路跟随至出铁场。原片为无声拷贝，1958 年配录解说音轨。' },
+    { id: 'US-002', title: '北境铁路通车', en: 'Northern Railway Opening', cat: 'rail', year: 1935, era: 'e1', plate: 'rail', status: 'open', form: '35 mm 黑白新闻简报', spec: '片长 6 分 10 秒 · 1 盘', holder: 'US-FL-0128', desc: '通车典礼当日摄制，包含铺轨合龙、首列货车发车与站台授旗三段，是馆藏中年代最早的有声简报。' },
+    { id: 'US-003', title: '集体农庄的春天', en: 'Spring of the Collective Farm', cat: 'poster', year: 1938, era: 'e1', plate: 'poster', status: 'open', form: '套色石印宣传画', spec: '对开 600 × 900 mm', holder: 'US-PR-0031', desc: '以拖拉机与麦穗为主体，采用炭黑与警示红双色套印。画面右下角印有印刷厂批次号与印数一万两千份。' },
+    { id: 'US-004', title: '河畔的夜班', en: 'Night Shift by the River', cat: 'doc', year: 1946, era: 'e2', plate: 'dam', status: 'open', form: '35 mm 黑白纪录片', spec: '片长 22 分 05 秒 · 2 盘', holder: 'US-FL-0163', desc: '战后重建题材，拍摄水电站混凝土浇筑的夜间作业，以固定机位长镜头记录探照灯下的施工面。' },
+    { id: 'US-005', title: '重建：住宅区交付', en: 'Rebuilding: Housing Block Handover', cat: 'news', year: 1947, era: 'e2', plate: 'block', status: 'open', form: '35 mm 黑白新闻简报', spec: '片长 5 分 40 秒 · 1 盘', holder: 'US-FL-0170', desc: '记录首批预制板住宅楼的吊装与交付，画面中有工人核对户型图与领取钥匙的段落。' },
+    { id: 'US-006', title: '向冻土要粮食', en: 'Grain from the Permafrost', cat: 'poster', year: 1951, era: 'e2', plate: 'poster2', status: 'open', form: '套色石印宣传画', spec: '对开 600 × 900 mm', holder: 'US-PR-0047', desc: '画面以三道水平色带表现解冻土层，中央为麦穗与红色五角星，是当年在车站与农庄张贴最广的一张。' },
+    { id: 'US-007', title: '钢铁运输线', en: 'The Steel Transport Line', cat: 'rail', year: 1954, era: 'e2', plate: 'train', status: 'open', form: '35 mm 黑白纪录片', spec: '片长 26 分 15 秒 · 3 盘', holder: 'US-FL-0201', desc: '沿北境干线拍摄机车库、编组站与夜间行车调度，是馆藏片长最长的一部纪录片，含大量行车前方视角镜头。' },
+    { id: 'US-008', title: '青年建设者', en: 'Young Builders', cat: 'poster', year: 1957, era: 'e2', plate: 'poster3', status: 'limit', form: '套色石印宣传画', spec: '对开 600 × 900 mm', holder: 'US-PR-0059', desc: '以青年工人群像为主体，原版印张边缘有手写审校批注。因纸本酸化严重，目前仅提供缩微影像查阅。' },
+    { id: 'US-009', title: '第十二机车库', en: 'Locomotive Shed No. 12', cat: 'news', year: 1961, era: 'e3', plate: 'shed', status: 'open', form: '35 mm 黑白新闻简报', spec: '片长 7 分 20 秒 · 1 盘', holder: 'US-FL-0224', desc: '介绍新建成的扇形机车库与转车盘，镜头完整记录了机车入位、加水与检修台位分配流程。' },
+    { id: 'US-010', title: '零下四十度的气象站', en: 'Weather Station at Minus Forty', cat: 'doc', year: 1965, era: 'e3', plate: 'tower', status: 'limit', form: '35 mm 黑白纪录片', spec: '片长 19 分 45 秒 · 2 盘', holder: 'US-FL-0248', desc: '拍摄北境气象观测站的冬季值守，含百叶箱读数与探空球施放。片中部分站点编号尚未解密，需预约调阅。' },
+    { id: 'US-011', title: '五年计划提前完成', en: 'Five-Year Plan Fulfilled Ahead of Schedule', cat: 'poster', year: 1970, era: 'e3', plate: 'poster2', status: 'open', form: '胶版印刷宣传画', spec: '对开 600 × 900 mm', holder: 'US-PR-0072', desc: '以齿轮、钢轨与上升折线构成主图，下方为各厂矿产量指标栏，是宣传画由石印转为胶印后的代表作。' },
+    { id: 'US-012', title: '北境重工纪事', en: 'Chronicle of Northern Heavy Industry', cat: 'doc', year: 1974, era: 'e3', plate: 'gear', status: 'open', form: '16 mm 黑白纪录片', spec: '片长 31 分 00 秒 · 4 盘', holder: 'US-FL-0302', desc: '以编年体剪辑重工基地二十年的建设影像，结尾附有拍摄地点与年份对照字幕，为本季展映的收尾片目。' }
+  ];
+
+  function pol(cx, cy, r, a) { return (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1); }
+  var STAR = 'M200 52l14 34 36 3-27 24 8 36-31-19-31 19 8-36-27-24 36-3z';
+  var PLATES = {
+    furnace: function () {
+      return '<path class="p-line" d="M130 250V110l40-40h60l40 40v140z"/><path class="p-line" d="M150 250v-80h100v80"/>' +
+        '<path class="p-acc" d="M170 210h60v40h-60z"/><path class="p-thin" d="M130 150h140M130 190h140"/>' +
+        '<path class="p-soft" d="M170 70V36M200 70V24M230 70V36"/><path class="p-thin p-dash" d="M80 250h240M96 86l24 24M304 86l-24 24"/>' +
+        '<text class="p-text" x="256" y="272">No.1</text>';
+    },
+    rail: function () {
+      var s = '<path class="p-line" d="M80 250L176 70M320 250L224 70"/><path class="p-thin" d="M80 250L176 70M320 250L224 70" opacity=".4"/>';
+      for (var k = 0; k < 6; k++) { var y = 100 + k * 28, w = 16 + k * 10; s += '<path class="p-thin" d="M' + (200 - w) + ' ' + y + 'h' + (w * 2) + '"/>'; }
+      s += '<circle class="p-acc" cx="290" cy="80" r="16"/><path class="p-thin" d="M290 64v-18M290 96v10"/>' +
+        '<path class="p-acc" d="M200 130l8 16 18 2-13 12 4 18-17-10-17 10 4-18-13-12 18-2z"/>' +
+        '<text class="p-text" x="44" y="272">1935 · OPENING</text>';
+      return s;
+    },
+    poster: function () {
+      return '<rect class="p-line" x="110" y="26" width="180" height="248"/><path class="p-acc" d="M110 26h180v46H110z"/>' +
+        '<path class="p-line" d="M200 112c-26 0-40 20-40 40s14 36 40 36 40-16 40-36-14-40-40-40z"/><path class="p-thin" d="M200 112v76M160 152h80"/>' +
+        '<path class="p-acc" d="M200 188v34M176 204c8 10 40 10 48 0"/>' +
+        '<path class="p-thin" d="M138 246h124M138 260h84"/><path class="p-soft" d="M40 26v248M360 26v248"/>' +
+        '<path class="p-accf" d="M200 34l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z"/>';
+    },
+    poster2: function () {
+      return '<rect class="p-line" x="110" y="26" width="180" height="248"/><path class="p-accf" d="M200 54l16 40 44 4-33 29 10 43-37-23-37 23 10-43-33-29 44-4z"/>' +
+        '<path class="p-line" d="M140 196h120M140 214h120M140 232h80"/><path class="p-thin" d="M110 172h180"/>' +
+        '<path class="p-soft" d="M110 26h180v248H110z"/><path class="p-acc" d="M126 246h36"/>';
+    },
+    poster3: function () {
+      return '<rect class="p-line" x="110" y="26" width="180" height="248"/><path class="p-acc" d="M110 226h180v48H110z"/>' +
+        '<circle class="p-line" cx="168" cy="118" r="24"/><path class="p-line" d="M168 142v62M168 158l-28 30M168 158l28 30M144 186h48"/>' +
+        '<circle class="p-line" cx="232" cy="132" r="20"/><path class="p-line" d="M232 152v52M232 166l-22 26M232 166l22 26"/>' +
+        '<path class="p-thin" d="M130 60h140"/><path class="p-soft" d="M40 26v248M360 26v248"/>';
+    },
+    dam: function () {
+      return '<path class="p-line" d="M60 210h280v40H60z"/><path class="p-line" d="M100 210V110h200v100"/>' +
+        '<path class="p-thin" d="M140 110v100M180 110v100M220 110v100M260 110v100"/>' +
+        '<path class="p-acc" d="M60 250c40-16 80-16 120 0s80 16 120 0 60-12 40-4"/>' +
+        '<path class="p-soft" d="M120 70l40-26M160 70l40-26"/><circle class="p-accf" cx="300" cy="84" r="10"/>' +
+        '<text class="p-text" x="52" y="60">NIGHT SHIFT · 1946</text>';
+    },
+    block: function () {
+      return '<path class="p-line" d="M100 250V96h200v154"/><path class="p-thin" d="M100 134h200M100 172h200M100 210h200M150 96v154M200 96v154M250 96v154"/>' +
+        '<path class="p-acc" d="M126 210h24v40h-24zM226 172h24v78h-24z"/><path class="p-soft" d="M60 250h280M300 96V60"/>' +
+        '<path class="p-line" d="M300 60h-60M240 60l10-10M240 60l10 10"/><text class="p-text" x="52" y="272">BLOCK 04</text>';
+    },
+    train: function () {
+      return '<path class="p-line" d="M70 196h190l40-44h30v44h20v34H70z"/><path class="p-thin" d="M100 170h130v26H100z"/>' +
+        '<circle class="p-line" cx="120" cy="230" r="18"/><circle class="p-line" cx="190" cy="230" r="18"/><circle class="p-line" cx="290" cy="230" r="18"/>' +
+        '<path class="p-acc" d="M260 152l20-34h20l-14 34z"/><path class="p-acc" d="M70 240h270v10H70z"/>' +
+        '<path class="p-soft" d="M70 130h100M90 106h70M60 82h60"/><text class="p-text" x="52" y="272">STEEL LINE · 1954</text>';
+    },
+    shed: function () {
+      var s = '<path class="p-line" d="M200 250V140"/><path class="p-line" d="M200 140L90 210M200 140l110 70M200 140l60 40M200 140l-60 40"/>' +
+        '<path class="p-thin" d="M70 250a130 130 0 0 1 260 0"/><path class="p-acc" d="M150 250a50 50 0 0 1 100 0"/>' +
+        '<circle class="p-accf" cx="200" cy="140" r="10"/>';
+      for (var k = 0; k < 5; k++) { var a = Math.PI + k * Math.PI / 4; s += '<path class="p-thin" d="M' + pol(200, 250, 118, a) + 'L' + pol(200, 250, 130, a) + '"/>'; }
+      return s + '<path class="p-soft" d="M60 250h280"/><text class="p-text" x="52" y="272">SHED No.12</text>';
+    },
+    tower: function () {
+      return '<path class="p-line" d="M200 60v190M200 60l-40 52h80z"/><path class="p-thin" d="M200 112v-30M176 84h48"/>' +
+        '<rect class="p-line" x="160" y="176" width="80" height="74"/><path class="p-thin" d="M160 206h80M184 176v74M216 176v74"/>' +
+        '<path class="p-acc" d="M180 140h40v20h-40z"/><circle class="p-accf" cx="200" cy="150" r="5"/>' +
+        '<path class="p-soft" d="M70 250h260M70 190h50M280 190h50M70 130h50M280 130h50"/>' +
+        '<text class="p-text" x="52" y="272">-40 C · 1965</text>';
+    },
+    gear: function () {
+      var s = '';
+      for (var k = 0; k < 12; k++) { var a = k * Math.PI / 6; s += '<path class="p-line" d="M' + pol(168, 150, 62, a) + 'L' + pol(168, 150, 76, a) + '"/>'; }
+      s += '<circle class="p-line" cx="168" cy="150" r="62"/><circle class="p-thin" cx="168" cy="150" r="40"/><circle class="p-acc" cx="168" cy="150" r="13"/>';
+      s += '<circle class="p-line" cx="268" cy="196" r="36"/><circle class="p-thin" cx="268" cy="196" r="18"/>';
+      for (var j = 0; j < 6; j++) { var b = j * Math.PI / 3; s += '<path class="p-thin" d="M' + pol(168, 150, 14, b) + 'L' + pol(168, 150, 40, b) + '"/>'; }
+      s += '<path class="p-accf" d="M318 70l6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1z"/><path class="p-soft" d="M50 262h300"/>';
+      return s;
+    }
+  };
+  function plate(kind) {
+    var fn = PLATES[kind] || PLATES.furnace;
+    return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + fn() + '</svg>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  var state = { q: '', cat: 'all', era: 'all' };
+  var grid = $('grid'), countEl = $('count'), emptyEl = $('empty'), dlg = $('dlg'), toastEl = $('toast');
+  var lastFocus = null, toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove('is-show'); void toastEl.offsetWidth; toastEl.classList.add('is-show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2000);
+  }
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return DATA.filter(function (d) {
+      if (state.cat !== 'all' && d.cat !== state.cat) return false;
+      if (state.era !== 'all' && d.era !== state.era) return false;
+      if (q) {
+        var hay = (d.title + ' ' + d.en + ' ' + d.id + ' ' + d.form + ' ' + CAT[d.cat].zh + ' ' + d.year).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function cardHTML(d, i) {
+    return '<button class="card" type="button" data-id="' + d.id + '" style="--i:' + i + '" aria-haspopup="dialog">' +
+      '<span class="card__media"><span class="plate">' + plate(d.plate) + '</span></span>' +
+      '<span class="card__body">' +
+      '<span class="card__top"><span class="card__no">' + d.id + '</span><span class="card__cat">' + CAT[d.cat].zh + '</span></span>' +
+      '<span class="card__title">' + esc(d.title) + '</span>' +
+      '<span class="card__en">' + esc(d.en) + '</span>' +
+      '<span class="card__meta"><span class="yr">' + d.year + '</span><span class="st st--' + d.status + '"><i aria-hidden="true"></i>' + ST[d.status] + '</span></span>' +
+      '</span></button>';
+  }
+  function renderChips() {
+    $('catChips').innerHTML = CATS.map(function (c) {
+      return '<button class="chip" type="button" data-cat="' + c[0] + '" aria-pressed="' + (state.cat === c[0]) + '">' + c[1] + '</button>';
+    }).join('');
+  }
+  function renderSeg() {
+    var seg = $('eraSeg'), idx = 0;
+    seg.innerHTML = '<span class="seg__thumb" aria-hidden="true"></span>' + ERAS.map(function (e, i) {
+      if (e[0] === state.era) idx = i;
+      return '<button class="seg__opt" type="button" data-era="' + e[0] + '">' + e[1] + '</button>';
+    }).join('');
+    seg.style.setProperty('--i', idx);
+    Array.prototype.forEach.call(seg.querySelectorAll('.seg__opt'), function (b, i) {
+      b.classList.toggle('is-active', i === idx);
+      b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
+  }
+  function eraLabel() { return (ERAS.filter(function (e) { return e[0] === state.era; })[0] || ['', '全部年代'])[1]; }
+  function updateCount(list) {
+    var active = state.cat !== 'all' || state.era !== 'all' || state.q.trim() !== '';
+    countEl.innerHTML = '<span>共 <strong>' + list.length + '</strong> 件 / ' + DATA.length + ' 件</span>' +
+      '<span>· ' + (state.cat === 'all' ? '全部类别' : CAT[state.cat].zh) + '</span><span>· ' + eraLabel() + '</span>' +
+      (state.q.trim() ? '<span>· 关键词「' + esc(state.q.trim()) + '」</span>' : '') +
+      '<button class="count__reset" id="countReset" type="button"' + (active ? '' : ' disabled') + '>重置筛选</button>';
+  }
+  function render() {
+    var list = filtered();
+    if (list.length) {
+      grid.hidden = false; grid.setAttribute('aria-busy', 'false');
+      grid.innerHTML = list.map(cardHTML).join('');
+      grid.classList.remove('is-stagger'); void grid.offsetWidth; grid.classList.add('is-stagger');
+      setTimeout(function () { grid.classList.remove('is-stagger'); }, 900);
+      emptyEl.hidden = true;
+    } else {
+      grid.innerHTML = ''; grid.hidden = true; grid.setAttribute('aria-busy', 'false');
+      emptyEl.hidden = false;
+      $('emptyDesc').textContent = '没有同时符合「' + (state.cat === 'all' ? '全部类别' : CAT[state.cat].zh) + '」与「' + eraLabel() + '」' +
+        (state.q.trim() ? '及关键词「' + state.q.trim() + '」' : '') + '的展映件，可清除筛选后查看全部十二件。';
+    }
+    updateCount(list);
+  }
+  function byId(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function fillDlg(d) {
+    var list = filtered(), idx = list.map(function (x) { return x.id; }).indexOf(d.id);
+    if (idx < 0) { list = DATA; idx = DATA.indexOf(d); }
+    $('dlgNo').textContent = d.id;
+    $('dlgPlate').innerHTML = plate(d.plate);
+    $('dlgFig').textContent = 'FRAME ' + pad2(DATA.indexOf(d) + 1) + ' / ' + pad2(DATA.length);
+    $('dlgKicker').textContent = CAT[d.cat].en + ' · ' + d.year;
+    $('dlgTitle').textContent = d.title;
+    $('dlgEn').textContent = d.en;
+    $('dlgDesc').textContent = d.desc;
+    $('dlgFields').innerHTML = [
+      ['编号', d.id, 1, 0], ['类别', CAT[d.cat].zh, 0, 0], ['年代', String(d.year), 1, 0], ['形式', d.form, 0, 0],
+      ['规格', d.spec, 0, 0], ['档案号', d.holder, 1, 0], ['公开状态', ST[d.status], 0, d.status === 'limit' ? 1 : 0]
+    ].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd' + (r[2] ? ' class="mono"' : '') + (r[3] ? ' class="warn"' : '') + '>' + esc(r[1]) + '</dd></div>'; }).join('');
+    $('dlgPos').textContent = pad2(idx + 1) + ' / ' + pad2(list.length) + ' · 当前筛选';
+    $('dlgPrev').disabled = idx <= 0;
+    $('dlgNext').disabled = idx < 0 || idx >= list.length - 1;
+    dlg.dataset.cur = d.id;
+  }
+  function openDlg(id) {
+    lastFocus = document.activeElement;
+    fillDlg(byId(id));
+    dlg.hidden = false;
+    dlg.classList.remove('is-opening', 'is-closing'); void dlg.offsetWidth; dlg.classList.add('is-opening');
+    $('dlgClose').focus();
+  }
+  function closeDlg() {
+    dlg.classList.remove('is-opening'); dlg.classList.add('is-closing');
+    setTimeout(function () { dlg.hidden = true; dlg.classList.remove('is-closing'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }, 180);
+  }
+  function stepDlg(dir) {
+    var list = filtered(); if (!list.length) list = DATA;
+    var cur = dlg.dataset.cur || DATA[0].id, idx = list.map(function (x) { return x.id; }).indexOf(cur);
+    if (idx < 0) idx = 0;
+    var next = idx + dir;
+    if (next < 0 || next >= list.length) return;
+    fillDlg(list[next]);
+    dlg.querySelector('.dlg__body').scrollTop = 0;
+  }
+
+  $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('q').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+  $('catChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.cat = b.dataset.cat; renderChips(); render();
+  });
+  $('eraSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('.seg__opt'); if (!b) return;
+    if (state.era === b.dataset.era) return;
+    state.era = b.dataset.era;
+    var seg = $('eraSeg'), idx = 0;
+    ERAS.forEach(function (x, i) { if (x[0] === state.era) idx = i; });
+    seg.style.setProperty('--i', idx);
+    Array.prototype.forEach.call(seg.querySelectorAll('.seg__opt'), function (o, i) {
+      o.classList.toggle('is-active', i === idx); o.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
+    seg.classList.remove('is-switching'); void seg.offsetWidth; seg.classList.add('is-switching');
+    setTimeout(function () { seg.classList.remove('is-switching'); }, 300);
+    render();
+  });
+  countEl.addEventListener('click', function (e) {
+    var b = e.target.closest('#countReset'); if (!b || b.disabled) return;
+    resetFilters();
+  });
+  $('btnClear').addEventListener('click', resetFilters);
+  function resetFilters() {
+    state.q = ''; state.cat = 'all'; state.era = 'all'; $('q').value = '';
+    renderChips(); renderSeg(); render(); toast('已清除筛选条件'); $('q').focus();
+  }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.card'); if (!b) return;
+    openDlg(b.dataset.id);
+  });
+  $('dlgClose').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
+  $('dlgPrev').addEventListener('click', function () { stepDlg(-1); });
+  $('dlgNext').addEventListener('click', function () { stepDlg(1); });
+  document.addEventListener('keydown', function (e) {
+    if (!dlg.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeDlg(); }
+      else if (e.key === 'ArrowLeft') { stepDlg(-1); }
+      else if (e.key === 'ArrowRight') { stepDlg(1); }
+      else if (e.key === 'Tab') {
+        var f = dlg.querySelectorAll('button:not([disabled])'); if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  });
+  $('btnBack').addEventListener('click', function () { if (history.length > 1) history.back(); else toast('已位于目录首页'); });
+  $('btnHome').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
+
+  function countUp() {
+    var nums = document.querySelectorAll('#stats .num');
+    if (reduce.matches) return;
+    Array.prototype.forEach.call(nums, function (el) {
+      var end = parseInt(el.dataset.count, 10), t0 = null, dur = 320;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = end;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- 加载动画：钢轨透视 + 枕木逐格点亮 + 红星旋转 ---------- */
+  var boot = $('boot'), bootNo = $('bootNo'), bootCells = $('bootCells'), bootStage = $('bootStage'), bootFill = $('bootFill'), bootBar = $('bootBar');
+  var bootRaf = 0, bootDone = false, bootStart = 0, BOOT_DUR = 1400;
+  (function initBoot() {
+    var s = '', c = '';
+    for (var k = 0; k < 10; k++) {
+      var y = 150 + k * 24, half = 12 + k * 8.4;
+      s += '<path class="p-thin" data-sleeper="' + k + '" d="M' + (400 - half).toFixed(1) + ' ' + y + 'h' + (half * 2).toFixed(1) + '"/>';
+    }
+    $('bootSleepers').innerHTML = s;
+    for (var j = 0; j < 12; j++) c += '<i></i>';
+    bootCells.innerHTML = c;
+  })();
+  var sleepers = boot.querySelectorAll('[data-sleeper]');
+  function setBoot(p) {
+    var lit = Math.round(p * 12), cells = bootCells.children;
+    for (var k = 0; k < cells.length; k++) cells[k].className = k < lit ? 'is-on' : '';
+    for (var j = 0; j < sleepers.length; j++) sleepers[j].style.stroke = j < p * sleepers.length ? 'var(--acc)' : '';
+    bootNo.textContent = pad2(Math.round(p * 12));
+    bootFill.style.width = (p * 100).toFixed(1) + '%';
+    bootBar.setAttribute('aria-valuenow', Math.round(p * 100));
+    var st = p < 0.25 ? '装片' : p < 0.5 ? '走带' : p < 0.75 ? '逐格对焦' : '放映就绪';
+    if (bootStage.textContent !== st) bootStage.textContent = st;
+  }
+  function finishBoot(skipped) {
+    if (bootDone) return; bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    document.removeEventListener('keydown', bootKey);
+    boot.classList.add('is-out');
+    document.body.classList.add('is-ready');
+    setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 520);
+    countUp();
+    if (skipped) toast('已跳过加载');
+  }
+  function bootKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finishBoot(true); } }
+  function runBoot() {
+    bootDone = false; bootStart = 0;
+    if (reduce.matches || /[?&]skipintro/.test(location.search)) {
+      boot.classList.add('is-out'); boot.style.display = 'none'; bootDone = true;
+      document.body.classList.add('is-ready'); countUp(); return;
+    }
+    boot.style.display = ''; boot.classList.remove('is-out');
+    document.addEventListener('keydown', bootKey);
+    boot.addEventListener('click', function () { finishBoot(true); }, { once: true });
+    $('bootSkip').addEventListener('click', function (e) { e.stopPropagation(); finishBoot(true); });
+    function frame(ts) {
+      if (bootDone) return;
+      if (!bootStart) bootStart = ts;
+      var p = Math.min(1, (ts - bootStart) / BOOT_DUR);
+      setBoot(p);
+      if (p < 1) bootRaf = requestAnimationFrame(frame); else finishBoot(false);
+    }
+    bootRaf = requestAnimationFrame(frame);
+  }
+  $('btnReplay').addEventListener('click', function () {
+    if (!boot.parentNode) document.body.appendChild(boot);
+    bootDone = false; runBoot();
+  });
+
+  renderChips(); renderSeg(); render();
+  if (reduce.matches || /[?&]skipintro/.test(location.search)) {
+    document.body.classList.add('is-ready'); countUp();
+    boot.classList.add('is-out'); boot.style.display = 'none'; bootDone = true;
+  } else {
+    runBoot();
+  }
+})();
+</script>
+</body>
+</html>

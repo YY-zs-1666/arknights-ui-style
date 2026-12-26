@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生产调度终端 · 北境重工联合体 | NHM TERMINAL</title>
+<link rel="preload" as="image" href="../../assets/bg/乌萨斯/ursus-04-snow-industrial.webp">
+<script>if(/[?&]skipintro\b/.test(location.search))document.documentElement.className+=' skip-boot';</script>
+<style>
+/* ===== 流体适配层（本页专属，非模板套用）：以 1920 为基准宽度，字号 / 行距 / 内外边距 / 控件高度 / 侧栏宽度
+   随视口宽度按 clamp(基准, 基准÷19.2 vw, 基准×1.75) 线性放大，约 3360px 封顶；
+   中央可视化沿用本页原有 SVG 构图，仅随栏宽等比缩放，不再挤占两侧信息栏。
+   小屏（≤1920）保持原设计尺寸，仅把 9–10px 的微型标注抬到 11px 下限。 ===== */
+/* ===== Arknights UI Style · tokens (inlined from assets/tokens.css) ===== */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-purple-700:#4E3596;--ak-purple-600:#6E4FC2;--ak-purple-500:#8E65EA;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-bg-page:var(--ak-gray-100);--ak-bg-page-dark:var(--ak-ink-800);--ak-bg-panel:var(--ak-paper-0);--ak-bg-panel-dark:var(--ak-ink-900);
+  --ak-bg-elevated:var(--ak-gray-200);--ak-bg-inset:var(--ak-gray-200);--ak-bg-scrim:rgba(11,11,13,0.78);--ak-bg-glass:rgba(29,30,32,0.72);
+  --ak-text-primary:var(--ak-ink-800);--ak-text-secondary:var(--ak-gray-500);--ak-text-muted:var(--ak-gray-400);--ak-text-inverse:var(--ak-paper-0);--ak-text-inverse-muted:var(--ak-gray-300);
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-strong:var(--ak-ink-700);--ak-border-inverse:rgba(253,253,253,0.22);--ak-border-accent:var(--ak-blue-500);
+  --ak-accent:var(--ak-blue-500);--ak-accent-strong:var(--ak-blue-600);--ak-accent-deep:var(--ak-blue-700);--ak-accent-soft:rgba(7,149,213,0.14);--ak-accent-contrast:var(--ak-paper-0);
+  --ak-status-info:var(--ak-blue-500);--ak-status-success:var(--ak-green-500);--ak-status-warning:var(--ak-orange-500);--ak-status-danger:var(--ak-red-500);--ak-status-premium:var(--ak-gold-300);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;--ak-shadow-hard:0 2px 0 rgba(11,11,13,0.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,0.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-tab-h:36px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;--ak-item-plate:88px;--ak-icon:24px;--ak-badge:20px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:0.14em;--ak-track-tight:-0.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1);--ak-ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ak-ease-mech:cubic-bezier(0.7,0,0.2,1);--ak-ease-soft:cubic-bezier(0.16,1,0.3,1);
+}
+/* ===== Ursus faction tokens (inlined from assets/factions.css) ===== */
+[data-ak-faction="ursus"]{
+  --ak-bg-page:#E7E5E1;
+  --ak-bg-page-dark:#121010;
+  --ak-bg-panel:#F4F2EE;
+  --ak-bg-panel-dark:#1C1A19;
+  --ak-bg-glass:rgba(18,16,16,0.78);
+  --ak-text-primary:#1A1716;
+  --ak-text-secondary:#6E6862;
+  --ak-text-inverse:#E9E6E1;
+  --ak-text-inverse-muted:#B8B2A8;
+  --ak-border-hairline:rgba(26,23,22,0.16);
+  --ak-border-inverse:rgba(233,230,225,0.2);
+  --ak-accent:#C23A1F;
+  --ak-accent-strong:#9A2B15;
+  --ak-accent-deep:#75200F;
+  --ak-accent-soft:rgba(212,49,17,0.14);
+  --ak-accent-contrast:#FFFFFF;
+}
+/* ===== 乌萨斯终端层（深色全宽 · 炭黑 #121010 · 警示红 #C23A1F · 钢灰蓝 · 粗黑无衬线） ===== */
+body[data-ak-faction="ursus"]{
+  --us-bg-900:#121010;
+  --us-bg-800:#1C1A19;
+  --us-panel:color-mix(in srgb, #1C1A19 92%, transparent);
+  --us-panel-solid:#1C1A19;
+  --us-glass:color-mix(in srgb, #1C1A19 55%, transparent);
+  --us-line:rgba(233,230,225,0.15);
+  --us-line-hi:rgba(233,230,225,0.34);
+  --us-text:#E9E6E1;
+  --us-text-2:#B8B2A8;
+  --us-text-3:color-mix(in srgb, #B8B2A8 72%, #1C1A19);
+  --us-acc:#C23A1F;
+  --us-acc-hi:color-mix(in srgb, #C23A1F 58%, #E9E6E1);
+  --us-acc-strong:#9A2B15;
+  --us-acc-deep:#75200F;
+  --us-acc-soft:rgba(194,58,31,0.16);
+  --us-ok:#4EAC72;
+  --us-warn:#F79A00;
+  --us-alert:color-mix(in srgb, #B3372E 62%, #E9E6E1);
+  --us-alert-soft:rgba(179,55,46,0.18);
+  --us-steel:color-mix(in srgb, #9599A1 55%, #0A607B 45%);
+  --us-steel-hi:color-mix(in srgb, #C0C2C6 70%, #53A6E1 30%);
+  --us-steel-deep:color-mix(in srgb, #565961 60%, #07485C 40%);
+  --us-cut: clamp(10px,0.5208vw,17.5px);
+}
+/* ===== base ===== */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{
+  margin:0;min-height:100vh;background-color:var(--us-bg-900);color:var(--us-text);
+  font-family:var(--ak-font-sans);font-size:clamp(13px,0.6771vw,22.75px);line-height:1.5;letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  background-image:linear-gradient(rgba(233,230,225,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(233,230,225,0.022) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,0.11) 3px 4px);opacity:.42}
+body.ambient-off::after{display:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,dl,dd,dt,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--us-acc-hi);outline-offset:2px}
+.micro{font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);letter-spacing:var(--ak-track-micro);text-transform:uppercase;font-weight:500;color:var(--us-text-3);line-height:1.4;white-space:nowrap}
+.ico{width:clamp(18px,0.9375vw,31.5px);height:clamp(18px,0.9375vw,31.5px);display:block;flex:none}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.yards,.log,.panel-body,.col-rail,.plan-body,.drawer-body{scrollbar-width:thin;scrollbar-color:rgba(233,230,225,0.32) transparent}
+/* ===== 背景层（B 模式 · ursus-04-snow-industrial.png，深色遮罩，中央主舞台作为透景窗） ===== */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-color:var(--us-bg-900)}
+.ak-bg__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.96}
+.ak-bg__mask{position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,0.10) 3px 4px),
+    radial-gradient(52% 48% at 50% 56%,rgba(18,16,16,0.30) 0%,rgba(18,16,16,0.72) 58%,rgba(18,16,16,0.90) 100%)}
+body.ambient-off .ak-bg__img{display:none}
+body.ambient-off .ak-bg__mask{background-image:none;background-color:var(--us-bg-900)}
+/* ===== topbar ===== */
+.topbar{position:sticky;top:0;z-index:40;height:clamp(52px,2.7083vw,91px);display:flex;align-items:center;gap:3px;padding:0 2px;background:color-mix(in srgb,#121010 90%,transparent);border-bottom:1px solid var(--us-line)}
+.iconbtn{position:relative;width:clamp(40px,2.0833vw,70px);height:clamp(40px,2.0833vw,70px);flex:none;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:var(--us-text);transition:background-color 150ms,border-color 150ms,color 150ms}
+.iconbtn:hover{border-color:var(--us-acc-hi);color:var(--us-acc-hi);background:var(--us-acc-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn[disabled]{opacity:.42;cursor:not-allowed;pointer-events:none}
+.brand{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);margin-left:clamp(4px,0.2083vw,7px);min-width:0}
+.brand-mark{width:clamp(30px,1.5625vw,52.5px);height:clamp(30px,1.5625vw,52.5px);flex:none;color:var(--ak-accent)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-size:clamp(18px,0.9375vw,31.5px);font-weight:800;letter-spacing:.04em;white-space:nowrap;color:var(--us-text)}
+.brand-txt .micro{color:var(--us-text-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em}
+.term-chip{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(26px,1.3542vw,45.5px);margin-left:clamp(10px,0.5208vw,17.5px);padding:0 clamp(9px,0.4688vw,15.75px);border:1px solid var(--us-line-hi);background:color-mix(in srgb,#121010 55%,transparent);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--us-text-2);white-space:nowrap}
+.term-chip i{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);background:var(--ak-accent);border-radius:var(--ak-radius-circle);flex:none}
+.top-mid{margin-left:auto;display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);min-width:0;overflow:hidden}
+.top-status{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2);white-space:nowrap}
+.top-status b{color:var(--us-text);font-weight:600}
+.top-status .sep{color:var(--us-text-3)}
+.live-dot{width:clamp(7px,0.3646vw,12.25px);height:clamp(7px,0.3646vw,12.25px);border-radius:var(--ak-radius-circle);background:var(--us-ok);box-shadow:0 0 0 3px rgba(78,172,114,0.2);flex:none;animation:breath 2.2s ease-in-out infinite}
+.live-dot.is-off{background:var(--us-alert);box-shadow:0 0 0 3px var(--us-alert-soft);animation:none}
+@keyframes breath{0%,100%{opacity:1}50%{opacity:.42}}
+.top-sync{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-3);white-space:nowrap}
+.top-sync b{color:var(--us-text-2);font-weight:600}
+.clock{font-family:var(--ak-font-mono);font-size:clamp(13px,0.6771vw,22.75px);letter-spacing:.04em;color:var(--us-text);white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px);margin-left:clamp(6px,0.3125vw,10.5px);flex:none}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(36px,1.875vw,63px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid var(--us-line);background:transparent;color:var(--us-text-2);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;transition:border-color 150ms,color 150ms,background-color 150ms}
+.tbtn:hover{border-color:var(--us-acc-hi);color:var(--us-acc-hi);background:var(--us-acc-soft)}
+.tbtn:active{transform:translateY(1px)}
+.tbtn[aria-pressed="false"]{color:var(--us-text-3)}
+.amb-dot{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--us-acc-hi);flex:none}
+.tbtn[aria-pressed="false"] .amb-dot{background:var(--us-text-3)}
+.user-chip{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(36px,1.875vw,63px);padding:0 clamp(8px,0.4167vw,14px) 0 clamp(5px,0.2604vw,8.75px);border:1px solid var(--us-line);background:transparent;color:var(--us-text);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;transition:border-color 150ms,background-color 150ms}
+.user-chip:hover{border-color:var(--us-acc-hi);background:var(--us-acc-soft)}
+.avatar{width:clamp(26px,1.3542vw,45.5px);height:clamp(26px,1.3542vw,45.5px);border-radius:var(--ak-radius-circle);background:var(--ak-accent);color:var(--ak-accent-contrast);display:inline-flex;align-items:center;justify-content:center;font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);font-weight:700;flex:none}
+/* ===== 主容器（全宽贴边，无居中容器） ===== */
+.term{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;padding:0 2px}
+.cmdbar{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px) clamp(12px,0.625vw,21px);flex-wrap:wrap;padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px) clamp(8px,0.4167vw,14px) clamp(12px,0.625vw,21px);border-bottom:1px solid var(--us-line);min-width:0}
+.cmdbar-left{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px) clamp(12px,0.625vw,21px);flex-wrap:wrap;min-width:0}
+.cmdbar h1{font-size:clamp(30px,1.5625vw,52.5px);font-weight:800;line-height:1.1;letter-spacing:.03em;white-space:nowrap;color:var(--us-text)}
+.title-code{display:inline-flex;align-items:center;height:clamp(24px,1.25vw,42px);padding:0 clamp(8px,0.4167vw,14px);border:1px solid var(--us-line-hi);border-left:3px solid var(--us-acc);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.08em;color:var(--us-text-2);white-space:nowrap}
+.title-sub{display:inline-flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.08em;color:var(--us-text-2);text-transform:uppercase;min-width:0}
+.title-sub .sep{width:1px;height:clamp(10px,0.5208vw,17.5px);background:var(--us-line-hi);flex:none}
+.title-sub b{color:var(--us-text);font-weight:600}
+.head-actions{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;flex:none}
+/* ===== 按钮 / 标签 / 进度条 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(5px,0.2604vw,8.75px);height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(12px,0.625vw,21px);border:1px solid var(--us-line-hi);background:transparent;color:var(--us-text);font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.02em;white-space:nowrap;transition:border-color 150ms,color 150ms,background-color 150ms}
+.btn:hover{border-color:var(--us-acc-hi);color:var(--us-acc-hi);background:var(--us-acc-soft)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed;pointer-events:none}
+.btn--primary{background:var(--ak-accent);border-color:var(--ak-accent);color:var(--ak-accent-contrast)}
+.btn--primary:hover{background:color-mix(in srgb,var(--ak-accent) 78%,#E9E6E1);border-color:var(--us-acc-hi);color:var(--ak-accent-contrast)}
+.btn--sm{height:clamp(28px,1.4583vw,49px);padding:0 clamp(9px,0.4688vw,15.75px);font-size:clamp(12px,0.625vw,21px)}
+.btn.is-busy{opacity:.7;pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:clamp(4px,0.2083vw,7px);height:clamp(20px,1.0417vw,35px);padding:0 clamp(6px,0.3125vw,10.5px);border:1px solid var(--us-line-hi);font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.08em;line-height:1;white-space:nowrap;color:var(--us-text-2);flex:none}
+.tag i{width:clamp(5px,0.2604vw,8.75px);height:clamp(5px,0.2604vw,8.75px);border-radius:var(--ak-radius-circle);background:currentColor;flex:none}
+.tag--ok{color:var(--us-ok);border-color:color-mix(in srgb,var(--us-ok) 60%,transparent)}
+.tag--warn{color:var(--us-warn);border-color:color-mix(in srgb,var(--us-warn) 60%,transparent)}
+.tag--danger{color:var(--us-alert);border-color:color-mix(in srgb,var(--us-alert) 60%,transparent);background:var(--us-alert-soft)}
+.tag--acc{color:var(--us-acc-hi);border-color:color-mix(in srgb,var(--us-acc-hi) 55%,transparent);background:var(--us-acc-soft)}
+.tag--steel{color:var(--us-steel-hi);border-color:color-mix(in srgb,var(--us-steel-hi) 45%,transparent)}
+.bar{position:relative;display:block;height:clamp(5px,0.2604vw,8.75px);margin-top:clamp(4px,0.2083vw,7px);background:rgba(233,230,225,0.12);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;display:block;background:var(--us-steel-hi);transition:width 420ms var(--ak-ease-out)}
+.bar.is-full i,.bar.is-acc i{background:var(--us-acc-hi)}
+.bar.is-warn i{background:var(--us-warn)}
+.bar.is-alert i{background:var(--us-alert)}
+.bar.is-ok i{background:var(--us-ok)}
+/* ===== 读数条 ===== */
+.readouts{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:1px;min-width:0;padding:1px 0;background:var(--us-line)}
+.ro{position:relative;background:var(--us-panel);border:1px solid var(--us-line);padding:clamp(5px,0.2604vw,8.75px) clamp(12px,0.625vw,21px) clamp(4px,0.2083vw,7px);min-width:0;overflow:hidden}
+.ro--hero{border-left:3px solid var(--ak-accent);padding-left:clamp(12px,0.625vw,21px)}
+.ro-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px);min-width:0;line-height:1.35}
+.ro-label{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--us-text-2);white-space:nowrap;letter-spacing:.04em}
+.ro-top .micro{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ro-num{display:flex;align-items:baseline;gap:clamp(5px,0.2604vw,8.75px);margin-top:1px;min-width:0;white-space:nowrap}
+.ro-num b{font-family:var(--ak-font-condensed);font-size:clamp(46px,2.3958vw,80.5px);font-weight:700;line-height:1;letter-spacing:.01em;color:var(--us-text)}
+.ro--hero .ro-num b{color:var(--us-acc-hi)}
+.ro-num small{font-family:var(--ak-font-condensed);font-size:clamp(13px,0.6771vw,22.75px);font-weight:600;color:var(--us-text-2);letter-spacing:.04em}
+.ro-delta{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);margin-top:1px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2);min-width:0;white-space:nowrap;overflow:hidden}
+.ro-delta b{color:var(--us-ok);font-weight:600}
+.ro-delta.is-warn b{color:var(--us-warn)}
+.ro-delta.is-alert b{color:var(--us-alert)}
+.ro-delta .vs{color:var(--us-text-3);overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ro.is-flash{animation:roFlash 420ms var(--ak-ease-out)}
+@keyframes roFlash{0%{background:var(--us-acc-soft)}100%{background:var(--us-panel)}}
+/* ===== 控制台三栏（1px 缝隙，全宽铺满） ===== */
+.console{display:grid;grid-template-columns:clamp(200px,15.5vw,640px) minmax(0,1fr) clamp(290px,22.5vw,900px);gap:1px;flex:1;min-height:0;min-width:0;align-items:stretch;background:var(--us-line)}
+.col-side{display:flex;flex-direction:column;gap:1px;min-height:0;min-width:0;overflow:hidden;background:var(--us-line)}
+.col-rail{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:1px;min-height:0;min-width:0;overflow:hidden;background:var(--us-line)}
+.panel{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--us-panel);border:1px solid var(--us-line)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px);padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);border-bottom:1px solid var(--us-line);background:color-mix(in srgb,#1C1A19 78%,transparent);min-height:clamp(34px,1.7708vw,59.5px);flex:none;min-width:0}
+.panel-title{display:flex;align-items:baseline;gap:2px clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.panel-title h2{font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;letter-spacing:.03em;white-space:nowrap;color:var(--us-text);flex:none}
+.panel-title .micro{overflow:hidden;text-overflow:ellipsis;min-width:0;white-space:nowrap}
+.panel-body{flex:1;min-height:0;min-width:0;overflow:auto;padding:clamp(7px,0.3646vw,12.25px) clamp(10px,0.5208vw,17.5px)}
+.panel-foot{display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px);flex-wrap:wrap;flex:none;padding:clamp(5px,0.2604vw,8.75px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--us-line);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-3)}
+.panel-foot b{color:var(--us-text-2);font-weight:600}
+/* ===== 左栏：场区与干线 ===== */
+.side-panel{flex:1;min-height:0}
+.yards{display:flex;flex-direction:column;overflow:auto;min-height:0;flex:1}
+.yd,.tk{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--us-line);border-left:3px solid transparent;padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px) clamp(5px,0.2604vw,8.75px);color:inherit;transition:background-color 150ms,border-color 150ms}
+.yd:hover,.tk:hover{background:rgba(233,230,225,0.05)}
+.yd.is-active,.tk.is-active{border-left-color:var(--ak-accent);background:var(--us-acc-soft)}
+.yd-top{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);min-width:0;line-height:1.3}
+.yd-top b{font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;letter-spacing:.02em;white-space:nowrap;color:var(--us-text)}
+.yd-top em{margin-left:auto;flex:none;font-family:var(--ak-font-condensed);font-size:clamp(13px,0.6771vw,22.75px);font-style:normal;font-weight:600;color:var(--us-text-2);letter-spacing:.04em}
+.yd.is-active .yd-top em,.tk.is-active .yd-top em{color:var(--us-acc-hi)}
+.yd-en{display:block;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;line-height:1.4;color:var(--us-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yd .bar,.tk .bar{margin-top:clamp(4px,0.2083vw,7px);height:clamp(4px,0.2083vw,7px)}
+.tk .bar i{background:var(--ak-accent)}
+.yd-foot{display:flex;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px);margin-top:3px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.35;color:var(--us-text-2)}
+.yd-foot .st{display:inline-flex;align-items:center;gap:clamp(4px,0.2083vw,7px)}
+.yd-foot .st::before{content:"";width:clamp(5px,0.2604vw,8.75px);height:clamp(5px,0.2604vw,8.75px);border-radius:var(--ak-radius-circle);background:var(--us-steel-hi);flex:none}
+.yd-foot .st--ok::before{background:var(--us-ok)}
+.yd-foot .st--warn::before{background:var(--us-warn)}
+.list-sep{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px);padding:clamp(5px,0.2604vw,8.75px) clamp(10px,0.5208vw,17.5px) clamp(4px,0.2083vw,7px);border-bottom:1px solid var(--us-line);background:rgba(18,16,16,0.72);font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;text-transform:uppercase;color:var(--us-text-2);position:sticky;top:0;z-index:1}
+.link-btn{background:transparent;border:1px solid var(--us-line);padding:2px clamp(7px,0.3646vw,12.25px);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--us-text-2);font-family:var(--ak-font-mono);transition:border-color 150ms,color 150ms,background-color 150ms}
+.link-btn:hover{border-color:var(--us-acc-hi);color:var(--us-acc-hi)}
+.link-btn.is-on{border-color:var(--ak-accent);background:var(--ak-accent);color:var(--ak-accent-contrast)}
+/* ===== 左栏：联锁日志 ===== */
+.log-panel{flex:none;height:clamp(200px,10.4167vw,350px)}
+.log-body{display:flex;flex-direction:column;gap:clamp(6px,0.3125vw,10.5px);overflow:hidden}
+.log{flex:1;min-height:0;overflow:auto;display:grid;align-content:start;gap:2px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.55;color:var(--us-text-2)}
+.log-line{display:grid;grid-template-columns:clamp(58px,3.0208vw,101.5px) minmax(0,1fr);gap:clamp(6px,0.3125vw,10.5px)}
+.log-line .ts{color:var(--us-text-3);flex:none}
+.log-line.is-ok span:last-child{color:var(--us-ok)}
+.log-line.is-warn span:last-child{color:var(--us-warn)}
+.log-line.is-alert span:last-child{color:var(--us-alert)}
+.errbox{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(6px,0.3125vw,10.5px);padding:clamp(8px,0.4167vw,14px);border:1px solid var(--us-alert);background:var(--us-alert-soft);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2)}
+.errbox b{color:var(--us-text);font-size:clamp(12px,0.625vw,21px)}
+.errbox p{line-height:1.55}
+.err-act{display:flex;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap}
+.log-actions{display:flex;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;flex:none}
+/* ===== 中央主可视化：股道占用图 ===== */
+.plan{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:color-mix(in srgb,#1C1A19 44%,transparent);border:1px solid var(--us-line);clip-path:polygon(0 0,calc(100% - var(--us-cut)) 0,100% var(--us-cut),100% 100%,0 100%)}
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--us-line);background:color-mix(in srgb,#1C1A19 74%,transparent);flex:none;min-width:0}
+.plan-head-left{display:flex;align-items:baseline;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;min-width:0}
+.plan-head-left h2{font-size:clamp(16px,0.8333vw,28px);font-weight:800;letter-spacing:.04em;white-space:nowrap;color:var(--us-text)}
+.plan-head-left .micro{color:var(--us-text-2)}
+.plan-pan{display:none;color:var(--us-acc-hi)}
+.plan-ctrl{display:flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--us-line-hi);background:rgba(18,16,16,0.55)}
+.seg button{height:clamp(28px,1.4583vw,49px);padding:0 clamp(10px,0.5208vw,17.5px);border:0;border-left:1px solid var(--us-line-hi);background:transparent;color:var(--us-text-2);font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.03em;white-space:nowrap;transition:background-color 150ms,color 150ms}
+.seg button:first-child{border-left:0}
+.seg button:hover{color:var(--us-acc-hi);background:var(--us-acc-soft)}
+.seg button[aria-pressed="true"]{background:var(--ak-accent);color:var(--ak-accent-contrast)}
+.occ-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px 3px;padding:clamp(5px,0.2604vw,8.75px) clamp(8px,0.4167vw,14px) clamp(6px,0.3125vw,10.5px);border-bottom:1px solid var(--us-line);background:rgba(18,16,16,0.62);flex:none;min-width:0}
+.occ-lbl{font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.12em;color:var(--us-text-2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.occ{position:relative;height:clamp(32px,1.6667vw,56px);min-width:0;display:flex;align-items:center;justify-content:center;padding:clamp(4px,0.2083vw,7px) 0 0;border:1px solid var(--us-line);background:rgba(233,230,225,0.05);color:var(--us-text-2);font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.04em;transition:border-color 150ms,background-color 150ms,color 150ms}
+.occ b{font-weight:600;white-space:nowrap}
+.occ-dot{position:absolute;left:0;right:0;top:0;height:3px;background:var(--us-steel-hi)}
+.occ--free .occ-dot{background:var(--us-ok)}
+.occ--busy .occ-dot{background:var(--us-acc-hi)}
+.occ--over .occ-dot{background:var(--us-alert)}
+.occ--maint .occ-dot{background:repeating-linear-gradient(90deg,var(--us-alert) 0 3px,transparent 3px 6px)}
+.occ:hover{border-color:var(--us-line-hi);color:var(--us-text)}
+.occ.is-sel{border-color:var(--us-acc-hi);background:var(--us-acc-soft);color:var(--us-text)}
+.occ--over.is-sel,.occ--maint.is-sel{border-color:var(--us-alert)}
+.plan-body{position:relative;flex:1;min-height:0;min-width:0;overflow:auto;padding:2px clamp(4px,0.2083vw,7px);background:linear-gradient(180deg,rgba(18,16,16,0.22),rgba(18,16,16,0.08))}
+.plan-stage{position:relative;width:100%;height:100%;min-width:0;min-height:0}
+.plan-svg{display:block;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.plan-tip{position:absolute;z-index:6;left:0;top:0;min-width:clamp(170px,8.8542vw,297.5px);max-width:clamp(250px,13.0208vw,437.5px);padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px);background:var(--us-panel-solid);border:1px solid var(--us-acc-hi);border-left:3px solid var(--ak-accent);box-shadow:0 8px 24px rgba(0,0,0,0.5);opacity:0;pointer-events:none;transform:translateY(3px);transition:opacity 120ms var(--ak-ease-out),transform 120ms var(--ak-ease-out);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2)}
+.plan-tip.is-show{opacity:1;transform:none}
+.tip-h{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);padding-bottom:clamp(4px,0.2083vw,7px);margin-bottom:clamp(4px,0.2083vw,7px);border-bottom:1px solid var(--us-line)}
+.tip-h b{font-family:var(--ak-font-condensed);font-size:clamp(16px,0.8333vw,28px);font-weight:700;color:var(--us-text);letter-spacing:.03em}
+.tip-h span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--us-text-3);margin-left:auto;white-space:nowrap}
+.tip-r{display:flex;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);line-height:1.7}
+.tip-r span{color:var(--us-text-3);font-size:clamp(12px,0.625vw,21px)}
+.tip-r b{color:var(--us-text);font-weight:600;font-size:clamp(12px,0.625vw,21px)}
+.tip-f{margin-top:clamp(4px,0.2083vw,7px);padding-top:clamp(4px,0.2083vw,7px);border-top:1px dashed var(--us-line);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--us-acc-hi)}
+.plan-strip{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--us-line);background:color-mix(in srgb,#1C1A19 84%,transparent);flex:none;min-height:clamp(40px,2.0833vw,70px);min-width:0}
+.legend{display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px) clamp(9px,0.4688vw,15.75px);flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2)}
+.legend span{display:inline-flex;align-items:center;gap:clamp(4px,0.2083vw,7px);white-space:nowrap}
+.sw{width:clamp(10px,0.5208vw,17.5px);height:clamp(10px,0.5208vw,17.5px);display:inline-block;flex:none;border:1px solid var(--us-line-hi)}
+.sw--occ{background:var(--us-steel-deep);border-color:var(--us-steel)}
+.sw--busy{background:color-mix(in srgb,var(--ak-accent) 46%,#1C1A19);border-color:var(--ak-accent)}
+.sw--free{background:transparent;border-style:dashed;border-color:var(--us-text-2)}
+.sw--over{background:var(--us-alert-soft);border-color:var(--us-alert)}
+.sw--sel{background:var(--us-acc-hi);border-color:var(--us-acc-hi)}
+.strip-main{display:flex;align-items:center;justify-content:flex-end;gap:clamp(6px,0.3125vw,10.5px);flex:1 1 auto;min-width:0}
+#trackDetail{flex:1;min-width:0;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+/* SVG 股道图样式 */
+.plan-svg text{font-family:var(--ak-font-sans)}
+.pl-note{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.05em;fill:var(--us-text-2)}
+.pl-note--acc{fill:var(--us-acc-hi);font-weight:600}
+.pl-ruler{stroke:rgba(233,230,225,0.3);stroke-width:1}
+.pl-ruler-txt{font-family:var(--ak-font-mono);font-size:9px;fill:var(--us-text-2)}
+.trk{cursor:pointer;outline:none}
+.trk-hit{fill:transparent;transition:fill 150ms}
+.trk:hover .trk-hit{fill:rgba(233,230,225,0.055)}
+.trk.is-sel .trk-hit{fill:rgba(194,58,31,0.12)}
+.trk:focus-visible .trk-hit{stroke:var(--us-acc-hi);stroke-width:2}
+.trk-selbar{fill:transparent}
+.trk.is-sel .trk-selbar{fill:var(--ak-accent)}
+.trk-no{font-family:var(--ak-font-condensed);font-size:25px;font-weight:700;fill:var(--us-text);letter-spacing:.02em}
+.trk.is-sel .trk-no{fill:var(--us-acc-hi)}
+.trk-sub{font-family:var(--ak-font-mono);font-size:10px;fill:var(--us-text-2)}
+.trk-st{font-family:var(--ak-font-condensed);font-size:11px;font-weight:600;letter-spacing:.1em;fill:var(--us-text-2)}
+.trk-st.is-free{fill:var(--us-ok)}
+.trk-st.is-busy{fill:var(--us-acc-hi)}
+.trk-st.is-over{fill:var(--us-alert)}
+.trk-st.is-maint{fill:var(--us-alert)}
+.trk-sleeper{stroke:rgba(233,230,225,0.15);stroke-width:9;stroke-dasharray:2 7}
+.trk-rail{stroke:color-mix(in srgb,var(--us-steel-hi) 70%,transparent);stroke-width:1.6}
+.trk.is-free .trk-rail{stroke:rgba(233,230,225,0.3)}
+.trk.is-maint .trk-rail{stroke:var(--us-alert);stroke-dasharray:6 5}
+.trk.is-sel .trk-rail{stroke:var(--us-acc-hi)}
+.trk-throat{fill:none;stroke:rgba(233,230,225,0.26);stroke-width:1.2}
+.trk.is-sel .trk-throat{stroke:rgba(233,230,225,0.55)}
+.trk-sw{fill:var(--us-steel-hi);stroke:none}
+.trk.is-sel .trk-sw{fill:var(--us-acc-hi)}
+.trk-sigpost{stroke:rgba(233,230,225,0.42);stroke-width:1.5}
+.trk-sighead{fill:#121010;stroke:rgba(233,230,225,0.42);stroke-width:1}
+.trk-lamp.is-ok{fill:var(--us-ok)}
+.trk-lamp.is-warn{fill:var(--us-warn)}
+.trk-lamp.is-alert{fill:var(--us-alert)}
+.trk-lamp.is-off{fill:var(--us-text-3)}
+.trk-chev{fill:none;stroke:var(--us-text-2);stroke-width:1.6;stroke-linecap:square}
+.tb-body{fill:color-mix(in srgb,var(--us-steel-deep) 64%,#1C1A19 36%);stroke:var(--us-steel);stroke-width:1.2;transition:stroke 150ms}
+.tb-cap{fill:var(--us-steel-hi)}
+.tb-no{font-family:var(--ak-font-condensed);font-size:20px;font-weight:700;fill:var(--us-text);letter-spacing:.03em}
+.tb-meta{font-family:var(--ak-font-mono);font-size:10px;fill:var(--us-text-2)}
+.tb-meta.is-alert{fill:var(--us-alert)}
+.tb-dest{font-size:12px;font-weight:700;fill:var(--us-acc-hi)}
+.tb-track{stroke:rgba(233,230,225,0.2);stroke-width:2}
+.tb-fill{stroke:var(--us-acc-hi);stroke-width:2}
+.tb-chev{stroke:var(--us-text-2);stroke-width:1.8}
+.trk.is-busy .tb-body{fill:color-mix(in srgb,var(--ak-accent) 32%,#1C1A19 68%);stroke:var(--ak-accent)}
+.trk.is-busy .tb-cap{fill:var(--us-acc-hi)}
+.trk.is-busy .tb-dest{fill:var(--us-text)}
+.trk.is-busy .tb-chev{stroke:var(--us-acc-hi)}
+.trk.is-over .tb-body{fill:rgba(179,55,46,0.28);stroke:var(--us-alert)}
+.trk.is-over .tb-cap{fill:var(--us-alert)}
+.trk.is-over .tb-dest{fill:var(--us-alert)}
+.trk.is-over .tb-chev{stroke:var(--us-alert)}
+.trk.is-sel .tb-body,.trk.is-hit .tb-body{stroke:var(--us-acc-hi);stroke-width:2.2}
+.trk.is-dim .tb,.trk.is-dim .tb-chev{opacity:.28}
+.tb-maint-body{fill:rgba(179,55,46,0.30);stroke:var(--us-alert);stroke-width:1.2;stroke-dasharray:6 4}
+.tb-maint-base{fill:rgba(18,16,16,0.80)}
+.tb-no--alert{fill:var(--us-alert)}
+.tb-free-body{fill:rgba(18,16,16,0.74);stroke:rgba(233,230,225,0.34);stroke-width:1.2;stroke-dasharray:6 5}
+.tb-free-txt{font-family:var(--ak-font-mono);font-size:11px;fill:var(--us-text-2);letter-spacing:.06em}
+/* ===== 右列面板 ===== */
+.task{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed var(--us-line);padding:3px 0 clamp(4px,0.2083vw,7px);color:inherit;transition:background-color 150ms}
+.task:last-child{border-bottom:0}
+.task:hover{background:rgba(233,230,225,0.045)}
+.task-top{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);min-width:0;line-height:1.2}
+.task-no{font-family:var(--ak-font-condensed);font-size:clamp(15px,0.7812vw,26.25px);font-weight:700;letter-spacing:.03em;color:var(--us-text);flex:none}
+.task-dest{font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.task-val{margin-left:auto;flex:none;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2)}
+.task-note{display:block;margin-top:1px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.15;color:var(--us-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .bar{margin-top:3px;height:clamp(4px,0.2083vw,7px)}
+.task.is-warn .task-note{color:var(--us-alert)}
+.task.is-ready .bar i{background:var(--us-ok)}
+.task.is-done{opacity:.6}
+.task.is-done .task-note{color:var(--us-ok)}
+.fur{padding:3px 0 clamp(4px,0.2083vw,7px);border-bottom:1px dashed var(--us-line)}
+.fur:last-child{border-bottom:0}
+.fur-top{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);min-width:0;line-height:1.2}
+.fur-top b{font-size:clamp(12px,0.625vw,21px);font-weight:700;letter-spacing:.02em;white-space:nowrap;color:var(--us-text)}
+.fur-top em{margin-left:auto;flex:none;font-family:var(--ak-font-condensed);font-size:clamp(14px,0.7292vw,24.5px);font-style:normal;font-weight:700;color:var(--us-text);letter-spacing:.02em}
+.fur .bar{margin-top:3px;height:clamp(4px,0.2083vw,7px)}
+.fur-sub{display:flex;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);margin-top:1px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.25;color:var(--us-text-3);white-space:nowrap;overflow:hidden}
+.fur.is-warn .fur-top em,.fur.is-warn .fur-sub span:last-child{color:var(--us-warn)}
+#alertList{padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px)}
+.alert-row{display:grid;grid-template-columns:clamp(26px,1.3542vw,45.5px) minmax(0,1fr) auto;gap:1px clamp(7px,0.3646vw,12.25px);align-items:center;padding:3px 0;border-bottom:1px dashed var(--us-line);cursor:pointer;transition:background-color 150ms}
+.alert-row:last-child{border-bottom:0}
+.alert-row:hover{background:rgba(233,230,225,0.045)}
+.alert-row:hover .al-top b{color:var(--us-acc-hi)}
+.al-lvl{grid-column:1;grid-row:1 / span 2;display:inline-flex;align-items:center;justify-content:center;width:clamp(24px,1.25vw,42px);height:clamp(24px,1.25vw,42px);border:1px solid var(--us-line-hi);font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--us-text-2)}
+.al-lvl.is-high{border-color:var(--us-alert);color:var(--us-alert);background:var(--us-alert-soft)}
+.al-lvl.is-mid{border-color:var(--us-warn);color:var(--us-warn)}
+.al-lvl.is-low{border-color:var(--us-line-hi);color:var(--us-text-2)}
+.al-main{grid-column:2;grid-row:1 / span 2;min-width:0}
+.al-top{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);min-width:0;line-height:1.3}
+.al-top b{font-size:clamp(12px,0.625vw,21px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--us-text)}
+.al-top em{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-style:normal;color:var(--us-text-3);margin-left:auto;flex:none}
+.al-main p{font-size:clamp(12px,0.625vw,21px);line-height:1.4;color:var(--us-text-2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.al-btn{grid-column:3;grid-row:1 / span 2;height:clamp(28px,1.4583vw,49px);padding:0 clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px)}
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(6px,0.3125vw,10.5px);padding:clamp(8px,0.4167vw,14px) 0;font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2)}
+.empty b{font-size:clamp(13px,0.6771vw,22.75px);color:var(--us-text)}
+.empty p{line-height:1.6;max-width:clamp(300px,15.625vw,525px)}
+/* ===== 详情抽屉 ===== */
+.drawer-scrim{position:fixed;inset:0;z-index:65;background:rgba(11,11,13,0.62);opacity:0;pointer-events:none;transition:opacity 220ms var(--ak-ease-out)}
+.drawer-scrim.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:clamp(460px,23.9583vw,805px);display:flex;flex-direction:column;background:var(--us-panel-solid);border-left:1px solid var(--us-acc);box-shadow:-12px 0 32px rgba(0,0,0,0.5);transform:translateX(100%);transition:transform 280ms var(--ak-ease-mech);visibility:hidden}
+.drawer.is-open{transform:none;visibility:visible}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px) clamp(9px,0.4688vw,15.75px) clamp(12px,0.625vw,21px);border-bottom:1px solid var(--us-line);flex:none}
+.drawer-body{flex:1;min-height:0;overflow:auto;padding:clamp(10px,0.5208vw,17.5px) clamp(12px,0.625vw,21px)}
+.drawer-foot{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;padding:clamp(8px,0.4167vw,14px) clamp(12px,0.625vw,21px);border-top:1px solid var(--us-line);flex:none;background:rgba(18,16,16,0.6)}
+.d-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap;padding-bottom:clamp(8px,0.4167vw,14px);border-bottom:1px solid var(--us-line)}
+.d-no{font-family:var(--ak-font-condensed);font-size:clamp(38px,1.9792vw,66.5px);font-weight:700;line-height:1;letter-spacing:.02em;color:var(--us-text)}
+.d-no small{font-size:clamp(14px,0.7292vw,24.5px);font-weight:600;color:var(--us-text-2);margin-left:clamp(5px,0.2604vw,8.75px);letter-spacing:.06em}
+.d-dest{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3}
+.d-dest span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;color:var(--us-text-3);text-transform:uppercase}
+.d-dest b{font-size:clamp(15px,0.7812vw,26.25px);font-weight:700;color:var(--us-acc-hi);white-space:nowrap}
+.d-tags{display:flex;gap:clamp(5px,0.2604vw,8.75px);flex-wrap:wrap;margin-top:clamp(8px,0.4167vw,14px)}
+.kv{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(8px,0.4167vw,14px);border:1px solid var(--us-line);border-bottom:0}
+.kv div{padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);border-bottom:1px solid var(--us-line);min-width:0}
+.kv div:nth-child(odd){border-right:1px solid var(--us-line)}
+.kv span{display:block;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.12em;color:var(--us-text-3);text-transform:uppercase;line-height:1.5}
+.kv b{display:block;font-size:clamp(13px,0.6771vw,22.75px);font-weight:600;color:var(--us-text);line-height:1.45;overflow-wrap:anywhere}
+.d-block{margin-top:clamp(10px,0.5208vw,17.5px)}
+.d-block-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-2)}
+.d-block-top b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text);font-weight:600}
+.d-timeline{margin-top:clamp(12px,0.625vw,21px)}
+.d-timeline h4{font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.14em;color:var(--us-text-2);text-transform:uppercase;margin-bottom:clamp(4px,0.2083vw,7px)}
+.d-timeline li{display:grid;grid-template-columns:clamp(62px,3.2292vw,108.5px) minmax(0,1fr);gap:clamp(8px,0.4167vw,14px);padding:clamp(5px,0.2604vw,8.75px) 0;border-bottom:1px dashed var(--us-line);font-size:clamp(12px,0.625vw,21px);line-height:1.5;color:var(--us-text-2)}
+.d-timeline .ts{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--us-text-3)}
+.d-note{margin-top:clamp(10px,0.5208vw,17.5px);padding:clamp(6px,0.3125vw,10.5px) clamp(9px,0.4688vw,15.75px);border-left:3px solid var(--ak-accent);background:rgba(233,230,225,0.04);font-size:clamp(12px,0.625vw,21px);line-height:1.65;color:var(--us-text-2)}
+/* ===== toast ===== */
+.toast{position:fixed;left:50%;bottom:clamp(18px,0.9375vw,31.5px);z-index:80;display:flex;align-items:center;gap:clamp(7px,0.3646vw,12.25px);padding:clamp(9px,0.4688vw,15.75px) clamp(14px,0.7292vw,24.5px);background:var(--us-panel-solid);color:var(--us-text);border:1px solid var(--us-line-hi);border-left:3px solid var(--us-acc-hi);box-shadow:var(--ak-shadow-float);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);max-width:calc(100vw - clamp(24px,1.25vw,42px));opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity 200ms var(--ak-ease-out),transform 200ms var(--ak-ease-out)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+/* ===== 页脚 ===== */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px);flex-wrap:wrap;padding:clamp(5px,0.2604vw,8.75px) clamp(10px,0.5208vw,17.5px) clamp(6px,0.3125vw,10.5px) clamp(12px,0.625vw,21px);border-top:1px solid var(--us-line);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.5;color:var(--us-text-2);flex:none;min-width:0}
+.foot .mono{color:var(--us-text-3);letter-spacing:.06em;white-space:nowrap}
+/* ===== 加载动画：道岔逐个锁闭 + 车列推进 ===== */
+.boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:10px;padding:clamp(14px,1.8vw,32px) clamp(14px,2.4vw,46px);color:var(--us-text);background-color:#121010;
+  background-image:radial-gradient(820px 480px at 24% 24%,rgba(194,58,31,0.16),transparent 62%),radial-gradient(720px 420px at 84% 84%,rgba(149,153,161,0.14),transparent 64%),linear-gradient(rgba(233,230,225,0.024) 1px,transparent 1px),linear-gradient(90deg,rgba(233,230,225,0.024) 1px,transparent 1px);
+  background-size:auto,auto,36px 36px,36px 36px;overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path 460ms var(--ak-ease-mech),opacity 240ms linear}
+.boot.is-done{clip-path:inset(0 0 100% 0);opacity:0}
+.boot-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid var(--us-line);font-family:var(--ak-font-mono);font-size:clamp(8px,.62vw,11px);letter-spacing:.14em;color:var(--us-text-2);flex:none}
+.boot-main{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,52px);align-items:center}
+.boot-yard{width:100%;max-width:760px;min-width:0;justify-self:center}
+.boot-yard svg{display:block;width:100%;height:auto;max-height:48vh;overflow:visible}
+.boot-side{display:flex;flex-direction:column;gap:clamp(7px,1.2vh,15px);min-width:0}
+.boot-kicker{display:flex;align-items:center;gap:7px;font-family:var(--ak-font-mono);font-size:clamp(9px,.66vw,12px);letter-spacing:.16em;color:var(--us-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boot-dot{width:7px;height:7px;border-radius:var(--ak-radius-circle);background:var(--ak-accent);flex:none;animation:breath 1.1s ease-in-out infinite}
+.boot-title{font-size:clamp(38px,5.2vw,82px);font-weight:800;line-height:1;letter-spacing:.04em;color:var(--us-text);white-space:nowrap}
+.boot-title b{color:var(--us-acc-hi);font-weight:800}
+.boot-sub{font-size:clamp(11px,.86vw,15px);letter-spacing:.06em;color:var(--us-text-2)}
+.boot-counter{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.boot-counter b{font-family:var(--ak-font-condensed);font-size:clamp(34px,3.2vw,52px);font-weight:700;line-height:1;color:var(--us-acc-hi);letter-spacing:.02em}
+.boot-counter span{font-family:var(--ak-font-mono);font-size:clamp(9px,.7vw,12px);color:var(--us-text-2);letter-spacing:.06em}
+.boot-steps{display:grid;gap:clamp(3px,.6vh,6px)}
+.boot-step{display:flex;align-items:center;gap:8px;font-size:clamp(10px,.78vw,13px);letter-spacing:.04em;color:var(--us-text-3);transition:color 160ms}
+.boot-step i{width:9px;height:9px;border:1px solid var(--us-line-hi);flex:none;transition:background-color 160ms,border-color 160ms}
+.boot-step em{margin-left:auto;font-family:var(--ak-font-mono);font-size:clamp(8px,.6vw,10px);font-style:normal;letter-spacing:.08em;color:var(--us-text-3)}
+.boot-step.is-active{color:var(--us-text)}
+.boot-step.is-active i{border-color:var(--ak-accent);background:var(--ak-accent)}
+.boot-step.is-active em{color:var(--us-acc-hi)}
+.boot-step.is-done{color:var(--us-text-2)}
+.boot-step.is-done i{border-color:var(--us-steel);background:var(--us-steel)}
+.boot-track{position:relative;height:6px;background:rgba(233,230,225,0.12);overflow:hidden;flex:none}
+.boot-track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ak-accent)}
+.boot-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(8px,.6vw,11px);letter-spacing:.08em;color:var(--us-text-2)}
+.boot-phase{color:var(--us-text);font-weight:600}
+.boot-skip-hint{margin-left:auto}
+.boot-foot .btn{height:30px;padding:0 10px;font-size:11px}
+.boot-foot .btn:hover{background:var(--ak-accent);border-color:var(--ak-accent);color:var(--ak-accent-contrast)}
+.skip-boot .boot{display:none!important}
+/* 加载动画内的道岔 SVG */
+.bs-sleeper{stroke:rgba(233,230,225,0.15);stroke-width:12;stroke-dasharray:2 9}
+.bs-rail{stroke:var(--us-steel-hi);stroke-width:2}
+.bs-branch{fill:none;stroke:rgba(233,230,225,0.3);stroke-width:1.5}
+.bs-txt{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;fill:var(--us-text-2)}
+.bs-tag{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;fill:var(--us-text-2)}
+.bs-post{stroke:rgba(233,230,225,0.36);stroke-width:1.5}
+.to .lamp{fill:var(--us-text-3);transition:fill 160ms}
+.to .blade{stroke:var(--us-text-2);stroke-width:3;stroke-linecap:square;transition:stroke 160ms}
+.to .lockbox{fill:rgba(18,16,16,0.65);stroke:rgba(233,230,225,0.42);stroke-width:1.2;transition:fill 160ms,stroke 160ms}
+.to .lockdot{fill:var(--ak-accent-contrast);opacity:0;transition:opacity 160ms}
+.to.is-lock .lamp{fill:var(--us-ok)}
+.to.is-lock .blade{stroke:var(--us-acc-hi)}
+.to.is-lock .lockbox{fill:var(--ak-accent);stroke:var(--us-acc-hi)}
+.to.is-lock .lockdot{opacity:1}
+.bs-loco{fill:var(--ak-accent);stroke:var(--us-acc-hi);stroke-width:1.2}
+.bs-cab{fill:var(--us-bg-900)}
+.bs-wagon{fill:color-mix(in srgb,var(--us-steel-deep) 72%,#1C1A19 28%);stroke:var(--us-steel);stroke-width:1.2}
+.bs-wheel{fill:var(--us-text-2)}
+/* ===== 进场动效 ===== */
+body.is-enter .cmdbar{animation:akIn 280ms var(--ak-ease-out) both}
+body.is-enter .ro{animation:akIn 300ms var(--ak-ease-out) both}
+body.is-enter .ro:nth-child(1){animation-delay:30ms}
+body.is-enter .ro:nth-child(2){animation-delay:60ms}
+body.is-enter .ro:nth-child(3){animation-delay:90ms}
+body.is-enter .ro:nth-child(4){animation-delay:120ms}
+body.is-enter .col-side .panel,body.is-enter .plan{animation:akIn 300ms var(--ak-ease-out) 90ms both}
+body.is-enter .col-rail .panel{animation:akIn 300ms var(--ak-ease-out) both}
+body.is-enter .col-rail .panel:nth-child(1){animation-delay:110ms}
+body.is-enter .col-rail .panel:nth-child(2){animation-delay:150ms}
+body.is-enter .col-rail .panel:nth-child(3){animation-delay:190ms}
+body.is-enter .foot{animation:akIn 300ms var(--ak-ease-out) 200ms both}
+@keyframes akIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ===== 响应式 ===== */
+@media (min-width:1241px) and (min-height:860px){
+  .term{height:calc(100vh - clamp(52px,2.7083vw,91px));min-height:0;overflow:hidden}
+}
+@media (min-width:1241px) and (max-height:859px){
+  .term{height:auto;min-height:0}
+  .console{flex:none;min-height:clamp(620px,32.2917vw,1085px)}
+}
+@media (max-width:1240px){
+  .term-chip,.top-sync{display:none}
+  .term{height:auto;min-height:0}
+  .console{grid-template-columns:clamp(190px,22vw,260px) minmax(0,1fr);flex:none;min-height:0}
+  .col-side{overflow:visible}
+  .side-panel{flex:1;min-height:clamp(200px,10.4167vw,350px)}
+  .log-panel{height:clamp(210px,10.9375vw,367.5px)}
+  .col-rail{grid-column:1 / -1;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;align-items:stretch}
+  .col-rail .panel{height:100%}
+  .plan-body{flex:none;height:clamp(470px,24.4792vw,822.5px)}
+}
+@media (max-width:960px){
+  .console{grid-template-columns:minmax(0,1fr)}
+  .col-rail{grid-template-columns:minmax(0,1fr)}
+  .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top-status{display:none}
+  .plan-body{height:clamp(450px,23.4375vw,787.5px)}
+  .log-panel{height:auto}
+  .log{max-height:clamp(170px,8.8542vw,297.5px)}
+  .side-panel{min-height:0}
+}
+@media (max-width:720px){
+  .topbar{height:clamp(48px,2.5vw,84px);padding:0 2px;gap:2px}
+  .brand{margin-left:0;gap:clamp(6px,0.3125vw,10.5px)}
+  .brand-mark{width:clamp(26px,1.3542vw,45.5px);height:clamp(26px,1.3542vw,45.5px)}
+  .brand-txt b{font-size:clamp(15px,0.7812vw,26.25px)}
+  .brand-txt .micro{display:none}
+  .iconbtn{width:clamp(36px,1.875vw,63px);height:clamp(36px,1.875vw,63px)}
+  .tbtn{height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px)}
+  .clock{display:none}
+  .user-chip{height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(4px,0.2083vw,7px)}
+  .user-name{display:none}
+  .top-right{gap:2px;margin-left:auto}
+  .cmdbar{padding:clamp(7px,0.3646vw,12.25px) clamp(8px,0.4167vw,14px) clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);gap:clamp(8px,0.4167vw,14px)}
+  .cmdbar h1{font-size:clamp(23px,1.1979vw,40.25px)}
+  .title-sub{display:none}
+  .btn{height:clamp(34px,1.7708vw,59.5px);padding:0 clamp(10px,0.5208vw,17.5px);font-size:clamp(12px,0.625vw,21px)}
+  .btn--sm{height:clamp(28px,1.4583vw,49px);padding:0 clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px)}
+  .ro{padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px) clamp(6px,0.3125vw,10.5px)}
+  .ro--hero{padding-left:clamp(11px,0.5729vw,19.25px)}
+  .ro-label{font-size:clamp(12px,0.625vw,21px)}
+  .ro-top .micro{display:none}
+  .ro-num b{font-size:clamp(31px,1.6146vw,54.25px)}
+  .ro--hero .ro-num b{font-size:clamp(33px,1.7188vw,57.75px)}
+  .ro-delta{font-size:clamp(12px,0.625vw,21px);gap:clamp(4px,0.2083vw,7px)}
+  .panel-title h2{font-size:clamp(14px,0.7292vw,24.5px)}
+  .panel-head{padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px)}
+  .panel-body{padding:clamp(7px,0.3646vw,12.25px) clamp(8px,0.4167vw,14px)}
+  .plan-head{padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);gap:clamp(6px,0.3125vw,10.5px)}
+  .plan-head-left h2{font-size:clamp(15px,0.7812vw,26.25px)}
+  .plan-head-left .micro{display:none}
+  .plan-pan{display:inline;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em}
+  .seg button{height:clamp(30px,1.5625vw,52.5px);padding:0 clamp(9px,0.4688vw,15.75px);font-size:clamp(12px,0.625vw,21px)}
+  .occ-strip{padding:clamp(4px,0.2083vw,7px) clamp(6px,0.3125vw,10.5px) clamp(5px,0.2604vw,8.75px);gap:2px}
+  .occ{height:clamp(30px,1.5625vw,52.5px);font-size:clamp(12px,0.625vw,21px)}
+  .occ-lbl{font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em}
+  .plan-body{height:clamp(430px,22.3958vw,752.5px);overflow-x:auto;overflow-y:hidden;padding:2px}
+  .plan-stage{width:clamp(760px,39.5833vw,1330px);min-width:clamp(760px,39.5833vw,1330px);height:100%}
+  .plan-strip{padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);gap:clamp(6px,0.3125vw,10.5px)}
+  .legend{gap:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px)}
+  .strip-main{flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap}
+  #trackDetail{flex:1 1 100%;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
+  .foot{padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px)}
+  .foot .mono{white-space:normal}
+  .kv{grid-template-columns:1fr}
+  .kv div:nth-child(odd){border-right:0}
+  .drawer{width:100vw;max-width:100vw}
+  .ak-bg__img{display:none}
+  .ak-bg__mask{background-image:none;background-color:var(--us-bg-900)}
+  .boot-main{grid-template-columns:minmax(0,1fr);gap:12px}
+  .boot-yard{display:none}
+  .boot-title{font-size:clamp(38px,12vw,62px)}
+  .boot-foot .boot-skip-hint{margin-left:0}
+}
+@media (max-width:420px){
+  .ro-num b{font-size:clamp(27px,1.4062vw,47.25px)}
+  .ro--hero .ro-num b{font-size:clamp(29px,1.5104vw,50.75px)}
+  .title-code{display:none}
+  .tbtn span{display:none}
+  .tbtn{padding:0 clamp(8px,0.4167vw,14px)}
+  .cmdbar h1{font-size:clamp(21px,1.0938vw,36.75px)}
+  .al-btn{padding:0 clamp(6px,0.3125vw,10.5px)}
+}
+/* ===== reduced motion ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .boot{display:none!important}
+  .live-dot,.boot-dot{animation:none!important}
+  body.is-enter .cmdbar,body.is-enter .ro,body.is-enter .panel,body.is-enter .plan,body.is-enter .foot{animation:none!important}
+  body::after{display:none}
+}
+
+
+/* ===== P0 精修层 A：状态色语义 / 演示设置弹层 / 右栏信息顺序 / 数字等宽 ===== */
+:root{--ui-sel:var(--ak-gray-100);--ui-sel-2:var(--ak-blue-200);--ui-sel-soft:rgba(83,166,225,.15);--ui-ink-on-sel:var(--ak-ink-1000)}
+body{font-variant-numeric:tabular-nums}
+/* 演示设置：把「重播加载 / 氛围特效 / 设计说明」收进右上角弹层，不再与业务操作同级 */
+.demo-set{position:relative;display:inline-flex;align-items:center;flex:none}
+.demo-btn{display:inline-flex;align-items:center;gap:clamp(5px,.32vw,10px);height:clamp(30px,1.75vw,52px);padding:0 clamp(9px,.6vw,18px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}
+.demo-btn::after{content:"\25BE";font-size:.86em;opacity:.7}
+.demo-btn:hover,.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100);background:var(--ui-sel-soft)}
+.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100)}
+.demo-pop{position:absolute;right:0;top:calc(100% + clamp(6px,.4vw,12px));z-index:90;display:none;flex-direction:column;gap:clamp(9px,.65vw,18px);width:clamp(260px,17vw,460px);padding:clamp(11px,.85vw,22px) clamp(12px,.95vw,24px);background:color-mix(in srgb,var(--ak-ink-900) 96%,transparent);border:1px solid var(--ak-border-inverse);border-top:2px solid var(--ak-blue-200);box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:left;white-space:normal}
+.demo-set.is-open .demo-pop{display:flex}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);color:var(--ak-gray-300)}
+.demo-row .demo-k{white-space:nowrap}
+.demo-row .demo-ctl{height:clamp(26px,1.55vw,46px)!important;min-width:0;padding:0 clamp(8px,.5vw,16px)!important;font-size:clamp(12px,0.625vw,21px)!important;white-space:nowrap;flex:none}
+.demo-note-t{padding-top:clamp(6px,.45vw,13px);border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:clamp(10px,.55vw,17px);letter-spacing:.12em;color:var(--ak-gray-400)}
+.demo-note{display:block;margin:0;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);line-height:1.65;color:var(--ak-gray-400);text-align:left}
+/* 右栏：告警置顶 → 当前任务 → 日志（默认折叠，可展开） */
+.rc-flow{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;grid-template-columns:none!important;gap:1px!important}
+.rc-flow>.panel{flex:1 1 0!important;min-height:0!important}
+.rc-flow>.panel.rc-alerts{flex:0 1 auto!important;max-height:46%!important}
+.rc-flow>.panel.rc-log{flex:0 0 auto!important}
+.panel.rc-folded{flex:0 0 auto!important;height:auto!important;min-height:0!important}
+.panel.rc-folded>*:not(.panel-head):not(.ph):not(header){display:none!important}
+.rc-fold-btn{margin-left:auto;flex:none;height:clamp(22px,1.3vw,38px);padding:0 clamp(7px,.5vw,15px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(10px,.56vw,18px);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.rc-fold-btn:hover,.rc-fold-btn:focus-visible{border-color:var(--ak-blue-200);color:var(--ak-gray-100);outline:none}
+
+/* 选中 / 当前查看 = 高亮中性 + 冰蓝描边（与琥珀预警、红色异常、阵营主色分开） */
+
+.yd.is-active,.tk.is-active{border-left-color:var(--ui-sel-2)!important;background:var(--ui-sel-soft)!important}
+.yd.is-active .yd-top em,.tk.is-active .yd-top em{color:var(--ui-sel)!important}
+.link-btn.is-on{border-color:var(--ui-sel-2)!important;background:var(--ui-sel-soft)!important;color:var(--ui-sel)!important}
+.seg button[aria-pressed="true"]{background:var(--ui-sel)!important;color:var(--ui-ink-on-sel)!important}
+.occ.is-sel{border-color:var(--ui-sel)!important;background:var(--ui-sel-soft)!important}
+.occ--over.is-sel,.occ--maint.is-sel{border-color:var(--ui-sel)!important}
+.trk.is-sel .trk-hit{fill:rgba(83,166,225,.12)!important}
+.trk.is-sel .trk-selbar{fill:var(--ui-sel-2)!important}
+.trk.is-sel .trk-no{fill:var(--ui-sel)!important}
+.trk.is-sel .trk-rail,.trk.is-sel .trk-throat{stroke:var(--ui-sel-2)!important}
+.trk.is-sel .trk-sw{fill:var(--ui-sel)!important}
+.trk.is-sel .tb-body,.trk.is-hit .tb-body{stroke:var(--ui-sel)!important}
+
+
+
+/* ===== P1 精修层：背景图压暗降饱和 · 辅助文字下限 12px ===== */
+.ak-bg__img{filter:saturate(.72) brightness(.68)}
+
+
+/* ===== bg-visibility：蒙版减淡 + 面板/主舞台半透明玻璃，让实景背景透出） ===== */
+.ak-bg__img{opacity:.92!important;filter:saturate(.86) contrast(1.02)!important}
+.ak-bg__mask{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.10) 3px 4px),radial-gradient(120% 80% at 50% 28%,rgba(18,16,16,.10) 0%,rgba(18,16,16,.24) 55%,rgba(18,16,16,.46) 100%),linear-gradient(180deg,rgba(18,16,16,.18),rgba(18,16,16,.34))!important}
+
+.panel{background:color-mix(in srgb,var(--us-panel) 84%,transparent)!important;backdrop-filter:blur(2px)}
+.plan{background:color-mix(in srgb,#1C1A19 56%,transparent)!important}
+
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="ursus">
+<!-- ===== 背景图层（B 模式 · ursus-04-snow-industrial.png，深色遮罩，中央股道图面板作为透景窗） ===== -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/乌萨斯/ursus-04-snow-industrial.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+
+<!-- ===== 加载动画：6 组道岔逐个锁闭 + 车列推进 ===== -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="北境重工联合体 股道道岔锁闭加载">
+  <div class="boot-top">
+    <span>NHM // U-04 // YARD INTERLOCKING</span>
+    <span>SECURE LINE · 北境编组站 · 12 道</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-yard" aria-hidden="true">
+      <svg viewBox="0 0 680 300" id="bootSvg" preserveAspectRatio="xMidYMid meet">
+        <line x1="0" y1="170" x2="680" y2="170" class="bs-sleeper"/>
+        <line x1="0" y1="170" x2="680" y2="170" class="bs-rail"/>
+        <line x1="120" y1="238" x2="680" y2="238" class="bs-sleeper"/>
+        <line x1="120" y1="238" x2="680" y2="238" class="bs-rail"/>
+        <path d="M120 238 C 96 238, 86 170, 60 170" class="bs-branch"/>
+        <text x="8" y="24" class="bs-txt">进路锁闭 // ROUTE LOCKING</text>
+        <text x="672" y="24" text-anchor="end" class="bs-txt" id="bootState">待锁闭 6 / 6</text>
+        <g class="to" data-i="0">
+          <line x1="90" y1="170" x2="90" y2="142" class="bs-post"/>
+          <circle cx="90" cy="134" r="4.5" class="lamp"/>
+          <g class="blade-g" data-x="90"><line x1="0" y1="0" x2="34" y2="0" class="blade"/></g>
+          <rect x="83" y="192" width="14" height="14" class="lockbox"/>
+          <circle cx="90" cy="199" r="3" class="lockdot"/>
+          <text x="90" y="224" text-anchor="middle" class="bs-tag">T-01</text>
+        </g>
+        <g class="to" data-i="1">
+          <line x1="190" y1="170" x2="190" y2="142" class="bs-post"/>
+          <circle cx="190" cy="134" r="4.5" class="lamp"/>
+          <g class="blade-g" data-x="190"><line x1="0" y1="0" x2="34" y2="0" class="blade"/></g>
+          <rect x="183" y="192" width="14" height="14" class="lockbox"/>
+          <circle cx="190" cy="199" r="3" class="lockdot"/>
+          <text x="190" y="224" text-anchor="middle" class="bs-tag">T-02</text>
+        </g>
+        <g class="to" data-i="2">
+          <line x1="290" y1="170" x2="290" y2="142" class="bs-post"/>
+          <circle cx="290" cy="134" r="4.5" class="lamp"/>
+          <g class="blade-g" data-x="290"><line x1="0" y1="0" x2="34" y2="0" class="blade"/></g>
+          <rect x="283" y="192" width="14" height="14" class="lockbox"/>
+          <circle cx="290" cy="199" r="3" class="lockdot"/>
+          <text x="290" y="224" text-anchor="middle" class="bs-tag">T-03</text>
+        </g>
+        <g class="to" data-i="3">
+          <line x1="390" y1="170" x2="390" y2="142" class="bs-post"/>
+          <circle cx="390" cy="134" r="4.5" class="lamp"/>
+          <g class="blade-g" data-x="390"><line x1="0" y1="0" x2="34" y2="0" class="blade"/></g>
+          <rect x="383" y="192" width="14" height="14" class="lockbox"/>
+          <circle cx="390" cy="199" r="3" class="lockdot"/>
+          <text x="390" y="224" text-anchor="middle" class="bs-tag">T-04</text>
+        </g>
+        <g class="to" data-i="4">
+          <line x1="490" y1="170" x2="490" y2="142" class="bs-post"/>
+          <circle cx="490" cy="134" r="4.5" class="lamp"/>
+          <g class="blade-g" data-x="490"><line x1="0" y1="0" x2="34" y2="0" class="blade"/></g>
+          <rect x="483" y="192" width="14" height="14" class="lockbox"/>
+          <circle cx="490" cy="199" r="3" class="lockdot"/>
+          <text x="490" y="224" text-anchor="middle" class="bs-tag">T-05</text>
+        </g>
+        <g class="to" data-i="5">
+          <line x1="590" y1="170" x2="590" y2="142" class="bs-post"/>
+          <circle cx="590" cy="134" r="4.5" class="lamp"/>
+          <g class="blade-g" data-x="590"><line x1="0" y1="0" x2="34" y2="0" class="blade"/></g>
+          <rect x="583" y="192" width="14" height="14" class="lockbox"/>
+          <circle cx="590" cy="199" r="3" class="lockdot"/>
+          <text x="590" y="224" text-anchor="middle" class="bs-tag">T-06</text>
+        </g>
+        <g id="bootTrain" transform="translate(-200,0)">
+          <path d="M0 156 H50 L62 168 V184 H0 Z" class="bs-loco"/>
+          <rect x="7" y="160" width="15" height="10" class="bs-cab"/>
+          <rect x="70" y="160" width="44" height="20" class="bs-wagon"/>
+          <rect x="120" y="160" width="44" height="20" class="bs-wagon"/>
+          <rect x="170" y="160" width="44" height="20" class="bs-wagon"/>
+          <rect x="220" y="160" width="44" height="20" class="bs-wagon"/>
+          <circle cx="14" cy="186" r="4" class="bs-wheel"/><circle cx="48" cy="186" r="4" class="bs-wheel"/>
+          <circle cx="78" cy="186" r="4" class="bs-wheel"/><circle cx="106" cy="186" r="4" class="bs-wheel"/>
+          <circle cx="128" cy="186" r="4" class="bs-wheel"/><circle cx="156" cy="186" r="4" class="bs-wheel"/>
+          <circle cx="178" cy="186" r="4" class="bs-wheel"/><circle cx="206" cy="186" r="4" class="bs-wheel"/>
+          <circle cx="228" cy="186" r="4" class="bs-wheel"/><circle cx="256" cy="186" r="4" class="bs-wheel"/>
+        </g>
+      </svg>
+    </div>
+    <div class="boot-side">
+      <div class="boot-kicker"><span class="boot-dot" aria-hidden="true"></span>NHM INTERLOCKING <span>/</span> 北境编组站</div>
+      <div class="boot-title">道岔<b>锁闭</b></div>
+      <div class="boot-sub">6 组道岔逐组锁闭 · 车列推进就位 · 股道占用核对</div>
+      <div class="boot-counter"><b id="bootCount">00</b><span>/ 6 组道岔已锁闭</span></div>
+      <ol class="boot-steps" id="bootSteps" aria-hidden="true"></ol>
+      <div class="boot-track" id="bootTrack" role="progressbar" aria-label="道岔锁闭加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bootBar"></i></div>
+      <div class="boot-foot">
+        <span class="boot-phase" id="bootPhase">进路选排</span>
+        <span class="boot-skip-hint">点击任意处 / ESC 跳过</span>
+        <button class="btn btn--sm" type="button" id="btnBootSkip">跳过加载</button>
+      </div>
+    </div>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}</style></noscript>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5M20 4v5h-5M20 12a8 8 0 0 1-14 5M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2.6L13.6 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 21 20H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v4m0 3v.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8v.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.4 6.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<header class="topbar">
+  <button class="iconbtn" type="button" aria-label="返回" data-toast="返回上一页"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+  <button class="iconbtn" type="button" aria-label="首页" data-toast="返回首页"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></button>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.4 7.2 7.8 1-5.7 5.4 1.4 7.8L16 20.6 9.1 24.4l1.4-7.8L4.8 11.2l7.8-1z" fill="currentColor"/><rect x="6" y="27" width="20" height="2" fill="currentColor"/><rect x="10" y="30" width="12" height="1.4" fill="currentColor"/></svg>
+    <div class="brand-txt"><b>北境重工联合体</b><span class="micro">NORTHERN HEAVY MACHINERY TRUST</span></div>
+  </div>
+  <span class="term-chip"><i aria-hidden="true"></i>NHM-U04</span>
+  <div class="top-mid">
+    <span class="top-status"><i class="live-dot" id="liveDot" aria-hidden="true"></i><span id="linkText">站场联锁在线</span><span class="sep" aria-hidden="true">·</span><span>股道 <b id="stYard">10/12</b> 占用</span></span>
+    <span class="top-sync">上次同步 <b id="stSync">09:16</b></span>
+    <span class="clock" id="clock">09:16:00</span>
+  </div>
+  <div class="top-right">
+    <button class="tbtn" type="button" id="btnReplayBoot" title="重播道岔锁闭加载动画"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span>重播加载</span></button>
+    <button class="tbtn" type="button" id="btnAmb" aria-pressed="true" title="切换背景氛围与扫描线"><i class="amb-dot" aria-hidden="true"></i><span id="ambTxt">氛围 开</span></button>
+    <button class="user-chip" type="button" aria-label="当前用户：值班厂长 04" data-toast="当前账号：值班厂长 · 甲班 08:00–16:00"><span class="avatar" aria-hidden="true">04</span><span class="user-name">值班厂长</span></button>
+  </div>
+</header>
+
+<main class="term" id="main">
+  <section class="cmdbar" aria-label="页面标题与操作">
+    <div class="cmdbar-left">
+      <h1>生产调度终端</h1>
+      <span class="title-code">NHM-U04 / 北境编组站</span>
+      <span class="title-sub">
+        <span>PRODUCTION DISPATCH TERMINAL</span><span class="sep" aria-hidden="true"></span>
+        <span>北境重工联合体</span><span class="sep" aria-hidden="true"></span>
+        <span>2026-12-25 · 甲班</span><span class="sep" aria-hidden="true"></span>
+        <span>数据同步于 <b id="syncNote">09:16</b></span>
+      </span>
+    </div>
+    <div class="head-actions">
+      <button class="btn" type="button" id="btnExport"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出调度日报</button>
+      <button class="btn" type="button" id="btnRefresh"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span id="btnRefreshTxt">刷新数据</span></button>
+      <button class="btn btn--primary" type="button" id="btnPlan"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>下发编组计划</button>
+    </div>
+  </section>
+
+  <section class="readouts" aria-label="关键读数">
+    <article class="ro ro--hero" data-ro>
+      <div class="ro-top"><span class="ro-label">今日轧钢产量</span><span class="micro">ROLLED STEEL OUTPUT</span></div>
+      <div class="ro-num"><b class="num-anim" data-final="1842" data-decimals="0" aria-hidden="true">1,842</b><span class="sr-only">1,842</span><small>t</small></div>
+      <div class="ro-delta"><b>▲ +1.6%</b><span class="vs">vs 昨日 · +29 t</span></div>
+    </article>
+    <article class="ro" data-ro>
+      <div class="ro-top"><span class="ro-label">铁路发运</span><span class="micro">RAIL SHIPMENT</span></div>
+      <div class="ro-num"><b class="num-anim" data-final="96" data-decimals="0" aria-hidden="true">96</b><span class="sr-only">96</span><small>车</small></div>
+      <div class="ro-delta is-warn"><b>▼ -4 车</b><span class="vs">vs 计划 100 车</span></div>
+    </article>
+    <article class="ro" data-ro>
+      <div class="ro-top"><span class="ro-label">股道占用</span><span class="micro">TRACK OCCUPANCY</span></div>
+      <div class="ro-num"><b id="roOccNum">10</b><small>/ 12 道</small></div>
+      <div class="ro-delta"><b id="roOccPct">83%</b><span class="vs" id="roOccNote">到达 3/4 · 编组 4/5 · 出发 3/3</span></div>
+    </article>
+    <article class="ro" data-ro>
+      <div class="ro-top"><span class="ro-label">安全警示</span><span class="micro">SAFETY NOTICES</span></div>
+      <div class="ro-num"><b class="num-anim" data-final="4" data-decimals="0" aria-hidden="true">4</b><span class="sr-only">4</span><small>项</small></div>
+      <div class="ro-delta is-alert"><b>■ 3 项待复核</b><span class="vs">1 项已整改</span></div>
+    </article>
+  </section>
+
+  <div class="console">
+    <aside class="col-side" aria-label="场区、干线与联锁日志">
+      <section class="panel side-panel" aria-labelledby="h-yards">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-yards">场区与干线</h2><span class="micro">YARDS</span></div>
+          <span class="tag tag--steel" id="yardTag">10/12</span>
+        </div>
+        <div class="yards" id="yardList" role="group" aria-label="选择场区或干线"></div>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="h-log">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-log">站场联锁日志</h2><span class="micro">ILC LOG</span></div>
+          <span class="tag tag--ok" id="logTag"><i aria-hidden="true"></i><span id="logTagTxt">在线</span></span>
+        </div>
+        <div class="panel-body log-body">
+          <div class="log" id="logBox" role="log" aria-live="polite" aria-label="站场联锁日志">
+            <div class="log-line"><span class="ts">09:16:02</span><span>5112 次 12 道发车进路建立，出站信号开放</span></div>
+            <div class="log-line is-alert"><span class="ts">09:14:48</span><span>7 道 4112 次超时占用告警（2 小时 14 分）</span></div>
+            <div class="log-line"><span class="ts">09:12:30</span><span>14# 道岔转换到位并锁闭，进路检查通过</span></div>
+            <div class="log-line"><span class="ts">09:10:15</span><span>2126 次到达 3 道，列检开始</span></div>
+            <div class="log-line is-ok"><span class="ts">09:08:40</span><span>5 道 4102 次编组进度 38 / 46 辆</span></div>
+          </div>
+          <div class="errbox" id="logErr" role="alert" hidden>
+            <b>站场联锁网关响应超时</b>
+            <p>未能取回道岔与股道占用数据（错误码 NHM-503）。日志停留在 09:16:02 的最近一次有效采集；请先点击「重试联锁」，若仍失败请检查联锁机 ILC-U04 的链路与供电。</p>
+            <div class="err-act">
+              <button class="btn btn--sm btn--primary" type="button" id="btnRetryLog">重试联锁</button>
+              <button class="btn btn--sm" type="button" id="btnRestoreLog">恢复链路</button>
+            </div>
+          </div>
+          <div class="log-actions">
+            <button class="btn btn--sm" type="button" id="btnPatrol">记录巡检</button>
+            <button class="btn btn--sm" type="button" id="btnSimErr">模拟断链</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="plan" aria-labelledby="h-plan">
+      <div class="plan-head">
+        <div class="plan-head-left">
+          <h2 id="h-plan">股道占用图</h2>
+          <span class="micro" id="planYardLabel">到达场 · 到发线 1–4 道 · ARRIVAL YARD</span>
+          <span class="micro plan-pan">左右滑动查看股道图</span>
+        </div>
+        <div class="plan-ctrl">
+          <div class="seg" id="yardSeg" role="group" aria-label="切换场区">
+            <button type="button" data-yard="arr" aria-pressed="true">到达场</button>
+            <button type="button" data-yard="marsh" aria-pressed="false">编组场</button>
+            <button type="button" data-yard="dep" aria-pressed="false">出发场</button>
+          </div>
+          <button class="btn btn--sm" type="button" id="btnDir" aria-pressed="false">编组方向 正向</button>
+        </div>
+      </div>
+      <div class="occ-strip" id="occStrip" role="group" aria-label="12 条股道占用总览"></div>
+      <div class="plan-body" id="planBody">
+        <div class="plan-stage" id="planStage">
+          <svg class="plan-svg" id="planSvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="group" aria-label="股道占用平面图，点击股道或车列查看车次"></svg>
+          <div class="plan-tip" id="planTip" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="plan-strip">
+        <div class="legend" aria-label="股道状态图例">
+          <span><i class="sw sw--occ" aria-hidden="true"></i>占用</span>
+          <span><i class="sw sw--busy" aria-hidden="true"></i>作业中</span>
+          <span><i class="sw sw--free" aria-hidden="true"></i>空闲</span>
+          <span><i class="sw sw--over" aria-hidden="true"></i>超时 / 检修</span>
+          <span><i class="sw sw--sel" aria-hidden="true"></i>选中</span>
+        </div>
+        <div class="strip-main">
+          <span id="trackDetail" aria-live="polite"></span>
+          <button class="btn btn--sm btn--primary" type="button" id="btnOpenTrain">查看车次</button>
+          <button class="btn btn--sm" type="button" id="btnResetYard" title="恢复演示站场数据"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>重置站场</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="col-rail">
+      <section class="panel" aria-labelledby="h-tasks">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-tasks">编组计划进度</h2><span class="micro">MARSHALLING PLAN</span></div>
+          <span class="tag tag--acc" id="taskTag"><i aria-hidden="true"></i><span id="taskTagTxt">在编 4 列</span></span>
+        </div>
+        <div class="panel-body" id="taskList"></div>
+        <div class="panel-foot"><span id="taskFoot">今日计划 6 列 · 已完成 2 列</span><span>订单交付 38 / 42 批</span></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-fur">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-fur">高炉产线状态</h2><span class="micro">FURNACE &amp; MILL</span></div>
+          <span class="tag tag--warn" id="furTag"><i aria-hidden="true"></i><span>3 号炉降载</span></span>
+        </div>
+        <div class="panel-body" id="furList">
+          <div class="fur">
+            <div class="fur-top"><b>1 号高炉</b><span class="tag tag--ok"><i aria-hidden="true"></i>运行</span><em>92%</em></div>
+            <span class="bar" aria-hidden="true"><i style="width:92%"></i></span>
+            <div class="fur-sub"><span>出铁 118 t/h</span><span>风温 1,240 ℃</span></div>
+          </div>
+          <div class="fur is-warn">
+            <div class="fur-top"><b>3 号高炉</b><span class="tag tag--warn"><i aria-hidden="true"></i>降载</span><em>64%</em></div>
+            <span class="bar is-warn" aria-hidden="true"><i style="width:64%"></i></span>
+            <div class="fur-sub"><span>出铁 72 t/h</span><span>风温波动 -38 ℃</span></div>
+          </div>
+          <div class="fur">
+            <div class="fur-top"><b>轧钢产线</b><span class="tag tag--ok"><i aria-hidden="true"></i>运行</span><em>91.2%</em></div>
+            <span class="bar" aria-hidden="true"><i style="width:91.2%"></i></span>
+            <div class="fur-sub"><span>今日轧钢 1,842 t</span><span>开动率 91.2%</span></div>
+          </div>
+        </div>
+        <div class="panel-foot"><span>1、2 号高炉运行 <b>92% / 88%</b></span><span>设备开动率 <b>91.2%</b></span></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-alert">
+        <div class="panel-head">
+          <div class="panel-title"><h2 id="h-alert">异常情报</h2><span class="micro">ALERT INTEL</span></div>
+          <span class="tag tag--danger" id="alertCount"><i aria-hidden="true"></i><span id="alertCountTxt">4 项待处理</span></span>
+        </div>
+        <div class="panel-body" id="alertList"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值；背景图：ursus-04-snow-industrial.png。本页为演示页面，机构、编号与数据均为演示内容。</span>
+    <span class="mono">NHM // PRODUCTION DISPATCH // TERMINAL NHM-U04</span>
+  </footer>
+</main>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <div class="panel-title"><h2 id="drawerTitle">车次详情</h2><span class="micro" id="drawerSub">NHM-U04</span></div>
+    <button class="iconbtn" type="button" id="btnDrawerClose" aria-label="关闭详情"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <button class="btn btn--sm btn--primary" type="button" id="btnDrawerAct">办理</button>
+    <button class="btn btn--sm" type="button" id="btnDrawerDoc">打印运单</button>
+    <button class="btn btn--sm" type="button" id="btnDrawerClose2">关闭</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var NS = document.querySelector('svg').namespaceURI;
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false, addEventListener: null };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtMin(m) { return m >= 60 ? Math.floor(m / 60) + ' 小时 ' + (m % 60) + ' 分' : m + ' 分钟'; }
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  /* ================= 数据（沿用旧版口径：今日轧钢 1,842 t · 铁路发运 96 车 / 计划 100 车 · 设备开动率 91.2% · 订单交付 38/42 批 · 安全警示 4 项） ================= */
+  var YARDS = {
+    arr: { key: 'arr', name: '到达场', en: 'ARRIVAL YARD', type: '到发线', tracks: [1, 2, 3, 4], from: '北境干线 / 军运专线 / 铁矿支线', fromDir: '接车方向', to: '编组场', toDir: '转场方向', status: '接车正常' },
+    marsh: { key: 'marsh', name: '编组场', en: 'MARSHALLING YARD', type: '调车线', tracks: [5, 6, 7, 8, 9], from: '到达场', fromDir: '入场方向', to: '出发场', toDir: '转出方向', status: '9 道封锁检修' },
+    dep: { key: 'dep', name: '出发场', en: 'DEPARTURE YARD', type: '到发线', tracks: [10, 11, 12], from: '编组场', fromDir: '转场方向', to: '北境干线 / 军运专线', toDir: '发车方向', status: '满线待发' }
+  };
+  var TRUNKS = [
+    { key: 'north', name: '北境干线', dir: '伊万诺沃方向', load: 78, state: '畅通', cls: 'ok' },
+    { key: 'mil', name: '军运专线', dir: '第 4 军需站方向', load: 64, state: '优先保障', cls: 'warn' },
+    { key: 'ore', name: '铁矿支线', dir: '北山铁矿方向', load: 88, state: '高负荷', cls: 'warn' }
+  ];
+  var RAW_TRACKS = [
+    [1, 'arr', 850, 'occ', { no: '2104', load: 3240, cars: 48, done: 48, dest: '编组场', line: 'north', cargo: '铁矿砂', from: '北境干线', loco: 'HXN-0412', occMin: 26, time: '08:52', timeLabel: '到达时刻', note: '到达列检完毕，等待转场进路，编组场 8 道已预留。', tl: [['08:44', '接车进路建立，1 道开放信号'], ['08:52', '2104 次到达 1 道（北境干线 · 铁矿砂）'], ['09:18', '列检完毕，等待转场进路']] }, null, '可接车'],
+    [2, 'arr', 850, 'occ', { no: '2118', load: 2860, cars: 42, done: 42, dest: '编组场', line: 'mil', cargo: '军用钢材', from: '军运专线', loco: 'HXN-0407', occMin: 41, time: '08:36', timeLabel: '到达时刻', note: '军运优先车列，待编组场 5 道腾空后优先转场。', tl: [['08:30', '接车进路建立，2 道开放信号'], ['08:36', '2118 次到达 2 道（军运专线 · 军用钢材）'], ['09:17', '列检完毕，军运优先待转场']] }, null, '可接车'],
+    [3, 'arr', 900, 'occ', { no: '2126', load: 3520, cars: 52, done: 52, dest: '编组场', line: 'ore', cargo: '焦炭', from: '铁矿支线', loco: 'HXN-0419', occMin: 12, time: '09:04', timeLabel: '到达时刻', note: '到达列检中，制动试验与车钩检查进行中。', tl: [['08:58', '接车进路建立，3 道开放信号'], ['09:04', '2126 次到达 3 道（铁矿支线 · 焦炭）'], ['09:16', '列检中：制动试验与车钩检查']] }, null, '可接车'],
+    [4, 'arr', 850, 'free', null, null, '可接车'],
+    [5, 'marsh', 900, 'busy', { no: '4102', load: 2940, cars: 46, done: 38, dest: '军运专线', line: 'mil', cargo: '钢材 / 锻件', from: '到达场', loco: 'HXN-0402', occMin: 78, time: '09:40', timeLabel: '预计完成', note: '编组中，尚差 8 辆，按军运优先序列编挂。', tl: [['08:12', '到达场转场进入 5 道'], ['08:26', '开始编组：军运专线车列'], ['09:40', '预计编组完成（尚差 8 辆）']] }, null, '可编组'],
+    [6, 'marsh', 900, 'busy', { no: '4106', load: 3180, cars: 52, done: 52, dest: '伊万诺沃', line: 'north', cargo: '型钢 / 钢板', from: '到达场', loco: 'HXN-0406', occMin: 96, time: '09:48', timeLabel: '预计挂运', note: '编组完成，等待调车机挂运至出发场 10 道。', tl: [['07:58', '到达场转场进入 6 道'], ['08:34', '编组完成：52 辆全部挂齐'], ['09:48', '预计挂运至出发场 10 道']] }, null, '可编组'],
+    [7, 'marsh', 900, 'over', { no: '4112', load: 2260, cars: 44, done: 21, dest: '北境干线', line: 'north', cargo: '混装钢材', from: '到达场', loco: 'HXN-0411', occMin: 134, time: '09:55', timeLabel: '预计完成', note: '超时占用 2 小时 14 分：3 号高炉降载待料，车列暂缓编组，已列入异常情报。', tl: [['07:02', '到达场转场进入 7 道'], ['07:26', '开始编组：北境干线车列'], ['09:14', '超时占用告警：3 号高炉降载待料，编组暂缓']] }, null, '可编组'],
+    [8, 'marsh', 850, 'free', null, null, '可编组'],
+    [9, 'marsh', 900, 'maint', null, { title: '车辆检修 · 轮对更换', detail: '货车 K-2217 轮对磨耗超限，封锁 9 道检修，车辆段 2 组作业，预计 11:30 解封。', team: '车辆段 2 组', until: '11:30' }, '可编组'],
+    [10, 'dep', 950, 'occ', { no: '5104', load: 3050, cars: 50, done: 50, dest: '伊万诺沃', line: 'north', cargo: '型钢', from: '编组场', loco: 'HXN-0521', occMin: 35, time: '09:48', timeLabel: '计划发车', note: '待发，出发信号已开放，司机已到位。', tl: [['08:52', '编组场转出进入 10 道'], ['09:06', '出发列检完毕，出发信号已开放'], ['09:48', '计划发车时刻']] }, null, '可安排发车'],
+    [11, 'dep', 950, 'occ', { no: '5108', load: 2760, cars: 44, done: 44, dest: '军运专线', line: 'mil', cargo: '锻件', from: '编组场', loco: 'HXN-0526', occMin: 22, time: '10:05', timeLabel: '计划发车', note: '待发，军运优先车列，需在 10:05 前出清。', tl: [['09:00', '编组场转出进入 11 道'], ['09:12', '出发列检中，军运优先'], ['10:05', '计划发车时刻']] }, null, '可安排发车'],
+    [12, 'dep', 950, 'busy', { no: '5112', load: 2480, cars: 40, done: 40, dest: '北境干线', line: 'north', cargo: '钢板', from: '编组场', loco: 'HXN-0512', occMin: 8, time: '09:16', timeLabel: '发车时刻', note: '发车中，车列正在出清，预计 09:19 出站。', tl: [['09:08', '编组场转出进入 12 道'], ['09:12', '出发信号开放，车列启动'], ['09:16', '发车中：车列出清，预计 09:19 出站']] }, null, '可安排发车']
+  ];
+  var TRACKS = {};
+  RAW_TRACKS.forEach(function (r) {
+    TRACKS[r[0]] = { id: r[0], yard: r[1], len: r[2], status: r[3], train: r[4], maint: r[5], note: r[6] };
+  });
+  var TRACKS_INIT = JSON.parse(JSON.stringify(TRACKS));
+  var TASKS_INIT = [
+    { no: '4102', dest: '军运专线', done: 38, total: 46, note: '尚差 8 辆 · 预计 09:40', track: 5, st: 'active' },
+    { no: '4106', dest: '伊万诺沃', done: 52, total: 52, note: '编组完成 · 待挂机车', track: 6, st: 'ready' },
+    { no: '4112', dest: '北境干线', done: 21, total: 44, note: '超时 2h14m · 待料缓编', track: 7, st: 'warn' },
+    { no: '5104', dest: '伊万诺沃', done: 50, total: 50, note: '待发 09:48 · 信号已开放', track: 10, st: 'ready' }
+  ];
+  var ALERTS_INIT = [
+    { id: 'a1', lvl: '高', cls: 'is-high', time: '09:14', title: '股道超时占用', desc: '编组场 7 道 · 4112 次超时 2h14m', track: 7, done: false },
+    { id: 'a2', lvl: '中', cls: 'is-mid', time: '09:07', title: '车辆检修', desc: '编组场 9 道 · K-2217 轮对磨耗超限', track: 9, done: false },
+    { id: 'a3', lvl: '高', cls: 'is-high', time: '08:56', title: '道岔转换告警', desc: '14# 道岔转换不到位，已人工锁闭', track: null, done: false },
+    { id: 'a4', lvl: '低', cls: 'is-low', time: '08:42', title: '高炉风温波动', desc: '3 号高炉风温 -38 ℃，已减风降载', track: null, done: false }
+  ];
+  var TASKS = JSON.parse(JSON.stringify(TASKS_INIT));
+  var ALERTS = JSON.parse(JSON.stringify(ALERTS_INIT));
+  var state = { yard: 'arr', dir: 'fwd', selected: 1, trunk: null, refreshing: false, linkDown: false };
+
+  /* ================= 通用：状态文案 / 统计 / toast / 时钟 ================= */
+  function statusLabel(st) { return { occ: '占用', busy: '作业中', free: '空闲', over: '超时占用', maint: '封锁检修' }[st] || st; }
+  function statusShort(st) { return { occ: '占用', busy: '作业中', free: '空闲', over: '超时占用', maint: '封锁检修' }[st] || st; }
+  function statusTagCls(st) { return { occ: 'tag--steel', busy: 'tag--acc', free: 'tag--ok', over: 'tag--danger', maint: 'tag--danger' }[st] || 'tag--steel'; }
+  function yardStats(k) {
+    var ids = YARDS[k].tracks, occ = 0, free = 0, maint = 0;
+    ids.forEach(function (id) { var s = TRACKS[id].status; if (s === 'free') free++; else { occ++; if (s === 'maint') maint++; } });
+    return { occ: occ, free: free, maint: maint, total: ids.length };
+  }
+  function occStats() {
+    var by = { arr: 0, marsh: 0, dep: 0 }, free = 0, maint = 0;
+    for (var i = 1; i <= 12; i++) {
+      var t = TRACKS[i];
+      if (t.status === 'free') free++; else { by[t.yard]++; if (t.status === 'maint') maint++; }
+    }
+    return { occ: 12 - free, free: free, maint: maint, by: by };
+  }
+  function trunkCount(key) {
+    var c = 0;
+    for (var i = 1; i <= 12; i++) { var t = TRACKS[i]; if (t.train && t.train.line === key) c++; }
+    return c;
+  }
+  function trunkName(key) { var t = TRUNKS.filter(function (x) { return x.key === key; })[0]; return t ? t.name : ''; }
+
+  var toastEl = $('#toast'), toastTimer = 0;
+  function toast(msg) {
+    toastEl.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span></span>';
+    toastEl.querySelector('span').textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2400);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-toast]') : null;
+    if (t) toast(t.getAttribute('data-toast'));
+  });
+  function nowStr() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function tickClock() { var el = $('#clock'); if (el) el.textContent = nowStr(); }
+  setInterval(tickClock, 1000);
+
+  var logBox = $('#logBox'), logErr = $('#logErr');
+  function logLine(text, cls) {
+    var d = new Date();
+    var line = document.createElement('div');
+    line.className = 'log-line' + (cls ? ' is-' + cls : '');
+    var ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+    var msg = document.createElement('span'); msg.textContent = text;
+    line.appendChild(ts); line.appendChild(msg); logBox.appendChild(line);
+    while (logBox.children.length > 40) logBox.removeChild(logBox.firstChild);
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  /* ================= 数字滚动（只用于真实数值） ================= */
+  function fmtNum(v, dec) { if (dec) return v.toFixed(dec); return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  var counted = false;
+  function runCountUp() {
+    if (counted) return;
+    counted = true;
+    $$('.num-anim').forEach(function (el) {
+      var target = parseFloat(el.getAttribute('data-final'));
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      if (reduceMotion.matches) { el.textContent = fmtNum(target, dec); return; }
+      var start = null, dur = 620;
+      el.textContent = fmtNum(0, dec);
+      function step(ts) {
+        if (reduceMotion.matches) { el.textContent = fmtNum(target, dec); return; }
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmtNum(target * e, dec);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var entered = false;
+  function onEnter() {
+    if (entered) return;
+    entered = true;
+    document.body.classList.add('is-enter');
+    runCountUp();
+    setTimeout(function () { document.body.classList.remove('is-enter'); }, 900);
+  }
+
+  /* ================= 加载动画：6 组道岔逐个锁闭 + 车列推进 ================= */
+  var bootEl = $('#boot'), bootTrain = $('#bootTrain'), bootTo = $$('#bootSvg .to'), bootSteps = [];
+  var bootRaf = 0, bootEndTimer = 0, bootHideTimer = 0, bootDone = false;
+  var BOOT_STEPS = [['进路选排', 0], ['道岔锁闭', 0.06], ['车列推进', 0.24], ['股道占用核对', 0.82], ['联锁就绪', 0.96]];
+  (function () {
+    $('#bootSteps').innerHTML = BOOT_STEPS.map(function (s, i) {
+      return '<li class="boot-step"><i></i><span>' + s[0] + '</span><em>' + pad2(i + 1) + '</em></li>';
+    }).join('');
+    bootSteps = $$('.boot-step');
+  })();
+  function bootPaint(p) {
+    var pct = Math.round(p * 100);
+    var locks = p < 0.08 ? 0 : Math.min(6, Math.floor((p - 0.08) / 0.075 + 1e-6) + 1);
+    for (var i = 0; i < bootTo.length; i++) {
+      var on = i < locks;
+      bootTo[i].classList.toggle('is-lock', on);
+      var bg = bootTo[i].querySelector('.blade-g');
+      bg.setAttribute('transform', 'translate(' + bg.getAttribute('data-x') + ',170) rotate(' + (on ? 0 : -24) + ')');
+    }
+    var tx = -200 + Math.max(0, Math.min(1, (p - 0.22) / 0.74)) * 590;
+    bootTrain.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',0)');
+    $('#bootCount').textContent = pad2(locks);
+    $('#bootState').textContent = locks < 6 ? ('待锁闭 ' + (6 - locks) + ' / 6') : '进路锁闭完成 6 / 6';
+    $('#bootBar').style.width = pct + '%';
+    $('#bootTrack').setAttribute('aria-valuenow', String(pct));
+    var ai = 0;
+    for (var s = 0; s < BOOT_STEPS.length; s++) { if (p >= BOOT_STEPS[s][1]) ai = s; }
+    for (var k = 0; k < bootSteps.length; k++) {
+      bootSteps[k].classList.toggle('is-done', k < ai);
+      bootSteps[k].classList.toggle('is-active', k === ai);
+    }
+    $('#bootPhase').textContent = BOOT_STEPS[ai][0];
+  }
+  function finishBoot(instant) {
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    clearTimeout(bootEndTimer);
+    bootPaint(1);
+    if (instant || reduceMotion.matches) {
+      bootEl.hidden = true;
+      bootEl.classList.remove('is-done');
+      onEnter();
+      return;
+    }
+    bootEl.classList.add('is-done');
+    bootHideTimer = setTimeout(function () {
+      bootEl.hidden = true;
+      bootEl.classList.remove('is-done');
+      onEnter();
+    }, 480);
+  }
+  function startBoot() {
+    clearTimeout(bootEndTimer);
+    clearTimeout(bootHideTimer);
+    cancelAnimationFrame(bootRaf);
+    bootDone = false;
+    bootEl.hidden = false;
+    bootEl.classList.remove('is-done');
+    bootPaint(0);
+    if (reduceMotion.matches) { finishBoot(true); return; }
+    var start = null, dur = 1900;
+    function tickBoot(ts) {
+      if (bootDone) return;
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      bootPaint(1 - Math.pow(1 - t, 1.3));
+      if (t < 1) bootRaf = requestAnimationFrame(tickBoot);
+    }
+    bootRaf = requestAnimationFrame(tickBoot);
+    bootEndTimer = setTimeout(function () { finishBoot(false); }, dur + 90);
+  }
+  bootEl.addEventListener('pointerdown', function () { if (!bootDone) finishBoot(false); });
+  $('#btnBootSkip').addEventListener('click', function (e) { e.stopPropagation(); if (!bootDone) finishBoot(false); });
+  $('#btnReplayBoot').addEventListener('click', function () { startBoot(); });
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches && !bootEl.hidden && !bootDone) finishBoot(true);
+    });
+  }
+
+  /* ================= 左栏：场区与干线 ================= */
+  function renderYards() {
+    var host = $('#yardList'); host.innerHTML = '';
+    ['arr', 'marsh', 'dep'].forEach(function (k) {
+      var y = YARDS[k], st = yardStats(k), pct = Math.round(st.occ / st.total * 100);
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'yd' + (state.yard === k ? ' is-active' : '');
+      b.setAttribute('data-yard', k); b.setAttribute('aria-pressed', state.yard === k ? 'true' : 'false');
+      b.innerHTML = '<span class="yd-top"><b>' + y.name + '</b><em>' + st.occ + ' / ' + st.total + ' 道</em></span>' +
+        '<span class="yd-en micro">' + y.en + ' · ' + y.type + '</span>' +
+        '<span class="bar' + (st.occ === st.total ? ' is-full' : '') + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="yd-foot"><span>' + y.status + '</span><span>占用 ' + pct + '%</span></span>';
+      b.addEventListener('click', function () { switchYard(k); });
+      host.appendChild(b);
+    });
+    var sep = document.createElement('div'); sep.className = 'list-sep';
+    sep.innerHTML = '<span>干线 / TRUNK LINES</span><button type="button" class="link-btn" id="btnAllTrunks">全部</button>';
+    host.appendChild(sep);
+    var allBtn = $('#btnAllTrunks');
+    allBtn.setAttribute('aria-pressed', state.trunk === null ? 'true' : 'false');
+    allBtn.classList.toggle('is-on', state.trunk === null);
+    allBtn.addEventListener('click', function () { setTrunk(null); });
+    TRUNKS.forEach(function (tk) {
+      var cnt = trunkCount(tk.key);
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'tk' + (state.trunk === tk.key ? ' is-active' : '');
+      b.setAttribute('aria-pressed', state.trunk === tk.key ? 'true' : 'false');
+      b.innerHTML = '<span class="yd-top"><b>' + tk.name + '</b><em>在途 ' + cnt + ' 列</em></span>' +
+        '<span class="yd-en micro">' + tk.dir + '</span>' +
+        '<span class="bar" aria-hidden="true"><i style="width:' + tk.load + '%"></i></span>' +
+        '<span class="yd-foot"><span class="st st--' + tk.cls + '">' + tk.state + '</span><span>通过能力 ' + tk.load + '%</span></span>';
+      b.addEventListener('click', function () { setTrunk(state.trunk === tk.key ? null : tk.key); });
+      host.appendChild(b);
+    });
+  }
+  function switchYard(k) {
+    state.yard = k;
+    state.selected = YARDS[k].tracks[0];
+    renderYards(); renderOccStrip(); renderPlan(false); updateStrip(); updateHead();
+    var st = yardStats(k);
+    logLine('切换场区：' + YARDS[k].name + ' · 占用 ' + st.occ + ' / ' + st.total + ' 道', '');
+  }
+  function setTrunk(key) {
+    state.trunk = key;
+    renderYards(); renderPlan(false); updateStrip(); updateHead();
+    if (key) {
+      var tk = TRUNKS.filter(function (x) { return x.key === key; })[0];
+      logLine('干线筛选：' + tk.name + ' · 高亮在途 ' + trunkCount(key) + ' 列车列', '');
+      toast('已按干线筛选：' + tk.name + ' · 高亮 ' + trunkCount(key) + ' 列车列');
+    } else {
+      logLine('干线筛选已清除 · 显示全部车列', '');
+    }
+  }
+
+  /* ================= 12 道占用总览条 ================= */
+  function renderOccStrip() {
+    var host = $('#occStrip'); host.innerHTML = '';
+    [['arr', '到达场', 4], ['marsh', '编组场', 5], ['dep', '出发场', 3]].forEach(function (g) {
+      var st = yardStats(g[0]);
+      var lab = document.createElement('span');
+      lab.className = 'occ-lbl'; lab.style.gridColumn = 'span ' + g[2];
+      lab.textContent = g[1] + ' ' + st.occ + '/' + g[2] + ' 道';
+      host.appendChild(lab);
+    });
+    for (var i = 1; i <= 12; i++) {
+      (function (id) {
+        var t = TRACKS[id];
+        var b = document.createElement('button'); b.type = 'button';
+        b.className = 'occ occ--' + t.status + (state.selected === id ? ' is-sel' : '');
+        b.setAttribute('aria-pressed', state.selected === id ? 'true' : 'false');
+        b.setAttribute('aria-label', id + ' 道，' + statusLabel(t.status) + (t.train ? '，车次 ' + t.train.no + '，载重 ' + t.train.load + ' 吨，去向 ' + t.train.dest : ''));
+        b.innerHTML = '<span class="occ-dot" aria-hidden="true"></span><b>' + id + '道</b>';
+        b.addEventListener('click', function () { selectTrack(id, false); });
+        host.appendChild(b);
+      })(i);
+    }
+  }
+
+  /* ================= 中央主可视化：股道占用平面图（2D SVG） ================= */
+  var planSvg = $('#planSvg'), planStage = $('#planStage'), planTip = $('#planTip');
+  function chevron(cx, cy, right, cls) {
+    var d = right ? ('M' + (cx - 4) + ' ' + (cy - 5) + ' L' + (cx + 3) + ' ' + cy + ' L' + (cx - 4) + ' ' + (cy + 5))
+      : ('M' + (cx + 4) + ' ' + (cy - 5) + ' L' + (cx - 3) + ' ' + cy + ' L' + (cx + 4) + ' ' + (cy + 5));
+    return svgEl('path', { d: d, 'class': cls });
+  }
+  function renderPlan(refocus) {
+    var svg = planSvg, y = YARDS[state.yard], ids = y.tracks, n = ids.length;
+    svg.innerHTML = '';
+    var VBH = 560, TOP = 78, BOT = 30;
+    var rowH = (VBH - TOP - BOT) / n;
+    function yc(i) { return TOP + rowH * i + rowH / 2; }
+    var yMid = (yc(0) + yc(n - 1)) / 2;
+    var chevRight = !(y.key === 'marsh' && state.dir === 'rev');
+    var defs = svgEl('defs');
+    var pat = svgEl('pattern', { id: 'usHatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    pat.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: 'rgba(233,230,225,0.24)', 'stroke-width': 2 }));
+    defs.appendChild(pat); svg.appendChild(defs);
+    // 背板：保证标注文字对比度
+    svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1000, height: 62, fill: 'rgba(18,16,16,0.74)' }));
+    svg.appendChild(svgEl('rect', { x: 0, y: 62, width: 112, height: 498, fill: 'rgba(18,16,16,0.74)' }));
+    // 顶部标注
+    var leftTxt, rightTxt;
+    if (y.key === 'marsh') {
+      if (state.dir === 'rev') { leftTxt = '到达场 ← 编组端 · 左端'; rightTxt = '转出方向 · 出发场 →'; }
+      else { leftTxt = '← 来自 · 到达场'; rightTxt = '编组端 · 右端 → 转出 出发场'; }
+    } else {
+      leftTxt = '← ' + y.fromDir + ' · ' + y.from;
+      rightTxt = y.toDir + ' · ' + y.to + ' →';
+    }
+    svg.appendChild(svgEl('text', { x: 8, y: 20, 'class': 'pl-note' }, leftTxt));
+    svg.appendChild(svgEl('text', { x: 992, y: 20, 'class': 'pl-note', 'text-anchor': 'end' }, rightTxt));
+    svg.appendChild(svgEl('text', { x: 500, y: 20, 'class': 'pl-note pl-note--acc', 'text-anchor': 'middle' }, '编组方向 · ' + (state.dir === 'fwd' ? '正向（右端编组）' : '反向（左端编组）')));
+    // 股道长度标尺
+    var rx0 = 132, rx1 = 912, span = rx1 - rx0;
+    svg.appendChild(svgEl('line', { x1: rx0, y1: 44, x2: rx1, y2: 44, 'class': 'pl-ruler' }));
+    for (var m = 0; m <= 900; m += 100) {
+      var rx = rx0 + span * m / 900;
+      svg.appendChild(svgEl('line', { x1: rx, y1: 40, x2: rx, y2: 48, 'class': 'pl-ruler' }));
+      if (m % 200 === 0 || m === 900) {
+        svg.appendChild(svgEl('text', { x: rx, y: 57, 'class': 'pl-ruler-txt', 'text-anchor': m === 0 ? 'start' : (m === 900 ? 'end' : 'middle') }, m === 900 ? '900 m' : String(m)));
+      }
+    }
+    // 咽喉干线
+    svg.appendChild(svgEl('line', { x1: 8, y1: yMid, x2: 58, y2: yMid, 'class': 'trk-throat' }));
+    svg.appendChild(svgEl('line', { x1: 972, y1: yMid, x2: 996, y2: yMid, 'class': 'trk-throat' }));
+    svg.appendChild(chevron(32, yMid, true, 'trk-chev'));
+    svg.appendChild(chevron(982, yMid, true, 'trk-chev'));
+
+    ids.forEach(function (id, i) {
+      var t = TRACKS[id], cy = yc(i);
+      var dim = !!(t.train && state.trunk && t.train.line !== state.trunk);
+      var hit = !!(t.train && state.trunk && t.train.line === state.trunk);
+      var cls = 'trk is-' + t.status + (state.selected === id ? ' is-sel' : '') + (dim ? ' is-dim' : '') + (hit ? ' is-hit' : '');
+      var g = svgEl('g', { 'class': cls, 'data-id': String(id), tabindex: '0', role: 'button' });
+      g.setAttribute('aria-label', id + ' 道，' + y.name + '，' + statusLabel(t.status) + (t.train ? ('，车次 ' + t.train.no + '，载重 ' + t.train.load + ' 吨，去向 ' + t.train.dest) : (t.maint ? ('，' + t.maint.title) : ('，' + t.note))));
+      g.appendChild(svgEl('rect', { x: 0, y: cy - rowH / 2 + 2, width: 1000, height: rowH - 4, 'class': 'trk-hit' }));
+      g.appendChild(svgEl('rect', { x: 0, y: cy - rowH / 2 + 2, width: 4, height: rowH - 4, 'class': 'trk-selbar' }));
+      g.appendChild(svgEl('text', { x: 12, y: cy - 4, 'class': 'trk-no' }, id + '道'));
+      g.appendChild(svgEl('text', { x: 12, y: cy + 14, 'class': 'trk-sub' }, y.type + ' · ' + t.len + ' m'));
+      g.appendChild(svgEl('text', { x: 12, y: cy + 30, 'class': 'trk-st is-' + t.status }, statusShort(t.status)));
+      g.appendChild(svgEl('path', { d: 'M120 ' + cy + ' C 98 ' + cy + ', 90 ' + yMid + ', 58 ' + yMid, 'class': 'trk-throat' }));
+      g.appendChild(svgEl('path', { d: 'M918 ' + cy + ' C 940 ' + cy + ', 948 ' + yMid + ', 972 ' + yMid, 'class': 'trk-throat' }));
+      g.appendChild(svgEl('line', { x1: 120, y1: cy, x2: 918, y2: cy, 'class': 'trk-sleeper' }));
+      g.appendChild(svgEl('line', { x1: 120, y1: cy, x2: 918, y2: cy, 'class': 'trk-rail' }));
+      g.appendChild(svgEl('polygon', { points: '120,' + (cy - 4) + ' 124,' + cy + ' 120,' + (cy + 4) + ' 116,' + cy, 'class': 'trk-sw' }));
+      var sig = t.status === 'free' ? 'ok' : (t.status === 'busy' ? 'warn' : (t.status === 'maint' ? 'off' : 'alert'));
+      g.appendChild(svgEl('line', { x1: 926, y1: cy, x2: 926, y2: cy - 14, 'class': 'trk-sigpost' }));
+      g.appendChild(svgEl('rect', { x: 920, y: cy - 28, width: 12, height: 14, 'class': 'trk-sighead' }));
+      g.appendChild(svgEl('circle', { cx: 926, cy: cy - 21, r: 3.2, 'class': 'trk-lamp is-' + sig }));
+
+      if (t.train) {
+        var tr = t.train;
+        var bw = 118 + tr.cars * 7.2;
+        var bx = t.yard === 'dep' ? (866 - bw) : (t.yard === 'arr' ? 150 : 160);
+        var bh = 44, by = cy - bh / 2;
+        var bg = svgEl('g', { 'class': 'tb' });
+        bg.appendChild(svgEl('path', { d: 'M' + (bx + 8) + ' ' + by + ' H' + (bx + bw) + ' V' + (by + bh - 8) + ' L' + (bx + bw - 8) + ' ' + (by + bh) + ' H' + bx + ' V' + (by + 8) + ' Z', 'class': 'tb-body' }));
+        bg.appendChild(svgEl('rect', { x: bx, y: by + 8, width: 5, height: bh - 16, 'class': 'tb-cap' }));
+        bg.appendChild(svgEl('text', { x: bx + 16, y: by + 20, 'class': 'tb-no' }, tr.no + ' 次'));
+        bg.appendChild(svgEl('text', { x: bx + 16, y: by + 34, 'class': 'tb-meta' }, '载重 ' + fmt(tr.load) + ' t · ' + tr.cars + ' 辆'));
+        bg.appendChild(svgEl('text', { x: bx + bw - 14, y: by + 20, 'class': 'tb-dest', 'text-anchor': 'end' }, (chevRight ? '→ ' : '← ') + tr.dest));
+        var rightMeta = t.yard === 'marsh'
+          ? ('编组 ' + tr.done + '/' + tr.cars + (t.status === 'over' ? ' · 超时 2h14m' : ''))
+          : (t.yard === 'dep' ? (t.status === 'busy' ? '发车中 · 出清中' : '待发 ' + tr.time) : ('来自 ' + tr.from));
+        bg.appendChild(svgEl('text', { x: bx + bw - 14, y: by + 34, 'class': 'tb-meta' + (t.status === 'over' ? ' is-alert' : ''), 'text-anchor': 'end' }, rightMeta));
+        if (t.yard === 'marsh') {
+          var pw = bw - 30, pr = Math.max(0, Math.min(1, tr.done / tr.cars));
+          bg.appendChild(svgEl('line', { x1: bx + 16, y1: by + bh - 4, x2: bx + 16 + pw, y2: by + bh - 4, 'class': 'tb-track' }));
+          bg.appendChild(svgEl('line', { x1: bx + 16, y1: by + bh - 4, x2: bx + 16 + pw * pr, y2: by + bh - 4, 'class': 'tb-fill' }));
+        }
+        var lead = chevRight ? bx + bw + 9 : bx - 9;
+        for (var c = 0; c < 3; c++) {
+          bg.appendChild(chevron(chevRight ? lead + c * 10 : lead - c * 10, cy, chevRight, 'tb-chev'));
+        }
+        g.appendChild(bg);
+      } else if (t.status === 'maint') {
+        var m = t.maint, mx = 180, mw = 352, mh = 44, my = cy - mh / 2;
+        g.appendChild(svgEl('rect', { x: mx, y: my, width: mw, height: mh, 'class': 'tb-maint-base' }));
+        g.appendChild(svgEl('rect', { x: mx, y: my, width: mw, height: mh, 'class': 'tb-maint-body' }));
+        g.appendChild(svgEl('rect', { x: mx, y: my, width: mw, height: mh, fill: 'url(#usHatch)', opacity: '0.5' }));
+        g.appendChild(svgEl('text', { x: mx + 14, y: my + 20, 'class': 'tb-no tb-no--alert' }, '封锁检修'));
+        g.appendChild(svgEl('text', { x: mx + 14, y: my + 35, 'class': 'tb-meta' }, m.title + ' · 预计 ' + m.until + ' 解封'));
+      } else {
+        var gx = t.yard === 'dep' ? 520 : 150, gw = 220, gh = 36, gy = cy - gh / 2;
+        g.appendChild(svgEl('rect', { x: gx, y: gy, width: gw, height: gh, 'class': 'tb-free-body' }));
+        g.appendChild(svgEl('text', { x: gx + gw / 2, y: cy + 4, 'class': 'tb-free-txt', 'text-anchor': 'middle' }, '空闲 · ' + t.note));
+      }
+
+      g.addEventListener('click', function (e) {
+        var onBlock = e.target && e.target.closest ? !!e.target.closest('.tb') : false;
+        if (onBlock) { selectTrack(id, false); openDrawer(id); }
+        else if (state.selected === id && state.yard === TRACKS[id].yard) { openDrawer(id); }
+        else { selectTrack(id, false); }
+      });
+      g.addEventListener('dblclick', function () { selectTrack(id, false); openDrawer(id); });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(id); }
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          var idx = ids.indexOf(id), ni = idx + (e.key === 'ArrowDown' ? 1 : -1);
+          if (ni < 0 || ni >= ids.length) return;
+          selectTrack(ids[ni], true);
+        }
+      });
+      svg.appendChild(g);
+    });
+    if (refocus) {
+      var sel = svg.querySelector('.trk[data-id="' + state.selected + '"]');
+      if (sel) { try { sel.focus({ preventScroll: true }); } catch (err) {} }
+    }
+  }
+  function tipHtml(t) {
+    var y = YARDS[t.yard];
+    var h = '<div class="tip-h"><b>' + t.id + '道</b><span>' + y.name + ' · ' + y.type + ' · ' + t.len + ' m</span></div>';
+    if (t.train) {
+      h += '<div class="tip-r"><span>车次</span><b>' + t.train.no + ' 次</b></div>' +
+        '<div class="tip-r"><span>载重 / 辆数</span><b>' + fmt(t.train.load) + ' t · ' + t.train.cars + ' 辆</b></div>' +
+        '<div class="tip-r"><span>去向</span><b>' + t.train.dest + '</b></div>' +
+        '<div class="tip-r"><span>状态</span><b>' + statusLabel(t.status) + '</b></div>' +
+        '<div class="tip-f">点击查看车次详情</div>';
+    } else if (t.maint) {
+      h += '<div class="tip-r"><span>状态</span><b>封锁检修</b></div>' +
+        '<div class="tip-r"><span>作业</span><b>' + t.maint.title + '</b></div>' +
+        '<div class="tip-r"><span>预计解封</span><b>' + t.maint.until + '</b></div>' +
+        '<div class="tip-f">点击查看检修封锁单</div>';
+    } else {
+      h += '<div class="tip-r"><span>状态</span><b>空闲 · ' + t.note + '</b></div>' +
+        '<div class="tip-r"><span>有效长度</span><b>' + t.len + ' m</b></div>' +
+        '<div class="tip-f">点击查看股道信息</div>';
+    }
+    return h;
+  }
+  function hideTip() { planTip.classList.remove('is-show'); }
+  function showTip(e) {
+    if (e.pointerType === 'touch') return;
+    var g = e.target && e.target.closest ? e.target.closest('.trk') : null;
+    if (!g) { hideTip(); return; }
+    var t = TRACKS[parseInt(g.getAttribute('data-id'), 10)];
+    if (!t) { hideTip(); return; }
+    planTip.innerHTML = tipHtml(t);
+    var r = planStage.getBoundingClientRect();
+    var x = e.clientX - r.left + 16, y = e.clientY - r.top + 14;
+    var maxX = planStage.clientWidth - planTip.offsetWidth - 6;
+    var maxY = planStage.clientHeight - planTip.offsetHeight - 6;
+    x = Math.max(6, Math.min(Math.max(6, maxX), x));
+    y = Math.max(6, Math.min(Math.max(6, maxY), y));
+    planTip.style.left = x + 'px'; planTip.style.top = y + 'px';
+    planTip.classList.add('is-show');
+  }
+  planSvg.addEventListener('pointermove', showTip);
+  planSvg.addEventListener('pointerleave', hideTip);
+  planSvg.addEventListener('pointerdown', hideTip);
+
+  /* ================= 选中 / 标题读数联动 ================= */
+  function selectTrack(id, refocus) {
+    var t = TRACKS[id];
+    if (!t) return;
+    state.yard = t.yard; state.selected = id;
+    renderYards(); renderOccStrip(); renderPlan(refocus); updateStrip(); updateHead();
+  }
+  function jumpToTrack(id, open) {
+    selectTrack(id, false);
+    if (open) openDrawer(id);
+  }
+  function updateStrip() {
+    var t = TRACKS[state.selected], y = YARDS[t.yard], txt;
+    if (t.train) txt = t.id + '道 · ' + y.name + ' · ' + t.train.no + ' 次 · 载重 ' + fmt(t.train.load) + ' t · ' + t.train.cars + ' 辆 · 去向 ' + t.train.dest + ' · ' + statusLabel(t.status);
+    else if (t.maint) txt = t.id + '道 · ' + y.name + ' · 封锁检修 · ' + t.maint.title + ' · 预计 ' + t.maint.until + ' 解封';
+    else txt = t.id + '道 · ' + y.name + ' · 空闲 · ' + t.note + ' · 有效长度 ' + t.len + ' m';
+    $('#trackDetail').textContent = txt;
+    $('#btnOpenTrain').textContent = t.train ? '查看车次' : (t.maint ? '查看检修单' : '股道信息');
+  }
+  function updateHead() {
+    var st = occStats(), y = YARDS[state.yard], ids = y.tracks;
+    $('#roOccNum').textContent = String(st.occ);
+    $('#roOccPct').textContent = Math.round(st.occ / 12 * 100) + '%';
+    $('#roOccNote').textContent = '到达 ' + st.by.arr + '/4 · 编组 ' + st.by.marsh + '/5 · 出发 ' + st.by.dep + '/3';
+    $('#stYard').textContent = st.occ + '/12';
+    $('#yardTag').textContent = st.occ + '/12';
+    $('#planYardLabel').textContent = y.name + ' · ' + y.type + ' ' + ids[0] + '–' + ids[ids.length - 1] + ' 道 · ' + y.en + (state.trunk ? ' · 干线 ' + trunkName(state.trunk) : '');
+    $$('#yardSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-yard') === state.yard ? 'true' : 'false'); });
+    var db = $('#btnDir');
+    db.textContent = '编组方向 ' + (state.dir === 'fwd' ? '正向' : '反向');
+    db.setAttribute('aria-pressed', state.dir === 'rev' ? 'true' : 'false');
+  }
+  function renderAll(refocus) {
+    renderYards(); renderOccStrip(); renderPlan(refocus); updateStrip(); updateHead(); renderTasks(); renderAlerts();
+  }
+
+  /* ================= 右列：编组计划进度 ================= */
+  function renderTasks() {
+    var host = $('#taskList'); host.innerHTML = '';
+    var active = 0, done = 0;
+    TASKS.forEach(function (tk) {
+      if (tk.st === 'done') done++; else active++;
+      var pct = Math.round(tk.done / tk.total * 100);
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'task is-' + tk.st;
+      b.setAttribute('data-track', String(tk.track));
+      b.setAttribute('aria-label', '车次 ' + tk.no + '，去向 ' + tk.dest + '，编组 ' + tk.done + ' / ' + tk.total + ' 辆，' + tk.note);
+      var barCls = tk.st === 'warn' ? ' is-alert' : (tk.st === 'ready' ? ' is-ok' : (tk.st === 'active' ? ' is-acc' : ''));
+      b.innerHTML = '<span class="task-top"><b class="task-no">' + tk.no + '</b><span class="task-dest">' + esc(tk.dest) + '</span><span class="task-val">' + tk.done + ' / ' + tk.total + ' 辆</span></span>' +
+        '<span class="bar' + barCls + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="task-note">' + esc(tk.note) + '</span>';
+      b.addEventListener('click', function () { jumpToTrack(tk.track, true); });
+      host.appendChild(b);
+    });
+    $('#taskTagTxt').textContent = '在编 ' + active + ' 列';
+    $('#taskFoot').textContent = '今日计划 6 列 · 已完成 ' + (2 + done) + ' 列';
+  }
+
+  /* ================= 右列：异常情报 ================= */
+  function renderAlerts() {
+    var host = $('#alertList'); host.innerHTML = '';
+    var pending = ALERTS.filter(function (a) { return !a.done; });
+    $('#alertCountTxt').textContent = pending.length ? (pending.length + ' 项待处理') : '全部已处理';
+    $('#alertCount').className = 'tag ' + (pending.length ? 'tag--danger' : 'tag--ok');
+    if (!pending.length) {
+      var box = document.createElement('div'); box.className = 'empty';
+      box.innerHTML = '<b>当前无待处理异常</b><p>4 项异常均已派单至站调、车辆段与工务班组，处理结果已写入联锁日志。可点击下方按钮恢复演示异常继续核对处理流程。</p>' +
+        '<button class="btn btn--sm btn--primary" type="button" id="btnResetAlerts">恢复演示异常</button>';
+      host.appendChild(box);
+      $('#btnResetAlerts').addEventListener('click', restoreAlerts);
+      return;
+    }
+    pending.forEach(function (a) {
+      var row = document.createElement('div');
+      row.className = 'alert-row'; row.setAttribute('data-id', a.id); row.setAttribute('tabindex', '0'); row.setAttribute('role', 'button');
+      row.setAttribute('aria-label', a.title + '：' + a.desc + '，点击查看' + (a.track ? '相关股道' : '详情'));
+      row.innerHTML = '<span class="al-lvl ' + a.cls + '">' + a.lvl + '</span>' +
+        '<div class="al-main"><div class="al-top"><b>' + esc(a.title) + '</b><em>' + a.time + '</em></div><p>' + esc(a.desc) + '</p></div>' +
+        '<button class="btn btn--sm al-btn" type="button" data-handle="' + a.id + '">处理</button>';
+      row.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('[data-handle]')) return;
+        if (a.track) jumpToTrack(a.track, true);
+        else toast(a.title + '：' + a.desc);
+      });
+      row.addEventListener('keydown', function (e) {
+        if (e.target !== row) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (a.track) jumpToTrack(a.track, true); else toast(a.title + '：' + a.desc); }
+      });
+      var btn = row.querySelector('[data-handle]');
+      btn.addEventListener('click', function (e) { e.stopPropagation(); handleAlert(a.id); });
+      host.appendChild(row);
+    });
+  }
+  function handleAlert(id) {
+    var a = ALERTS.filter(function (x) { return x.id === id; })[0];
+    if (!a || a.done) return;
+    a.done = true;
+    if (id === 'a1') {
+      var t7 = TRACKS[7];
+      if (t7.train && t7.status === 'over') { t7.status = 'busy'; }
+      var tk7 = TASKS.filter(function (x) { return x.track === 7; })[0];
+      if (tk7 && tk7.st === 'warn') { tk7.st = 'active'; tk7.note = '恢复编组 · 尚差 23 辆'; }
+      logLine('7 道 4112 次恢复编组，超时占用告警关闭', 'ok');
+      renderTasks(); renderOccStrip(); renderPlan(false); updateStrip(); updateHead();
+    } else if (id === 'a2') {
+      logLine('9 道车辆检修已派单车辆段 2 组，预计 11:30 解封', '');
+    } else if (id === 'a3') {
+      logLine('14# 道岔告警已派单工务班组复核，人工锁闭保持', '');
+    } else {
+      logLine('3 号高炉风温波动已通知炼铁工段，维持减风降载', '');
+    }
+    var doneCount = ALERTS.filter(function (x) { return x.done; }).length;
+    var w = 'GD-' + ('0' + (10 + doneCount)).slice(-2);
+    toast('已派单处理：' + a.title + ' · 工单 ' + w);
+    renderAlerts();
+    var next = $('#alertList [data-handle]');
+    if (next) { try { next.focus({ preventScroll: true }); } catch (e) {} } else { var rb = $('#btnResetAlerts'); if (rb) try { rb.focus({ preventScroll: true }); } catch (e2) {} }
+  }
+  function restoreAlerts() {
+    ALERTS.forEach(function (a) { a.done = false; });
+    var t7 = TRACKS[7];
+    if (t7.train && t7.status === 'busy') { t7.status = 'over'; }
+    var tk7 = TASKS.filter(function (x) { return x.track === 7; })[0];
+    if (tk7 && tk7.st === 'active') { tk7.st = 'warn'; tk7.note = '超时 2h14m · 待料缓编'; }
+    renderTasks(); renderAlerts(); renderOccStrip(); renderPlan(false); updateStrip(); updateHead();
+    logLine('演示异常已恢复：4 项待处理', '');
+    toast('已恢复 4 项演示异常');
+  }
+
+  /* ================= 详情抽屉 ================= */
+  var drawer = $('#drawer'), scrim = $('#drawerScrim'), drawerBody = $('#drawerBody'), drawerOpen = false, drawerTrack = null;
+  function actionFor(t) {
+    if (t.status === 'free') return { label: '安排接车', kind: 'plan' };
+    if (t.status === 'maint') return { label: '登记解封', kind: 'release' };
+    if (t.yard === 'arr') return { label: '放行至编组场', kind: 'arr' };
+    if (t.yard === 'marsh') return t.train.done < t.train.cars ? { label: '完成编组', kind: 'marsh-done' } : { label: '转出至出发场', kind: 'marsh-out' };
+    return t.status === 'busy' ? { label: '完成发车', kind: 'dep-out' } : { label: '确认发车', kind: 'dep-out' };
+  }
+  function drawerHtml(t) {
+    var y = YARDS[t.yard], h = '';
+    h += '<div class="d-hero">';
+    if (t.train) h += '<div class="d-no">' + t.train.no + '<small>次</small></div><div class="d-dest"><span>去向 / DESTINATION</span><b>' + esc(t.train.dest) + '</b></div>';
+    else if (t.maint) h += '<div class="d-no">检修封锁<small>' + t.id + '道</small></div><div class="d-dest"><span>作业 / WORK</span><b>轮对更换</b></div>';
+    else h += '<div class="d-no">空闲股道<small>' + t.id + '道</small></div><div class="d-dest"><span>用途 / USE</span><b>' + esc(t.note) + '</b></div>';
+    h += '</div>';
+    h += '<div class="d-tags"><span class="tag ' + statusTagCls(t.status) + '"><i aria-hidden="true"></i>' + statusLabel(t.status) + '</span>' +
+      '<span class="tag tag--steel">' + y.name + ' · ' + t.id + '道</span>' +
+      '<span class="tag tag--steel">' + y.type + ' · ' + t.len + ' m</span></div>';
+    if (t.train) {
+      var tr = t.train, pct = Math.round(tr.done / tr.cars * 100);
+      h += '<div class="kv">' +
+        '<div><span>车次号</span><b>' + tr.no + ' 次</b></div>' +
+        '<div><span>载重</span><b>' + fmt(tr.load) + ' t</b></div>' +
+        '<div><span>编组辆数</span><b>' + tr.cars + ' 辆</b></div>' +
+        '<div><span>货种</span><b>' + esc(tr.cargo) + '</b></div>' +
+        '<div><span>机车</span><b>' + tr.loco + '</b></div>' +
+        '<div><span>来源</span><b>' + esc(tr.from) + '</b></div>' +
+        '<div><span>占用时长</span><b>' + fmtMin(tr.occMin) + '</b></div>' +
+        '<div><span>' + tr.timeLabel + '</span><b>' + tr.time + '</b></div>' +
+        '</div>';
+      var pLabel = t.yard === 'marsh' ? (tr.done < tr.cars ? '编组进度' : '编组完成') : (t.yard === 'dep' ? (t.status === 'busy' ? '发车出清进度' : '待发准备') : '到达列检进度');
+      h += '<div class="d-block"><div class="d-block-top"><span>' + pLabel + '</span><b>' + tr.done + ' / ' + tr.cars + ' 辆 · ' + pct + '%</b></div>' +
+        '<span class="bar' + (t.status === 'over' ? ' is-alert' : (t.status === 'busy' ? ' is-acc' : (t.status === 'occ' && t.yard === 'arr' ? ' is-ok' : ''))) + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span></div>';
+      h += '<div class="d-timeline"><h4>作业节点 // OPERATION TIMELINE</h4><ul>';
+      (tr.tl || []).forEach(function (x) { h += '<li><span class="ts">' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></li>'; });
+      h += '</ul></div>';
+      h += '<p class="d-note">' + esc(tr.note) + '</p>';
+    } else if (t.maint) {
+      var m = t.maint;
+      h += '<div class="kv">' +
+        '<div><span>封锁股道</span><b>' + t.id + '道 · ' + y.name + '</b></div>' +
+        '<div><span>作业内容</span><b>' + esc(m.title) + '</b></div>' +
+        '<div><span>作业班组</span><b>' + esc(m.team) + '</b></div>' +
+        '<div><span>预计解封</span><b>' + m.until + '</b></div>' +
+        '</div>';
+      h += '<p class="d-note">' + esc(m.detail) + '</p>';
+      h += '<div class="d-timeline"><h4>封锁记录 // BLOCKAGE LOG</h4><ul>' +
+        '<li><span class="ts">08:48</span><span>列检发现 K-2217 轮对磨耗超限，申请封锁 9 道</span></li>' +
+        '<li><span class="ts">08:56</span><span>站调批准封锁，9 道两端设置防护信号</span></li>' +
+        '<li><span class="ts">09:05</span><span>车辆段 2 组进场，开始更换轮对</span></li>' +
+        '</ul></div>';
+    } else {
+      h += '<div class="kv">' +
+        '<div><span>股道编号</span><b>' + t.id + '道</b></div>' +
+        '<div><span>所属场区</span><b>' + y.name + ' · ' + y.type + '</b></div>' +
+        '<div><span>有效长度</span><b>' + t.len + ' m</b></div>' +
+        '<div><span>当前状态</span><b>空闲 · ' + esc(t.note) + '</b></div>' +
+        '</div>';
+      h += '<p class="d-note">该股道当前无车列占用，' + (t.yard === 'marsh' ? '可用于编组新到达车列，下一编组任务由站调在下达编组计划时分配。' : '可安排接车或发车，下一车次由站调在下达编组计划时分配。') + '</p>';
+    }
+    return h;
+  }
+  function openDrawer(id) {
+    var t = TRACKS[id];
+    if (!t) return;
+    drawerTrack = id;
+    var y = YARDS[t.yard];
+    $('#drawerTitle').textContent = t.train ? ('车次 ' + t.train.no + ' 次') : (t.maint ? '检修封锁单' : '股道信息');
+    $('#drawerSub').textContent = 'NHM-U04 / ' + y.name + ' / ' + id + '道';
+    drawerBody.innerHTML = drawerHtml(t);
+    drawerBody.scrollTop = 0;
+    var act = actionFor(t);
+    $('#btnDrawerAct').textContent = act.label;
+    $('#btnDrawerAct').setAttribute('data-act', act.kind);
+    drawer.classList.add('is-open'); scrim.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerOpen = true;
+    hideTip();
+    setTimeout(function () { if (drawerOpen) { try { $('#btnDrawerClose').focus(); } catch (e) {} } }, 40);
+  }
+  function closeDrawer(skipFocus) {
+    if (!drawerOpen) return;
+    drawerOpen = false;
+    drawer.classList.remove('is-open'); scrim.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (skipFocus) return;
+    var target = null;
+    if (drawerTrack) target = planSvg.querySelector('.trk[data-id="' + drawerTrack + '"]');
+    if (!target) target = $('#btnOpenTrain');
+    setTimeout(function () {
+      if (target) { try { target.focus({ preventScroll: true }); } catch (e) {} }
+    }, reduceMotion.matches ? 0 : 80);
+  }
+  function afterChange(id) {
+    state.selected = id;
+    closeDrawer(true);
+    renderYards(); renderOccStrip(); renderPlan(true); updateStrip(); updateHead(); renderTasks(); renderAlerts();
+  }
+  function doAction() {
+    var id = drawerTrack, t = TRACKS[id];
+    if (!t) return;
+    var act = actionFor(t), tr = t.train;
+    if (act.kind === 'plan') {
+      toast('已提交接车计划：' + id + '道 · 预计 09:52 接入 2132 次');
+      logLine('接车计划已提交 · ' + id + '道 · 2132 次预计 09:52 接入', '');
+      closeDrawer();
+      return;
+    }
+    if (act.kind === 'release') {
+      t.status = 'free'; t.maint = null; t.note = '可编组';
+      var a2 = ALERTS.filter(function (x) { return x.id === 'a2'; })[0];
+      if (a2 && !a2.done) { a2.done = true; }
+      logLine(id + '道检修解封，车辆段移交站调', 'ok');
+      toast(id + '道已解封 · 车辆段移交站调');
+      afterChange(id);
+      return;
+    }
+    if (act.kind === 'arr') {
+      var noA = tr.no;
+      t.status = 'free'; t.train = null; t.note = '可接车';
+      logLine(noA + ' 次放行至编组场，' + id + '道腾空', 'ok');
+      toast(noA + ' 次已放行至编组场 · ' + id + '道腾空');
+      afterChange(id);
+      return;
+    }
+    if (act.kind === 'marsh-done') {
+      tr.done = tr.cars; t.status = 'occ';
+      var tk = TASKS.filter(function (x) { return x.track === id; })[0];
+      if (tk) { tk.done = tk.total; tk.st = 'ready'; tk.note = '编组完成 · 待挂机车'; }
+      logLine(tr.no + ' 次编组完成 · ' + tr.cars + ' 辆，等待挂运', 'ok');
+      toast(tr.no + ' 次编组完成 · ' + tr.cars + ' 辆 · 待挂机车');
+      afterChange(id);
+      return;
+    }
+    if (act.kind === 'marsh-out') {
+      var noM = tr.no;
+      t.status = 'free'; t.train = null; t.note = '可编组';
+      var tk2 = TASKS.filter(function (x) { return x.track === id; })[0];
+      if (tk2) { tk2.st = 'done'; tk2.note = '已转出至出发场'; }
+      logLine(noM + ' 次转出至出发场，' + id + '道腾空', 'ok');
+      toast(noM + ' 次已转出至出发场 · ' + id + '道腾空');
+      afterChange(id);
+      return;
+    }
+    if (act.kind === 'dep-out') {
+      var noD = tr.no, destD = tr.dest, wasBusy = t.status === 'busy';
+      t.status = 'free'; t.train = null; t.note = '可安排发车';
+      var tk3 = TASKS.filter(function (x) { return x.track === id; })[0];
+      if (tk3) { tk3.st = 'done'; tk3.note = '已发车 · 开往 ' + destD; }
+      logLine(noD + ' 次' + (wasBusy ? '发车完成，车列出清' : '发车，开往 ' + destD) + '，' + id + '道腾空', 'ok');
+      toast(noD + ' 次已发车 · 开往 ' + destD + ' · ' + id + '道腾空');
+      afterChange(id);
+    }
+  }
+  $('#btnOpenTrain').addEventListener('click', function () { openDrawer(state.selected); });
+  $('#btnDrawerAct').addEventListener('click', doAction);
+  $('#btnDrawerDoc').addEventListener('click', function () {
+    var t = TRACKS[drawerTrack];
+    if (!t) return;
+    toast(t.train ? ('运单已打印：' + t.train.no + ' 次 · 载重 ' + fmt(t.train.load) + ' t · 去向 ' + t.train.dest) : ('已打印股道单：' + t.id + '道 · ' + YARDS[t.yard].name));
+  });
+  $('#btnDrawerClose').addEventListener('click', function () { closeDrawer(); });
+  $('#btnDrawerClose2').addEventListener('click', function () { closeDrawer(); });
+  scrim.addEventListener('click', function () { closeDrawer(); });
+  function trapTab(container, e) {
+    var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', container).filter(function (el) {
+      return !el.disabled && el.getClientRects().length > 0;
+    });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === container)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!bootEl.hidden && !bootDone) { e.preventDefault(); finishBoot(false); return; }
+    if (drawerOpen) {
+      if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+      if (e.key === 'Tab') { trapTab(drawer, e); }
+    }
+  });
+
+  /* ================= 场区切换 / 编组方向 / 重置 ================= */
+  $$('#yardSeg button').forEach(function (b) {
+    b.addEventListener('click', function () { switchYard(b.getAttribute('data-yard')); });
+  });
+  $('#btnDir').addEventListener('click', function () {
+    state.dir = state.dir === 'fwd' ? 'rev' : 'fwd';
+    renderPlan(false); updateHead();
+    if (state.dir === 'rev') {
+      logLine('编组方向切换：反向编组（左端编组）', '');
+      toast('编组方向已切换：反向编组（左端）');
+    } else {
+      logLine('编组方向切换：正向编组（右端编组）', '');
+      toast('编组方向已切换：正向编组（右端）');
+    }
+  });
+  $('#btnResetYard').addEventListener('click', function () {
+    TRACKS = JSON.parse(JSON.stringify(TRACKS_INIT));
+    TASKS = JSON.parse(JSON.stringify(TASKS_INIT));
+    ALERTS = JSON.parse(JSON.stringify(ALERTS_INIT));
+    state.yard = 'arr'; state.selected = 1; state.trunk = null; state.dir = 'fwd';
+    closeDrawer(true);
+    renderAll(true);
+    logLine('站场演示数据已重置 · 12 道 / 9 列车列', 'ok');
+    toast('站场演示数据已重置 · 12 道 / 9 列车列');
+  });
+
+  /* ================= 联锁日志：巡检 / 断链 / 恢复 ================= */
+  function updateLink() {
+    $('#liveDot').classList.toggle('is-off', state.linkDown);
+    $('#linkText').textContent = state.linkDown ? '站场联锁中断' : '站场联锁在线';
+    $('#logTagTxt').textContent = state.linkDown ? '中断' : '在线';
+    $('#logTag').className = 'tag ' + (state.linkDown ? 'tag--danger' : 'tag--ok');
+  }
+  function restoreLog() {
+    if (!state.linkDown) return;
+    state.linkDown = false;
+    logErr.hidden = true; logBox.hidden = false;
+    updateLink();
+    logLine('联锁链路恢复，日志采集继续', 'ok');
+    toast('联锁链路已恢复 · 站场数据同步正常');
+  }
+  $('#btnPatrol').addEventListener('click', function () {
+    if (state.linkDown) { toast('联锁链路中断，无法记录巡检，请先重试联锁'); return; }
+    logLine('甲班巡检完成 · 12 道股道、36 组道岔状态正常', 'ok');
+    toast('巡检记录已写入联锁日志');
+  });
+  $('#btnSimErr').addEventListener('click', function () {
+    if (state.linkDown) return;
+    state.linkDown = true;
+    logErr.hidden = false; logBox.hidden = true;
+    updateLink();
+    toast('联锁网关响应超时 · 已切换至错误提示');
+  });
+  $('#btnRetryLog').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true; btn.textContent = '重试中…';
+    setTimeout(function () {
+      btn.disabled = false; btn.textContent = '重试联锁';
+      restoreLog();
+    }, reduceMotion.matches ? 80 : 700);
+  });
+  $('#btnRestoreLog').addEventListener('click', restoreLog);
+
+  /* ================= 顶栏与标题行操作 ================= */
+  $('#btnAmb').addEventListener('click', function () {
+    var off = document.body.classList.toggle('ambient-off');
+    this.setAttribute('aria-pressed', off ? 'false' : 'true');
+    $('#ambTxt').textContent = off ? '氛围 关' : '氛围 开';
+  });
+  $('#btnRefresh').addEventListener('click', function () {
+    if (state.refreshing) return;
+    state.refreshing = true;
+    var btn = this;
+    btn.classList.add('is-busy'); btn.disabled = true;
+    $('#btnRefreshTxt').textContent = '同步中…';
+    setTimeout(function () {
+      state.refreshing = false;
+      btn.classList.remove('is-busy'); btn.disabled = false;
+      $('#btnRefreshTxt').textContent = '刷新数据';
+      var d = new Date(), t = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      $('#syncNote').textContent = t; $('#stSync').textContent = t;
+      $$('.ro').forEach(function (ro) {
+        ro.classList.remove('is-flash'); void ro.offsetWidth; ro.classList.add('is-flash');
+      });
+      setTimeout(function () { $$('.ro').forEach(function (ro) { ro.classList.remove('is-flash'); }); }, 460);
+      var st = occStats();
+      logLine('调度数据已同步 · 股道占用 ' + st.occ + '/12 · 在站 9 列车列', 'ok');
+      toast('站场数据已刷新 · 12 道 · 9 列车列 · 占用 ' + st.occ + '/12');
+    }, reduceMotion.matches ? 80 : 720);
+  });
+  $('#btnExport').addEventListener('click', function () { toast('调度日报已导出 · NHM-U04_20261225.csv'); });
+  $('#btnPlan').addEventListener('click', function () {
+    logLine('编组计划已下发 · 4102 / 4106 / 4112 / 5104 · 军运优先', 'ok');
+    toast('编组计划已下发：4 列 · 已同步至站调与车辆段');
+  });
+
+  /* ================= 初始化 ================= */
+  renderAll(false);
+  tickClock();
+  var skipBoot = document.documentElement.classList.contains('skip-boot') || reduceMotion.matches;
+  if (skipBoot) {
+    bootDone = true;
+    bootEl.hidden = true;
+    onEnter();
+  } else {
+    startBoot();
+  }
+})();
+</script>
+
+<script id="ak-ui-p0">
+/* ===== P0 精修层 B：右栏重排 + 日志折叠 + 演示设置弹层（渐进增强，无依赖） ===== */
+(function () {
+  var CFG = { rc: ".col-rail" };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function kids(el, sel) {
+    var out = [], i, c;
+    for (i = 0; i < el.children.length; i++) { c = el.children[i]; if (c.matches && c.matches(sel)) out.push(c); }
+    return out;
+  }
+
+  /* 1) 右栏：告警置顶 → 当前任务 → 日志（默认折叠） */
+  (function () {
+    var rc = CFG.rc ? $(CFG.rc) : null;
+    if (!rc) return;
+    var panels = kids(rc, ".panel");
+    if (panels.length < 2) return;
+    var alerts = [], logs = [], tasks = [];
+    panels.forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (/异常|告警/.test(title)) { alerts.push(p); p.classList.add("rc-alerts"); }
+      else if (/日志/.test(title)) { logs.push(p); p.classList.add("rc-log"); }
+      else { tasks.push(p); }
+    });
+    if (!alerts.length && !logs.length) return;
+    alerts.concat(tasks, logs).forEach(function (p) { rc.appendChild(p); });
+    rc.classList.add("rc-flow");
+    /* 日志默认折叠：右栏的 + 其他栏（如左栏底部）的日志面板一并处理 */
+    $$(".panel").forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (!/日志|签章校验/.test(title) || p.classList.contains("rc-folded")) return;
+      var head = p.querySelector(":scope > .panel-head, :scope > .ph, :scope > header");
+      if (!head) return;
+      p.classList.add("rc-folded");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rc-fold-btn"; btn.textContent = "展开日志";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var folded = p.classList.toggle("rc-folded");
+        btn.setAttribute("aria-expanded", String(!folded));
+        btn.textContent = folded ? "展开日志" : "收起日志";
+      });
+      head.appendChild(btn);
+    });
+  })();
+
+  /* 2) 演示设置弹层：氛围 / 重播加载 / 设计说明 */
+  (function () {
+    var replay = $("#btnReplayBoot");
+    var amb = $("#btnAmbient") || $("#btnAmb");
+    if (!replay && !amb) return;
+    var host = (replay || amb).parentElement;
+    var wrap = document.createElement("div"); wrap.className = "demo-set";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "demo-btn"; btn.textContent = "演示设置";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    var pop = document.createElement("div"); pop.className = "demo-pop"; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "演示设置");
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    host.insertBefore(wrap, replay || amb);
+    function addRow(k, el) {
+      var r = document.createElement("div"); r.className = "demo-row";
+      var s = document.createElement("span"); s.className = "demo-k"; s.textContent = k;
+      r.appendChild(s); if (el) { el.classList.add("demo-ctl"); r.appendChild(el); }
+      pop.appendChild(r);
+    }
+    if (amb) addRow("氛围特效", amb);
+    if (replay) addRow("开场序列", replay);
+    var note = null, spans = $$("span");
+    for (var i = 0; i < spans.length; i++) {
+      var par = spans[i].parentElement;
+      var pc = par ? (par.className || "") + " " + par.tagName : "";
+      if (/foot/i.test(pc) && /PV 帧实测|证据标注/.test(spans[i].textContent || "")) { note = spans[i]; break; }
+    }
+    if (note) {
+      note.classList.add("demo-note");
+      var t = document.createElement("div"); t.className = "demo-note-t"; t.textContent = "设计说明 / 证据标注";
+      pop.appendChild(t); pop.appendChild(note);
+    }
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+})();
+</script>
+</body>
+</html>

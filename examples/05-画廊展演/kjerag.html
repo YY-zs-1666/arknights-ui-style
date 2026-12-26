@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/谢拉格/kjerag-05-ski-resort.webp">
+<title>雪线之上 · 谢拉格山地影像与寺院文化展</title>
+<meta name="description" content="谢拉格山地文旅局当季特展：雪山摄影、寺院文化与缆车铁路影像目录。演示页面，数据为虚构演示用途。">
+<style>
+/* ============================================================
+   雪线之上 · 雪山摄影展 / 目的地影像与寺院文化展（媒体 / 画廊页 gallery · system 强度 · 浅色）
+   阵营皮肤：谢拉格 kjerag（雪白 + 板岩蓝 + 暖铜 · 古典衬线）
+   配色证据：阵营 PV 帧实测（非实机 UI）；动效时长：推断值
+   token 块复制自 assets/tokens.css 与 assets/factions.css
+   ============================================================ */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-500:#4EAC72;--ak-orange-500:#F79A00;
+  --ak-bg-scrim:rgba(11,11,13,.78);--ak-border-strong:var(--ak-ink-700);--ak-text-muted:var(--ak-gray-400);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:.14em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-btn-h:36px;--ak-btn-h-lg:44px;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);--ak-ease-mech:cubic-bezier(.7,0,.2,1);
+  --ak-dur-row:320ms;--ak-dur-row-step:38ms;--ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;
+}
+/* ---------- Layer 2 阵营皮肤：谢拉格（factions.css 同源块 + 页面语义） ---------- */
+body[data-ak-faction="kjerag"]{
+  --ak-bg-page:#EFECE6;--ak-bg-page-dark:#141A1F;--ak-bg-panel:#FAF8F3;--ak-bg-panel-dark:#1F262D;--ak-bg-glass:rgba(20,26,31,.78);
+  --ak-text-primary:#1A2026;--ak-text-secondary:#6B7076;--ak-text-inverse:#F5F3EE;--ak-text-inverse-muted:#BCBEC0;
+  --ak-border-hairline:rgba(26,32,38,.14);--ak-border-inverse:rgba(245,243,238,.22);
+  --ak-accent:#A8642A;--ak-accent-strong:#834C1D;--ak-accent-deep:#633816;--ak-accent-soft:rgba(190,130,75,.16);--ak-accent-contrast:#FFFFFF;
+  --ak-font-display:var(--ak-font-serif);
+  --bg:var(--ak-bg-page);--panel:var(--ak-bg-panel);--plate-2:var(--ak-paper-0);
+  --ink:var(--ak-text-primary);--ink-2:var(--ak-gray-600);--ink-3:rgba(26,32,38,.5);
+  --line:var(--ak-border-hairline);--line-2:rgba(26,32,38,.28);
+  --acc:var(--ak-accent);--acc-strong:var(--ak-accent-strong);--acc-deep:var(--ak-accent-deep);--acc-soft:var(--ak-accent-soft);--acc-contrast:var(--ak-accent-contrast);
+  --slate:rgba(43,54,63,.82);--slate-soft:rgba(43,54,63,.1);
+  --film:var(--ak-bg-panel-dark);--film-ink:var(--ak-text-inverse);
+  --nav-h:48px;--pad:clamp(16px,3vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);
+  background-image:radial-gradient(ellipse 60% 36% at 82% 0%,rgba(43,54,63,.1),transparent 62%),linear-gradient(90deg,var(--slate-soft) 1px,transparent 1px),linear-gradient(var(--slate-soft) 1px,transparent 1px);
+  background-size:auto,96px 96px,96px 96px;
+  font-family:var(--ak-font-sans);font-size:var(--ak-text-body);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::selection{background:var(--acc);color:var(--acc-contrast)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;z-index:130;padding:12px 16px;background:var(--acc);color:var(--acc-contrast);font-weight:700}
+.skip:focus{left:8px;top:8px}
+.wrap{width:min(1360px,calc(100% - var(--pad) * 2));margin:0 auto}
+.micro{font-family:var(--ak-font-condensed);font-size:var(--ak-text-micro);font-weight:600;letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--ink-2)}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:0;font-size:var(--ak-text-body);font-weight:700;letter-spacing:.02em;cursor:pointer;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--acc);color:var(--acc-contrast)}
+.btn--primary:hover{background:var(--acc-strong)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{border-color:var(--acc);color:var(--acc-strong)}
+.btn--sm{min-height:36px;padding:0 14px;font-size:13px}
+.btn[disabled]{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2);cursor:not-allowed;transform:none}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;background:var(--ak-bg-page-dark);color:var(--film-ink);border-bottom:1px solid var(--ak-border-inverse)}
+.tb-btn{width:44px;height:100%;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-right:1px solid var(--ak-border-inverse);color:inherit;
+  transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.tb-btn:hover{background:var(--ak-bg-panel-dark)}
+.tb-btn:active{transform:translateY(1px)}
+.tb-btn--text{width:auto;padding:0 14px;font-size:13px;font-weight:700;white-space:nowrap;border-right:0;border-left:1px solid var(--ak-border-inverse)}
+.tb-title{display:flex;align-items:baseline;gap:10px;margin-left:var(--ak-space-4);min-width:0}
+.tb-title__zh{font-family:var(--ak-font-display);font-size:16px;font-weight:700;white-space:nowrap}
+.tb-title__en{font-family:var(--ak-font-condensed);font-size:var(--ak-text-micro);letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--ak-text-inverse-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-spacer{flex:1}
+.tb-actions{display:flex;align-items:center;gap:var(--ak-space-2);padding-right:var(--ak-space-2)}
+.tb-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:11px;color:var(--ak-text-inverse-muted);white-space:nowrap}
+.tb-tag i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+
+/* ---------- 首屏 ---------- */
+.pagehead{position:relative;padding:calc(var(--nav-h) + var(--ak-space-10)) 0 var(--ak-space-8);border-bottom:1px solid var(--line);overflow:hidden}
+.pagehead::before{content:"";position:absolute;right:0;bottom:0;width:clamp(280px,36vw,520px);height:clamp(160px,20vw,280px);pointer-events:none;opacity:.85;
+  background:linear-gradient(to top,var(--slate-soft),transparent);clip-path:polygon(0 100%,14% 62%,24% 76%,40% 26%,52% 58%,64% 38%,78% 72%,90% 50%,100% 82%,100% 100%)}
+.pagehead::after{content:"";position:absolute;right:clamp(80px,12vw,200px);top:calc(var(--nav-h) + 56px);width:44px;height:44px;border:1px solid var(--acc);border-radius:50%;pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--ak-font-condensed);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-strong)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+.pagehead__title{margin-top:var(--ak-space-3);font-family:var(--ak-font-display);font-size:clamp(40px,5.2vw,68px);font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.pagehead__en{margin-top:var(--ak-space-3);font-family:var(--ak-font-condensed);font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.pagehead__lede{max-width:58ch;margin-top:var(--ak-space-4);font-size:15px;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ak-space-4);margin-top:var(--ak-space-8);max-width:860px}
+.stat{position:relative;padding:var(--ak-space-4) var(--ak-space-5);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ak-slate,var(--slate));box-shadow:var(--ak-shadow-hard)}
+.stat:nth-child(2){border-left-color:var(--acc)}
+.stat:nth-child(3){border-left-color:var(--slate)}
+.stat__k{font-size:var(--ak-text-caption);color:var(--ink-2)}
+.stat__v{margin-top:var(--ak-space-1);font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums;font-size:clamp(36px,4vw,48px);font-weight:700;line-height:1.05;color:var(--ink)}
+.stat__v .unit{margin-left:6px;font-family:var(--ak-font-sans);font-size:var(--ak-text-caption);font-weight:600;color:var(--ink-2)}
+.stat__n{margin-top:var(--ak-space-1);font-size:11px;color:var(--ink-3)}
+
+/* ---------- 筛选工具条 ---------- */
+.toolbar{position:relative;z-index:5;border-bottom:1px solid var(--line);background:var(--panel)}
+.toolbar__in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ak-space-3);padding:var(--ak-space-4) 0}
+.search{position:relative;display:flex;align-items:center;flex:1 1 280px;min-width:0}
+.search__ic{position:absolute;left:12px;color:var(--ink-3);pointer-events:none}
+.input{width:100%;height:var(--ak-btn-h-lg);padding:0 12px 0 40px;border:1px solid var(--line-2);border-radius:0;background:var(--plate-2);color:var(--ink);font-size:var(--ak-text-body);transition:border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--ak-space-2)}
+.chip{height:var(--ak-btn-h);padding:0 14px;border:1px solid var(--line-2);border-radius:0;background:transparent;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;
+  transition:background-color 180ms var(--ak-ease-snap),color 180ms var(--ak-ease-snap),border-color 180ms var(--ak-ease-snap),transform var(--ak-dur-fast) var(--ak-ease-snap)}
+.chip:hover{transform:translateY(-2px);border-color:var(--acc)}
+.chip:active{transform:translateY(1px)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-contrast);font-weight:700}
+.seg{position:relative;display:inline-flex;border:1px solid var(--line-2);background:transparent}
+.seg__thumb{position:absolute;top:0;bottom:0;left:0;width:calc(100% / var(--n,2));background:var(--slate);transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--ak-dur-base) var(--ak-ease-snap);overflow:hidden}
+.seg__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(245,243,238,.35),transparent);transform:translateX(-101%)}
+.seg.is-switching .seg__thumb::after{animation:segSweep 280ms var(--ak-ease-mech)}
+@keyframes segSweep{to{transform:translateX(101%)}}
+.seg__opt{position:relative;z-index:1;flex:1 1 0;min-width:0;height:var(--ak-btn-h);padding:0 14px;border:0;background:transparent;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg__opt.is-active{color:var(--film-ink);font-weight:700}
+.toolbar__row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ak-space-3)}
+.count{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ak-space-3);padding-top:var(--ak-space-1);font-size:var(--ak-text-caption);color:var(--ink-2)}
+.count strong{color:var(--ink);font-family:var(--ak-font-mono);font-size:15px}
+.count__reset{margin-left:auto;min-height:32px;padding:0 12px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-size:12px;font-weight:600;cursor:pointer;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.count__reset:hover{border-color:var(--acc);color:var(--acc-strong)}
+.count__reset[disabled]{opacity:.4;cursor:not-allowed}
+
+/* ---------- 图版网格 ---------- */
+.grid-sec{padding:var(--ak-space-8) 0 var(--ak-space-12)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ak-space-4);margin-bottom:var(--ak-space-5)}
+.sec-head__t{font-family:var(--ak-font-display);font-size:var(--ak-text-heading);font-weight:700}
+.sec-head__t small{display:block;margin-top:2px;font-family:var(--ak-font-condensed);font-size:var(--ak-text-micro);font-weight:600;letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ak-space-4)}
+.card{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:0;background:var(--panel);box-shadow:var(--ak-shadow-hard);text-align:left;color:var(--ink);overflow:hidden;
+  transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-base) var(--ak-ease-snap)}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card:active{transform:translateY(1px)}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card__media{position:relative;display:block;aspect-ratio:4/3;background:linear-gradient(165deg,var(--film),var(--ak-bg-page-dark));color:var(--film-ink);border-bottom:1px solid var(--line);overflow:hidden}
+.card__media::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(245,243,238,.14) 1px,transparent 1px);background-size:16px 16px;pointer-events:none;opacity:.6}
+.card__media::after{content:"";position:absolute;left:10px;bottom:10px;width:16px;height:16px;border-left:1px solid var(--acc);border-bottom:1px solid var(--acc)}
+.card .plate{position:absolute;inset:9% 8% 8% 8%;width:84%;height:83%}
+.card__body{display:flex;flex-direction:column;gap:4px;padding:var(--ak-space-4)}
+.card__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card__no{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--acc-strong)}
+.card__cat{padding:1px 6px;border:1px solid var(--line-2);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--ink-2)}
+.card__title{font-family:var(--ak-font-display);font-size:17px;font-weight:700;line-height:1.3;text-wrap:balance}
+.card__en{font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.card__meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.card__meta .yr{font-family:var(--ak-font-mono);font-weight:600;color:var(--ink)}
+.card__meta .alt{font-family:var(--ak-font-mono);font-size:11px;color:var(--acc-strong)}
+.grid.is-stagger .card{animation:cardCome var(--ak-dur-row) var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step))}
+@keyframes cardCome{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 图版 SVG 笔画（深底雪线风格） */
+.plate svg{width:100%;height:100%}
+.p-line{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+.p-thin{fill:none;stroke:currentColor;stroke-width:1;opacity:.62;vector-effect:non-scaling-stroke}
+.p-dash{stroke-dasharray:4 6}
+.p-acc{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.p-accf{fill:var(--acc);stroke:none}
+.p-soft{fill:none;stroke:currentColor;stroke-width:1;opacity:.26;vector-effect:non-scaling-stroke}
+.p-text{font-family:var(--ak-font-mono);font-size:12px;fill:currentColor;letter-spacing:.08em}
+
+/* ---------- 空态 ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ak-space-3);padding:var(--ak-space-12) var(--ak-space-6);border:1px dashed var(--line-2);background:var(--panel);text-align:center}
+.empty svg{width:56px;height:56px;stroke:var(--acc);fill:none;stroke-width:1.5}
+.empty__t{font-family:var(--ak-font-display);font-size:20px;font-weight:700}
+.empty__d{max-width:46ch;font-size:13px;color:var(--ink-2)}
+.empty__d b{color:var(--ink);font-weight:700}
+
+/* ---------- 详情弹窗 ---------- */
+.dlg-wrap{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--ak-bg-scrim)}
+.dlg-wrap.is-opening{animation:fadeIn 200ms linear both}
+.dlg-wrap.is-closing{animation:fadeOut 160ms linear both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+.dlg{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);width:min(1020px,100%);max-height:min(88vh,760px);background:var(--panel);border:1px solid var(--line-2);box-shadow:10px 10px 0 var(--ak-bg-page-dark);overflow:hidden}
+.dlg-wrap.is-opening .dlg{animation:dlgIn var(--ak-dur-dialog-in) var(--ak-ease-mech) both}
+.dlg-wrap.is-closing .dlg{animation:dlgOut var(--ak-dur-dialog-out) var(--ak-ease-mech) both}
+@keyframes dlgIn{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes dlgOut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.dlg__media{position:relative;display:flex;align-items:center;justify-content:center;padding:var(--ak-space-8) var(--ak-space-6);background:linear-gradient(165deg,var(--film),var(--ak-bg-page-dark));border-right:1px solid var(--line);color:var(--film-ink);min-height:320px;overflow:hidden}
+.dlg__media::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(245,243,238,.14) 1px,transparent 1px);background-size:18px 18px;pointer-events:none;opacity:.6}
+.dlg__media .plate{position:relative;width:min(100%,440px);aspect-ratio:4/3}
+.dlg__fig{position:absolute;left:var(--ak-space-4);bottom:var(--ak-space-3);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--ak-text-inverse-muted)}
+.dlg__no{position:absolute;right:var(--ak-space-4);bottom:var(--ak-space-3);font-family:var(--ak-font-mono);font-size:12px;letter-spacing:.1em;color:var(--acc)}
+.dlg__side{display:flex;flex-direction:column;min-height:0}
+.dlg__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--ak-space-5);border-bottom:1px solid var(--line);background:var(--ak-bg-page-dark);color:var(--film-ink)}
+.dlg__kicker{font-family:var(--ak-font-condensed);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.dlg__close{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ak-border-inverse);background:transparent;color:inherit;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.dlg__close:hover{border-color:var(--acc);color:var(--acc)}
+.dlg__body{padding:var(--ak-space-5);overflow-y:auto}
+.dlg__title{font-family:var(--ak-font-display);font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.2}
+.dlg__en{margin-top:6px;font-family:var(--ak-font-condensed);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--ak-space-4);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.fields div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fields dt{font-size:10px;letter-spacing:.08em;color:var(--ink-3);font-weight:600}
+.fields dd{font-size:13px;font-weight:600;word-break:break-word}
+.fields dd.mono{font-size:12px;letter-spacing:.04em}
+.fields dd.hi{color:var(--acc-strong)}
+.dlg__desc{margin-top:var(--ak-space-4);font-size:14px;line-height:1.75;color:var(--ink-2)}
+.dlg__desc b{color:var(--ink);font-weight:700}
+.dlg__foot{display:flex;align-items:center;gap:var(--ak-space-2);padding:12px var(--ak-space-5);border-top:1px solid var(--line);background:var(--bg)}
+.dlg__pos{margin-right:auto;font-family:var(--ak-font-mono);font-size:12px;color:var(--ink-2)}
+
+/* ---------- 提示条 ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:190;transform:translateX(-50%);padding:10px 18px;background:var(--ak-bg-page-dark);color:var(--film-ink);font-size:13px;font-weight:700;box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none}
+.toast.is-show{visibility:visible;animation:toastIn 280ms var(--ak-ease-mech) both}
+@keyframes toastIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line);background:var(--ak-bg-page-dark);color:var(--ak-text-inverse-muted)}
+.foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ak-space-3);padding:var(--ak-space-6) 0;font-size:12px}
+.foot__brand{font-family:var(--ak-font-display);font-size:14px;font-weight:700;color:var(--film-ink)}
+.foot__ev{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.04em}
+
+/* ---------- 入场序列 ---------- */
+.rv{opacity:0;transform:translateY(6px)}
+body.is-ready .rv{animation:rvIn 520ms var(--ak-ease-out) both;animation-delay:calc(var(--i,0) * 80ms)}
+@keyframes rvIn{to{opacity:1;transform:none}}
+
+/* ---------- 加载动画：等高线山体 + 索道缆车爬升 + 雪花 + 雪幕自上而下退场 ---------- */
+.boot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--ak-bg-page-dark);color:var(--film-ink);overflow:hidden;
+  clip-path:inset(0 0 0 0);transition:clip-path 520ms var(--ak-ease-mech)}
+.boot.is-out{clip-path:inset(100% 0 0 0)}
+.boot.is-out .boot__in{opacity:0;transition:opacity 220ms linear}
+.boot__scene{position:absolute;inset:0;width:100%;height:100%}
+.boot__scene svg{width:100%;height:100%}
+.boot__flake{transform-origin:600px 60px;animation:flakeSpin 8s linear infinite}
+@keyframes flakeSpin{to{transform:rotate(360deg)}}
+.boot__in{position:relative;z-index:1;width:min(520px,calc(100% - 48px));margin-top:40px;text-align:center}
+.boot__ttl{margin-top:var(--ak-space-2);font-family:var(--ak-font-display);font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.2}
+.boot__alt{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:var(--ak-space-4)}
+.boot__alt .mono{font-size:clamp(44px,6.4vw,64px);font-weight:700;line-height:.95;color:var(--acc)}
+.boot__alt .unit{font-family:var(--ak-font-mono);font-size:13px;color:var(--ak-text-inverse-muted)}
+.boot__stops{display:flex;justify-content:center;gap:14px;margin-top:var(--ak-space-4)}
+.boot__stops i{width:10px;height:10px;border:1px solid var(--ak-border-inverse);border-radius:50%;transition:background-color var(--ak-dur-instant) linear,border-color var(--ak-dur-instant) linear}
+.boot__stops i.is-on{background:var(--acc);border-color:var(--acc)}
+.boot__stage{margin-top:var(--ak-space-3);font-size:var(--ak-text-body);font-weight:700;letter-spacing:.04em}
+.boot__foot{display:flex;align-items:center;gap:var(--ak-space-3);margin-top:var(--ak-space-5);max-width:340px;margin-left:auto;margin-right:auto}
+.boot__prog{flex:1;height:4px;background:rgba(245,243,238,.18);overflow:hidden}
+.boot__prog i{display:block;height:100%;width:0;background:var(--film-ink)}
+.boot__hint{margin-top:var(--ak-space-3);color:var(--ak-text-inverse-muted)}
+.boot .btn--ghost{color:var(--film-ink);border-color:var(--ak-border-inverse)}
+.boot .btn--ghost:hover{border-color:var(--acc);color:var(--acc)}
+
+/* ---------- 背景层：雪场与雪道（展厅顶部氛围底图 · 浅色遮罩配深字 · z-index:0 · 不拦截交互） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:
+  linear-gradient(90deg,var(--slate-soft) 1px,transparent 1px),
+  linear-gradient(var(--slate-soft) 1px,transparent 1px),
+  linear-gradient(180deg,rgba(239,236,230,.06) 0,rgba(239,236,230,.14) 150px,rgba(239,236,230,.9) 268px,rgba(239,236,230,.93) 100%),
+  linear-gradient(100deg,rgba(239,236,230,.97) 0%,rgba(239,236,230,.93) 40%,rgba(239,236,230,.54) 72%,rgba(239,236,230,.28) 100%);
+  background-size:96px 96px,96px 96px,auto,auto}
+main,.foot{position:relative;z-index:1}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dlg{grid-template-columns:minmax(0,1fr);max-height:92vh;overflow-y:auto}
+  .dlg__media{border-right:0;border-bottom:1px solid var(--line);min-height:220px;padding:var(--ak-space-6)}
+  .stat{padding:var(--ak-space-3) var(--ak-space-4)}
+  .pagehead::after{display:none}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .tb-title__en{display:none}
+  .tb-tag{display:none}
+  .seg{width:100%}
+  .seg__opt{padding:0 6px;font-size:12px}
+  .chip,.seg__opt,.btn--sm{min-height:44px;height:44px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .boot__in{margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .boot{display:none}
+  .boot__flake{animation:none}
+  .seg.is-switching .seg__thumb::after{animation:none}
+}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="kjerag">
+<!-- ---------- 背景层：雪场与雪道（展厅顶部氛围底图 · z-index:0 · 装饰性，不拦截交互） ---------- -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/谢拉格/kjerag-05-ski-resort.webp" alt="" decoding="async" fetchpriority="high">
+  <div class="ak-bg__mask"></div>
+</div>
+<a class="skip" href="#main">跳到影像目录</a>
+
+<header class="topbar">
+  <button class="tb-btn" id="btnBack" type="button" aria-label="返回上一页">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+  </button>
+  <button class="tb-btn" id="btnHome" type="button" aria-label="返回展演首页">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg>
+  </button>
+  <div class="tb-title">
+    <span class="tb-title__zh">谢拉格山地文旅局 · 雪山影像馆</span>
+    <span class="tb-title__en">Kjerag Mountain Tourism Board · Photography Gallery</span>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="tb-actions">
+    <span class="tb-tag"><i aria-hidden="true"></i>展期 2026.05 — 2026.09</span>
+    <button class="tb-btn tb-btn--text" id="btnReplay" type="button">重播加载</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="eyebrow rv" style="--i:0">Season Exhibition · Mountain Photography &amp; Monastery Culture</p>
+      <h1 class="pagehead__title rv" style="--i:1">雪线之上</h1>
+      <p class="pagehead__en rv" style="--i:2">Above the Snowline — Kjerag in Twelve Frames</p>
+      <p class="pagehead__lede rv" style="--i:3">本季特展从山地影像馆藏中选出十二幅作品，涵盖雪峰、寺院、索道与山脚小镇四类题材，拍摄海拔自 1 850 米至 4 120 米，呈现雪线内外的四季与日常。</p>
+      <dl class="stats rv" style="--i:4" id="stats">
+        <div class="stat">
+          <dt class="stat__k">在展作品</dt>
+          <dd class="stat__v"><span class="num" data-count="12">12</span><span class="unit">幅</span></dd>
+          <dd class="stat__n">雪峰 4 · 寺院 3 · 缆车铁路 3 · 城镇 2</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__k">最高拍摄海拔</dt>
+          <dd class="stat__v"><span class="num" data-count="4120">4120</span><span class="unit">m</span></dd>
+          <dd class="stat__n">最低测点 1 850 m · 相对高差 2 270 m</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__k">线路与站点</dt>
+          <dd class="stat__v"><span class="num" data-count="6">6</span><span class="unit">条</span></dd>
+          <dd class="stat__n">索道 4 条 · 齿轨铁路 2 条</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="筛选与搜索">
+    <div class="wrap">
+      <div class="toolbar__in">
+        <form class="search" id="searchForm" role="search" novalidate>
+          <svg class="ic search__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>
+          <input class="input" id="q" type="search" placeholder="搜索作品名、编号或拍摄地点" autocomplete="off" aria-label="搜索作品">
+        </form>
+        <div class="toolbar__row">
+          <div class="chips" id="catChips" role="group" aria-label="类别"></div>
+          <div class="seg" id="eraSeg" role="group" aria-label="年份分段" style="--n:4"></div>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-sec" aria-label="影像目录">
+    <div class="wrap">
+      <div class="sec-head rv" style="--i:5">
+        <h2 class="sec-head__t">影像目录<small>Photography Catalogue · 12 Frames</small></h2>
+      </div>
+      <div class="grid" id="grid" aria-busy="false"></div>
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M4 44l14-18 9 11 8-9 17 16z"/><circle cx="40" cy="14" r="6"/><path d="M4 48h48"/></svg>
+        <p class="empty__t">当前筛选下没有作品</p>
+        <p class="empty__d" id="emptyDesc">没有同时符合所选类别、年份与关键词的作品，可清除筛选后查看全部十二幅影像。</p>
+        <button class="btn btn--ghost btn--sm" id="btnClear" type="button">清除筛选</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="foot__brand">谢拉格山地文旅局 · 雪山影像馆</span>
+    <span class="foot__ev">展陈编号 KJ-EX-2026-05 · 配色为阵营 PV 帧实测（非实机 UI）· 动效时长为推断值</span>
+  </div>
+</footer>
+
+<div class="dlg-wrap" id="dlg" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dlg__media">
+      <div class="plate" id="dlgPlate"></div>
+      <span class="dlg__fig" id="dlgFig">FRAME 01 / 12</span>
+      <span class="dlg__no mono" id="dlgNo">KJ-001</span>
+    </div>
+    <div class="dlg__side">
+      <div class="dlg__head">
+        <span class="dlg__kicker" id="dlgKicker">Mountain Photography</span>
+        <button class="dlg__close" id="dlgClose" type="button" aria-label="关闭详情">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="dlg__body">
+        <h3 class="dlg__title" id="dlgTitle"></h3>
+        <p class="dlg__en" id="dlgEn"></p>
+        <dl class="fields" id="dlgFields"></dl>
+        <p class="dlg__desc" id="dlgDesc"></p>
+      </div>
+      <div class="dlg__foot">
+        <span class="dlg__pos" id="dlgPos">01 / 12</span>
+        <button class="btn btn--ghost btn--sm" id="dlgPrev" type="button">上一幅</button>
+        <button class="btn btn--ghost btn--sm" id="dlgNext" type="button">下一幅</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="正在载入影像目录">
+  <div class="boot__scene" aria-hidden="true">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
+      <g opacity=".5">
+        <path class="p-thin" d="M0 330L120 210l70 50 90-110 80 96 70-52 110 100 80-66 100 92 80-40v120H0z"/>
+        <path class="p-soft" d="M40 360L150 250l60 44 80-96 74 86 66-48 100 92 76-60 94 84"/>
+      </g>
+      <path class="p-line" d="M100 300L330 130L620 60" opacity=".9"/>
+      <path class="p-thin" d="M100 288L330 118L620 48" stroke-dasharray="3 6"/>
+      <path class="p-thin" d="M330 130v40M620 60v36"/>
+      <g id="bootCabin">
+        <path class="p-acc" d="M0 0h30v22H0z"/>
+        <path class="p-acc" d="M15 0V-14M4 22v8M26 22v8"/>
+        <path class="p-thin" d="M6 6h18v8H6z"/>
+      </g>
+      <g class="boot__flake">
+        <path class="p-thin" d="M600 36v48M576 49l48 22M624 49l-48 22M586 40l28 40M614 40l-28 40"/>
+      </g>
+      <path class="p-soft" d="M0 382h800"/>
+    </svg>
+  </div>
+  <div class="boot__in">
+    <p class="micro">Kjerag Mountain Tourism Board</p>
+    <p class="boot__ttl">雪山影像目录 · 索道爬升</p>
+    <p class="boot__alt"><span class="mono" id="bootAlt">1850</span><span class="unit">m 海拔</span></p>
+    <div class="boot__stops" id="bootStops" aria-hidden="true"></div>
+    <p class="boot__stage" id="bootStage">山脚站发车</p>
+    <div class="boot__foot">
+      <div class="boot__prog" id="bootBar" role="progressbar" aria-label="载入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bootFill"></i></div>
+      <button class="btn btn--ghost btn--sm" id="bootSkip" type="button">跳过</button>
+    </div>
+    <p class="boot__hint micro">点击任意位置或按 Esc 跳过</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  var CATS = [
+    ['all', '全部类别', 'All'],
+    ['peak', '雪山摄影', 'Mountain'],
+    ['temple', '寺院文化', 'Monastery'],
+    ['cable', '缆车与铁路', 'Cable & Rail'],
+    ['town', '城镇与节庆', 'Town']
+  ];
+  var ERAS = [['all', '全部年份'], ['e1', '2019–2021'], ['e2', '2022–2023'], ['e3', '2024–2026']];
+  var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = { zh: c[1], en: c[2] }; });
+
+  var DATA = [
+    { id: 'KJ-001', title: '雪线之上的晨光', en: 'First Light Above the Snowline', cat: 'peak', year: 2024, era: 'e3', plate: 'peak', alt: 4120, place: '主峰北脊', medium: '数字中画幅', holder: 'KJ-IMG-0142', desc: '摄于主峰北脊观测点，日出前二十分钟的第一道侧光扫过雪坡。原片以 50 mm 等效焦距单张拍摄，未经裁切。' },
+    { id: 'KJ-002', title: '经幡垭口', en: 'Prayer Flags at the Pass', cat: 'temple', year: 2022, era: 'e2', plate: 'flags', alt: 3860, place: '东垭口', medium: '彩色反转片', holder: 'KJ-IMG-0117', desc: '东垭口每年换挂一次经幡，画面中五色布条自左向右排列，背景为垭口两侧的雪壁。' },
+    { id: 'KJ-003', title: '索道 02 号轿厢', en: 'Cable Car No. 02', cat: 'cable', year: 2023, era: 'e2', plate: 'cable', alt: 2640, place: '二号线中站', medium: '数字中画幅', holder: 'KJ-IMG-0129', desc: '二号线中站至山顶站区间，轿厢以每秒四米匀速上行，画面下方可见山脚小镇的屋顶与雪场。' },
+    { id: 'KJ-004', title: '山脚小镇初雪', en: 'First Snow in the Foothill Town', cat: 'town', year: 2021, era: 'e1', plate: 'town', alt: 1850, place: '山脚镇', medium: '彩色负片', holder: 'KJ-IMG-0096', desc: '入冬首场降雪后的清晨，镇中心广场的钟楼与沿街店铺尚未清扫积雪，是全组作品中海拔最低的一幅。' },
+    { id: 'KJ-005', title: '寺院的早课', en: 'Morning Service at the Monastery', cat: 'temple', year: 2020, era: 'e1', plate: 'monastery', alt: 3420, place: '中寺', medium: '银盐黑白', holder: 'KJ-IMG-0084', desc: '中寺大殿内的早课场景，以自然光经高窗斜射入殿，记录了长桌与坐垫的排列秩序。' },
+    { id: 'KJ-006', title: '齿轨列车过弯', en: 'Rack Railway on the Bend', cat: 'cable', year: 2022, era: 'e2', plate: 'rail', alt: 2210, place: '一号线 3.4 km 处', medium: '数字中画幅', holder: 'KJ-IMG-0111', desc: '一号线最大坡度区段的回头弯，列车以每小时十八公里爬坡，车体与轨道呈明显倾角。' },
+    { id: 'KJ-007', title: '冰川湖的倒影', en: 'Reflection on the Glacier Lake', cat: 'peak', year: 2025, era: 'e3', plate: 'lake', alt: 3980, place: '冰川湖东岸', medium: '数字中画幅', holder: 'KJ-IMG-0158', desc: '无风时段拍摄的湖面倒影，雪峰与经幡杆在湖中形成对称构图。全年可拍摄无风倒影的日期不超过十二天。' },
+    { id: 'KJ-008', title: '雪顿节的面具舞', en: 'Mask Dance at the Snow Festival', cat: 'town', year: 2023, era: 'e2', plate: 'festival', alt: 1980, place: '山脚镇广场', medium: '彩色负片', holder: 'KJ-IMG-0135', desc: '每年雪顿节开幕日的面具舞巡游，队伍自寺院山门出发绕广场一周，画面抓拍于转身瞬间。' },
+    { id: 'KJ-009', title: '测站与风向标', en: 'Survey Station & Wind Vane', cat: 'peak', year: 2026, era: 'e3', plate: 'station', alt: 4050, place: '北脊气象测站', medium: '数字中画幅', holder: 'KJ-IMG-0171', desc: '北脊气象测站的外部全貌，风向标与百叶箱立于积雪基座之上，是本季最新入藏的一幅。' },
+    { id: 'KJ-010', title: '白塔与经轮廊', en: 'White Stupa & Prayer Wheel Corridor', cat: 'temple', year: 2024, era: 'e3', plate: 'stupa', alt: 3120, place: '下寺', medium: '银盐黑白', holder: 'KJ-IMG-0146', desc: '下寺白塔与转经廊的正面构图，以长曝光记录经轮转动时的轻微拖影。' },
+    { id: 'KJ-011', title: '夜间除雪车', en: 'Snowplough at Night', cat: 'cable', year: 2020, era: 'e1', plate: 'plough', alt: 2100, place: '一号线起点段', medium: '银盐黑白', holder: 'KJ-IMG-0079', desc: '暴雪夜间的轨道除雪作业，车头灯在雪幕中形成两道光柱，是馆藏中唯一一幅夜间作业记录。' },
+    { id: 'KJ-012', title: '雪峰全景接片', en: 'Snow Peak Panorama', cat: 'peak', year: 2022, era: 'e2', plate: 'pano', alt: 4120, place: '主峰北脊', medium: '数字接片', holder: 'KJ-IMG-0121', desc: '由九张竖幅接片合成的主峰全景，横向覆盖约一百二十度视角，展陈时以三米长幅输出。' }
+  ];
+
+  var PLATES = {
+    peak: function () {
+      return '<path class="p-line" d="M40 250L140 96l46 58 44-84 70 112 30-40 70 108"/><path class="p-thin" d="M140 96l22 34 24-8M230 70l22 36 26-14"/>' +
+        '<circle class="p-acc" cx="300" cy="70" r="22"/><path class="p-soft" d="M40 250h320M180 154l-26 24M274 142l-20 22"/>' +
+        '<path class="p-thin p-dash" d="M40 250h320M60 264h100"/><text class="p-text" x="270" y="274">4120 m</text>';
+    },
+    flags: function () {
+      var s = '<path class="p-line" d="M80 250L160 120l60 60 50-70 70 140"/>';
+      for (var k = 0; k < 5; k++) { var x = 120 + k * 38; s += '<path class="p-acc" d="M' + x + ' ' + (110 + (k % 2) * 10) + 'h28v20h-28z"/>'; }
+      s += '<path class="p-thin" d="M110 250V90M320 250V80M110 90h210M110 104h60M320 104h-70"/>' +
+        '<path class="p-soft" d="M40 250h320"/><text class="p-text" x="60" y="274">3860 m</text>';
+      return s;
+    },
+    cable: function () {
+      return '<path class="p-line" d="M40 70L360 190"/><path class="p-thin" d="M40 82L360 202" stroke-dasharray="4 6"/>' +
+        '<path class="p-line" d="M60 60v40M340 180v40"/><path class="p-acc" d="M170 96h46v34h-46z"/><path class="p-acc" d="M193 96V76M180 76h26"/>' +
+        '<path class="p-thin" d="M178 108h30v12h-30z"/><path class="p-soft" d="M40 250L150 160l70 50 80-40 60 60"/>' +
+        '<circle class="p-accf" cx="70" cy="210" r="8"/><text class="p-text" x="270" y="274">2640 m</text>';
+    },
+    town: function () {
+      return '<path class="p-line" d="M70 250V170h60v80M130 250V140h70v110M200 250V160h60v90M260 250V186h50v64"/>' +
+        '<path class="p-line" d="M70 170l30-24 30 24M130 140l35-28 35 28M200 160l30-24 30 24M260 186l25-20 25 20"/>' +
+        '<path class="p-acc" d="M154 100V64h22v36M154 64l11-14 11 14"/>' +
+        '<path class="p-thin" d="M88 196h24M88 220h24M150 172h30M150 200h30M220 190h22M220 216h22"/>' +
+        '<path class="p-soft" d="M40 250h320"/><path class="p-thin p-dash" d="M40 70h40M80 62v16M40 86h40"/><text class="p-text" x="270" y="274">1850 m</text>';
+    },
+    monastery: function () {
+      return '<path class="p-line" d="M80 250V120h240v130"/><path class="p-line" d="M60 120l140-64 140 64"/>' +
+        '<path class="p-acc" d="M200 56v-26M186 44h28"/><path class="p-thin" d="M80 156h240M80 190h240"/>' +
+        '<path class="p-acc" d="M184 250v-44h32v44"/><path class="p-thin" d="M110 170v26M140 170v26M260 170v26M290 170v26M110 206v26M290 206v26"/>' +
+        '<path class="p-soft" d="M40 250h320"/><text class="p-text" x="270" y="274">3420 m</text>';
+    },
+    rail: function () {
+      var s = '<path class="p-line" d="M60 250C140 250 190 190 250 120s70-40 90-40"/><path class="p-thin" d="M60 236C140 236 180 180 236 114s74-34 104-34"/>';
+      for (var k = 0; k < 8; k++) { var t = k / 8, x = 70 + t * 230, y = 246 - t * 100 - Math.sin(t * 3.14) * 26; s += '<path class="p-thin" d="M' + (x - 8).toFixed(1) + ' ' + (y - 6).toFixed(1) + 'l16 14"/>'; }
+      s += '<path class="p-acc" d="M150 192h64l18 22h-82z"/><path class="p-thin" d="M158 200h40v12h-40z"/><circle class="p-accf" cx="170" cy="220" r="6"/><circle class="p-accf" cx="210" cy="220" r="6"/>' +
+        '<path class="p-soft" d="M40 250h320"/><text class="p-text" x="270" y="274">2210 m</text>';
+      return s;
+    },
+    lake: function () {
+      return '<path class="p-line" d="M70 150L150 66l40 48 34-58 56 94"/><path class="p-thin" d="M150 66l18 26 20-8"/>' +
+        '<path class="p-soft" d="M40 150h320"/><path class="p-line" d="M40 150h320"/><path class="p-acc" d="M110 150v-30M290 150v-34M110 120l-8 10h16zM290 116l-8 10h16z"/>' +
+        '<path class="p-thin" d="M100 168L150 118l40 40M210 168l36-48 54 48"/><path class="p-soft" d="M70 190h260M90 210h220M120 230h160"/>' +
+        '<text class="p-text" x="270" y="274">3980 m</text>';
+    },
+    festival: function () {
+      return '<circle class="p-acc" cx="200" cy="120" r="44"/><circle class="p-thin" cx="200" cy="120" r="28"/>' +
+        '<path class="p-line" d="M200 164v86M200 190l-50 46M200 190l50 46M160 184h80"/>' +
+        '<path class="p-thin" d="M80 250V150M320 250V150M80 150l16 20M320 150l-16 20"/>' +
+        '<path class="p-soft" d="M40 250h320"/><path class="p-thin p-dash" d="M40 60h80M40 76h50"/><text class="p-text" x="270" y="274">1980 m</text>';
+    },
+    station: function () {
+      return '<path class="p-line" d="M120 250V120h160v130"/><path class="p-line" d="M104 120l96-50 96 50"/>' +
+        '<path class="p-acc" d="M200 70V28M200 28l34 12-34 12"/><path class="p-thin" d="M200 70v-18M60 90h50M60 90v34M310 90h-50M310 90v34"/>' +
+        '<path class="p-thin" d="M150 168h100v42H150zM170 168v42M190 168v42M210 168v42M230 168v42"/>' +
+        '<path class="p-soft" d="M40 250h320"/><text class="p-text" x="270" y="274">4050 m</text>';
+    },
+    stupa: function () {
+      return '<path class="p-line" d="M90 250v-52h220v52"/><path class="p-line" d="M200 198v-34h-26v-30h52v30h-26v34"/>' +
+        '<circle class="p-acc" cx="200" cy="122" r="12"/><path class="p-acc" d="M200 110V64M186 76h28M188 90h24"/>' +
+        '<path class="p-thin" d="M110 220h28v30h-28zM144 220h28v30h-28zM228 220h28v30h-28zM262 220h28v30h-28z"/>' +
+        '<path class="p-soft" d="M40 250h320"/><text class="p-text" x="270" y="274">3120 m</text>';
+    },
+    plough: function () {
+      return '<path class="p-line" d="M90 230h180l40-50v50h30v30H90z"/><path class="p-thin" d="M130 200h100v30H130z"/>' +
+        '<circle class="p-line" cx="130" cy="252" r="16"/><circle class="p-line" cx="200" cy="252" r="16"/><circle class="p-line" cx="290" cy="252" r="16"/>' +
+        '<path class="p-acc" d="M70 180l-24-16v60l24-16zM76 170l-40-14M76 190l-44 14"/>' +
+        '<path class="p-soft" d="M40 110h120M40 130h180M40 150h140M240 120h120M280 140h80"/>' +
+        '<path class="p-thin p-dash" d="M40 250h320"/><text class="p-text" x="270" y="274">2100 m</text>';
+    },
+    pano: function () {
+      return '<path class="p-line" d="M40 230L110 140l40 44 40-80 50 96 40-50 40 56 40-36 40 60"/>' +
+        '<path class="p-thin" d="M150 104l18 26 22-10M240 104l20 30 20-16M360 124l16 22 24-8"/>' +
+        '<path class="p-thin p-dash" d="M100 60v190M200 60v190M300 60v190"/><path class="p-acc" d="M40 230h320"/>' +
+        '<path class="p-soft" d="M40 250h320"/><text class="p-text" x="48" y="274">9 FRAMES · 120°</text>';
+    }
+  };
+  function plate(kind) {
+    var fn = PLATES[kind] || PLATES.peak;
+    return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + fn() + '</svg>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtAlt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  var state = { q: '', cat: 'all', era: 'all' };
+  var grid = $('grid'), countEl = $('count'), emptyEl = $('empty'), dlg = $('dlg'), toastEl = $('toast');
+  var lastFocus = null, toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove('is-show'); void toastEl.offsetWidth; toastEl.classList.add('is-show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2000);
+  }
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return DATA.filter(function (d) {
+      if (state.cat !== 'all' && d.cat !== state.cat) return false;
+      if (state.era !== 'all' && d.era !== state.era) return false;
+      if (q) {
+        var hay = (d.title + ' ' + d.en + ' ' + d.id + ' ' + d.place + ' ' + d.medium + ' ' + CAT[d.cat].zh + ' ' + d.year).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function cardHTML(d, i) {
+    return '<button class="card" type="button" data-id="' + d.id + '" style="--i:' + i + '" aria-haspopup="dialog">' +
+      '<span class="card__media"><span class="plate">' + plate(d.plate) + '</span></span>' +
+      '<span class="card__body">' +
+      '<span class="card__top"><span class="card__no">' + d.id + '</span><span class="card__cat">' + CAT[d.cat].zh + '</span></span>' +
+      '<span class="card__title">' + esc(d.title) + '</span>' +
+      '<span class="card__en">' + esc(d.en) + '</span>' +
+      '<span class="card__meta"><span class="yr">' + d.year + '</span><span>' + esc(d.place) + '</span><span class="alt">' + fmtAlt(d.alt) + ' m</span></span>' +
+      '</span></button>';
+  }
+  function renderChips() {
+    $('catChips').innerHTML = CATS.map(function (c) {
+      return '<button class="chip" type="button" data-cat="' + c[0] + '" aria-pressed="' + (state.cat === c[0]) + '">' + c[1] + '</button>';
+    }).join('');
+  }
+  function renderSeg() {
+    var seg = $('eraSeg'), idx = 0;
+    seg.innerHTML = '<span class="seg__thumb" aria-hidden="true"></span>' + ERAS.map(function (e, i) {
+      if (e[0] === state.era) idx = i;
+      return '<button class="seg__opt" type="button" data-era="' + e[0] + '">' + e[1] + '</button>';
+    }).join('');
+    seg.style.setProperty('--i', idx);
+    Array.prototype.forEach.call(seg.querySelectorAll('.seg__opt'), function (b, i) {
+      b.classList.toggle('is-active', i === idx);
+      b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
+  }
+  function eraLabel() { return (ERAS.filter(function (e) { return e[0] === state.era; })[0] || ['', '全部年份'])[1]; }
+  function updateCount(list) {
+    var active = state.cat !== 'all' || state.era !== 'all' || state.q.trim() !== '';
+    countEl.innerHTML = '<span>共 <strong>' + list.length + '</strong> 幅 / ' + DATA.length + ' 幅</span>' +
+      '<span>· ' + (state.cat === 'all' ? '全部类别' : CAT[state.cat].zh) + '</span><span>· ' + eraLabel() + '</span>' +
+      (state.q.trim() ? '<span>· 关键词「' + esc(state.q.trim()) + '」</span>' : '') +
+      '<button class="count__reset" id="countReset" type="button"' + (active ? '' : ' disabled') + '>重置筛选</button>';
+  }
+  function render() {
+    var list = filtered();
+    if (list.length) {
+      grid.hidden = false; grid.setAttribute('aria-busy', 'false');
+      grid.innerHTML = list.map(cardHTML).join('');
+      grid.classList.remove('is-stagger'); void grid.offsetWidth; grid.classList.add('is-stagger');
+      setTimeout(function () { grid.classList.remove('is-stagger'); }, 900);
+      emptyEl.hidden = true;
+    } else {
+      grid.innerHTML = ''; grid.hidden = true; grid.setAttribute('aria-busy', 'false');
+      emptyEl.hidden = false;
+      $('emptyDesc').textContent = '没有同时符合「' + (state.cat === 'all' ? '全部类别' : CAT[state.cat].zh) + '」与「' + eraLabel() + '」' +
+        (state.q.trim() ? '及关键词「' + state.q.trim() + '」' : '') + '的作品，可清除筛选后查看全部十二幅影像。';
+    }
+    updateCount(list);
+  }
+  function byId(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return DATA[0]; }
+  function fillDlg(d) {
+    var list = filtered(), idx = list.map(function (x) { return x.id; }).indexOf(d.id);
+    if (idx < 0) { list = DATA; idx = DATA.indexOf(d); }
+    $('dlgNo').textContent = d.id;
+    $('dlgPlate').innerHTML = plate(d.plate);
+    $('dlgFig').textContent = 'FRAME ' + pad2(DATA.indexOf(d) + 1) + ' / ' + pad2(DATA.length);
+    $('dlgKicker').textContent = CAT[d.cat].en + ' · ' + d.year;
+    $('dlgTitle').textContent = d.title;
+    $('dlgEn').textContent = d.en;
+    $('dlgDesc').textContent = d.desc;
+    $('dlgFields').innerHTML = [
+      ['编号', d.id, 1, 0], ['类别', CAT[d.cat].zh, 0, 0], ['拍摄年份', String(d.year), 1, 0], ['媒介', d.medium, 0, 0],
+      ['拍摄海拔', fmtAlt(d.alt) + ' m', 1, 1], ['拍摄地点', d.place, 0, 0], ['馆藏号', d.holder, 1, 0]
+    ].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd' + (r[2] ? ' class="mono"' : '') + (r[3] ? ' hi' : '') + '>' + esc(r[1]) + '</dd></div>'; }).join('');
+    $('dlgPos').textContent = pad2(idx + 1) + ' / ' + pad2(list.length) + ' · 当前筛选';
+    $('dlgPrev').disabled = idx <= 0;
+    $('dlgNext').disabled = idx < 0 || idx >= list.length - 1;
+    dlg.dataset.cur = d.id;
+  }
+  function openDlg(id) {
+    lastFocus = document.activeElement;
+    fillDlg(byId(id));
+    dlg.hidden = false;
+    dlg.classList.remove('is-opening', 'is-closing'); void dlg.offsetWidth; dlg.classList.add('is-opening');
+    $('dlgClose').focus();
+  }
+  function closeDlg() {
+    dlg.classList.remove('is-opening'); dlg.classList.add('is-closing');
+    setTimeout(function () { dlg.hidden = true; dlg.classList.remove('is-closing'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }, 180);
+  }
+  function stepDlg(dir) {
+    var list = filtered(); if (!list.length) list = DATA;
+    var cur = dlg.dataset.cur || DATA[0].id, idx = list.map(function (x) { return x.id; }).indexOf(cur);
+    if (idx < 0) idx = 0;
+    var next = idx + dir;
+    if (next < 0 || next >= list.length) return;
+    fillDlg(list[next]);
+    dlg.querySelector('.dlg__body').scrollTop = 0;
+  }
+
+  $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('q').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+  $('catChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.cat = b.dataset.cat; renderChips(); render();
+  });
+  $('eraSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('.seg__opt'); if (!b) return;
+    if (state.era === b.dataset.era) return;
+    state.era = b.dataset.era;
+    var seg = $('eraSeg'), idx = 0;
+    ERAS.forEach(function (x, i) { if (x[0] === state.era) idx = i; });
+    seg.style.setProperty('--i', idx);
+    Array.prototype.forEach.call(seg.querySelectorAll('.seg__opt'), function (o, i) {
+      o.classList.toggle('is-active', i === idx); o.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
+    seg.classList.remove('is-switching'); void seg.offsetWidth; seg.classList.add('is-switching');
+    setTimeout(function () { seg.classList.remove('is-switching'); }, 300);
+    render();
+  });
+  countEl.addEventListener('click', function (e) {
+    var b = e.target.closest('#countReset'); if (!b || b.disabled) return;
+    resetFilters();
+  });
+  $('btnClear').addEventListener('click', resetFilters);
+  function resetFilters() {
+    state.q = ''; state.cat = 'all'; state.era = 'all'; $('q').value = '';
+    renderChips(); renderSeg(); render(); toast('已清除筛选条件'); $('q').focus();
+  }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.card'); if (!b) return;
+    openDlg(b.dataset.id);
+  });
+  $('dlgClose').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
+  $('dlgPrev').addEventListener('click', function () { stepDlg(-1); });
+  $('dlgNext').addEventListener('click', function () { stepDlg(1); });
+  document.addEventListener('keydown', function (e) {
+    if (!dlg.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeDlg(); }
+      else if (e.key === 'ArrowLeft') { stepDlg(-1); }
+      else if (e.key === 'ArrowRight') { stepDlg(1); }
+      else if (e.key === 'Tab') {
+        var f = dlg.querySelectorAll('button:not([disabled])'); if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  });
+  $('btnBack').addEventListener('click', function () { if (history.length > 1) history.back(); else toast('已位于目录首页'); });
+  $('btnHome').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
+
+  function countUp() {
+    var nums = document.querySelectorAll('#stats .num');
+    if (reduce.matches) return;
+    Array.prototype.forEach.call(nums, function (el) {
+      var end = parseInt(el.dataset.count, 10), t0 = null, dur = 320;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = end >= 1000 ? fmtAlt(v) : v;
+        if (p < 1) requestAnimationFrame(step); else el.textContent = end >= 1000 ? fmtAlt(end) : end;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- 加载动画：索道缆车爬升 + 海拔读数 + 站点灯 + 雪幕自上而下退场 ---------- */
+  var boot = $('boot'), bootAlt = $('bootAlt'), bootStops = $('bootStops'), bootStage = $('bootStage'), bootFill = $('bootFill'), bootBar = $('bootBar'), bootCabin = $('bootCabin');
+  var bootRaf = 0, bootDone = false, bootStart = 0, BOOT_DUR = 1400;
+  (function initBoot() {
+    var s = '';
+    for (var k = 0; k < 6; k++) s += '<i></i>';
+    bootStops.innerHTML = s;
+  })();
+  var ALT0 = 1850, ALT1 = 4120;
+  function setBoot(p) {
+    var alt = Math.round(ALT0 + (ALT1 - ALT0) * p);
+    bootAlt.textContent = fmtAlt(alt);
+    var lit = Math.round(p * 6), st = bootStops.children;
+    for (var k = 0; k < st.length; k++) st[k].className = k < lit ? 'is-on' : '';
+    var x = 100 + 520 * p, y = 300 - 240 * p - Math.sin(p * Math.PI) * 14;
+    bootCabin.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
+    bootFill.style.width = (p * 100).toFixed(1) + '%';
+    bootBar.setAttribute('aria-valuenow', Math.round(p * 100));
+    var tx = p < 0.25 ? '山脚站发车' : p < 0.5 ? '越过第一雪坡' : p < 0.75 ? '中站换乘段' : '山顶站到站';
+    if (bootStage.textContent !== tx) bootStage.textContent = tx;
+  }
+  function finishBoot(skipped) {
+    if (bootDone) return; bootDone = true;
+    cancelAnimationFrame(bootRaf);
+    document.removeEventListener('keydown', bootKey);
+    boot.classList.add('is-out');
+    document.body.classList.add('is-ready');
+    setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 560);
+    countUp();
+    if (skipped) toast('已跳过加载');
+  }
+  function bootKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finishBoot(true); } }
+  function runBoot() {
+    bootDone = false; bootStart = 0;
+    if (reduce.matches || /[?&]skipintro/.test(location.search)) {
+      boot.classList.add('is-out'); boot.style.display = 'none'; bootDone = true;
+      document.body.classList.add('is-ready'); countUp(); return;
+    }
+    boot.style.display = ''; boot.classList.remove('is-out');
+    document.addEventListener('keydown', bootKey);
+    boot.addEventListener('click', function () { finishBoot(true); }, { once: true });
+    $('bootSkip').addEventListener('click', function (e) { e.stopPropagation(); finishBoot(true); });
+    function frame(ts) {
+      if (bootDone) return;
+      if (!bootStart) bootStart = ts;
+      var p = Math.min(1, (ts - bootStart) / BOOT_DUR);
+      setBoot(p);
+      if (p < 1) bootRaf = requestAnimationFrame(frame); else finishBoot(false);
+    }
+    bootRaf = requestAnimationFrame(frame);
+  }
+  $('btnReplay').addEventListener('click', function () {
+    if (!boot.parentNode) document.body.appendChild(boot);
+    bootDone = false; runBoot();
+  });
+
+  renderChips(); renderSeg(); render();
+  if (reduce.matches || /[?&]skipintro/.test(location.search)) {
+    document.body.classList.add('is-ready'); countUp();
+    boot.classList.add('is-out'); boot.style.display = 'none'; bootDone = true;
+  } else {
+    runBoot();
+  }
+})();
+</script>
+</body>
+</html>

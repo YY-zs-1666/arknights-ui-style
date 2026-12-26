@@ -1,0 +1,2025 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/谢拉格/kjerag-03-cable-car.webp">
+<title>山岳遥测与客流调度 · 谢拉格山岳观测中心 | KJERAG TELEMETRY</title>
+<meta name="description" content="谢拉格山岳观测中心索道线路纵剖面、客流调度与气象风速告警控制台演示页面。">
+<style>
+/* ===== 流体适配层（本页专属，非模板套用）：以 1920 为基准宽度，字号 / 行距 / 内外边距 / 控件高度 / 侧栏宽度
+   随视口宽度按 clamp(基准, 基准÷19.2 vw, 基准×1.75) 线性放大，约 3360px 封顶；
+   中央可视化沿用本页原有 SVG 构图，仅随栏宽等比缩放，不再挤占两侧信息栏。
+   小屏（≤1920）保持原设计尺寸，仅把 9–10px 的微型标注抬到 11px 下限。 ===== */
+/* ============================================================
+   谢拉格 · 山岳遥测与客流调度（04-控制台 dashboard-hud）
+   深色全宽终端：板岩深底 #141A1F + 暖铜 #A8642A + 衬线标题
+   中央主视觉：索道线路纵剖面（2D 剖面，非 3D）
+   ============================================================ */
+/* ---------- tokens（内联自 assets/tokens.css） ---------- */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-purple-700:#4E3596;--ak-purple-600:#6E4FC2;--ak-purple-500:#8E65EA;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-serif);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;
+  --ak-track-micro:.14em;--ak-track-tight:-.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);--ak-ease-mech:cubic-bezier(.7,0,.2,1);
+}
+/* ---------- 阵营 token（内联自 assets/factions.css · kjerag） ---------- */
+[data-ak-faction="kjerag"]{
+  --ak-bg-page:#EFECE6;--ak-bg-page-dark:#141A1F;
+  --ak-bg-panel:#FAF8F3;--ak-bg-panel-dark:#1F262D;
+  --ak-bg-glass:rgba(20,26,31,0.78);
+  --ak-text-primary:#1A2026;--ak-text-secondary:#6B7076;
+  --ak-text-inverse:#F5F3EE;--ak-text-inverse-muted:#BCBEC0;
+  --ak-border-hairline:rgba(26,32,38,0.14);--ak-border-inverse:rgba(245,243,238,0.22);
+  --ak-accent:#A8642A;--ak-accent-strong:#834C1D;--ak-accent-deep:#633816;--ak-accent-soft:rgba(190,130,75,0.16);
+  --ak-accent-contrast:#FFFFFF;--ak-font-display:var(--ak-font-serif);
+}
+/* ---------- 页面语义（板岩深底 + 暖铜 + 反白字） ---------- */
+body[data-ak-faction="kjerag"]{
+  --kj-bg:var(--ak-bg-page-dark);
+  --kj-panel:var(--ak-bg-panel-dark);
+  --kj-deep:color-mix(in srgb, var(--ak-bg-page-dark) 82%, var(--ak-ink-1000));
+  --kj-accent:var(--ak-accent);
+  --kj-accent-hi:color-mix(in srgb, var(--ak-accent) 68%, white);
+  --kj-accent-soft:color-mix(in srgb, var(--ak-accent) 18%, transparent);
+  --kj-line:color-mix(in srgb, var(--ak-accent) 28%, var(--ak-bg-panel-dark));
+  --kj-line-hi:color-mix(in srgb, var(--ak-accent) 56%, var(--ak-bg-panel-dark));
+  --kj-text:var(--ak-text-inverse);
+  --kj-text-2:var(--ak-text-inverse-muted);
+  --kj-text-3:color-mix(in srgb, var(--ak-text-inverse-muted) 74%, var(--ak-bg-panel-dark));
+  --kj-green:var(--ak-green-500);
+  --kj-gold:var(--ak-gold-400);
+  --kj-alert:color-mix(in srgb, var(--ak-red-500) 70%, white);
+  --kj-alert-soft:color-mix(in srgb, var(--ak-red-500) 20%, transparent);
+  --kj-alert-line:color-mix(in srgb, var(--ak-red-500) 62%, var(--ak-bg-panel-dark));
+  --kj-warn:var(--ak-orange-500);
+  --kj-glass:color-mix(in srgb, var(--ak-bg-panel-dark) 86%, transparent);
+  --kj-glass-2:color-mix(in srgb, var(--ak-bg-panel-dark) 70%, transparent);
+}
+/* ---------- base ---------- */
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;font-family:var(--ak-font-sans);font-size:clamp(14px,0.7292vw,24.5px);line-height:1.5;letter-spacing:.012em;color:var(--kj-text);background-color:var(--kj-bg);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--kj-accent-hi);outline-offset:2px}
+::selection{background:var(--kj-accent);color:var(--ak-text-inverse)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.micro{font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);letter-spacing:var(--ak-track-micro);text-transform:uppercase;color:var(--kj-text-3);font-weight:600;line-height:1.4}
+.mono{font-family:var(--ak-font-mono);font-variant-numeric:tabular-nums}
+.ico{width:clamp(18px,0.9375vw,31.5px);height:clamp(18px,0.9375vw,31.5px);display:block;flex:none}
+/* ---------- 背景层：索道缆车场景（低对比环境层 · z-index:0 · 不拦截交互） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--kj-bg)}
+.ak-bg__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.9;transition:opacity var(--ak-dur-slow) var(--ak-ease-snap)}
+.ak-bg__mask{position:absolute;inset:0;background-image:
+  linear-gradient(180deg,rgba(20,26,31,.34) 0%,rgba(20,26,31,.78) 30%,rgba(20,26,31,.92) 100%),
+  linear-gradient(90deg,rgba(20,26,31,.94) 0%,rgba(20,26,31,.86) 40%,rgba(20,26,31,.4) 76%,rgba(20,26,31,.24) 100%),
+  repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.1) 3px 4px)}
+body.ambient-off .ak-bg__img{opacity:0}
+body.ambient-off .ak-bg__mask{background-image:linear-gradient(180deg,rgba(20,26,31,.97),rgba(20,26,31,.99))}
+.amb-scan{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.5;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.12) 3px 4px)}
+body.ambient-off .amb-scan{display:none}
+/* ---------- 加载层：索道塔架逐座架设 + 缆车爬升 ---------- */
+.boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,22px);padding:clamp(14px,2.4vw,34px);
+  background-color:var(--kj-bg);color:var(--kj-text);
+  background-image:radial-gradient(circle at 76% 22%,rgba(168,100,42,.26),transparent 54%),linear-gradient(rgba(245,243,238,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,243,238,.03) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  transition:clip-path 460ms var(--ak-ease-mech),opacity 460ms linear}
+.boot.is-out{clip-path:polygon(0 0,100% 0,100% 0,0 0);opacity:.2;pointer-events:none}
+.boot-top{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.14em;color:var(--kj-text-2);text-transform:uppercase;border-bottom:1px solid var(--kj-line);padding-bottom:10px;flex:none}
+.boot-top b{color:var(--kj-accent-hi);font-weight:700}
+.boot-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(14px,3vw,48px);align-items:center}
+.boot-copy{min-width:0}
+.boot-kicker{display:flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.16em;color:var(--kj-accent-hi);text-transform:uppercase}
+.boot-kicker i{width:22px;height:1px;background:var(--kj-accent-hi);flex:none}
+.boot-title{font-family:var(--ak-font-display);font-size:clamp(30px,4.4vw,62px);font-weight:800;line-height:1.08;letter-spacing:.04em;margin-top:10px}
+.boot-title em{font-style:normal;color:var(--kj-accent-hi)}
+.boot-sub{margin-top:8px;font-size:13px;color:var(--kj-text-2);line-height:1.6}
+.boot-count{display:flex;align-items:baseline;gap:8px;margin-top:clamp(12px,2.2vh,24px);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--kj-text-2)}
+.boot-count b{font-family:var(--ak-font-display);font-size:clamp(30px,3.2vw,50px);font-weight:800;color:var(--kj-accent-hi);line-height:1;font-variant-numeric:tabular-nums}
+.boot-steps{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:12px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--kj-text-3)}
+.boot-steps li{display:flex;align-items:center;gap:6px;transition:color 160ms linear}
+.boot-steps li::before{content:"";width:7px;height:7px;border:1px solid var(--kj-line-hi);transform:rotate(45deg);flex:none;transition:background-color 160ms linear,border-color 160ms linear}
+.boot-steps li.is-on{color:var(--kj-text)}
+.boot-steps li.is-on::before{border-color:var(--kj-accent-hi);background:var(--kj-accent-soft)}
+.boot-steps li.is-done{color:var(--kj-accent-hi)}
+.boot-steps li.is-done::before{background:var(--kj-accent-hi);border-color:var(--kj-accent-hi)}
+.boot-bar{display:flex;align-items:center;gap:12px;margin-top:14px}
+.boot-track{flex:1;height:5px;background:color-mix(in srgb,var(--ak-text-inverse) 14%,transparent);position:relative;overflow:hidden}
+.boot-track i{position:absolute;inset:0;background:var(--kj-accent-hi);transform-origin:left center;transform:scaleX(0);transition:transform 80ms linear}
+.boot-pct{font-family:var(--ak-font-mono);font-size:13px;letter-spacing:.06em;color:var(--kj-accent-hi);min-width:44px;text-align:right}
+.boot-scene{position:relative;min-width:0;min-height:0}
+.boot-scene svg{display:block;width:100%;height:auto;max-height:52vh;overflow:visible}
+.boot-scene-tag{position:absolute;right:2px;top:0;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--kj-text-3);text-transform:uppercase}
+.boot-ridge{fill:color-mix(in srgb,var(--kj-bg) 70%,var(--ak-ink-1000));stroke:var(--kj-line-hi);stroke-width:1.2}
+.boot-ridge-2{fill:none;stroke:var(--kj-line);stroke-width:1;stroke-dasharray:4 5}
+.boot-rope{fill:none;stroke:var(--kj-accent-hi);stroke-width:1.6;stroke-linecap:round}
+.boot-mast{stroke:var(--kj-text-2);stroke-width:2.2;stroke-linecap:round}
+.boot-arm{stroke:var(--kj-accent-hi);stroke-width:2.2;stroke-linecap:round}
+.boot-foot{fill:var(--kj-accent)}
+.boot-st{fill:color-mix(in srgb,var(--kj-bg) 60%,var(--ak-ink-1000));stroke:var(--kj-line-hi);stroke-width:1.2}
+.boot-st.is-on{stroke:var(--kj-accent-hi);fill:var(--kj-accent-soft)}
+.boot-cabin-body{fill:var(--kj-accent);stroke:var(--kj-accent-hi);stroke-width:1.2}
+.boot-cabin-win{fill:var(--kj-bg)}
+.boot-cabin-line{stroke:var(--kj-accent-hi);stroke-width:1.6}
+.boot-snow{fill:var(--kj-text-2);opacity:.6}
+.boot-ft{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;border-top:1px solid var(--kj-line);padding-top:10px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--kj-text-2);flex:none}
+.boot-ft-actions{display:flex;align-items:center;gap:12px}
+.boot-hint{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;color:var(--kj-text-3);white-space:nowrap}
+/* ---------- 应用骨架：全宽贴边，左右 1px，无居中容器 ---------- */
+.app{position:relative;z-index:1;width:100%;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;overflow:hidden}
+/* ---------- 顶栏 ---------- */
+.topbar{position:relative;z-index:40;display:flex;align-items:center;flex-wrap:wrap;gap:2px clamp(5px,0.2604vw,8.75px);min-height:clamp(50px,2.6042vw,87.5px);padding:2px clamp(4px,0.2083vw,7px);background:var(--kj-glass);border-bottom:1px solid var(--kj-line);backdrop-filter:blur(6px)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--kj-accent) 0,var(--kj-accent) 16%,transparent 16%,transparent 100%)}
+.iconbtn{position:relative;width:clamp(40px,2.0833vw,70px);height:clamp(40px,2.0833vw,70px);display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:var(--kj-text);flex:none;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.iconbtn:hover{border-color:var(--kj-accent);color:var(--kj-accent-hi);background:var(--kj-accent-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.brand{display:flex;align-items:center;gap:clamp(9px,0.4688vw,15.75px);margin-left:clamp(6px,0.3125vw,10.5px);min-width:0}
+.brand-mark{width:clamp(30px,1.5625vw,52.5px);height:clamp(30px,1.5625vw,52.5px);flex:none;color:var(--kj-accent-hi)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-family:var(--ak-font-display);font-size:clamp(16px,0.8333vw,28px);font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.brand-txt .micro{white-space:nowrap;font-size:clamp(12px,0.625vw,21px)}
+.term-chip{display:inline-flex;align-items:center;height:clamp(24px,1.25vw,42px);padding:0 clamp(8px,0.4167vw,14px);border:1px solid var(--kj-line-hi);color:var(--kj-accent-hi);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.08em;flex:none;margin-left:clamp(6px,0.3125vw,10.5px)}
+.top-status{margin-left:auto;display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);min-width:0;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);white-space:nowrap;overflow:hidden}
+.st-item{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex:none}
+.st-item.is-bad{color:var(--kj-alert)}
+.live-dot{width:clamp(7px,0.3646vw,12.25px);height:clamp(7px,0.3646vw,12.25px);border-radius:var(--ak-radius-circle);background:var(--kj-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--kj-green) 22%,transparent);flex:none;animation:breath 2.2s ease-in-out infinite}
+.live-dot.is-warn{background:var(--kj-alert);box-shadow:0 0 0 3px color-mix(in srgb,var(--kj-alert) 24%,transparent);animation-duration:.8s}
+@keyframes breath{0%,100%{opacity:1}50%{opacity:.4}}
+.top-right{margin-left:clamp(8px,0.4167vw,14px);display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex:none}
+.clock{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;color:var(--kj-text);white-space:nowrap;padding:0 clamp(4px,0.2083vw,7px)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(36px,1.875vw,63px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid var(--kj-line-hi);background:color-mix(in srgb,var(--kj-panel) 70%,transparent);color:var(--kj-text-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;border-radius:var(--ak-radius-none);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.tbtn:hover{border-color:var(--kj-accent-hi);color:var(--kj-accent-hi);background:var(--kj-accent-soft)}
+.tbtn:active{transform:translateY(1px)}
+.tbtn.is-on{border-color:var(--kj-accent);color:var(--kj-accent-hi);background:var(--kj-accent-soft)}
+.tbtn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.tbtn .sdot{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--kj-text-3);flex:none}
+.tbtn.is-on .sdot{background:var(--kj-accent-hi);box-shadow:0 0 6px var(--kj-accent)}
+.amb-btn{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(36px,1.875vw,63px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid var(--kj-accent);background:var(--kj-accent-soft);color:var(--kj-accent-hi);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;border-radius:var(--ak-radius-none)}
+.amb-btn::before{content:"";width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--kj-accent-hi);flex:none}
+.amb-btn[aria-pressed="false"]{border-color:var(--kj-line-hi);color:var(--kj-text-2);background:transparent}
+.amb-btn[aria-pressed="false"]::before{background:var(--kj-text-3)}
+.amb-btn:hover{border-color:var(--kj-accent-hi)}
+.user-chip{display:inline-flex;align-items:center;gap:clamp(7px,0.3646vw,12.25px);height:clamp(36px,1.875vw,63px);padding:0 clamp(9px,0.4688vw,15.75px) 0 clamp(4px,0.2083vw,7px);border:1px solid var(--kj-line);background:transparent;color:var(--kj-text);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;border-radius:var(--ak-radius-none)}
+.user-chip:hover{border-color:var(--kj-accent);background:var(--kj-accent-soft)}
+.avatar{width:clamp(26px,1.3542vw,45.5px);height:clamp(26px,1.3542vw,45.5px);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ak-radius-circle);background:var(--kj-accent);color:var(--ak-text-inverse);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;flex:none}
+/* ---------- 标题带（压在背景图上，右侧露出雪山场景） ---------- */
+.pagehead{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(8px,0.4167vw,14px) clamp(18px,0.9375vw,31.5px);flex-wrap:wrap;padding:clamp(10px,0.5208vw,17.5px) clamp(10px,0.5208vw,17.5px) clamp(9px,0.4688vw,15.75px);background:linear-gradient(90deg,rgba(20,26,31,.94) 0%,rgba(20,26,31,.84) 44%,rgba(20,26,31,.18) 100%);border-bottom:1px solid var(--kj-line)}
+.title-block{min-width:0}
+.title-line{display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap}
+.title-line h1{font-family:var(--ak-font-display);font-size:clamp(34px,1.7708vw,59.5px);font-weight:800;line-height:1.1;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.title-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--kj-accent-hi);padding:3px clamp(8px,0.4167vw,14px);border:1px solid var(--kj-accent);background:var(--kj-accent-soft);white-space:nowrap}
+.title-sub{margin-top:clamp(4px,0.2083vw,7px);display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--kj-text-2)}
+.title-sub i{width:1px;height:clamp(10px,0.5208vw,17.5px);background:var(--kj-line-hi);flex:none}
+.head-actions{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap}
+.cmd-btn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(7px,0.3646vw,12.25px);height:clamp(38px,1.9792vw,66.5px);padding:0 clamp(13px,0.6771vw,22.75px);border:1px solid var(--kj-line-hi);background:color-mix(in srgb,var(--kj-panel) 78%,transparent);color:var(--kj-text);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;border-radius:var(--ak-radius-none);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.cmd-btn:hover{border-color:var(--kj-accent-hi);color:var(--kj-accent-hi);background:var(--kj-accent-soft)}
+.cmd-btn:active{transform:translateY(1px)}
+.cmd-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--kj-accent-hi)}
+.cmd-btn .ico{width:clamp(15px,0.7812vw,26.25px);height:clamp(15px,0.7812vw,26.25px)}
+.cmd-btn--primary{border-color:var(--kj-accent);background:var(--kj-accent);color:var(--ak-text-inverse);font-weight:700}
+.cmd-btn--primary:hover{border-color:var(--kj-accent-hi);background:color-mix(in srgb,var(--ak-accent) 76%,var(--ak-text-inverse));color:var(--ak-bg-page-dark)}
+.cmd-btn--sm{height:clamp(32px,1.6667vw,56px);padding:0 clamp(10px,0.5208vw,17.5px);font-size:clamp(12px,0.625vw,21px)}
+.cmd-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+/* ---------- 读数带：4 段读数 + 海拔标尺 ---------- */
+.tape{position:relative;display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr auto;margin:0 1px;border:1px solid var(--kj-line);border-top:0;background:var(--kj-glass);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.tape-seg{position:relative;min-width:0;padding:clamp(7px,0.3646vw,12.25px) clamp(12px,0.625vw,21px) clamp(8px,0.4167vw,14px);border-right:1px solid var(--kj-line);display:flex;flex-direction:column;justify-content:center}
+.tape-seg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent}
+.tape-seg--lead{background:linear-gradient(100deg,color-mix(in srgb,var(--ak-accent) 30%,var(--kj-panel)) 0%,color-mix(in srgb,var(--kj-panel) 70%,transparent) 78%)}
+.tape-seg--lead::before{background:var(--kj-accent-hi)}
+.tape-seg.is-alert::before{background:var(--kj-alert)}
+.tape-lbl{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px)}
+.tape-lbl b{font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.05em;color:var(--kj-text);white-space:nowrap}
+.tape-lbl .micro{font-size:clamp(12px,0.625vw,21px);white-space:nowrap}
+.tape-num{display:flex;align-items:baseline;gap:clamp(5px,0.2604vw,8.75px);line-height:1;margin-top:clamp(5px,0.2604vw,8.75px)}
+.tape-num b{font-family:var(--ak-font-mono);font-size:clamp(42px,2.1875vw,73.5px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--kj-text)}
+.tape-seg--lead .tape-num b{color:var(--kj-accent-hi)}
+.tape-seg.is-alert .tape-num b{color:var(--kj-alert)}
+.tape-num small{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);font-weight:500}
+.tape-delta{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;margin-top:clamp(5px,0.2604vw,8.75px);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);min-height:clamp(15px,0.7812vw,26.25px)}
+.tape-delta b{font-family:var(--ak-font-mono);font-weight:700;color:var(--kj-green)}
+.tape-delta.is-down b{color:var(--kj-accent-hi)}
+.tape-delta.is-bad b{color:var(--kj-alert)}
+.tape-alt{display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,0.2083vw,7px);padding:clamp(6px,0.3125vw,10.5px) clamp(12px,0.625vw,21px);min-width:clamp(148px,7.7083vw,259px)}
+.tape-alt-top{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--kj-text-3);text-transform:uppercase;white-space:nowrap}
+.tape-alt-top b{color:var(--kj-accent-hi);font-weight:700;letter-spacing:.02em}
+.tape-alt-track{position:relative;height:clamp(10px,0.5208vw,17.5px);border:1px solid var(--kj-line-hi);background:color-mix(in srgb,var(--kj-deep) 72%,transparent)}
+.tape-alt-track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,color-mix(in srgb,var(--ak-accent) 50%,transparent),var(--kj-accent-hi));transition:width 420ms var(--ak-ease-out)}
+.tape-alt-track em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--kj-gold);transition:left 420ms var(--ak-ease-out)}
+.tape-alt-ticks{display:flex;align-items:center;justify-content:space-between;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-3);letter-spacing:.04em}
+/* ---------- 主区：三栏（左线路 / 中纵剖面 / 右调度），1px 缝隙，贴边 ---------- */
+.console{display:grid;grid-template-columns:clamp(208px,15.5vw,564px) minmax(0,1fr) clamp(268px,21.5vw,784px);gap:1px;padding:1px;min-height:0;min-width:0}
+.col{display:flex;flex-direction:column;gap:1px;min-height:0;min-width:0}
+.panel{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--kj-glass);border:1px solid var(--kj-line);box-shadow:inset 0 1px 0 rgba(245,243,238,.05)}
+.panel::before,.panel::after{content:"";position:absolute;width:clamp(11px,0.5729vw,19.25px);height:clamp(11px,0.5729vw,19.25px);pointer-events:none;z-index:3}
+.panel::before{left:-1px;top:-1px;border-left:2px solid var(--kj-accent);border-top:2px solid var(--kj-accent)}
+.panel::after{right:-1px;bottom:-1px;border-right:2px solid var(--kj-accent);border-bottom:2px solid var(--kj-accent)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:clamp(5px,0.2604vw,8.75px) clamp(8px,0.4167vw,14px);min-height:clamp(34px,1.7708vw,59.5px);padding:3px clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--kj-line);background:color-mix(in srgb,var(--ak-accent) 10%,transparent);flex:none;flex-wrap:wrap}
+.ph-t{display:flex;align-items:baseline;gap:clamp(8px,0.4167vw,14px);min-width:0;flex-wrap:wrap}
+.ph-t h2{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);font-weight:800;letter-spacing:.05em;line-height:1.3;white-space:nowrap}
+.ph-t h2::before{content:"";display:inline-block;width:3px;height:clamp(11px,0.5729vw,19.25px);background:var(--kj-accent-hi);margin-right:clamp(6px,0.3125vw,10.5px);vertical-align:-1px}
+.ph-t .micro{font-size:clamp(12px,0.625vw,21px);white-space:nowrap}
+.ph-extra{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;min-width:0}
+.count{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);white-space:nowrap}
+.badge-n{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);padding:2px clamp(6px,0.3125vw,10.5px);border:1px solid var(--kj-warn);color:var(--kj-warn);background:color-mix(in srgb,var(--kj-warn) 12%,transparent);white-space:nowrap}
+.badge-n.is-clear{border-color:var(--kj-green);color:var(--kj-green);background:color-mix(in srgb,var(--kj-green) 12%,transparent)}
+.badge-n.is-bad{border-color:var(--kj-alert);color:var(--kj-alert);background:var(--kj-alert-soft)}
+/* ---------- 左栏：线路切换 + 站台列表 + 沿线塔架 ---------- */
+.panel--routes{flex:1 1 0}
+.line-tabs{display:flex;flex-direction:column;gap:1px;padding:1px;border-bottom:1px solid var(--kj-line);flex:none;background:var(--kj-line)}
+.line-tab{display:flex;flex-direction:column;gap:1px;min-width:0;padding:clamp(7px,0.3646vw,12.25px) clamp(8px,0.4167vw,14px) clamp(7px,0.3646vw,12.25px) clamp(10px,0.5208vw,17.5px);border:0;border-left:2px solid transparent;background:var(--kj-panel);color:var(--kj-text-2);text-align:left;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.line-tab:hover{background:var(--kj-accent-soft);color:var(--kj-text)}
+.line-tab b{font-family:var(--ak-font-display);font-size:clamp(14px,0.7292vw,24.5px);font-weight:800;color:var(--kj-text);letter-spacing:.04em;white-space:nowrap}
+.line-tab b em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:500;color:var(--kj-text-3);margin-left:clamp(6px,0.3125vw,10.5px);letter-spacing:.04em}
+.line-tab span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line-tab.is-active{background:color-mix(in srgb,var(--ak-accent) 24%,var(--kj-panel));border-left-color:var(--kj-accent-hi)}
+.line-tab.is-active b{color:var(--kj-accent-hi)}
+.line-tab.is-active b em{color:var(--kj-text-2)}
+.line-tab.is-active span{color:var(--kj-text-2)}
+.left-sub{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);padding:clamp(5px,0.2604vw,8.75px) clamp(10px,0.5208vw,17.5px) 3px;font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;text-transform:uppercase;color:var(--kj-text-3);font-weight:600;flex:none}
+.left-sub em{font-style:normal;font-family:var(--ak-font-mono);letter-spacing:.02em;color:var(--kj-text-2)}
+.left-scroll{flex:1 1 auto;min-height:0;overflow:auto;padding:0 clamp(4px,0.2083vw,7px) clamp(4px,0.2083vw,7px);display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--kj-line-hi) transparent}
+.left-scroll::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px);height:clamp(8px,0.4167vw,14px)}
+.left-scroll::-webkit-scrollbar-thumb{background:var(--kj-line-hi)}
+.left-scroll.scrollable{-webkit-mask-image:linear-gradient(to bottom,var(--ak-ink-1000) calc(100% - 16px),transparent);mask-image:linear-gradient(to bottom,var(--ak-ink-1000) calc(100% - 16px),transparent)}
+.st-list{display:flex;flex-direction:column;gap:3px;flex:none}
+.sta-item{display:block;width:100%;text-align:left;padding:clamp(5px,0.2604vw,8.75px) clamp(8px,0.4167vw,14px) clamp(6px,0.3125vw,10.5px) clamp(9px,0.4688vw,15.75px);border:1px solid transparent;border-left:2px solid transparent;background:color-mix(in srgb,var(--kj-panel) 52%,transparent);color:var(--kj-text-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap);border-radius:var(--ak-radius-none)}
+.sta-item:hover{background:var(--kj-accent-soft);border-color:var(--kj-line);border-left-color:var(--kj-line-hi)}
+.sta-item.is-sel{background:color-mix(in srgb,var(--ak-accent) 22%,var(--kj-panel));border-color:var(--kj-accent);border-left-color:var(--kj-accent-hi)}
+.sta-top{display:flex;align-items:baseline;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.sta-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--kj-accent-hi);letter-spacing:.04em;flex:none}
+.sta-name{font-family:var(--ak-font-display);font-size:clamp(13px,0.6771vw,22.75px);font-weight:800;color:var(--kj-text);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sta-elev{margin-left:auto;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);white-space:nowrap;flex:none}
+.sta-meta{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);margin-top:2px;font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);white-space:nowrap;overflow:hidden}
+.sta-meta b{font-family:var(--ak-font-mono);color:var(--kj-text);font-weight:700}
+.sta-meta .sta-state{margin-left:auto;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-green);flex:none}
+.sta-item.is-hot .sta-state{color:var(--kj-alert)}
+.sta-load{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);margin-top:clamp(4px,0.2083vw,7px)}
+.sta-load-bar{flex:1;height:clamp(4px,0.2083vw,7px);background:color-mix(in srgb,var(--ak-accent) 16%,transparent);position:relative;overflow:hidden;min-width:clamp(20px,1.0417vw,35px)}
+.sta-load-bar i{position:absolute;left:0;top:0;bottom:0;display:block;background:linear-gradient(90deg,var(--kj-accent),var(--kj-accent-hi))}
+.sta-item.is-hot .sta-load-bar i{background:linear-gradient(90deg,var(--ak-red-500),var(--kj-alert))}
+.sta-load em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);flex:none;white-space:nowrap}
+.tw-list{display:flex;flex-direction:column;gap:1px;flex:none}
+.tw-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto clamp(8px,0.4167vw,14px);align-items:center;gap:clamp(6px,0.3125vw,10.5px);width:100%;text-align:left;padding:2px clamp(6px,0.3125vw,10.5px) 2px clamp(7px,0.3646vw,12.25px);border:1px solid transparent;background:color-mix(in srgb,var(--kj-panel) 44%,transparent);color:var(--kj-text-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);border-radius:var(--ak-radius-none);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.tw-item b{font-size:clamp(12px,0.625vw,21px);color:var(--kj-text);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.tw-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-item .tw-wind{color:var(--kj-text);text-align:right}
+.tw-item i{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--kj-green);display:block}
+.tw-item:hover{background:var(--kj-accent-soft);border-color:var(--kj-line)}
+.tw-item.is-sel{background:color-mix(in srgb,var(--ak-accent) 22%,var(--kj-panel));border-color:var(--kj-accent)}
+.tw-item.is-sel b{color:var(--kj-accent-hi)}
+.tw-item.is-warn .tw-wind{color:var(--kj-alert)}
+.tw-item.is-warn i{background:var(--kj-alert)}
+/* ---------- 中央主可视化：索道线路纵剖面 ---------- */
+.panel--viz{flex:1 1 0;overflow:hidden}
+.viz-tools{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--kj-line-hi);background:color-mix(in srgb,var(--kj-deep) 62%,transparent);padding:1px;gap:1px}
+.seg button{height:clamp(26px,1.3542vw,45.5px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid transparent;background:transparent;color:var(--kj-text-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;border-radius:var(--ak-radius-none);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button:hover{color:var(--kj-text);background:var(--kj-accent-soft)}
+.seg button.is-active{background:var(--kj-accent);border-color:var(--kj-accent);color:var(--ak-text-inverse);font-weight:700}
+.viz-bar{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--kj-line);flex:none;background:color-mix(in srgb,var(--kj-deep) 46%,transparent)}
+.viz-hint{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.05em;color:var(--kj-text-3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viz-bar-right{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex:none}
+.viz-stage{position:relative;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;background:var(--kj-deep)}
+.viz-svg{display:block;width:100%;height:100%;overflow:hidden;outline:none}
+.viz-svg:focus-visible{outline:2px solid var(--kj-accent-hi);outline-offset:-2px}
+.viz-svg text{font-family:var(--ak-font-mono);font-size:10.5px;fill:var(--kj-text-2);pointer-events:none}
+.viz-svg .hot text{pointer-events:all}
+.viz-svg .t-axis{font-size:10px;fill:var(--kj-text-3)}
+.viz-svg .t-dist{font-size:10px;fill:var(--kj-text-3)}
+.viz-svg .t-snowline{font-size:9.5px;fill:var(--kj-text-3);letter-spacing:.06em}
+.viz-svg .t-st-name{font-family:var(--ak-font-display);font-size:15px;font-weight:800;fill:var(--kj-text);letter-spacing:.04em}
+.viz-svg .t-st-meta{font-size:10.5px;fill:var(--kj-text-2)}
+.viz-svg .t-st-meta tspan.is-hi{fill:var(--kj-accent-hi);font-weight:700}
+.viz-svg .t-tw{font-size:9.5px;fill:var(--kj-text-2)}
+.viz-svg .t-tw.is-alert{fill:var(--kj-alert);font-weight:700}
+.viz-svg .t-cab{font-size:9px;fill:var(--kj-text);font-weight:700;letter-spacing:.02em}
+.viz-svg .t-band{font-size:11px;font-weight:700;letter-spacing:.04em;fill:var(--kj-text)}
+.viz-svg .t-band.is-alert{fill:var(--kj-alert)}
+.viz-svg .t-band-sub{font-size:10px;fill:var(--kj-text-2)}
+.viz-svg .gridline{stroke:color-mix(in srgb,var(--ak-accent) 18%,transparent);stroke-width:1;stroke-dasharray:3 5}
+.viz-svg .axisframe{fill:none;stroke:var(--kj-line-hi);stroke-width:1}
+.viz-svg .terrain{fill:color-mix(in srgb,var(--kj-bg) 76%,var(--ak-ink-1000));stroke:var(--kj-line-hi);stroke-width:1.4;stroke-linejoin:round}
+.viz-svg .terrain-snow{fill:none;stroke:var(--kj-text-2);stroke-width:1;stroke-dasharray:2 4;opacity:.6}
+.viz-svg .snowline{stroke:color-mix(in srgb,var(--ak-blue-200) 42%,transparent);stroke-width:1;stroke-dasharray:6 5}
+.viz-svg .rope{fill:none;stroke:var(--kj-accent-hi);stroke-width:1.6;stroke-linecap:round;opacity:.95}
+.viz-svg .rope--b{stroke:var(--kj-text-2);opacity:.55;stroke-width:1.2}
+.viz-svg.is-warn .rope{stroke:var(--kj-alert)}
+.viz-svg .mast{stroke:var(--kj-text);stroke-width:2;stroke-linecap:round}
+.viz-svg .arm{stroke:var(--kj-accent-hi);stroke-width:2.2;stroke-linecap:round}
+.viz-svg .brace{stroke:var(--kj-text-2);stroke-width:1.1;opacity:.75}
+.viz-svg .tfoot{fill:var(--kj-accent)}
+.viz-svg .wind-bar{fill:var(--kj-accent);opacity:.9}
+.viz-svg .wind-cap{fill:var(--kj-accent-hi)}
+.viz-svg .hot.is-warn .mast{stroke:var(--kj-alert)}
+.viz-svg .hot.is-warn .arm{stroke:var(--kj-alert)}
+.viz-svg .hot.is-warn .tfoot{fill:var(--kj-alert)}
+.viz-svg .hot.is-warn .wind-bar{fill:var(--kj-alert)}
+.viz-svg .hot.is-warn .wind-cap{fill:var(--kj-alert)}
+.viz-svg .st-body{fill:color-mix(in srgb,var(--kj-panel) 82%,var(--ak-ink-1000));stroke:var(--kj-accent-hi);stroke-width:1.6}
+.viz-svg .st-roof{fill:var(--kj-accent);stroke:var(--kj-accent-hi);stroke-width:1.2}
+.viz-svg .st-post{stroke:var(--kj-text-2);stroke-width:1.6}
+.viz-svg .st-wheel{fill:var(--kj-deep);stroke:var(--kj-accent-hi);stroke-width:1.6}
+.viz-svg .hot.is-warn .st-body{stroke:var(--kj-alert)}
+.viz-svg .hot.is-warn .st-roof{fill:var(--kj-alert)}
+.viz-svg .hot.is-warn .st-wheel{stroke:var(--kj-alert)}
+.viz-svg .cabin-body{fill:var(--kj-accent);stroke:var(--kj-accent-hi);stroke-width:1.4}
+.viz-svg .cabin-win{fill:var(--kj-deep)}
+.viz-svg .cabin-hang{stroke:var(--kj-text);stroke-width:1.4}
+.viz-svg .cabin-sway{transform-box:fill-box;transform-origin:top center}
+.viz-svg.is-warn .cabin-body{fill:var(--kj-alert);stroke:var(--kj-alert)}
+.viz-svg.is-warn .cabin-sway{animation:cabSway 1.6s ease-in-out infinite}
+@keyframes cabSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.viz-svg .hot{cursor:pointer;outline:none}
+.viz-svg .hit{fill:transparent;stroke:none;pointer-events:all}
+.viz-svg .sel-ring{fill:none;stroke:var(--kj-accent-hi);stroke-width:1.6;stroke-dasharray:4 3;opacity:0;pointer-events:none}
+.viz-svg .hot.is-sel .sel-ring{opacity:1}
+.viz-svg .hot:focus-visible .sel-ring{opacity:1;stroke:var(--kj-text);stroke-dasharray:none}
+.viz-svg .hot:hover .mast,.viz-svg .hot:hover .st-body{stroke:var(--kj-text)}
+.viz-svg .hot:hover .cabin-body{fill:var(--kj-accent-hi)}
+.viz-svg.is-compact .t-axis{font-size:21px}
+.viz-svg.is-compact .t-dist{font-size:21px}
+.viz-svg.is-compact .t-st-name{font-size:30px}
+.viz-svg.is-compact .t-st-meta{font-size:22px}
+.viz-svg.is-compact .t-band{font-size:24px}
+.viz-svg.is-compact .t-band-sub{font-size:21px}
+.viz-svg.is-compact .t-tw,.viz-svg.is-compact .t-snowline,.viz-svg.is-compact .t-cab,.viz-svg.is-compact .tw-id,.viz-svg.is-compact .t-note,.viz-svg.is-compact .t-unit{display:none}
+.viz-svg.is-compact .mast{stroke-width:4}
+.viz-svg.is-compact .arm{stroke-width:4}
+.viz-svg.is-compact .rope{stroke-width:3}
+.viz-svg.is-compact .rope--b{stroke-width:2.4}
+.viz-svg.is-compact .st-body,.viz-svg.is-compact .st-roof,.viz-svg.is-compact .st-wheel{stroke-width:3}
+.viz-svg.is-compact .sel-ring{stroke-width:3}
+/* 详情条 */
+.detail-strip{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px) clamp(12px,0.625vw,21px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--kj-line);background:color-mix(in srgb,var(--kj-panel) 80%,transparent);flex:none;min-height:clamp(52px,2.7083vw,91px)}
+.ds-id{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex:none}
+.ds-type{font-size:clamp(12px,0.625vw,21px);padding:2px clamp(5px,0.2604vw,8.75px);border:1px solid var(--kj-line-hi);color:var(--kj-accent-hi);white-space:nowrap}
+.ds-id b{font-family:var(--ak-font-mono);font-size:clamp(15px,0.7812vw,26.25px);color:var(--kj-text);letter-spacing:.02em}
+.ds-main{display:flex;flex-direction:column;min-width:clamp(120px,6.25vw,210px);flex:1 1 clamp(160px,8.3333vw,280px)}
+.ds-main b{font-family:var(--ak-font-display);font-size:clamp(13px,0.6771vw,22.75px);font-weight:800;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-main span{font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-stats{display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px);flex-wrap:wrap;font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);min-width:0}
+.ds-stats span{white-space:nowrap}
+.ds-stats b{font-family:var(--ak-font-mono);color:var(--kj-text);font-weight:700}
+.ds-stats b.is-alert{color:var(--kj-alert)}
+/* ---------- 右列：客流与排队 / 气象与风速告警 / 设备检修任务 ---------- */
+.panel--flow{flex:1.05 1 0}
+.panel--weather{flex:1.34 1 0}
+.panel--tasks{flex:.9 1 0}
+.flow-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--kj-line);border-bottom:1px solid var(--kj-line);flex:none}
+.flow-sum div{background:var(--kj-panel);padding:clamp(4px,0.2083vw,7px) clamp(6px,0.3125vw,10.5px);min-width:0}
+.flow-sum span{display:block;font-size:clamp(12px,0.625vw,21px);line-height:1.35;color:var(--kj-text-3);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-sum b{font-family:var(--ak-font-mono);font-size:clamp(16px,0.8333vw,28px);font-weight:700;color:var(--kj-text);line-height:1.15;display:inline-block;white-space:nowrap}
+.flow-sum em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-3);margin-left:2px;white-space:nowrap}
+.queue{flex:1 1 auto;min-height:0;overflow:auto;padding:2px clamp(10px,0.5208vw,17.5px);display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:var(--kj-line-hi) transparent}
+.queue::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px)}
+.queue::-webkit-scrollbar-thumb{background:var(--kj-line-hi)}
+.q-row{padding:1px 0 3px;border-bottom:1px dashed color-mix(in srgb,var(--ak-accent) 16%,transparent)}
+.q-row:last-child{border-bottom:0}
+.q-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px)}
+.q-top b{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--kj-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-top em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--kj-accent-hi);flex:none;white-space:nowrap}
+.q-row.is-hot .q-top em{color:var(--kj-alert)}
+.q-foot{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);margin-top:3px}
+.q-bar{flex:1;height:clamp(4px,0.2083vw,7px);background:color-mix(in srgb,var(--ak-accent) 16%,transparent);position:relative;overflow:hidden;min-width:clamp(20px,1.0417vw,35px)}
+.q-bar i{position:absolute;left:0;top:0;bottom:0;display:block;background:linear-gradient(90deg,var(--kj-accent),var(--kj-accent-hi));transition:width 420ms var(--ak-ease-out)}
+.q-row.is-hot .q-bar i{background:linear-gradient(90deg,var(--ak-red-500),var(--kj-alert))}
+.q-foot b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);font-weight:600;white-space:nowrap;flex:none}
+.q-row.is-hot .q-foot b{color:var(--kj-alert)}
+.wx-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--kj-line-hi) transparent}
+.wx-body.is-faded,.queue.is-faded,.tasks.is-faded,.log.is-faded{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,1) calc(100% - 14px),rgba(0,0,0,.3) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,1) calc(100% - 14px),rgba(0,0,0,.3) 100%)}
+.wx-body::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px);height:clamp(8px,0.4167vw,14px)}
+.wx-body::-webkit-scrollbar-thumb{background:var(--kj-line-hi)}
+.wind-box{padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px) clamp(5px,0.2604vw,8.75px);border-bottom:1px solid var(--kj-line);flex:none;background:color-mix(in srgb,var(--kj-deep) 42%,transparent)}
+.wind-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);line-height:1.2;color:var(--kj-text-2);white-space:nowrap}
+.wind-top b{font-family:var(--ak-font-mono);font-size:clamp(18px,0.9375vw,31.5px);font-weight:700;color:var(--kj-text);letter-spacing:-.01em}
+.wind-box.is-alert .wind-top b{color:var(--kj-alert)}
+.wind-top .lim{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-3)}
+.wind-box.is-alert .wind-top .lim{color:var(--kj-alert)}
+.wind-track{position:relative;height:clamp(9px,0.4688vw,15.75px);margin-top:clamp(4px,0.2083vw,7px);border:1px solid var(--kj-line-hi);background:color-mix(in srgb,var(--kj-deep) 72%,transparent)}
+.wind-track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--ak-accent),var(--kj-accent-hi));transition:width 420ms var(--ak-ease-out)}
+.wind-box.is-alert .wind-track i{background:linear-gradient(90deg,var(--ak-red-500),var(--kj-alert))}
+.wind-track em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--kj-gold)}
+.wind-track span{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--kj-text-3);opacity:.6}
+.wind-scale{display:flex;align-items:center;justify-content:space-between;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-3);margin-top:2px;letter-spacing:.02em}
+.wx-mini{display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px);flex-wrap:wrap;margin-top:clamp(4px,0.2083vw,7px);font-size:clamp(12px,0.625vw,21px);line-height:1.25;color:var(--kj-text-2)}
+.wx-mini b{font-family:var(--ak-font-mono);color:var(--kj-text);font-weight:700}
+.wx-sec{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px) 2px;font-family:var(--ak-font-condensed);font-size:clamp(12px,0.625vw,21px);letter-spacing:.14em;text-transform:uppercase;color:var(--kj-text-3);font-weight:600;flex:none}
+.wx-sec em{font-style:normal;font-family:var(--ak-font-mono);letter-spacing:.02em;color:var(--kj-text-2)}
+.log{flex:none;max-height:clamp(64px,3.3333vw,112px);overflow:auto;padding:0 clamp(10px,0.5208vw,17.5px) clamp(4px,0.2083vw,7px);display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--kj-line-hi) transparent}
+.log::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px)}
+.log::-webkit-scrollbar-thumb{background:var(--kj-line-hi)}
+.log-row{display:grid;grid-template-columns:clamp(44px,2.2917vw,77px) minmax(0,1fr);gap:clamp(6px,0.3125vw,10.5px);padding:3px 0;border-bottom:1px dashed color-mix(in srgb,var(--ak-accent) 14%,transparent);font-size:clamp(12px,0.625vw,21px);line-height:1.45}
+.log-row time{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-3);padding-top:1px}
+.log-row p{color:var(--kj-text-2);min-width:0;overflow-wrap:anywhere}
+.log-row p b{font-family:var(--ak-font-mono);color:var(--kj-text);font-weight:700}
+.log-row.is-warn p b{color:var(--kj-alert)}
+.log-row.is-new{animation:logIn 420ms var(--ak-ease-out)}
+@keyframes logIn{0%{background:color-mix(in srgb,var(--ak-accent) 26%,transparent);transform:translateY(-4px);opacity:.4}100%{background:transparent;transform:none;opacity:1}}
+.skel{flex:none;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);display:flex;flex-direction:column;gap:clamp(6px,0.3125vw,10.5px)}
+.skel i{display:block;height:clamp(9px,0.4688vw,15.75px);background:linear-gradient(90deg,color-mix(in srgb,var(--ak-accent) 12%,transparent) 0%,color-mix(in srgb,var(--ak-accent) 34%,transparent) 50%,color-mix(in srgb,var(--ak-accent) 12%,transparent) 100%);background-size:200% 100%;animation:skel 1.1s linear infinite}
+.skel i:nth-child(2){width:82%}.skel i:nth-child(3){width:64%}.skel i:nth-child(4){width:74%}
+@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.state-box{flex:none;margin:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);border:1px dashed var(--kj-line-hi);display:flex;flex-direction:column;gap:clamp(5px,0.2604vw,8.75px);align-items:flex-start;font-size:clamp(12px,0.625vw,21px);line-height:1.55;color:var(--kj-text-2)}
+.state-box b{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(12.5px,0.651vw,21.875px);color:var(--kj-text)}
+.state-box.is-err{border-color:var(--kj-alert-line);background:var(--kj-alert-soft)}
+.state-box.is-err b{color:var(--kj-alert)}
+.state-box .ico{width:clamp(15px,0.7812vw,26.25px);height:clamp(15px,0.7812vw,26.25px)}
+.state-act{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;margin-top:2px}
+.alerts{flex:none;display:flex;flex-direction:column;gap:2px;padding:0 clamp(8px,0.4167vw,14px) clamp(4px,0.2083vw,7px)}
+.alert{display:grid;grid-template-columns:3px minmax(0,1fr) auto;gap:clamp(6px,0.3125vw,10.5px);align-items:start;padding:3px clamp(5px,0.2604vw,8.75px) 3px 0;border:1px solid transparent;background:color-mix(in srgb,var(--kj-panel) 52%,transparent)}
+.alert:hover{border-color:var(--kj-line)}
+.alert-lv{width:3px;align-self:stretch;background:var(--kj-line-hi)}
+.alert--high .alert-lv{background:var(--kj-alert)}
+.alert--mid .alert-lv{background:var(--kj-warn)}
+.alert--low .alert-lv{background:var(--kj-accent-hi)}
+.alert-txt{min-width:0}
+.alert-tit{display:flex;align-items:baseline;gap:clamp(5px,0.2604vw,8.75px);font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--kj-text);line-height:1.35;overflow-wrap:anywhere}
+.alert-name{flex:1 1 auto;min-width:0}
+.alert-lvl{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);padding:0 clamp(4px,0.2083vw,7px);border:1px solid var(--kj-line-hi);color:var(--kj-text-2);white-space:nowrap;flex:none}
+.alert--high .alert-lvl{border-color:var(--kj-alert);color:var(--kj-alert)}
+.alert--mid .alert-lvl{border-color:var(--kj-warn);color:var(--kj-warn)}
+.alert-time{margin-left:auto;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:400;color:var(--kj-text-3);white-space:nowrap;flex:none}
+.alert-desc{margin-top:1px;font-size:clamp(12px,0.625vw,21px);line-height:1.38;color:var(--kj-text-2);overflow-wrap:anywhere}
+.alert-btn{align-self:center;height:clamp(26px,1.3542vw,45.5px);padding:0 clamp(8px,0.4167vw,14px);border:1px solid var(--kj-line-hi);background:transparent;color:var(--kj-text);font-size:clamp(12px,0.625vw,21px);white-space:nowrap;border-radius:var(--ak-radius-none);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.alert-btn:hover{border-color:var(--kj-accent-hi);color:var(--kj-accent-hi);background:var(--kj-accent-soft)}
+.alert-btn[disabled]{opacity:.5;cursor:default;border-color:var(--kj-line);color:var(--kj-text-3)}
+.alert.is-done{opacity:.55}
+.alert.is-done .alert-lv{background:var(--kj-line)}
+.tasks{flex:1 1 auto;min-height:0;overflow:auto;padding:3px clamp(10px,0.5208vw,17.5px) 2px;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:var(--kj-line-hi) transparent}
+.tasks::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px)}
+.tasks::-webkit-scrollbar-thumb{background:var(--kj-line-hi)}
+.task{padding:1px 0 2px;border-bottom:1px dashed color-mix(in srgb,var(--ak-accent) 16%,transparent)}
+.task:last-child{border-bottom:0}
+.task-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);line-height:1.35}
+.task-top b{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--kj-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-top em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--kj-accent-hi);flex:none}
+.task-meta{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);margin:1px 0 2px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.25;color:var(--kj-text-3)}
+.task-meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-bar{height:clamp(4px,0.2083vw,7px);background:color-mix(in srgb,var(--ak-accent) 16%,transparent);position:relative;overflow:hidden}
+.task-bar i{position:absolute;left:0;top:0;bottom:0;display:block;background:linear-gradient(90deg,var(--kj-accent),var(--kj-accent-hi));transition:width 480ms var(--ak-ease-out)}
+.task.is-alert .task-bar i{background:linear-gradient(90deg,var(--ak-red-500),var(--kj-alert))}
+.task.is-alert .task-top em{color:var(--kj-alert)}
+/* ---------- 页脚 ---------- */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,0.2083vw,7px) clamp(16px,0.8333vw,28px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px);border-top:1px solid var(--kj-line);background:var(--kj-glass);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.5;color:var(--kj-text-3)}
+.foot span:last-child{color:var(--kj-text-2);white-space:nowrap}
+/* ---------- 抽屉 / 遮罩 / toast ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(5,8,10,.66);backdrop-filter:blur(2px)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(clamp(420px,21.875vw,735px),94vw);display:flex;flex-direction:column;background:var(--kj-panel);border-left:1px solid var(--kj-accent);box-shadow:-18px 0 40px rgba(0,0,0,.5);transform:translateX(102%);transition:transform 280ms var(--ak-ease-mech);visibility:hidden}
+.drawer.is-open{transform:none;visibility:visible}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);padding:clamp(10px,0.5208vw,17.5px) clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--kj-line);background:color-mix(in srgb,var(--ak-accent) 14%,transparent);flex:none}
+.drawer-head h2{font-family:var(--ak-font-display);font-size:clamp(19px,0.9896vw,33.25px);font-weight:800;line-height:1.25;margin-top:2px;letter-spacing:.03em;overflow-wrap:anywhere}
+.drawer-body{flex:1 1 auto;min-height:0;overflow:auto;padding:clamp(12px,0.625vw,21px) clamp(14px,0.7292vw,24.5px);display:flex;flex-direction:column;gap:clamp(10px,0.5208vw,17.5px);scrollbar-width:thin;scrollbar-color:var(--kj-line-hi) transparent}
+.drawer-body::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px)}
+.drawer-body::-webkit-scrollbar-thumb{background:var(--kj-line-hi)}
+.dw-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--kj-line);border:1px solid var(--kj-line)}
+.dw-cell{background:var(--kj-panel);padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px);min-width:0}
+.dw-cell span{display:block;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--kj-text-3);text-transform:uppercase}
+.dw-cell b{display:block;font-family:var(--ak-font-mono);font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;color:var(--kj-text);margin-top:2px;overflow-wrap:anywhere}
+.dw-cell b.is-hi{color:var(--kj-accent-hi)}
+.dw-cell b.is-warn{color:var(--kj-alert)}
+.dw-sec{border:1px solid var(--kj-line);padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px)}
+.dw-sec h3{font-size:clamp(12px,0.625vw,21px);font-family:var(--ak-font-mono);letter-spacing:.1em;color:var(--kj-text-3);text-transform:uppercase;font-weight:500;margin-bottom:clamp(6px,0.3125vw,10.5px)}
+.dw-sec p{font-size:clamp(12px,0.625vw,21px);color:var(--kj-text-2);line-height:1.65;overflow-wrap:anywhere}
+.dw-kv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px)}
+.dw-kv div{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(12px,0.625vw,21px);padding:3px 0;border-bottom:1px dashed color-mix(in srgb,var(--ak-accent) 16%,transparent)}
+.dw-kv span{color:var(--kj-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-kv b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--kj-green);font-weight:600;flex:none}
+.dw-kv b.is-bad{color:var(--kj-alert)}
+.drawer-foot{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--kj-line);flex:none}
+.toast{position:fixed;left:50%;bottom:clamp(16px,0.8333vw,28px);z-index:90;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:calc(100vw - clamp(24px,1.25vw,42px));padding:clamp(9px,0.4688vw,15.75px) clamp(14px,0.7292vw,24.5px);border:1px solid var(--kj-accent);background:color-mix(in srgb,var(--kj-panel) 96%,transparent);color:var(--kj-text);font-size:clamp(12px,0.625vw,21px);line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:opacity 180ms var(--ak-ease-snap),transform 180ms var(--ak-ease-snap)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .console{grid-template-columns:clamp(190px,19vw,236px) minmax(0,1fr) clamp(246px,25vw,300px)}
+  .viz-hint{display:none}
+  .tape-alt{min-width:clamp(120px,6.25vw,210px);padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px)}
+  .brand-txt .micro{display:none}
+}
+@media (max-width:1080px){
+  .app{height:auto;min-height:100vh;overflow:visible;grid-template-rows:auto auto auto auto auto}
+  .console{grid-template-columns:minmax(0,1fr);padding:1px 1px clamp(4px,0.2083vw,7px)}
+  .col--left{order:2}
+  .panel--viz{order:1;flex:none}
+  .col--right{order:3}
+  .panel--routes{flex:none}
+  .left-scroll{max-height:clamp(360px,18.75vw,630px)}
+  .panel--flow,.panel--weather,.panel--tasks{flex:none}
+  .queue{max-height:clamp(210px,10.9375vw,367.5px)}
+  .wx-body{max-height:clamp(430px,22.3958vw,752.5px)}
+  .tasks{max-height:clamp(230px,11.9792vw,402.5px)}
+  .viz-stage{flex:none;height:auto;aspect-ratio:16/10}
+  .tape{grid-template-columns:1fr 1fr}
+  .tape-seg:nth-child(2){border-right:0}
+  .tape-seg:nth-child(1),.tape-seg:nth-child(2){border-bottom:1px solid var(--kj-line)}
+  .tape-alt{grid-column:1 / -1;border-top:0}
+  .topbar{flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(4px,0.2083vw,7px);row-gap:2px}
+  .top-status{margin-left:0;order:5;flex:1 1 100%;padding:2px 2px clamp(4px,0.2083vw,7px);font-size:clamp(12px,0.625vw,21px);overflow:visible;flex-wrap:wrap;gap:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px)}
+  .top-right{margin-left:auto;order:4}
+  .brand{margin-left:2px}
+  .brand-txt b{font-size:clamp(14px,0.7292vw,24.5px)}
+  .brand-txt .micro{display:none}
+  .pagehead{padding:clamp(10px,0.5208vw,17.5px) clamp(8px,0.4167vw,14px);background:linear-gradient(180deg,rgba(20,26,31,.86),rgba(20,26,31,.66))}
+  .title-sub{font-size:clamp(12px,0.625vw,21px);gap:clamp(6px,0.3125vw,10.5px)}
+  .cmd-btn{height:clamp(44px,2.2917vw,77px)}
+  .tbtn,.amb-btn,.user-chip,.iconbtn{min-height:clamp(44px,2.2917vw,77px)}
+  .line-tab{padding:clamp(10px,0.5208vw,17.5px) clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px) clamp(10px,0.5208vw,17.5px)}
+  .sta-item{padding:clamp(9px,0.4688vw,15.75px) clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px) clamp(10px,0.5208vw,17.5px)}
+  .tw-item{padding:clamp(8px,0.4167vw,14px) clamp(8px,0.4167vw,14px) clamp(8px,0.4167vw,14px) clamp(9px,0.4688vw,15.75px);font-size:clamp(12px,0.625vw,21px)}
+  .seg button{height:clamp(44px,2.2917vw,77px);padding:0 clamp(13px,0.6771vw,22.75px)}
+  .alert-btn{height:clamp(44px,2.2917vw,77px);padding:0 clamp(12px,0.625vw,21px)}
+  .alert{padding:clamp(8px,0.4167vw,14px) clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px) 0}
+  .detail-strip{padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px)}
+  .ds-stats{font-size:clamp(12px,0.625vw,21px)}
+  .foot{font-size:clamp(12px,0.625vw,21px)}
+}
+@media (max-width:720px){
+  .ak-bg__img{opacity:.3;object-position:center 34%}
+  .ak-bg__mask{background-image:linear-gradient(180deg,rgba(20,26,31,.78) 0%,rgba(20,26,31,.9) 42%,rgba(20,26,31,.96) 100%)}
+  .boot-main{grid-template-columns:minmax(0,1fr)}
+  .boot-scene{order:-1}
+  .boot-scene svg{max-height:26vh}
+  .boot-scene-tag{display:none}
+  .boot-title{font-size:26px}
+  .boot-sub{font-size:12px}
+  .boot-hint{display:none}
+}
+@media (max-width:520px){
+  .tape-seg{padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px)}
+  .tape-lbl b{font-size:clamp(12px,0.625vw,21px)}
+  .tape-lbl .micro{display:none}
+  .tape-num b{font-size:clamp(28px,1.4583vw,49px)}
+  .user-chip span:last-child{display:none}
+  .user-chip{padding:0 clamp(4px,0.2083vw,7px)}
+  .brand-txt b{font-size:clamp(13px,0.6771vw,22.75px)}
+  .term-chip{display:none}
+  .title-line h1{font-size:clamp(22px,1.1458vw,38.5px)}
+  .title-sub span:nth-child(3),.title-sub i:nth-of-type(2){display:none}
+  .head-actions{width:100%}
+  .head-actions .cmd-btn{flex:1}
+  .ph{padding:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px)}
+  .viz-stage{aspect-ratio:7/5}
+  .dw-grid,.dw-kv{grid-template-columns:1fr}
+  .drawer-foot .cmd-btn{flex:1}
+  .detail-strip{gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px)}
+  .ds-main{flex-basis:100%;order:3}
+  .ds-stats{order:4;flex-basis:100%}
+  .flow-sum b{font-size:clamp(15px,0.7812vw,26.25px)}
+  .foot span:last-child{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .boot{display:none!important}
+  .amb-scan{display:none}
+  .live-dot{animation:none}
+  .viz-svg.is-warn .cabin-sway{animation:none}
+}
+
+
+/* ===== P0 精修层 A：状态色语义 / 演示设置弹层 / 右栏信息顺序 / 数字等宽 ===== */
+:root{--ui-sel:var(--ak-gray-100);--ui-sel-2:var(--ak-blue-200);--ui-sel-soft:rgba(83,166,225,.15);--ui-ink-on-sel:var(--ak-ink-1000)}
+body{font-variant-numeric:tabular-nums}
+/* 演示设置：把「重播加载 / 氛围特效 / 设计说明」收进右上角弹层，不再与业务操作同级 */
+.demo-set{position:relative;display:inline-flex;align-items:center;flex:none}
+.demo-btn{display:inline-flex;align-items:center;gap:clamp(5px,.32vw,10px);height:clamp(30px,1.75vw,52px);padding:0 clamp(9px,.6vw,18px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}
+.demo-btn::after{content:"\25BE";font-size:.86em;opacity:.7}
+.demo-btn:hover,.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100);background:var(--ui-sel-soft)}
+.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100)}
+.demo-pop{position:absolute;right:0;top:calc(100% + clamp(6px,.4vw,12px));z-index:90;display:none;flex-direction:column;gap:clamp(9px,.65vw,18px);width:clamp(260px,17vw,460px);padding:clamp(11px,.85vw,22px) clamp(12px,.95vw,24px);background:color-mix(in srgb,var(--ak-ink-900) 96%,transparent);border:1px solid var(--ak-border-inverse);border-top:2px solid var(--ak-blue-200);box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:left;white-space:normal}
+.demo-set.is-open .demo-pop{display:flex}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);color:var(--ak-gray-300)}
+.demo-row .demo-k{white-space:nowrap}
+.demo-row .demo-ctl{height:clamp(26px,1.55vw,46px)!important;min-width:0;padding:0 clamp(8px,.5vw,16px)!important;font-size:clamp(12px,0.625vw,21px)!important;white-space:nowrap;flex:none}
+.demo-note-t{padding-top:clamp(6px,.45vw,13px);border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:clamp(10px,.55vw,17px);letter-spacing:.12em;color:var(--ak-gray-400)}
+.demo-note{display:block;margin:0;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);line-height:1.65;color:var(--ak-gray-400);text-align:left}
+/* 右栏：告警置顶 → 当前任务 → 日志（默认折叠，可展开） */
+.rc-flow{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;grid-template-columns:none!important;gap:1px!important}
+.rc-flow>.panel{flex:1 1 0!important;min-height:0!important}
+.rc-flow>.panel.rc-alerts{flex:0 1 auto!important;max-height:46%!important}
+.rc-flow>.panel.rc-log{flex:0 0 auto!important}
+.panel.rc-folded{flex:0 0 auto!important;height:auto!important;min-height:0!important}
+.panel.rc-folded>*:not(.panel-head):not(.ph):not(header){display:none!important}
+.rc-fold-btn{margin-left:auto;flex:none;height:clamp(22px,1.3vw,38px);padding:0 clamp(7px,.5vw,15px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(10px,.56vw,18px);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.rc-fold-btn:hover,.rc-fold-btn:focus-visible{border-color:var(--ak-blue-200);color:var(--ak-gray-100);outline:none}
+
+/* 选中 / 当前查看 = 高亮中性 + 冰蓝描边（与琥珀预警、红色异常、阵营主色分开） */
+
+.line-tab.is-active{background:var(--ui-sel-soft)!important;border-left-color:var(--ui-sel-2)!important}
+.line-tab.is-active b{color:var(--ui-sel)!important}
+.sta-item.is-sel,.tw-item.is-sel{background:var(--ui-sel-soft)!important;border-color:var(--ui-sel-2)!important}
+.sta-item.is-sel{border-left-color:var(--ui-sel)!important}
+.tw-item.is-sel b{color:var(--ui-sel)!important}
+.seg button.is-active{background:var(--ui-sel)!important;border-color:var(--ui-sel)!important;color:var(--ui-ink-on-sel)!important}
+
+
+
+/* ===== P1 精修层：背景图压暗降饱和 · 辅助文字下限 12px ===== */
+.ak-bg__img{filter:saturate(.72) brightness(.68)}
+
+
+/* ===== bg-visibility：蒙版减淡 + 面板/主舞台半透明玻璃，让实景背景透出） ===== */
+.ak-bg__img{opacity:.92!important;filter:saturate(.86) contrast(1.02)!important}
+.ak-bg__mask{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.10) 3px 4px),radial-gradient(120% 80% at 50% 28%,rgba(20,26,31,.10) 0%,rgba(20,26,31,.24) 55%,rgba(20,26,31,.46) 100%),linear-gradient(180deg,rgba(20,26,31,.18),rgba(20,26,31,.34))!important}
+
+.panel{background:color-mix(in srgb,var(--kj-glass) 84%,transparent)!important;backdrop-filter:blur(2px)}
+.viz-stage{background:color-mix(in srgb,var(--kj-deep) 60%,transparent)!important}
+
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="kjerag">
+<!-- 背景层：谢拉格索道缆车场景（低对比环境层 · z-index:0 · 不拦截交互） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/谢拉格/kjerag-03-cable-car.webp" alt="" decoding="async" fetchpriority="high">
+  <div class="ak-bg__mask"></div>
+</div>
+<div class="amb-scan" aria-hidden="true"></div>
+
+<!-- ===== 加载层：索道塔架逐座架设 + 缆车爬升 ===== -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="谢拉格索道接入序列">
+  <div class="boot-top">
+    <span><b>KJERAG</b> // CABLEWAY BOOT SEQUENCE</span>
+    <span>TERMINAL K-12 · 索道塔架架设 · 雪季早班</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-copy">
+      <div class="boot-kicker"><i aria-hidden="true"></i> CABLEWAY LINK // 索道接入</div>
+      <h2 class="boot-title">山岳遥测 <em>接入中</em></h2>
+      <p class="boot-sub">塔架逐座架设 · 牵引索张紧 · 缆车沿索爬升 · 站点回传核验</p>
+      <div class="boot-count"><b id="bootCount">00</b><span>/ 08 座塔架已架设</span></div>
+      <ol class="boot-steps" id="bootSteps">
+        <li>塔架架设</li><li>牵引索张紧</li><li>车厢挂载</li><li>站点回传</li><li>调度台就绪</li>
+      </ol>
+      <div class="boot-bar">
+        <div class="boot-track"><i id="bootBar"></i></div>
+        <span class="boot-pct" id="bootPct">0%</span>
+      </div>
+    </div>
+    <div class="boot-scene" aria-hidden="true">
+      <span class="boot-scene-tag">PROFILE K-12 / 塔架架设示意</span>
+      <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet">
+        <path class="boot-ridge" d="M0 318 L60 300 L120 286 L180 300 L240 270 L300 246 L360 214 L420 178 L480 132 L540 96 L600 70 L640 58 L640 360 L0 360 Z"/>
+        <path class="boot-ridge-2" d="M0 292 L70 270 L140 258 L210 240 L280 214 L350 186 L420 150 L490 112 L560 80 L640 52"/>
+        <g id="bootStations">
+          <rect class="boot-st" x="14" y="306" width="30" height="14"/>
+          <polygon class="boot-st" points="10,306 29,292 48,306"/>
+          <rect class="boot-st" x="596" y="62" width="30" height="14"/>
+          <polygon class="boot-st" points="592,62 611,48 630,62"/>
+        </g>
+        <g id="bootTowers"></g>
+        <path class="boot-rope" id="bootRope" d=""/>
+        <g id="bootCabin" transform="translate(28,296)">
+          <line class="boot-cabin-line" x1="0" y1="0" x2="0" y2="10"/>
+          <rect class="boot-cabin-body" x="-11" y="10" width="22" height="15"/>
+          <rect class="boot-cabin-win" x="-7" y="13" width="14" height="7"/>
+        </g>
+        <circle class="boot-snow" cx="120" cy="60" r="1.6"/><circle class="boot-snow" cx="210" cy="112" r="1.2"/>
+        <circle class="boot-snow" cx="320" cy="54" r="1.8"/><circle class="boot-snow" cx="404" cy="96" r="1.3"/>
+        <circle class="boot-snow" cx="498" cy="46" r="1.5"/><circle class="boot-snow" cx="556" cy="128" r="1.2"/>
+        <circle class="boot-snow" cx="70" cy="140" r="1.3"/><circle class="boot-snow" cx="262" cy="160" r="1.2"/>
+      </svg>
+    </div>
+  </div>
+  <div class="boot-ft">
+    <span id="bootPhase">正在架设 1 号塔架</span>
+    <div class="boot-ft-actions">
+      <span class="boot-hint">任意键 / ESC 跳过接入</span>
+      <button class="cmd-btn cmd-btn--primary cmd-btn--sm" type="button" id="btnBootSkip">跳过接入</button>
+    </div>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}</style></noscript>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v4m0 3v.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 3v18M6 8h12M8 21 12 8l4 13M9.5 13h5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cabin" viewBox="0 0 24 24"><path d="M12 3v4M5 11h14v7H5zM8 14h8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-station" viewBox="0 0 24 24"><path d="M4 20V12l8-6 8 6v8M4 12h16M9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<div class="app">
+<header class="topbar">
+  <button class="iconbtn" type="button" aria-label="返回上一级观测台" data-toast="返回上一级观测台">
+    <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+  </button>
+  <button class="iconbtn" type="button" aria-label="返回山岳观测中心首页" data-toast="返回山岳观测中心首页">
+    <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+  </button>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 26 10 9l5 8 4-6 11 15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M10 9l2.6 4.2L10 15l-2.6-1.8z" fill="currentColor"/>
+      <path d="M2 22.5 24 10.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <rect x="13" y="15" width="5" height="4" fill="currentColor"/>
+    </svg>
+    <div class="brand-txt">
+      <b>谢拉格山岳观测中心</b>
+      <span class="micro">KJERAG MOUNTAIN TELEMETRY &amp; VISITOR CENTRE</span>
+    </div>
+  </div>
+  <span class="term-chip">K-12</span>
+  <div class="top-status" id="topStatus" aria-live="polite">
+    <span class="st-item"><i class="live-dot" id="linkDot" aria-hidden="true"></i><span id="linkText">站群链路 在线 · 索道 2 条运行</span></span>
+    <span class="st-item">雪季值守 07:30–19:30</span>
+    <span class="st-item">上次同步 <span id="stSync">07:42</span></span>
+  </div>
+  <div class="top-right">
+    <span class="clock" id="clock" aria-label="当前时间">07:42:00</span>
+    <button class="amb-btn" type="button" id="btnAmbient" aria-pressed="true" title="开关背景场景与缆车动画氛围">氛围 开</button>
+    <button class="tbtn" type="button" id="btnReplayBoot" title="重播索道接入加载动画"><svg class="ico" aria-hidden="true" style="width:14px;height:14px"><use href="#i-refresh"/></svg>重播加载</button>
+    <button class="user-chip" type="button" aria-label="当前值班员：值班观测员 12" data-toast="账号：值班观测员 12 · 雪季早班">
+      <span class="avatar" aria-hidden="true">12</span>
+      <span>值班观测员</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" style="display:contents">
+  <div class="pagehead">
+    <div class="title-block">
+      <div class="title-line">
+        <h1>山岳遥测与客流调度</h1>
+        <span class="title-code">KJERAG · K-12 / 山岳观测中心</span>
+      </div>
+      <div class="title-sub">
+        <span>MOUNTAIN TELEMETRY &amp; CABLEWAY DISPATCH</span><i aria-hidden="true"></i>
+        <span>云顶线 · 冰湖线</span><i aria-hidden="true"></i>
+        <span>雪季值守 07:30–19:30</span><i aria-hidden="true"></i>
+        <span>2026-12-25</span>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="cmd-btn" type="button" id="btnExport">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出值守记录
+      </button>
+      <button class="cmd-btn" type="button" id="btnRefresh">
+        <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span id="btnRefreshTxt">刷新数据</span>
+      </button>
+      <button class="cmd-btn cmd-btn--primary" type="button" id="btnOrder">
+        <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>发布巡站任务
+      </button>
+    </div>
+  </div>
+
+  <section class="tape" aria-label="关键读数">
+    <div class="tape-seg tape-seg--lead" id="ro-0">
+      <div class="tape-lbl"><b>在网观测站</b><span class="micro">STATIONS ONLINE</span></div>
+      <div class="tape-num"><b id="roStations" aria-hidden="true">18</b><small>/ 20 站</small><span class="sr-only" id="roStationsSr">18 座观测站在网，共 20 座</span></div>
+      <div class="tape-delta"><b>▲ +1 站</b><span>较昨日 · 2 站维护</span></div>
+    </div>
+    <div class="tape-seg" id="ro-1">
+      <div class="tape-lbl"><b>峰顶气温</b><span class="micro">SUMMIT TEMP</span></div>
+      <div class="tape-num"><b id="roTemp" aria-hidden="true">-17.4</b><small>°C</small><span class="sr-only" id="roTempSr">峰顶气温零下 17.4 摄氏度</span></div>
+      <div class="tape-delta is-down"><b>▼ -2.6 °C</b><span id="roTempNote">观景台站 · 较昨日同时</span></div>
+    </div>
+    <div class="tape-seg" id="ro-2">
+      <div class="tape-lbl"><b>索道客流</b><span class="micro">CABLEWAY FLOW</span></div>
+      <div class="tape-num"><b id="roFlow" aria-hidden="true">2,846</b><small>人次</small><span class="sr-only" id="roFlowSr">今日索道客流 2846 人次</span></div>
+      <div class="tape-delta"><b>▲ +6.8%</b><span id="roFlowNote">较昨日 · +181 人次</span></div>
+    </div>
+    <div class="tape-seg" id="ro-3">
+      <div class="tape-lbl"><b>站点告警</b><span class="micro">STATION ALERTS</span></div>
+      <div class="tape-num"><b id="roAlerts" aria-hidden="true">2</b><small>项</small><span class="sr-only" id="roAlertsSr">当前待处理告警 2 项</span></div>
+      <div class="tape-delta" id="roAlertsNote"><b>1 弱信号</b><span>1 离线待巡</span></div>
+    </div>
+    <div class="tape-alt" aria-label="当前线路峰顶海拔">
+      <div class="tape-alt-top"><span>峰顶海拔 / ALT</span><b id="altTxt">3,980 m</b></div>
+      <div class="tape-alt-track" aria-hidden="true"><i id="altFill"></i><em id="altMark"></em></div>
+      <div class="tape-alt-ticks" aria-hidden="true"><span>1,600</span><span>2,800</span><span>4,000</span><span>5,200 m</span></div>
+    </div>
+  </section>
+
+  <div class="console">
+    <!-- 左栏：线路与站台（客流负载条）+ 沿线塔架 -->
+    <aside class="col col--left" aria-label="线路、站台与塔架">
+      <section class="panel panel--routes" aria-labelledby="h-routes">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-routes">线路与站台</h2><span class="micro">ROUTES &amp; STATIONS</span></div>
+          <span class="count" id="leftCount">2 条线路</span>
+        </header>
+        <div class="line-tabs" id="lineTabs" role="group" aria-label="切换索道线路"></div>
+        <div class="left-sub"><span>站台客流负载</span><em id="stationCount">3 座站台</em></div>
+        <div class="left-scroll" id="leftScroll">
+          <ul class="st-list" id="stationList" aria-label="站台列表"></ul>
+          <div class="left-sub"><span>沿线塔架</span><em id="towerCount">8 座塔架</em></div>
+          <ul class="tw-list" id="towerList" aria-label="沿线塔架列表"></ul>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 中央主可视化：索道线路纵剖面（2D 剖面） -->
+    <section class="panel panel--viz" aria-labelledby="h-viz">
+      <header class="ph">
+        <div class="ph-t"><h2 id="h-viz">索道线路纵剖面</h2><span class="micro">CABLEWAY LONGITUDINAL PROFILE</span></div>
+        <div class="ph-extra viz-tools">
+          <div class="seg" id="lineSeg" role="group" aria-label="切换索道线路">
+            <button type="button" data-line="L1" class="is-active" aria-pressed="true">1 号线 云顶线</button>
+            <button type="button" data-line="L2" aria-pressed="false">2 号线 冰湖线</button>
+          </div>
+          <button class="tbtn" type="button" id="btnGust" aria-pressed="false" title="模拟峰顶段阵风，检查风速超限警示态"><svg class="ico" aria-hidden="true" style="width:14px;height:14px"><use href="#i-wind"/></svg>阵风模拟</button>
+        </div>
+      </header>
+      <div class="viz-bar">
+        <span class="viz-hint" id="vizHint">点击站台 / 塔架 / 缆车查看状态 · 柱高表示塔架风速（限值 15 m/s）· 缆车沿索实时运行</span>
+        <div class="viz-bar-right">
+          <span class="count" id="vizSummary">1 号线 · 3 站台 · 8 塔架 · 4 组车厢</span>
+        </div>
+      </div>
+      <div class="viz-stage" id="vizStage">
+        <svg class="viz-svg" id="vizSvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" tabindex="0" role="group" aria-label="索道线路纵剖面：3 座站台、8 座塔架、缆车实时位置与风速温度随海拔分布；Tab 选择元素，回车查看详情"></svg>
+      </div>
+      <div class="detail-strip" id="detailStrip" aria-live="polite"></div>
+    </section>
+
+    <!-- 右列：客流与排队 / 气象与风速告警 / 设备检修任务 -->
+    <aside class="col col--right" aria-label="客流、气象告警与检修任务">
+      <section class="panel panel--flow" aria-labelledby="h-flow">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-flow">客流与排队</h2><span class="micro">FLOW &amp; QUEUE</span></div>
+          <span class="count" id="flowLine">1 号线 · 云顶线</span>
+        </header>
+        <div class="flow-sum">
+          <div><span>今日客流</span><b id="flowTotal">1,872</b><em>人次</em></div>
+          <div><span>平均候车</span><b id="flowWait">4.8</b><em>分钟</em></div>
+          <div><span>运力</span><b id="flowCap">1,800</b><em>人次/时</em></div>
+        </div>
+        <ul class="queue" id="queueList" aria-label="各站台排队与负载"></ul>
+      </section>
+
+      <section class="panel panel--weather" aria-labelledby="h-weather">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-weather">气象与风速告警</h2></div>
+          <div class="ph-extra">
+            <span class="badge-n" id="alertBadge">2 待处理</span>
+            <button class="tbtn" type="button" id="btnLink" title="模拟站群回传链路中断，检查错误态">模拟断链</button>
+          </div>
+        </header>
+        <div class="wx-body" id="wxBody">
+          <div class="wind-box" id="windBox">
+            <div class="wind-top">
+              <span>线路最大风速 <b id="windMax">11.2</b> m/s</span>
+              <span class="lim" id="windLimitTxt">限值 15 m/s · 运行正常</span>
+            </div>
+            <div class="wind-track" aria-hidden="true"><i id="windFill"></i><em id="windMark"></em><span style="left:60%"></span></div>
+            <div class="wx-mini">
+              <span>峰顶气温 <b id="wxTemp">-17.4 °C</b></span>
+              <span>积雪 <b id="wxDepth">118 cm</b></span>
+              <span>能见度 <b id="wxVis">2.4 km</b></span>
+            </div>
+          </div>
+          <div class="wx-sec"><span>异常情报</span><em id="alertCount">2 项待处理</em></div>
+          <ul class="alerts" id="alertList" aria-label="异常情报列表"></ul>
+          <div class="state-box" id="alertEmpty" hidden>
+            <b><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>当前没有待处理告警</b>
+            <span>全部异常情报已派发工单。新的风速超限或站点弱信号会在下一次回传时出现在这里。</span>
+          </div>
+          <div class="wx-sec"><span>气象与塔架回传</span><em id="logCount">4 条</em></div>
+          <ul class="log" id="logList" role="log" aria-live="off" aria-label="气象与塔架回传日志"></ul>
+          <div class="skel" id="logSkel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="state-box is-err" id="logErr" role="alert" hidden>
+            <b><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>站群回传链路中断</b>
+            <span>未能取回气象与塔架遥测，最近一次有效回传为 07:42:10（错误码 KJ-503）。请检查中继站链路后重试读取。</span>
+            <div class="state-act"><button class="cmd-btn cmd-btn--primary cmd-btn--sm" type="button" id="btnLinkRetry">重试读取</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--tasks" aria-labelledby="h-tasks">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-tasks">设备检修任务</h2><span class="micro">MAINTENANCE TASKS</span></div>
+          <span class="count" id="taskCount">4 项 · 进行中</span>
+        </header>
+        <ul class="tasks" id="taskList" aria-label="设备检修任务进度"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值；背景图：kjerag-03-cable-car.png。本页为演示页面，机构、编号与数据均为演示内容。</span>
+    <span>KJERAG MOUNTAIN TELEMETRY // TERMINAL K-12</span>
+  </footer>
+</main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <header class="drawer-head">
+    <div>
+      <span class="micro" id="drawerKicker">ELEMENT DETAIL</span>
+      <h2 id="drawerTitle">详情</h2>
+    </div>
+    <button class="iconbtn" type="button" id="btnDrawerClose" aria-label="关闭详情">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </header>
+  <div class="drawer-body" id="drawerBody"></div>
+  <footer class="drawer-foot">
+    <button class="cmd-btn" type="button" id="btnDrawerDispatch"><svg class="ico" aria-hidden="true"><use href="#i-tower"/></svg>派发巡检</button>
+    <button class="cmd-btn cmd-btn--primary" type="button" id="btnDrawerClose2">关闭</button>
+  </footer>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmt(v, dec) {
+    if (dec) return Number(v).toFixed(dec);
+    return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2600);
+  }
+
+  /* ================= 常量与几何 ================= */
+  var WIND_LIMIT = 15, E_MIN = 1600, E_MAX = 5000;
+  var GEO = { W: 1000, H: 560, L: 72, R: 984, T: 40, B: 506 };
+  function yOf(e) { return GEO.B - (e - E_MIN) / (E_MAX - E_MIN) * (GEO.B - GEO.T); }
+
+  /* ================= 数据（沿用旧版口径：18/20 站、客流 2846、告警 2 项、限值 15 m/s） ================= */
+  var LINES = {
+    L1: {
+      id: 'L1', name: '1 号线', alias: '云顶线', short: '1 号线 · 云顶线', route: '山门站 → 观景台站', km: 3.6,
+      capacity: 1800, flow: 1872, wait: 4.8,
+      terrain: [[72, 1960], [120, 2180], [160, 2320], [200, 2440], [240, 2600], [280, 2740], [320, 2900], [360, 3020], [400, 3140], [440, 3240], [480, 3320], [520, 3410], [560, 3500], [600, 3570], [640, 3630], [680, 3690], [720, 3740], [760, 3790], [800, 3840], [840, 3890], [880, 3930], [920, 3980], [955, 4010], [984, 4030]],
+      stations: [
+        { id: 'S1', code: 'ST-08', name: '山门站', elev: 2180, temp: -11.8, wind: 5.6, depth: 52, queue: 86, queueMin: 8, load: 62, x: 120, vis: '2.8 km', note: '索道下站，雪季早班 07:30 首发。站前广场客流集中，候车区已启用蛇形护栏与分时放行。' },
+        { id: 'S2', code: 'ST-04', name: '缆车中继站', elev: 3410, temp: -15.6, wind: 9.8, depth: 96, queue: 24, queueMin: 2, load: 38, x: 520, vis: '2.4 km', note: '中继站兼塔架检修基地，备有牵引电机与抱索器备件，雪季早班驻站值班员 2 人。' },
+        { id: 'S3', code: 'ST-03', name: '观景台站', elev: 3980, temp: -17.4, wind: 11.2, depth: 118, queue: 58, queueMin: 6, load: 71, x: 920, vis: '2.4 km', note: '上站观景平台，正对主峰雪脊。午后客流高峰预计出现在 11:30–13:00，需提前加开摆渡。' }
+      ],
+      towers: [
+        { id: 'T1-01', elev: 2440, wind: 6.2, x: 200, h: 24, tilt: 0.06, last: '07:30', status: '正常' },
+        { id: 'T1-02', elev: 2740, wind: 6.9, x: 280, h: 28, tilt: 0.08, last: '07:30', status: '正常' },
+        { id: 'T1-03', elev: 3020, wind: 7.6, x: 360, h: 31, tilt: 0.11, last: '07:32', status: '正常' },
+        { id: 'T1-04', elev: 3240, wind: 8.1, x: 440, h: 26, tilt: 0.09, last: '07:32', status: '正常' },
+        { id: 'T1-05', elev: 3570, wind: 8.9, x: 600, h: 30, tilt: 0.12, last: '07:34', status: '正常' },
+        { id: 'T1-06', elev: 3690, wind: 9.2, x: 680, h: 34, tilt: 0.14, last: '07:34', status: '润滑到期' },
+        { id: 'T1-07', elev: 3790, wind: 9.4, x: 760, h: 30, tilt: 0.10, last: '07:36', status: '正常' },
+        { id: 'T1-08', elev: 3890, wind: 9.6, x: 840, h: 36, tilt: 0.13, last: '07:36', status: '正常' }
+      ],
+      cabins: [
+        { id: 'K-01', t0: 0.10, dir: 1, rope: 'A', load: 32, cap: 40, speed: 5.2, next: '观景台站', state: '上行', temp: -9.4 },
+        { id: 'K-02', t0: 0.42, dir: -1, rope: 'B', load: 27, cap: 40, speed: 5.2, next: '山门站', state: '下行', temp: -12.6 },
+        { id: 'K-03', t0: 0.66, dir: 1, rope: 'A', load: 36, cap: 40, speed: 5.2, next: '观景台站', state: '上行', temp: -13.1 },
+        { id: 'K-04', t0: 0.90, dir: -1, rope: 'B', load: 18, cap: 40, speed: 5.2, next: '山门站', state: '下行', temp: -10.2 }
+      ],
+      tasks: [
+        { name: 'T1-03 抱索器更换', meta: '巡检组 A · 计划 09:30 完成', pct: 65, state: '进行中' },
+        { name: '观景台站 站台门检修', meta: '机电组 · 计划 10:15 完成', pct: 45, state: '进行中', alertWind: true },
+        { name: 'K-02 车厢制动片检查', meta: '车辆组 · 计划 10:40 完成', pct: 40, state: '进行中' }
+      ],
+      logs: [
+        ['07:36', '观景台站 气温 <b>-17.4 °C</b>，风速 <b>11.2 m/s</b>，能见度 2.4 km'],
+        ['07:38', '峰顶段 降雪 中，索面结霜厚度 4 mm，已开启除霜'],
+        ['07:40', '塔架 T1-07 倾角 <b>0.10°</b>，抱索器压力正常'],
+        ['07:42', '全线路风速低于限值 15 m/s，索道正常运行']
+      ]
+    },
+    L2: {
+      id: 'L2', name: '2 号线', alias: '冰湖线', short: '2 号线 · 冰湖线', route: '雪线站 → 主峰顶站', km: 4.8,
+      capacity: 1200, flow: 974, wait: 6.2,
+      terrain: [[72, 2520], [120, 2760], [170, 2690], [220, 2600], [280, 2530], [340, 2500], [400, 2530], [450, 2680], [490, 2980], [520, 3180], [560, 3300], [600, 3400], [650, 3580], [700, 3780], [750, 3980], [800, 4180], [850, 4380], [890, 4600], [920, 4820], [955, 4890], [984, 4920]],
+      stations: [
+        { id: 'S1', code: 'ST-07', name: '雪线站', elev: 2760, temp: -13.4, wind: 7.2, depth: 68, queue: 42, queueMin: 4, load: 48, x: 120, vis: '2.0 km', note: '冰湖线下站，跨越冰湖盆地后直上主峰；站台外侧设有防风廊道与雪崩监测桩。' },
+        { id: 'S2', code: 'ST-05', name: '冰湖站', elev: 3180, temp: -16.2, wind: 8.4, depth: 88, queue: 18, queueMin: 2, load: 34, x: 520, vis: '1.6 km', note: '冰湖观景站，备用中继弱信号（34%），已自动切换备用中继频段并等待回传确认。' },
+        { id: 'S3', code: 'ST-01', name: '主峰顶站', elev: 4820, temp: -21.2, wind: 16.8, depth: 146, queue: 31, queueMin: 9, load: 83, x: 920, vis: '1.2 km', note: '全网最高站台，正对主峰雪脊。阵风超过 15 m/s 限值，索道按 60% 限速运行，候车时间延长。' }
+      ],
+      towers: [
+        { id: 'T2-01', elev: 2620, wind: 7.0, x: 200, h: 22, tilt: 0.07, last: '07:30', status: '正常' },
+        { id: 'T2-02', elev: 2530, wind: 6.8, x: 280, h: 32, tilt: 0.10, last: '07:30', status: '正常' },
+        { id: 'T2-03', elev: 2515, wind: 6.8, x: 360, h: 34, tilt: 0.12, last: '07:32', status: '正常' },
+        { id: 'T2-04', elev: 2650, wind: 7.0, x: 440, h: 30, tilt: 0.09, last: '07:32', status: '正常' },
+        { id: 'T2-05', elev: 3400, wind: 8.8, x: 600, h: 28, tilt: 0.11, last: '07:34', status: '正常' },
+        { id: 'T2-06', elev: 3700, wind: 10.4, x: 680, h: 24, tilt: 0.13, last: '07:34', status: '正常' },
+        { id: 'T2-07', elev: 4040, wind: 12.8, x: 760, h: 26, tilt: 0.15, last: '07:36', status: '结冰观察' },
+        { id: 'T2-08', elev: 4330, wind: 15.6, x: 840, h: 30, tilt: 0.21, last: '07:36', status: '风速超限' }
+      ],
+      cabins: [
+        { id: 'K-21', t0: 0.15, dir: 1, rope: 'A', load: 24, cap: 36, speed: 4.6, next: '主峰顶站', state: '上行', temp: -14.8 },
+        { id: 'K-22', t0: 0.52, dir: -1, rope: 'B', load: 19, cap: 36, speed: 4.6, next: '雪线站', state: '下行', temp: -16.2 },
+        { id: 'K-23', t0: 0.82, dir: 1, rope: 'A', load: 28, cap: 36, speed: 4.6, next: '主峰顶站', state: '上行', temp: -18.4 }
+      ],
+      tasks: [
+        { name: 'T2-05 塔基加固', meta: '工程组 · 计划 09:50 完成', pct: 72, state: '进行中' },
+        { name: '冰湖站 备用中继切换', meta: '通信组 · 计划 08:50 完成', pct: 80, state: '进行中' },
+        { name: '主峰顶站 除冰作业', meta: '巡检组 A · 计划 11:00 完成', pct: 30, state: '进行中', alertWind: true }
+      ],
+      logs: [
+        ['07:34', '雪线站 气温 <b>-13.4 °C</b>，风速 <b>7.2 m/s</b>，能见度 2.0 km'],
+        ['07:37', '冰湖站 备用中继频段回传，信号强度 34%'],
+        ['07:39', '塔架 T2-07 风速 <b>12.8 m/s</b>，已列入结冰观察'],
+        ['07:42', '主峰顶站 阵风 <b>16.8 m/s</b>，超过限值 15 m/s，索道限速 60%']
+      ]
+    }
+  };
+  var BASE_ALERTS = [
+    { id: 'a1', lv: 'mid', lvl: '中', title: '冰湖站 备用中继弱信号', desc: '信号强度 34%，已自动切换备用中继频段。', time: '07:28' },
+    { id: 'a2', lv: 'high', lvl: '高', title: '西脊站 遥测离线', desc: '连续 3 个周期未回传，已列入早班巡站。', time: '06:12' }
+  ];
+
+  /* ================= 状态 ================= */
+  var state = { line: 'L1', sel: { type: 'station', id: 'S3' }, gust: false, ambient: true, linkDown: false, loading: false, handled: {}, refreshCount: 0 };
+
+  function windOf(item) {
+    var add = state.gust ? (item.elev >= 3400 ? 6.4 : 2.8) : 0;
+    return Math.round((item.wind + add) * 10) / 10;
+  }
+  function tempAt(line, elev) {
+    var a = line.stations[0], b = line.stations[line.stations.length - 1];
+    return a.temp + (b.temp - a.temp) * clamp((elev - a.elev) / (b.elev - a.elev), 0, 1);
+  }
+  function lineMetrics(line) {
+    var maxW = 0;
+    line.stations.forEach(function (s) { maxW = Math.max(maxW, windOf(s)); });
+    line.towers.forEach(function (t) { maxW = Math.max(maxW, windOf(t)); });
+    maxW = Math.round(maxW * 10) / 10;
+    return { maxW: maxW, exceeded: maxW >= WIND_LIMIT, summit: line.stations[line.stations.length - 1] };
+  }
+  function getAlerts() {
+    var line = LINES[state.line], m = lineMetrics(line);
+    var list = BASE_ALERTS.map(function (a) { return { id: a.id, lv: a.lv, lvl: a.lvl, title: a.title, desc: a.desc, time: a.time, done: !!state.handled[a.id] }; });
+    if (m.exceeded) {
+      list.unshift({ id: 'wind', lv: 'high', lvl: '高', title: m.summit.name + ' 风速超限', desc: '阵风 ' + m.maxW.toFixed(1) + ' m/s 超过 15 m/s 限值，限速 60%。', time: '07:43', done: !!state.handled['wind:' + state.line] });
+    }
+    return list;
+  }
+  function isSel(type, id) { return state.sel && state.sel.type === type && state.sel.id === id; }
+
+  /* ================= 剖面几何：地形 / 支撑点 / 缆索采样 ================= */
+  function terrainElev(line, x) {
+    var pts = line.terrain;
+    if (x <= pts[0][0]) return pts[0][1];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1];
+      if (x >= a[0] && x <= b[0]) return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+    }
+    return pts[pts.length - 1][1];
+  }
+  function buildProfile(line) {
+    var stAttach = line.stations.map(function (s) { var ty = yOf(s.elev); return { kind: 'station', ref: s, x: s.x, terrainY: ty, y: ty - 24 }; });
+    var towers = line.towers.map(function (tw, idx) {
+      var ty = yOf(terrainElev(line, tw.x));
+      var a = stAttach[0], b = stAttach[stAttach.length - 1];
+      for (var i = 0; i < stAttach.length - 1; i++) { if (tw.x >= stAttach[i].x && tw.x <= stAttach[i + 1].x) { a = stAttach[i]; b = stAttach[i + 1]; } }
+      var chord = a.y + (b.y - a.y) * (tw.x - a.x) / (b.x - a.x);
+      var hMin = 30 + (idx % 3) * 4;
+      var sy = Math.min(chord - 6, ty - hMin);
+      if (sy > ty - 18) sy = ty - 18;
+      return { kind: 'tower', ref: tw, x: tw.x, terrainY: ty, y: sy };
+    });
+    var supports = towers.concat(stAttach).sort(function (p, q) { return p.x - q.x; });
+    var pts = [{ x: supports[0].x, y: supports[0].y, s: 0 }];
+    var total = 0;
+    for (var i = 0; i < supports.length - 1; i++) {
+      var a = supports[i], b = supports[i + 1];
+      var sag = clamp((b.x - a.x) * 0.04 + 4.5, 5, 12);
+      for (var k = 1; k <= 10; k++) {
+        var t = k / 10, x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t) + sag * 4 * t * (1 - t);
+        var prev = pts[pts.length - 1];
+        total += Math.sqrt((x - prev.x) * (x - prev.x) + (y - prev.y) * (y - prev.y));
+        pts.push({ x: x, y: y, s: total });
+      }
+    }
+    return { supports: supports, pts: pts, total: total };
+  }
+  function pointAt(prof, frac) {
+    var target = clamp(frac, 0, 1) * prof.total, pts = prof.pts;
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i].s >= target) {
+        var a = pts[i - 1], b = pts[i], span = b.s - a.s || 1, t = (target - a.s) / span;
+        return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) };
+      }
+    }
+    return pts[pts.length - 1];
+  }
+
+  /* ================= 缆车实时运行 ================= */
+  var anim = { raf: 0, last: 0, phase: 0, prof: null, els: [] };
+  function cabinFrac(c) {
+    var t = c.t0 + c.dir * anim.phase * 0.014;
+    return t - Math.floor(t);
+  }
+  function positionCabins() {
+    if (!anim.prof) return;
+    anim.els.forEach(function (o) {
+      var p = pointAt(anim.prof, cabinFrac(o.c));
+      var oy = o.c.rope === 'B' ? 5 : 0;
+      o.el.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + (p.y + oy).toFixed(1) + ')');
+    });
+  }
+  function animStep(ts) {
+    anim.raf = 0;
+    if (!anim.last) anim.last = ts;
+    var dt = Math.min(0.08, (ts - anim.last) / 1000);
+    anim.last = ts;
+    anim.phase += dt;
+    positionCabins();
+    if (!reduce.matches && state.ambient) anim.raf = requestAnimationFrame(animStep);
+  }
+  function restartAnim() {
+    if (anim.raf) { cancelAnimationFrame(anim.raf); anim.raf = 0; }
+    anim.last = 0;
+    if (!reduce.matches && state.ambient && anim.prof) anim.raf = requestAnimationFrame(animStep);
+  }
+
+  /* ================= 中央主可视化：索道线路纵剖面 ================= */
+  function renderViz() {
+    var line = LINES[state.line], m = lineMetrics(line);
+    var exceeded = m.exceeded;
+    var prof = buildProfile(line);
+    var svg = $('#vizSvg'), stage = $('#vizStage');
+    if (!svg || !stage) return;
+    var sw = stage.clientWidth || 900, sh = stage.clientHeight || 520;
+    var asp = sh > 0 ? sw / sh : 1.6;
+    var vbW = Math.max(GEO.W, GEO.H * asp);
+    var vx = (GEO.W - vbW) / 2;
+    svg.setAttribute('viewBox', vx.toFixed(1) + ' 0 ' + vbW.toFixed(1) + ' ' + GEO.H);
+    var compact = sw < 640;
+    svg.classList.toggle('is-compact', compact);
+    svg.classList.toggle('is-warn', exceeded);
+    var L = GEO.L, R = GEO.R, T = GEO.T, B = GEO.B;
+    var out = '';
+    out += '<rect x="' + (vx - 30).toFixed(1) + '" y="0" width="' + (vbW + 60).toFixed(1) + '" height="' + GEO.H + '" fill="var(--kj-deep)"/>';
+
+    /* 海拔网格 + 左侧刻度 */
+    [2000, 2500, 3000, 3500, 4000, 4500, 5000].forEach(function (e) {
+      var y = yOf(e);
+      out += '<line class="gridline" x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + R + '" y2="' + y.toFixed(1) + '"/>';
+      out += '<text class="t-axis" x="' + (L - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + fmt(e, 0) + '</text>';
+    });
+    out += '<text class="t-axis t-unit" x="' + (L - 8) + '" y="25" text-anchor="end">m</text>';
+    out += '<line class="axisframe" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + B + '"/>';
+
+    /* 顶部风速状态带 */
+    if (exceeded) {
+      out += '<rect x="' + L + '" y="10" width="' + (R - L) + '" height="22" fill="var(--kj-alert-soft)" stroke="var(--kj-alert)" stroke-width="1"/>';
+      out += '<text class="t-band is-alert" x="' + (L + 8) + '" y="25">大风警示 · 最大阵风 ' + m.maxW.toFixed(1) + ' m/s ≥ 限值 15 m/s · 索道限速 60% 运行</text>';
+      if (!compact) out += '<text class="t-band-sub" x="' + (R - 8) + '" y="25" text-anchor="end">' + line.short + ' · ' + m.summit.name + '</text>';
+    } else {
+      out += '<text class="t-band-sub" x="' + (L + 8) + '" y="25">风速限值 15 m/s · 当前最大 ' + m.maxW.toFixed(1) + ' m/s · 索道正常运行</text>';
+      if (!compact) out += '<text class="t-band-sub" x="' + (R - 8) + '" y="25" text-anchor="end">' + line.short + ' · ' + fmt(line.km, 1) + ' km · 8 座塔架</text>';
+    }
+
+    /* 地形剖面 */
+    var tpath = 'M' + line.terrain.map(function (p) { return p[0] + ',' + yOf(p[1]).toFixed(1); }).join(' L');
+    out += '<path class="terrain" d="' + tpath + ' L' + R + ',' + B + ' L' + L + ',' + B + ' Z"/>';
+    var back = line.terrain.map(function (p) { return (p[0] + 6) + ',' + (yOf(p[1]) - 16).toFixed(1); });
+    out += '<path class="terrain-snow" d="M' + back.join(' L') + '"/>';
+
+    /* 雪线 */
+    var snowY = yOf(2760);
+    out += '<line class="snowline" x1="' + L + '" y1="' + snowY.toFixed(1) + '" x2="' + R + '" y2="' + snowY.toFixed(1) + '"/>';
+    if (!compact) out += '<text class="t-snowline" x="' + (R - 4) + '" y="' + (snowY - 6).toFixed(1) + '" text-anchor="end">雪线 2,760 m</text>';
+
+    /* 缆索（双索） */
+    var ropeD = 'M' + prof.pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' L');
+    out += '<path class="rope rope--b" d="' + ropeD + '" transform="translate(0 5)"/>';
+    out += '<path class="rope" d="' + ropeD + '"/>';
+
+    /* 塔架 */
+    line.towers.forEach(function (tw, ti) {
+      var sup = null;
+      for (var i = 0; i < prof.supports.length; i++) { if (prof.supports[i].kind === 'tower' && prof.supports[i].ref === tw) sup = prof.supports[i]; }
+      if (!sup) return;
+      var w = windOf(tw), warn = w >= WIND_LIMIT, ty = sup.terrainY, sy = sup.y, x = tw.x, h = ty - sy, bh = w * 2.0;
+      var g = '<g class="hot' + (warn ? ' is-warn' : '') + (isSel('tower', tw.id) ? ' is-sel' : '') + '" data-sel="tower:' + tw.id + '" tabindex="0" role="button" aria-label="塔架 ' + tw.id + '，海拔 ' + fmt(tw.elev, 0) + ' 米，风速 ' + w.toFixed(1) + ' 米每秒' + (warn ? '，风速超限' : '') + '">';
+      g += '<rect class="hit" x="' + (x - 16) + '" y="' + (sy - 16).toFixed(1) + '" width="32" height="' + (h + 26).toFixed(1) + '"/>';
+      g += '<line class="mast" x1="' + x + '" y1="' + ty.toFixed(1) + '" x2="' + x + '" y2="' + sy.toFixed(1) + '"/>';
+      g += '<line class="arm" x1="' + (x - 7) + '" y1="' + (sy + 1).toFixed(1) + '" x2="' + (x + 7) + '" y2="' + (sy + 1).toFixed(1) + '"/>';
+      if (h > 30) {
+        var b1 = sy + Math.min(18, h * 0.42);
+        g += '<line class="brace" x1="' + (x - 5) + '" y1="' + (sy + 5).toFixed(1) + '" x2="' + x + '" y2="' + b1.toFixed(1) + '"/>';
+        g += '<line class="brace" x1="' + (x + 5) + '" y1="' + (sy + 5).toFixed(1) + '" x2="' + x + '" y2="' + b1.toFixed(1) + '"/>';
+      }
+      g += '<rect class="tfoot" x="' + (x - 4) + '" y="' + (ty - 4).toFixed(1) + '" width="8" height="4"/>';
+      g += '<rect class="wind-bar" x="' + (x + 6) + '" y="' + (sy - bh).toFixed(1) + '" width="3" height="' + bh.toFixed(1) + '"/>';
+      g += '<rect class="wind-cap" x="' + (x + 4.5) + '" y="' + (sy - bh - 3).toFixed(1) + '" width="6" height="3"/>';
+      g += '<text class="t-tw' + (warn ? ' is-alert' : '') + '" x="' + (x + 11) + '" y="' + (sy - bh - 6).toFixed(1) + '">' + w.toFixed(1) + '</text>';
+      var idRight = ti < 2;
+      g += '<text class="tw-id t-tw" x="' + (x + (idRight ? 7 : -7)) + '" y="' + (idRight ? ty - 8 : ty + 11).toFixed(1) + '" text-anchor="' + (idRight ? 'start' : 'end') + '">' + tw.id + '</text>';
+      g += '<circle class="sel-ring" cx="' + x + '" cy="' + ((sy + ty) / 2).toFixed(1) + '" r="' + Math.max(15, h / 2 + 8).toFixed(1) + '"/>';
+      g += '</g>';
+      out += g;
+    });
+
+    /* 站台 */
+    line.stations.forEach(function (st, idx) {
+      var ty = yOf(st.elev), sy = ty - 24, x = st.x, w = windOf(st), warn = w >= WIND_LIMIT;
+      var first = idx === 0, last = idx === line.stations.length - 1;
+      var anchor = first ? 'start' : (last ? 'end' : 'middle');
+      var lx = first ? x - 2 : (last ? x + 2 : x);
+      var g = '<g class="hot' + (warn ? ' is-warn' : '') + (isSel('station', st.id) ? ' is-sel' : '') + '" data-sel="station:' + st.id + '" tabindex="0" role="button" aria-label="站台 ' + st.name + '，海拔 ' + fmt(st.elev, 0) + ' 米，气温 ' + st.temp.toFixed(1) + ' 摄氏度，风速 ' + w.toFixed(1) + ' 米每秒' + (warn ? '，风速超限' : '') + '">';
+      g += '<rect class="hit" x="' + (x - 36) + '" y="' + (ty - 34).toFixed(1) + '" width="72" height="' + (compact ? 100 : 68) + '"/>';
+      g += '<line class="st-post" x1="' + x + '" y1="' + (ty - 14).toFixed(1) + '" x2="' + x + '" y2="' + (sy - 3).toFixed(1) + '"/>';
+      g += '<circle class="st-wheel" cx="' + x + '" cy="' + sy.toFixed(1) + '" r="4.5"/>';
+      g += '<rect class="st-body" x="' + (x - 19) + '" y="' + (ty - 14).toFixed(1) + '" width="38" height="14"/>';
+      g += '<polygon class="st-roof" points="' + (x - 23) + ',' + (ty - 14).toFixed(1) + ' ' + x + ',' + (ty - 26).toFixed(1) + ' ' + (x + 23) + ',' + (ty - 14).toFixed(1) + '"/>';
+      g += '<rect x="' + (x - 12) + '" y="' + (ty - 9).toFixed(1) + '" width="6" height="5" fill="var(--kj-deep)" stroke="var(--kj-accent-hi)" stroke-width="1"/>';
+      g += '<rect x="' + (x + 6) + '" y="' + (ty - 9).toFixed(1) + '" width="6" height="5" fill="var(--kj-deep)" stroke="var(--kj-accent-hi)" stroke-width="1"/>';
+      var nameY = ty + (compact ? 32 : 24), metaY = ty + (compact ? 58 : 41);
+      g += '<text class="t-st-name" x="' + lx + '" y="' + nameY.toFixed(1) + '" text-anchor="' + anchor + '">' + st.name + '</text>';
+      g += '<text class="t-st-meta" x="' + lx + '" y="' + metaY.toFixed(1) + '" text-anchor="' + anchor + '">' + fmt(st.elev, 0) + ' m' + (compact ? ' · ' : ' · ' + st.temp.toFixed(1) + '°C · ') + '<tspan fill="' + (warn ? 'var(--kj-alert)' : 'var(--kj-accent-hi)') + '" font-weight="700">' + w.toFixed(1) + ' m/s</tspan></text>';
+      g += '<rect class="sel-ring" x="' + (x - (compact ? 36 : 32)) + '" y="' + (ty - 32).toFixed(1) + '" width="' + (compact ? 72 : 64) + '" height="' + (compact ? 104 : 54) + '"/>';
+      g += '</g>';
+      out += g;
+    });
+
+    /* 缆车 */
+    line.cabins.forEach(function (c) {
+      var p = pointAt(prof, cabinFrac(c)), oy = c.rope === 'B' ? 5 : 0;
+      var g = '<g class="hot cabin' + (exceeded ? ' is-warn' : '') + (isSel('cabin', c.id) ? ' is-sel' : '') + '" id="cabin-' + c.id + '" data-sel="cabin:' + c.id + '" tabindex="0" role="button" aria-label="缆车 ' + c.id + '，载客 ' + c.load + ' 人，' + c.state + '，下一站 ' + c.next + '" transform="translate(' + p.x.toFixed(1) + ',' + (p.y + oy).toFixed(1) + ')">';
+      g += '<rect class="hit" x="-16" y="-4" width="32" height="44"/>';
+      g += '<g class="cabin-sway">';
+      g += '<line class="cabin-hang" x1="0" y1="0" x2="0" y2="9"/>';
+      g += '<path class="cabin-hang" d="M-8 10 L0 5 L8 10" fill="none"/>';
+      g += '<rect class="cabin-body" x="-11" y="9" width="22" height="15"/>';
+      g += '<rect class="cabin-win" x="-7" y="12" width="14" height="7"/>';
+      g += '</g>';
+      g += '<text class="t-cab" x="0" y="37" text-anchor="middle">' + c.id + '</text>';
+      g += '<rect class="sel-ring" x="-15" y="3" width="30" height="24"/>';
+      g += '</g>';
+      out += g;
+    });
+
+    /* 里程刻度 */
+    out += '<line class="axisframe" x1="' + L + '" y1="' + (B + 8) + '" x2="' + R + '" y2="' + (B + 8) + '"/>';
+    for (var km = 0; km <= line.km + 0.001; km += 0.6) {
+      var dx = L + (R - L) * km / line.km;
+      var isFirst = km < 0.001, isLast = km > line.km - 0.05;
+      var dAnchor = isFirst ? 'start' : (isLast ? 'end' : 'middle');
+      out += '<line class="axisframe" x1="' + dx.toFixed(1) + '" y1="' + (B + 8) + '" x2="' + dx.toFixed(1) + '" y2="' + (B + 14) + '"/>';
+      out += '<text class="t-dist" x="' + dx.toFixed(1) + '" y="' + (B + 28) + '" text-anchor="' + dAnchor + '">' + (isFirst ? '0' : km.toFixed(1)) + '</text>';
+    }
+    out += '<text class="t-dist t-note" x="' + R + '" y="' + (B + 44) + '" text-anchor="end">里程 km · 纵剖面示意</text>';
+
+    svg.innerHTML = out;
+    anim.prof = prof;
+    anim.els = line.cabins.map(function (c) { return { c: c, el: document.getElementById('cabin-' + c.id) }; }).filter(function (o) { return o.el; });
+    positionCabins();
+    restartAnim();
+    $('#vizSummary').textContent = line.short + ' · 3 站台 · 8 塔架 · ' + line.cabins.length + ' 组车厢' + (exceeded ? ' · 限速 60%' : '');
+  }
+
+  /* ================= 左栏 ================= */
+  function renderLineTabs() {
+    var html = '';
+    ['L1', 'L2'].forEach(function (id) {
+      var l = LINES[id], on = state.line === id;
+      html += '<button type="button" class="line-tab' + (on ? ' is-active' : '') + '" data-line="' + id + '" aria-pressed="' + on + '">' +
+        '<b>' + l.name + ' · ' + l.alias + '<em>' + fmt(l.km, 1) + ' km</em></b>' +
+        '<span>' + l.route + ' · ' + l.stations.length + ' 站台 · ' + l.towers.length + ' 塔架</span></button>';
+    });
+    $('#lineTabs').innerHTML = html;
+    $$('#lineSeg button').forEach(function (b) {
+      var on = b.getAttribute('data-line') === state.line;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function renderStations() {
+    var line = LINES[state.line], html = '';
+    line.stations.forEach(function (st) {
+      var w = windOf(st), warn = w >= WIND_LIMIT, hot = st.load >= 70 || warn;
+      html += '<li><button type="button" class="sta-item' + (isSel('station', st.id) ? ' is-sel' : '') + (hot ? ' is-hot' : '') + '" data-sel="station:' + st.id + '" aria-pressed="' + isSel('station', st.id) + '">' +
+        '<span class="sta-top"><b class="sta-code">' + st.code + '</b><span class="sta-name">' + st.name + '</span><span class="sta-elev">' + fmt(st.elev, 0) + ' m</span></span>' +
+        '<span class="sta-meta"><span>候车 <b>' + st.queue + '</b> 人</span><span>排队 <b>' + st.queueMin + '</b> 分</span><span class="sta-state">' + (warn ? '风速超限' : (st.code === 'ST-05' ? '弱信号' : '正常')) + '</span></span>' +
+        '<span class="sta-load"><span class="sta-load-bar" aria-hidden="true"><i style="width:' + st.load + '%"></i></span><em>负载 ' + st.load + '%</em></span>' +
+        '</button></li>';
+    });
+    $('#stationList').innerHTML = html;
+    $('#stationCount').textContent = line.stations.length + ' 座站台';
+  }
+  function renderTowers() {
+    var line = LINES[state.line], html = '';
+    line.towers.forEach(function (tw) {
+      var w = windOf(tw), warn = w >= WIND_LIMIT;
+      html += '<li><button type="button" class="tw-item' + (warn ? ' is-warn' : '') + (isSel('tower', tw.id) ? ' is-sel' : '') + '" data-sel="tower:' + tw.id + '" aria-pressed="' + isSel('tower', tw.id) + '" title="' + tw.id + ' · 海拔 ' + fmt(tw.elev, 0) + ' m · 风速 ' + w.toFixed(1) + ' m/s">' +
+        '<b>' + tw.id + '</b><span>' + fmt(tw.elev, 0) + ' m</span><span class="tw-wind">' + w.toFixed(1) + ' m/s</span><i aria-hidden="true"></i></button></li>';
+    });
+    $('#towerList').innerHTML = html;
+    $('#towerCount').textContent = line.towers.length + ' 座塔架';
+  }
+
+  /* ================= 读数带 ================= */
+  function animateNum(el, target, dec, instant) {
+    if (!el) return;
+    var tok = (el._tok = (el._tok || 0) + 1);
+    if (instant || reduce.matches) { el.textContent = fmt(target, dec); return; }
+    var from = parseFloat(String(el.textContent).replace(/,/g, ''));
+    if (isNaN(from)) from = 0;
+    var start = null, dur = 420;
+    function step(ts) {
+      if (el._tok !== tok) return;
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(from + (target - from) * e, dec);
+      if (t < 1) requestAnimationFrame(step); else el.textContent = fmt(target, dec);
+    }
+    requestAnimationFrame(step);
+  }
+  function renderReadouts(instant) {
+    var line = LINES[state.line], m = lineMetrics(line), summit = m.summit;
+    var pending = getAlerts().filter(function (a) { return !a.done; });
+    var windPending = pending.some(function (a) { return a.id === 'wind'; });
+    animateNum($('#roStations'), 18, 0, instant);
+    animateNum($('#roTemp'), summit.temp, 1, instant);
+    animateNum($('#roFlow'), 2846, 0, instant);
+    animateNum($('#roAlerts'), pending.length, 0, instant);
+    $('#roStationsSr').textContent = '18 座观测站在网，共 20 座';
+    $('#roTempSr').textContent = '峰顶气温 ' + summit.temp.toFixed(1) + ' 摄氏度';
+    $('#roFlowSr').textContent = '今日索道客流 2846 人次';
+    $('#roAlertsSr').textContent = '当前待处理告警 ' + pending.length + ' 项';
+    $('#roTempNote').textContent = summit.name + ' · 较昨日同时';
+    $('#roFlowNote').textContent = '较昨日 · 1 号线 ' + fmt(LINES.L1.flow, 0) + ' / 2 号线 ' + fmt(LINES.L2.flow, 0);
+    var parts = [];
+    if (windPending) parts.push('风速超限');
+    if (pending.some(function (a) { return a.id === 'a1'; })) parts.push('弱信号');
+    if (pending.some(function (a) { return a.id === 'a2'; })) parts.push('离线');
+    if (parts.length) {
+      var first = parts.shift();
+      $('#roAlertsNote').innerHTML = '<b>' + first + '</b><span>' + (parts.length ? parts.join(' · ') : '待派发工单') + '</span>';
+      $('#roAlertsNote').className = 'tape-delta' + (windPending ? ' is-bad' : '');
+    } else {
+      $('#roAlertsNote').innerHTML = '<b>全部已处理</b><span>暂无待处理告警</span>';
+      $('#roAlertsNote').className = 'tape-delta';
+    }
+    $('#ro-1').classList.toggle('is-alert', summit.temp <= -20);
+    $('#ro-3').classList.toggle('is-alert', windPending);
+    var pct = clamp((summit.elev - 1600) / (5200 - 1600) * 100, 0, 100);
+    $('#altTxt').textContent = fmt(summit.elev, 0) + ' m';
+    $('#altFill').style.width = pct.toFixed(1) + '%';
+    $('#altMark').style.left = pct.toFixed(1) + '%';
+  }
+
+  /* ================= 右列 ================= */
+  function renderFlow() {
+    var line = LINES[state.line], m = lineMetrics(line);
+    $('#flowLine').textContent = line.short;
+    $('#flowTotal').textContent = fmt(line.flow, 0);
+    $('#flowWait').textContent = (m.exceeded ? line.wait + 1.8 : line.wait).toFixed(1);
+    $('#flowCap').textContent = fmt(line.capacity, 0);
+    var html = '';
+    line.stations.forEach(function (st) {
+      var q = st.queue, qm = st.queueMin, load = st.load;
+      if (m.exceeded && st === m.summit) { q = st.queue + 16; qm = st.queueMin + 5; }
+      var hot = load >= 70 || qm >= 8;
+      html += '<li class="q-row' + (hot ? ' is-hot' : '') + '" title="' + st.name + ' · 负载 ' + load + '% · ' + (hot ? '客流偏高，已加开摆渡' : '通行顺畅') + '"><div class="q-top"><b>' + st.name + '</b><em>候车 ' + q + ' 人 · ' + qm + ' 分</em></div>' +
+        '<div class="q-foot"><span class="q-bar" aria-hidden="true"><i style="width:' + load + '%"></i></span><b>负载 ' + load + '%</b></div></li>';
+    });
+    $('#queueList').innerHTML = html;
+  }
+  function renderWeather() {
+    var line = LINES[state.line], m = lineMetrics(line), summit = m.summit;
+    $('#windBox').classList.toggle('is-alert', m.exceeded);
+    $('#windMax').textContent = m.maxW.toFixed(1);
+    $('#windLimitTxt').textContent = m.exceeded ? '限值 15 m/s · 超限限速 60%' : '限值 15 m/s · 运行正常';
+    $('#windFill').style.width = clamp(m.maxW / 25 * 100, 0, 100).toFixed(1) + '%';
+    $('#windMark').style.left = '60%';
+    $('#wxTemp').textContent = summit.temp.toFixed(1) + ' °C';
+    $('#wxDepth').textContent = summit.depth + ' cm';
+    $('#wxVis').textContent = summit.vis;
+    var list = $('#logList');
+    if (state.loading) {
+      list.hidden = true; $('#logSkel').hidden = false; $('#logErr').hidden = true;
+      $('#logCount').textContent = '同步中';
+      return;
+    }
+    $('#logSkel').hidden = true;
+    if (state.linkDown) {
+      list.hidden = true; $('#logErr').hidden = false;
+      $('#logCount').textContent = '中断';
+      requestAnimationFrame(markScrollables);
+      return;
+    }
+    $('#logErr').hidden = true; list.hidden = false;
+    var logs = line.logs.slice();
+    if (state.gust) {
+      logs[logs.length - 1] = ['07:43', '阵风前沿到达 ' + summit.name + ' 段，阵风 <b>' + m.maxW.toFixed(1) + ' m/s</b>，超过限值 15 m/s，索道限速 60%'];
+    }
+    var html = '';
+    logs.forEach(function (l, i) {
+      var warn = /超限|超过|弱信号|结冰/.test(l[1]);
+      html += '<li class="log-row' + (warn ? ' is-warn' : '') + (state.gust && i === logs.length - 1 ? ' is-new' : '') + '"><time>' + l[0] + '</time><p>' + l[1] + '</p></li>';
+    });
+    list.innerHTML = html;
+    $('#logCount').textContent = logs.length + ' 条';
+    requestAnimationFrame(markScrollables);
+  }
+  function renderAlerts() {
+    var list = getAlerts().filter(function (a) { return !a.done; });
+    var badge = $('#alertBadge');
+    badge.textContent = list.length ? list.length + ' 待处理' : '全部已处理';
+    var hasHigh = list.some(function (a) { return a.lv === 'high'; });
+    badge.className = 'badge-n' + (list.length === 0 ? ' is-clear' : (hasHigh ? ' is-bad' : ''));
+    $('#alertCount').textContent = list.length ? list.length + ' 项待处理' : '0 项待处理';
+    var ul = $('#alertList');
+    ul.hidden = list.length === 0;
+    $('#alertEmpty').hidden = list.length !== 0;
+    var html = '';
+    list.forEach(function (a) {
+      html += '<li class="alert alert--' + a.lv + '" data-alert="' + a.id + '">' +
+        '<span class="alert-lv" aria-hidden="true"></span>' +
+        '<div class="alert-txt"><div class="alert-tit"><span class="alert-lvl">' + a.lvl + '</span><span class="alert-name">' + esc(a.title) + '</span><time class="alert-time">' + a.time + '</time></div>' +
+        '<p class="alert-desc">' + esc(a.desc) + '</p></div>' +
+        '<button type="button" class="alert-btn" data-handle="' + a.id + '">处理</button></li>';
+    });
+    ul.innerHTML = html;
+  }
+  function renderTasks() {
+    var line = LINES[state.line], m = lineMetrics(line), html = '';
+    var hasAlertTask = false;
+    line.tasks.forEach(function (t) {
+      var alert = !!t.alertWind && m.exceeded;
+      if (alert) hasAlertTask = true;
+      var pct = alert ? Math.min(100, t.pct + 6) : t.pct;
+      html += '<li class="task' + (alert ? ' is-alert' : '') + '"><div class="task-top"><b>' + esc(t.name) + '</b><em>' + pct + '%</em></div>' +
+        '<div class="task-meta"><span>' + esc(t.meta) + '</span><span>' + (alert ? '优先处理' : t.state) + '</span></div>' +
+        '<div class="task-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></li>';
+    });
+    $('#taskList').innerHTML = html;
+    $('#taskCount').textContent = line.tasks.length + ' 项 · ' + (hasAlertTask ? '1 项优先' : '进行中');
+  }
+  function renderStatus() {
+    var line = LINES[state.line], m = lineMetrics(line);
+    var dot = $('#linkDot'), txt = $('#linkText');
+    dot.classList.remove('is-warn');
+    if (state.linkDown) { txt.textContent = '中继站回传 中断 · 数据待校验'; dot.classList.add('is-warn'); return; }
+    if (state.loading) { txt.textContent = '遥测数据 同步中…'; return; }
+    if (m.exceeded) { txt.textContent = line.short + ' 大风限速 · 阵风 ' + m.maxW.toFixed(1) + ' m/s'; dot.classList.add('is-warn'); return; }
+    txt.textContent = '站群链路 在线 · 索道 2 条运行';
+  }
+
+  /* ================= 详情条 / 抽屉 ================= */
+  function resolveSel(line) {
+    var m = lineMetrics(line), sel = state.sel;
+    if (sel.type === 'tower') {
+      var tw = line.towers.filter(function (t) { return t.id === sel.id; })[0] || line.towers[0];
+      var w = windOf(tw), warn = w >= WIND_LIMIT;
+      return {
+        type: 'tower', id: tw.id, name: '沿线塔架 ' + tw.id, label: '塔架', icon: '#i-tower',
+        sub: '海拔 ' + fmt(tw.elev, 0) + ' m · 塔高 ' + tw.h + ' m · ' + (warn ? '风速超限' : tw.status),
+        stats: [['风速', w.toFixed(1) + ' m/s', warn], ['倾角', tw.tilt.toFixed(2) + '°', false], ['气温', tempAt(line, tw.elev).toFixed(1) + ' °C', false]],
+        cells: [['塔架编号', tw.id], ['海拔', fmt(tw.elev, 0) + ' m'], ['塔高', tw.h + ' m'], ['风速', w.toFixed(1) + ' m/s', warn ? 'is-warn' : 'is-hi'], ['气温', tempAt(line, tw.elev).toFixed(1) + ' °C'], ['倾角', tw.tilt.toFixed(2) + '°'], ['上次巡检', tw.last], ['运行状态', warn ? '风速超限' : tw.status, warn ? 'is-warn' : '']],
+        desc: tw.id + ' 位于 ' + line.alias + ' ' + fmt(tw.elev, 0) + ' m 处，塔高 ' + tw.h + ' m，承担该区段牵引索支撑与风速监测。' + (warn ? '当前风速已超过 15 m/s 限值，需复核抱索器压力与塔基锚固。' : '结构监测与抱索器压力均处于正常区间。'),
+        kvTitle: '部件状态 / COMPONENTS',
+        kv: [['抱索器', warn ? '超限复核' : '正常', warn], ['牵引索', '正常', false], ['塔基锚固', '正常', false], ['防雷接地', '正常', false], ['驱鸟装置', '正常', false], ['检修通道', '正常', false]]
+      };
+    }
+    if (sel.type === 'cabin') {
+      var c = line.cabins.filter(function (x) { return x.id === sel.id; })[0] || line.cabins[0];
+      var frac = cabinFrac(c);
+      var remain = (c.dir === 1 ? (1 - frac) : frac) * line.km;
+      var speed = m.exceeded ? c.speed * 0.6 : c.speed;
+      return {
+        type: 'cabin', id: c.id, name: '缆车车厢 ' + c.id, label: '缆车', icon: '#i-cabin',
+        sub: c.state + ' · 下一站 ' + c.next + ' · 载客 ' + c.load + '/' + c.cap,
+        stats: [['载客', c.load + ' / ' + c.cap, false], ['速度', speed.toFixed(1) + ' m/s', m.exceeded], ['距下一站', remain.toFixed(1) + ' km', false]],
+        cells: [['车厢编号', c.id], ['载客', c.load + ' / ' + c.cap + ' 人'], ['运行方向', c.state], ['当前速度', speed.toFixed(1) + ' m/s', m.exceeded ? 'is-warn' : 'is-hi'], ['车厢温度', c.temp.toFixed(1) + ' °C'], ['距下一站', remain.toFixed(1) + ' km'], ['下一站', c.next], ['运行状态', m.exceeded ? '限速运行' : c.state, m.exceeded ? 'is-warn' : '']],
+        desc: c.id + ' 正在 ' + line.alias + ' 执行' + c.state + '任务，下一站 ' + c.next + '。' + (m.exceeded ? '受峰顶段大风影响，全线按 60% 限速运行，车厢摆动幅度增大，已启用防风稳定程序。' : '运行平稳，抱索器温度与车厢供暖处于正常区间。'),
+        kvTitle: '部件状态 / COMPONENTS',
+        kv: [['抱索器', m.exceeded ? '限速复核' : '正常', m.exceeded], ['制动系统', '正常', false], ['车厢供暖', '正常', false], ['车门联锁', '正常', false], ['广播系统', '正常', false], ['应急制动', '待命', false]]
+      };
+    }
+    var st = line.stations.filter(function (x) { return x.id === sel.id; })[0] || line.stations[line.stations.length - 1];
+    var sw = windOf(st), swarn = sw >= WIND_LIMIT;
+    return {
+      type: 'station', id: st.id, name: st.name + ' · ' + fmt(st.elev, 0) + ' m', label: '站台', icon: '#i-station',
+      sub: '站台编号 ' + st.code + ' · ' + (swarn ? '风速超限' : (st.code === 'ST-05' ? '弱信号' : '正常')),
+      stats: [['气温', st.temp.toFixed(1) + ' °C', st.temp <= -20], ['风速', sw.toFixed(1) + ' m/s', swarn], ['候车', st.queue + ' 人', st.queue >= 70]],
+      cells: [['站台编号', st.code], ['海拔', fmt(st.elev, 0) + ' m'], ['气温', st.temp.toFixed(1) + ' °C', st.temp <= -20 ? 'is-warn' : ''], ['风速', sw.toFixed(1) + ' m/s', swarn ? 'is-warn' : 'is-hi'], ['客流负载', st.load + ' %'], ['候车人数', st.queue + ' 人'], ['排队时长', st.queueMin + ' 分钟'], ['积雪深度', st.depth + ' cm']],
+      desc: st.note,
+      kvTitle: '设施状态 / FACILITIES',
+      kv: [['牵引电机', '正常', false], ['站台门', st.load >= 70 ? '检修中' : '正常', st.load >= 70], ['中继链路', st.code === 'ST-05' ? '弱信号' : '正常', st.code === 'ST-05'], ['站内供暖', '正常', false], ['除雪作业', swarn ? '加密中' : '进行中', swarn], ['广播系统', '正常', false]]
+    };
+  }
+  function renderDetail() {
+    var line = LINES[state.line], sel = resolveSel(line);
+    var stats = sel.stats.map(function (s) {
+      return '<span>' + s[0] + ' <b' + (s[2] ? ' class="is-alert"' : '') + '>' + s[1] + '</b></span>';
+    }).join('');
+    $('#detailStrip').innerHTML =
+      '<div class="ds-id"><span class="ds-type">' + sel.label + '</span><b>' + sel.id + '</b></div>' +
+      '<div class="ds-main"><b>' + esc(sel.name) + '</b><span>' + esc(sel.sub) + '</span></div>' +
+      '<div class="ds-stats">' + stats + '</div>' +
+      '<button class="cmd-btn cmd-btn--sm" type="button" id="btnOpenDrawer"><svg class="ico" aria-hidden="true"><use href="' + sel.icon + '"/></svg>展开详情</button>';
+  }
+  var drawer = $('#drawer'), scrim = $('#scrim'), lastFocus = null;
+  function renderDrawer() {
+    var line = LINES[state.line], sel = resolveSel(line);
+    $('#drawerKicker').textContent = ({ station: 'STATION DETAIL', tower: 'TOWER DETAIL', cabin: 'CABIN DETAIL' })[sel.type] + ' // ' + line.short;
+    $('#drawerTitle').textContent = sel.name;
+    var html = '<div class="dw-grid">';
+    sel.cells.forEach(function (c) { html += '<div class="dw-cell"><span>' + c[0] + '</span><b class="' + (c[2] || '') + '">' + c[1] + '</b></div>'; });
+    html += '</div><div class="dw-sec"><h3>运行说明 / NOTE</h3><p>' + esc(sel.desc) + '</p></div>';
+    html += '<div class="dw-sec"><h3>' + sel.kvTitle + '</h3><div class="dw-kv">';
+    sel.kv.forEach(function (k) { html += '<div><span>' + k[0] + '</span><b class="' + (k[2] ? 'is-bad' : '') + '">' + k[1] + '</b></div>'; });
+    html += '</div></div>';
+    $('#drawerBody').innerHTML = html;
+    $('#btnDrawerDispatch').textContent = sel.type === 'cabin' ? '派发车厢检修' : (sel.type === 'tower' ? '派发塔架巡检' : '派发站台巡检');
+  }
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    renderDrawer();
+    drawer.hidden = false; scrim.hidden = false;
+    void drawer.offsetWidth;
+    drawer.classList.add('is-open');
+    $('#btnDrawerClose').focus();
+  }
+  function closeDrawer() {
+    if (drawer.hidden) return;
+    drawer.classList.remove('is-open');
+    scrim.hidden = true;
+    setTimeout(function () { if (!drawer.classList.contains('is-open')) drawer.hidden = true; }, reduce.matches ? 0 : 280);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  drawer.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', drawer).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  $('#btnDrawerClose').addEventListener('click', closeDrawer);
+  $('#btnDrawerClose2').addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  $('#btnDrawerDispatch').addEventListener('click', function () {
+    var line = LINES[state.line], sel = resolveSel(line);
+    toast('巡检任务已派发 · ' + line.short + ' · ' + sel.id + ' · 预计 09:30 抵达');
+    closeDrawer();
+  });
+
+  /* ================= 选择 / 切换 / 交互 ================= */
+  function selectEl(type, id) {
+    var svg = $('#vizSvg');
+    var inSvg = !!(document.activeElement && svg.contains(document.activeElement));
+    state.sel = { type: type, id: id };
+    renderStations(); renderTowers(); renderViz(); renderDetail(); refreshFades();
+    if (inSvg) {
+      var g = svg.querySelector('[data-sel="' + type + ':' + id + '"]');
+      if (g && g.focus) g.focus({ preventScroll: true });
+    }
+  }
+  function markScrollables() {
+    ['#wxBody', '#queueList', '#taskList', '#logList'].forEach(function (s) {
+      var el = $(s);
+      if (!el) return;
+      el.classList.toggle('is-faded', !el.hidden && el.scrollHeight > el.clientHeight + 4);
+    });
+  }
+  function refreshFades() {
+    var sc = $('#leftScroll');
+    if (!sc) return;
+    sc.classList.toggle('scrollable', sc.scrollHeight > sc.clientHeight + 6);
+    markScrollables();
+  }
+  function switchLine(id) {
+    if (state.line === id || !LINES[id]) return;
+    state.line = id;
+    var line = LINES[id];
+    state.sel = { type: 'station', id: line.stations[line.stations.length - 1].id };
+    anim.phase = 0;
+    renderAll(false);
+    var m = lineMetrics(line);
+    toast('已切换至 ' + line.short + (m.exceeded ? ' · 峰顶段风速超限，限速 60%' : ' · 线路运行正常'));
+  }
+  function toggleGust() {
+    state.gust = !state.gust;
+    var b = $('#btnGust');
+    b.classList.toggle('is-on', state.gust);
+    b.setAttribute('aria-pressed', state.gust ? 'true' : 'false');
+    renderAll(false);
+    var line = LINES[state.line], m = lineMetrics(line);
+    toast(state.gust ? '阵风模拟已开启 · ' + m.summit.name + ' 阵风 ' + m.maxW.toFixed(1) + ' m/s' + (m.exceeded ? '，触发大风限速警示' : '') : '阵风模拟已关闭 · 恢复实时风速');
+  }
+  function handleAlert(id) {
+    var line = LINES[state.line], m = lineMetrics(line);
+    var key = id === 'wind' ? 'wind:' + state.line : id;
+    state.handled[key] = true;
+    var title = id === 'wind' ? m.summit.name + ' 风速超限' : (id === 'a1' ? '冰湖站 备用中继弱信号' : '西脊站 遥测离线');
+    renderAlerts(); renderReadouts(false); renderStatus();
+    toast('已派发工单 · ' + title);
+  }
+  function setLinkDown(on) {
+    state.linkDown = on;
+    var b = $('#btnLink');
+    b.classList.toggle('is-on', on);
+    b.textContent = on ? '恢复链路' : '模拟断链';
+    renderWeather(); renderStatus();
+    if (on) toast('站群回传链路已中断 · 日志进入错误重试态');
+    else toast('站群回传链路已恢复 · 遥测数据回传正常');
+  }
+  function refreshData() {
+    if (state.loading) return;
+    state.loading = true;
+    var b = $('#btnRefresh');
+    b.disabled = true; b.setAttribute('aria-busy', 'true');
+    $('#btnRefreshTxt').textContent = '同步中…';
+    renderWeather(); renderStatus();
+    setTimeout(function () {
+      state.loading = false;
+      state.refreshCount++;
+      b.disabled = false; b.removeAttribute('aria-busy');
+      $('#btnRefreshTxt').textContent = '刷新数据';
+      var line = LINES[state.line];
+      line.stations.forEach(function (st, i) { st.queue = Math.max(4, st.queue + ((state.refreshCount + i) % 2 ? 3 : -2)); st.queueMin = Math.max(1, Math.round(st.queue / 11)); });
+      if (state.linkDown) {
+        renderAll(false);
+        toast('同步失败 · 中继站数据包未到达，请检查链路后重试');
+        return;
+      }
+      $('#stSync').textContent = clockText().slice(0, 5);
+      renderAll(false);
+      var m = lineMetrics(line);
+      toast('遥测数据已同步 · ' + line.short + ' 最大风速 ' + m.maxW.toFixed(1) + ' m/s · 客流 ' + fmt(line.flow, 0) + ' 人次');
+    }, 780);
+  }
+  function setAmbient(on) {
+    state.ambient = on;
+    document.body.classList.toggle('ambient-off', !on);
+    var b = $('#btnAmbient');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '氛围 开' : '氛围 关';
+    if (!on) { if (anim.raf) { cancelAnimationFrame(anim.raf); anim.raf = 0; } anim.last = 0; }
+    else restartAnim();
+  }
+  function renderAll(instant) {
+    renderLineTabs();
+    renderStations();
+    renderTowers();
+    renderReadouts(instant);
+    renderViz();
+    renderDetail();
+    renderFlow();
+    renderWeather();
+    renderAlerts();
+    renderTasks();
+    renderStatus();
+    refreshFades();
+  }
+
+  /* 事件绑定 */
+  $('#lineSeg').addEventListener('click', function (e) { var b = e.target.closest('[data-line]'); if (b) switchLine(b.getAttribute('data-line')); });
+  $('#lineTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-line]'); if (b) switchLine(b.getAttribute('data-line')); });
+  function bindSelList(el) {
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sel]');
+      if (!b) return;
+      var parts = b.getAttribute('data-sel').split(':');
+      selectEl(parts[0], parts[1]);
+    });
+  }
+  bindSelList($('#stationList'));
+  bindSelList($('#towerList'));
+  var vizSvg = $('#vizSvg');
+  vizSvg.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-sel]');
+    if (!g) return;
+    var parts = g.getAttribute('data-sel').split(':');
+    selectEl(parts[0], parts[1]);
+  });
+  vizSvg.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var g = e.target.closest('[data-sel]');
+    if (!g) return;
+    e.preventDefault();
+    var parts = g.getAttribute('data-sel').split(':');
+    selectEl(parts[0], parts[1]);
+  });
+  $('#detailStrip').addEventListener('click', function (e) {
+    if (e.target.closest('#btnOpenDrawer')) openDrawer();
+  });
+  $('#alertList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-handle]');
+    if (b) handleAlert(b.getAttribute('data-handle'));
+  });
+  $('#btnGust').addEventListener('click', toggleGust);
+  $('#btnLink').addEventListener('click', function () { setLinkDown(!state.linkDown); });
+  $('#btnLinkRetry').addEventListener('click', function () { setLinkDown(false); });
+  $('#btnRefresh').addEventListener('click', refreshData);
+  $('#btnOrder').addEventListener('click', function () {
+    var line = LINES[state.line], sel = resolveSel(line);
+    toast('巡站任务已发布 · ' + line.short + ' · ' + sel.id + ' ' + sel.label + ' · 预计 09:30 抵达');
+  });
+  $('#btnExport').addEventListener('click', function () {
+    var line = LINES[state.line];
+    toast('值守记录已生成 · ' + line.short + ' · 雪季早班 07:30–19:30 快照');
+  });
+  $('#btnAmbient').addEventListener('click', function () { setAmbient(!state.ambient); });
+  $$('[data-toast]').forEach(function (b) {
+    b.addEventListener('click', function () { toast(b.getAttribute('data-toast')); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!drawer.hidden) { e.preventDefault(); closeDrawer(); }
+    }
+  });
+  var rz = 0;
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { renderViz(); refreshFades(); }, 120); });
+  if (reduce.addEventListener) {
+    reduce.addEventListener('change', function () {
+      if (reduce.matches) { if (anim.raf) { cancelAnimationFrame(anim.raf); anim.raf = 0; } }
+      else restartAnim();
+    });
+  }
+
+  /* ================= 时钟 ================= */
+  var clockEl = $('#clock'), sec = 7 * 3600 + 42 * 60;
+  function clockText() {
+    return [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60].map(pad2).join(':');
+  }
+  clockEl.textContent = clockText();
+  setInterval(function () { sec = (sec + 1) % 86400; clockEl.textContent = clockText(); }, 1000);
+
+  /* ================= 加载动画：塔架逐座架设 + 缆车爬升 ================= */
+  var bootEl = $('#boot'), bootDone = true, bootRaf = 0, bootStart = 0, bootOutT = 0, bootFallback = 0;
+  var BOOT_MS = 1700;
+  var BOOT_PHASES = [[0, '正在架设 1 号塔架'], [0.14, '塔架逐座架设中 · 牵引索张紧'], [0.44, '牵引索张紧完成 · 车厢挂载'], [0.62, '车厢沿索爬升 · 站点回传'], [0.86, '站点回传核验 · 数据对表'], [0.97, '调度台就绪']];
+  var bootSteps = $$('#bootSteps li');
+  var BOOT_RIDGE = [[0, 318], [60, 300], [120, 286], [180, 300], [240, 270], [300, 246], [360, 214], [420, 178], [480, 132], [540, 96], [600, 70], [640, 58]];
+  var BOOT_TOWERS = [{ x: 92, h: 42 }, { x: 156, h: 46 }, { x: 220, h: 40 }, { x: 284, h: 44 }, { x: 348, h: 38 }, { x: 412, h: 42 }, { x: 476, h: 36 }, { x: 540, h: 34 }];
+  var BOOT_START = { x: 29, y: 296 }, BOOT_END = { x: 611, y: 60 };
+  function bootRidgeY(x) {
+    for (var i = 0; i < BOOT_RIDGE.length - 1; i++) {
+      var a = BOOT_RIDGE[i], b = BOOT_RIDGE[i + 1];
+      if (x >= a[0] && x <= b[0]) return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+    }
+    return 60;
+  }
+  var bootTowerEls = [];
+  var bootRopePts = [];
+  (function buildBootScene() {
+    var host = $('#bootTowers');
+    if (!host) return;
+    var html = '';
+    BOOT_TOWERS.forEach(function (t, i) {
+      var base = bootRidgeY(t.x);
+      t.base = base; t.top = base - t.h;
+      html += '<g class="bt" data-i="' + i + '" transform="translate(' + t.x + ',' + base + ') scale(1,0)">' +
+        '<line class="boot-mast" x1="0" y1="0" x2="0" y2="' + (-t.h) + '"/>' +
+        '<line class="boot-arm" x1="-7" y1="' + (-t.h + 2) + '" x2="7" y2="' + (-t.h + 2) + '"/>' +
+        '<line class="boot-arm" x1="-4" y1="' + (-t.h * 0.62) + '" x2="4" y2="' + (-t.h * 0.62) + '" opacity=".6"/>' +
+        '<rect class="boot-foot" x="-4" y="-3" width="8" height="3"/></g>';
+    });
+    host.innerHTML = html;
+    bootTowerEls = $$('.bt', host);
+    var sup = [{ x: BOOT_START.x, y: BOOT_START.y }];
+    BOOT_TOWERS.forEach(function (t) { sup.push({ x: t.x, y: t.top }); });
+    sup.push({ x: BOOT_END.x, y: BOOT_END.y });
+    bootRopePts = [{ x: sup[0].x, y: sup[0].y, s: 0 }];
+    var total = 0;
+    for (var i = 0; i < sup.length - 1; i++) {
+      var a = sup[i], b = sup[i + 1];
+      for (var k = 1; k <= 8; k++) {
+        var t = k / 8, x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t) + 5 * 4 * t * (1 - t);
+        var prev = bootRopePts[bootRopePts.length - 1];
+        total += Math.sqrt((x - prev.x) * (x - prev.x) + (y - prev.y) * (y - prev.y));
+        bootRopePts.push({ x: x, y: y, s: total });
+      }
+    }
+    bootRopePts.total = total;
+  })();
+  function bootRopeAt(q) {
+    var target = clamp(q, 0, 1) * bootRopePts.total;
+    for (var i = 1; i < bootRopePts.length; i++) {
+      if (bootRopePts[i].s >= target) {
+        var a = bootRopePts[i - 1], b = bootRopePts[i], t = (target - a.s) / ((b.s - a.s) || 1);
+        return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) };
+      }
+    }
+    return bootRopePts[bootRopePts.length - 1];
+  }
+  function bootDrawRope(q) {
+    var rope = $('#bootRope');
+    if (!rope) return;
+    var target = clamp(q, 0, 1) * bootRopePts.total, d = '', n = 0;
+    for (var i = 0; i < bootRopePts.length; i++) {
+      var p = bootRopePts[i];
+      if (p.s > target) {
+        var a = bootRopePts[i - 1], t = (target - a.s) / ((p.s - a.s) || 1);
+        d += (n === 0 ? 'M' : ' L') + lerp(a.x, p.x, t).toFixed(1) + ',' + lerp(a.y, p.y, t).toFixed(1);
+        n++;
+        break;
+      }
+      d += (n === 0 ? 'M' : ' L') + p.x.toFixed(1) + ',' + p.y.toFixed(1);
+      n++;
+    }
+    rope.setAttribute('d', d);
+  }
+  function bootFrame(now) {
+    if (!bootStart) bootStart = now;
+    var p = clamp((now - bootStart) / BOOT_MS, 0, 1);
+    $('#bootBar').style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    $('#bootPct').textContent = Math.round(p * 100) + '%';
+    var built = 0;
+    BOOT_TOWERS.forEach(function (t, i) {
+      var tp = clamp((p - i * 0.065) / 0.24, 0, 1);
+      var e = 1 - Math.pow(1 - tp, 3);
+      if (e >= 0.96) built++;
+      var g = bootTowerEls[i];
+      if (g) g.setAttribute('transform', 'translate(' + t.x + ',' + t.base + ') scale(1,' + e.toFixed(3) + ')');
+    });
+    $('#bootCount').textContent = pad2(built);
+    var q = clamp((p - 0.26) / 0.6, 0, 1);
+    bootDrawRope(q);
+    var pos = bootRopeAt(q);
+    var cab = $('#bootCabin');
+    if (cab) cab.setAttribute('transform', 'translate(' + pos.x.toFixed(1) + ',' + pos.y.toFixed(1) + ')');
+    var stage = 0;
+    for (var s = 0; s < BOOT_PHASES.length; s++) if (p >= BOOT_PHASES[s][0]) stage = s;
+    $('#bootPhase').textContent = BOOT_PHASES[stage][1];
+    bootSteps.forEach(function (li, idx) { li.classList.toggle('is-on', idx === stage); li.classList.toggle('is-done', idx < stage); });
+    if (p < 1) bootRaf = requestAnimationFrame(bootFrame);
+    else finishBoot();
+  }
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    cancelAnimationFrame(bootRaf); clearTimeout(bootFallback); clearTimeout(bootOutT);
+    bootTowerEls.forEach(function (g, i) { var t = BOOT_TOWERS[i]; g.setAttribute('transform', 'translate(' + t.x + ',' + t.base + ') scale(1,1)'); });
+    bootDrawRope(1);
+    var cab = $('#bootCabin');
+    if (cab) cab.setAttribute('transform', 'translate(' + BOOT_END.x + ',' + BOOT_END.y + ')');
+    $('#bootBar').style.transform = 'scaleX(1)';
+    $('#bootPct').textContent = '100%';
+    $('#bootCount').textContent = '08';
+    bootSteps.forEach(function (li) { li.classList.remove('is-on'); li.classList.add('is-done'); });
+    $('#bootPhase').textContent = '调度台就绪';
+    bootEl.classList.add('is-out');
+    bootOutT = setTimeout(function () {
+      bootEl.hidden = true;
+      bootEl.classList.remove('is-out');
+    }, 480);
+  }
+  function startBoot(force) {
+    cancelAnimationFrame(bootRaf); clearTimeout(bootFallback); clearTimeout(bootOutT);
+    if (!force && (reduce.matches || /[?&]skipintro\b/.test(location.search))) { bootEl.hidden = true; bootDone = true; return; }
+    bootDone = false; bootStart = 0;
+    bootEl.hidden = false; bootEl.classList.remove('is-out');
+    bootTowerEls.forEach(function (g, i) { var t = BOOT_TOWERS[i]; g.setAttribute('transform', 'translate(' + t.x + ',' + t.base + ') scale(1,0)'); });
+    bootDrawRope(0);
+    var cab = $('#bootCabin');
+    if (cab) cab.setAttribute('transform', 'translate(' + BOOT_START.x + ',' + BOOT_START.y + ')');
+    $('#bootBar').style.transform = 'scaleX(0)';
+    $('#bootPct').textContent = '0%';
+    $('#bootCount').textContent = '00';
+    $('#bootPhase').textContent = BOOT_PHASES[0][1];
+    bootSteps.forEach(function (li, i) { li.classList.toggle('is-on', i === 0); li.classList.remove('is-done'); });
+    bootRaf = requestAnimationFrame(bootFrame);
+    bootFallback = setTimeout(finishBoot, BOOT_MS + 500);
+  }
+  function skipBoot() { if (!bootDone) finishBoot(); }
+  bootEl.addEventListener('click', skipBoot);
+  $('#btnBootSkip').addEventListener('click', function (e) { e.stopPropagation(); skipBoot(); });
+  document.addEventListener('keydown', function (e) {
+    if (bootDone || bootEl.hidden) return;
+    if (e.key === 'Tab') return;
+    e.preventDefault();
+    skipBoot();
+  });
+  $('#btnReplayBoot').addEventListener('click', function () { startBoot(true); });
+
+  /* ================= 初始化 ================= */
+  renderAll(true);
+  if (reduce.matches || /[?&]skipintro\b/.test(location.search)) {
+    bootEl.hidden = true; bootDone = true;
+  } else {
+    startBoot();
+  }
+})();
+</script>
+
+<script id="ak-ui-p0">
+/* ===== P0 精修层 B：右栏重排 + 日志折叠 + 演示设置弹层（渐进增强，无依赖） ===== */
+(function () {
+  var CFG = { rc: ".col--right" };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function kids(el, sel) {
+    var out = [], i, c;
+    for (i = 0; i < el.children.length; i++) { c = el.children[i]; if (c.matches && c.matches(sel)) out.push(c); }
+    return out;
+  }
+
+  /* 1) 右栏：告警置顶 → 当前任务 → 日志（默认折叠） */
+  (function () {
+    var rc = CFG.rc ? $(CFG.rc) : null;
+    if (!rc) return;
+    var panels = kids(rc, ".panel");
+    if (panels.length < 2) return;
+    var alerts = [], logs = [], tasks = [];
+    panels.forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (/异常|告警/.test(title)) { alerts.push(p); p.classList.add("rc-alerts"); }
+      else if (/日志/.test(title)) { logs.push(p); p.classList.add("rc-log"); }
+      else { tasks.push(p); }
+    });
+    if (!alerts.length && !logs.length) return;
+    alerts.concat(tasks, logs).forEach(function (p) { rc.appendChild(p); });
+    rc.classList.add("rc-flow");
+    /* 日志默认折叠：右栏的 + 其他栏（如左栏底部）的日志面板一并处理 */
+    $$(".panel").forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (!/日志|签章校验/.test(title) || p.classList.contains("rc-folded")) return;
+      var head = p.querySelector(":scope > .panel-head, :scope > .ph, :scope > header");
+      if (!head) return;
+      p.classList.add("rc-folded");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rc-fold-btn"; btn.textContent = "展开日志";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var folded = p.classList.toggle("rc-folded");
+        btn.setAttribute("aria-expanded", String(!folded));
+        btn.textContent = folded ? "展开日志" : "收起日志";
+      });
+      head.appendChild(btn);
+    });
+  })();
+
+  /* 2) 演示设置弹层：氛围 / 重播加载 / 设计说明 */
+  (function () {
+    var replay = $("#btnReplayBoot");
+    var amb = $("#btnAmbient") || $("#btnAmb");
+    if (!replay && !amb) return;
+    var host = (replay || amb).parentElement;
+    var wrap = document.createElement("div"); wrap.className = "demo-set";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "demo-btn"; btn.textContent = "演示设置";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    var pop = document.createElement("div"); pop.className = "demo-pop"; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "演示设置");
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    host.insertBefore(wrap, replay || amb);
+    function addRow(k, el) {
+      var r = document.createElement("div"); r.className = "demo-row";
+      var s = document.createElement("span"); s.className = "demo-k"; s.textContent = k;
+      r.appendChild(s); if (el) { el.classList.add("demo-ctl"); r.appendChild(el); }
+      pop.appendChild(r);
+    }
+    if (amb) addRow("氛围特效", amb);
+    if (replay) addRow("开场序列", replay);
+    var note = null, spans = $$("span");
+    for (var i = 0; i < spans.length; i++) {
+      var par = spans[i].parentElement;
+      var pc = par ? (par.className || "") + " " + par.tagName : "";
+      if (/foot/i.test(pc) && /PV 帧实测|证据标注/.test(spans[i].textContent || "")) { note = spans[i]; break; }
+    }
+    if (note) {
+      note.classList.add("demo-note");
+      var t = document.createElement("div"); t.className = "demo-note-t"; t.textContent = "设计说明 / 证据标注";
+      pop.appendChild(t); pop.appendChild(note);
+    }
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+})();
+</script>
+</body>
+</html>

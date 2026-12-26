@@ -1,0 +1,1957 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../../assets/bg/阿戈尔/aegir-01-deepsea-station.webp">
+<title>潜航遥测总览 · AEG-07 · 阿戈尔深海观测台</title>
+<style>
+/* ===== 流体适配层（本页专属，非模板套用）：以 1920 为基准宽度，字号 / 行距 / 内外边距 / 控件高度 / 侧栏宽度
+   随视口宽度按 clamp(基准, 基准÷19.2 vw, 基准×1.75) 线性放大，约 3360px 封顶；
+   中央可视化沿用本页原有 SVG 构图，仅随栏宽等比缩放，不再挤占两侧信息栏。
+   小屏（≤1920）保持原设计尺寸，仅把 9–10px 的微型标注抬到 11px 下限。 ===== */
+/* ===== Arknights UI Style · tokens (inlined from assets/tokens.css) ===== */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;--ak-ink-600:#323132;--ak-ink-500:#4B4443;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;--ak-gray-100:#E9EAEB;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-blue-800:#07485C;--ak-blue-700:#0A607B;--ak-blue-600:#0173A8;--ak-blue-500:#0795D5;--ak-blue-400:#2392CA;--ak-blue-300:#10A7D6;--ak-blue-200:#53A6E1;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;--ak-gold-300:#EECF0B;--ak-ochre-500:#AD8756;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-700:#2E6B45;--ak-green-600:#3F8F5C;--ak-green-500:#4EAC72;--ak-lime-500:#99B643;
+  --ak-purple-700:#4E3596;--ak-purple-600:#6E4FC2;--ak-purple-500:#8E65EA;
+  --ak-orange-500:#F79A00;--ak-orange-400:#DC8C5B;
+  --ak-bg-page:var(--ak-gray-100);--ak-bg-page-dark:var(--ak-ink-800);--ak-bg-panel:var(--ak-paper-0);--ak-bg-panel-dark:var(--ak-ink-900);
+  --ak-bg-elevated:var(--ak-gray-200);--ak-bg-inset:var(--ak-gray-200);--ak-bg-scrim:rgba(11,11,13,0.78);--ak-bg-glass:rgba(29,30,32,0.72);
+  --ak-text-primary:var(--ak-ink-800);--ak-text-secondary:var(--ak-gray-500);--ak-text-muted:var(--ak-gray-400);--ak-text-inverse:var(--ak-paper-0);--ak-text-inverse-muted:var(--ak-gray-300);
+  --ak-border-hairline:rgba(19,17,20,0.16);--ak-border-strong:var(--ak-ink-700);--ak-border-inverse:rgba(253,253,253,0.22);--ak-border-accent:var(--ak-blue-500);
+  --ak-accent:var(--ak-blue-500);--ak-accent-strong:var(--ak-blue-600);--ak-accent-deep:var(--ak-blue-700);--ak-accent-soft:rgba(7,149,213,0.14);--ak-accent-contrast:var(--ak-paper-0);
+  --ak-status-info:var(--ak-blue-500);--ak-status-success:var(--ak-green-500);--ak-status-warning:var(--ak-orange-500);--ak-status-danger:var(--ak-red-500);--ak-status-premium:var(--ak-gold-300);
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;--ak-shadow-hard:0 2px 0 rgba(11,11,13,0.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,0.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-topbar-h:48px;--ak-tab-h:36px;--ak-btn-h:36px;--ak-btn-h-lg:44px;--ak-row-h:52px;--ak-item-plate:88px;--ak-icon:24px;--ak-badge:20px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-sans);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;--ak-text-giant:72px;
+  --ak-track-micro:0.14em;--ak-track-tight:-0.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(0.2,0,0,1);--ak-ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ak-ease-mech:cubic-bezier(0.7,0,0.2,1);--ak-ease-soft:cubic-bezier(0.16,1,0.3,1);
+}
+/* ===== Aegir faction tokens (inlined from assets/factions.css) ===== */
+[data-ak-faction="aegir"]{
+  --ak-bg-page:#E8EEEC;
+  --ak-bg-page-dark:#0B1414;
+  --ak-bg-panel:#F5F9F7;
+  --ak-bg-panel-dark:#142020;
+  --ak-bg-glass:rgba(11,20,20,0.8);
+  --ak-text-primary:#14201F;
+  --ak-text-secondary:#5F7372;
+  --ak-text-inverse:#EDF4F2;
+  --ak-text-inverse-muted:#AEC2BE;
+  --ak-border-hairline:rgba(20,32,31,0.16);
+  --ak-border-inverse:rgba(237,244,242,0.2);
+  --ak-accent:#2E7F84;
+  --ak-accent-strong:#1F6065;
+  --ak-accent-deep:#16484C;
+  --ak-accent-soft:rgba(60,113,127,0.16);
+  --ak-accent-contrast:#FFFFFF;
+}
+/* ===== Aegir deep-sea terminal layer ===== */
+body[data-ak-faction="aegir"]{
+  --ab-bg:var(--ak-bg-page-dark);
+  --ab-panel:var(--ak-bg-panel-dark);
+  --ab-deep:color-mix(in srgb, var(--ak-bg-page-dark) 86%, var(--ak-ink-1000));
+  --ab-line:color-mix(in srgb, var(--ak-accent) 30%, var(--ak-bg-panel-dark));
+  --ab-line-hi:color-mix(in srgb, var(--ak-accent) 58%, var(--ak-bg-panel-dark));
+  --ab-text:var(--ak-text-inverse);
+  --ab-text-2:var(--ak-text-inverse-muted);
+  --ab-text-3:color-mix(in srgb, var(--ak-text-inverse-muted) 68%, var(--ak-bg-panel-dark));
+  --ab-accent:var(--ak-accent);
+  --ab-accent-hi:color-mix(in srgb, var(--ak-accent) 55%, var(--ak-text-inverse));
+  --ab-accent-soft:color-mix(in srgb, var(--ak-accent) 18%, transparent);
+  --ab-green:var(--ak-green-500);
+  --ab-gold:var(--ak-gold-300);
+  --ab-orange:var(--ak-orange-500);
+  --ab-red:var(--ak-red-500);
+  --ab-glass:color-mix(in srgb, var(--ak-bg-panel-dark) 86%, transparent);
+  --ab-glass-2:color-mix(in srgb, var(--ak-bg-panel-dark) 72%, transparent);
+}
+/* ===== base ===== */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--ab-bg)}
+body{
+  margin:0;min-height:100vh;background:var(--ab-bg);color:var(--ab-text);
+  font-family:var(--ak-font-sans);font-size:var(--ak-text-body);line-height:var(--ak-leading-body);letter-spacing:0.012em;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,dl,dd,dt,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.micro{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.4;letter-spacing:0.12em;text-transform:uppercase;color:var(--ab-text-3);font-weight:500}
+.ico{width:clamp(18px,0.9375vw,31.5px);height:clamp(18px,0.9375vw,31.5px);display:block;flex:none}
+:focus-visible{outline:2px solid var(--ab-accent-hi);outline-offset:2px}
+/* ===== 背景层：深海观测站（z-index:0，不拦截指针） ===== */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--ab-bg)}
+.ak-bg__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.95;transition:opacity var(--ak-dur-slow) var(--ak-ease-snap)}
+.ak-bg__mask{position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.16) 3px 4px),
+    radial-gradient(120% 70% at 30% 24%, rgba(11,20,20,.34) 0%, rgba(11,20,20,.62) 46%, rgba(11,20,20,.8) 100%),
+    linear-gradient(180deg, rgba(11,20,20,.5) 0%, rgba(11,20,20,.62) 18%, rgba(11,20,20,.84) 44%, rgba(11,20,20,.93) 100%);
+}
+body.ambient-off .ak-bg__img{opacity:0}
+body.ambient-off .ak-bg__mask{background-image:linear-gradient(180deg, rgba(11,20,20,.96), rgba(11,20,20,.99))}
+.amb-scan{position:fixed;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.14) 0 1px,transparent 1px 4px);opacity:.5}
+.amb-scan::after{content:"";position:absolute;left:0;right:0;height:26vh;top:-26vh;background:linear-gradient(180deg,transparent,color-mix(in srgb, var(--ab-accent) 12%, transparent) 70%,transparent);animation:ambSweep 9s linear infinite}
+@keyframes ambSweep{0%{top:-26vh}100%{top:100vh}}
+body.ambient-off .amb-scan{display:none}
+/* ===== boot：左侧深度标尺下潜 + 右侧声呐圆盘 ===== */
+.boot{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);
+  background:radial-gradient(90% 70% at 62% 40%, color-mix(in srgb, var(--ak-accent-strong) 28%, var(--ab-bg)) 0%, var(--ab-bg) 64%), var(--ab-bg);
+  color:var(--ab-text);overflow:auto;transition:transform 560ms var(--ak-ease-mech),opacity 560ms var(--ak-ease-mech)}
+.boot::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(237,244,242,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(237,244,242,.035) 1px,transparent 1px);background-size:36px 36px}
+.boot.is-out{transform:translateY(-102%);opacity:0;pointer-events:none}
+.boot-frame{position:relative;width:min(1080px,100%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,1.6vh,20px);border:1px solid var(--ab-line);background:color-mix(in srgb, var(--ab-panel) 80%, transparent);padding:clamp(12px,1.8vw,24px);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.boot-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:0.16em;color:var(--ab-text-2);text-transform:uppercase;border-bottom:1px solid var(--ab-line);padding-bottom:10px}
+.boot-brand{color:var(--ab-accent-hi);font-weight:700}
+.boot-brand i{font-style:normal;color:var(--ab-text-3)}
+.boot-main{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(14px,2.4vw,40px);align-items:center;min-height:0}
+.boot-dive{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.8vw,22px);align-items:stretch;min-width:0}
+.boot-readout{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.boot-readout em{font-style:normal;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ab-text-3);text-transform:uppercase}
+.boot-readout div{display:flex;align-items:baseline;gap:6px;line-height:1}
+.boot-readout b{font-family:var(--ak-font-mono);font-size:clamp(36px,4.6vw,64px);font-weight:700;letter-spacing:-.02em;color:var(--ab-accent-hi);font-variant-numeric:tabular-nums}
+.boot-readout span{font-family:var(--ak-font-mono);font-size:15px;color:var(--ab-text-2)}
+.boot-ruler{position:relative;min-width:110px;min-height:clamp(150px,24vh,230px);border-left:1px solid var(--ab-line);margin-left:4px}
+.boot-ruler-track{position:absolute;left:0;top:0;bottom:0;width:2px;background:color-mix(in srgb, var(--ab-accent) 26%, transparent)}
+.boot-ruler-fill{position:absolute;left:0;top:0;width:2px;height:0;background:var(--ab-accent-hi);box-shadow:0 0 8px var(--ab-accent)}
+.boot-ruler-marker{position:absolute;left:0;top:0;display:flex;align-items:center;transform:translateY(-50%);transition:top 80ms linear}
+.boot-ruler-marker i{display:block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--ab-accent-hi);margin-left:1px;flex:none}
+.boot-ruler-marker span{display:block;height:1px;width:16px;background:var(--ab-accent-hi);opacity:.6}
+.boot-ruler-scale{position:absolute;left:0;top:0;bottom:0;right:0}
+.boot-ruler-scale span{position:absolute;left:24px;transform:translateY(-50%);font-family:var(--ak-font-mono);font-size:9px;color:var(--ab-text-3);white-space:nowrap}
+.boot-ruler-scale span::before{content:"";position:absolute;left:-18px;top:50%;width:14px;height:1px;background:color-mix(in srgb, var(--ab-accent) 40%, transparent)}
+.boot-sonar{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:1/1}
+.boot-sonar svg{width:100%;height:100%;display:block}
+.boot-ring{fill:none;stroke:color-mix(in srgb, var(--ab-accent) 52%, transparent);stroke-width:1.2}
+.boot-ring--hi{stroke:var(--ab-accent-hi);stroke-width:1.6;stroke-dasharray:3 5}
+.boot-cross{stroke:color-mix(in srgb, var(--ab-accent) 42%, transparent);stroke-width:1}
+.boot-sweep{transform-origin:200px 200px;animation:bootSpin 2.4s linear infinite}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.boot-wedge{fill:url(#bootWedgeGrad)}
+.boot-blip{fill:var(--ab-accent-hi);animation:bootBlip 1.8s ease-in-out infinite}
+.boot-blip--b{animation-delay:.6s}
+.boot-blip--c{animation-delay:1.1s}
+@keyframes bootBlip{0%,100%{opacity:.25}40%{opacity:1}}
+.boot-core{fill:var(--ab-accent-hi)}
+.boot-tag{position:absolute;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--ab-text-2);white-space:nowrap}
+.boot-tag--tl{left:0;top:0}
+.boot-tag--br{right:0;bottom:0}
+.boot-side{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);min-width:0}
+.boot-kicker{display:flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.14em;color:var(--ab-accent-hi);text-transform:uppercase}
+.boot-kicker i{width:7px;height:7px;background:var(--ab-accent-hi);border-radius:var(--ak-radius-circle);animation:bootBlip 1.2s ease-in-out infinite;flex:none}
+.boot-title{font-size:clamp(24px,3vw,40px);font-weight:800;line-height:1.05;letter-spacing:.02em}
+.boot-title b{color:var(--ab-accent-hi);font-weight:800}
+.boot-sub{font-size:13px;color:var(--ab-text-2)}
+.boot-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;border-top:1px solid var(--ab-line);padding-top:12px}
+.boot-progress{display:flex;align-items:center;gap:10px;grid-column:1 / -1}
+.boot-bar{flex:1;height:4px;background:color-mix(in srgb, var(--ab-accent) 20%, transparent);position:relative;overflow:hidden}
+.boot-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--ab-accent),var(--ab-accent-hi))}
+.boot-progress b{font-family:var(--ak-font-mono);font-size:13px;color:var(--ab-accent-hi);min-width:44px;text-align:right}
+.boot-steps{display:flex;align-items:center;gap:clamp(8px,1.4vw,18px);flex-wrap:wrap}
+.boot-step{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ab-text-3)}
+.boot-step::before{content:"";width:7px;height:7px;border:1px solid var(--ab-line-hi);flex:none}
+.boot-step.is-on{color:var(--ab-text)}
+.boot-step.is-on::before{border-color:var(--ab-accent-hi);background:var(--ab-accent)}
+.boot-step.is-done{color:var(--ab-text-2)}
+.boot-step.is-done::before{border-color:var(--ab-accent);background:var(--ab-accent)}
+.boot-actions{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.boot-hint{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.1em;color:var(--ab-text-3);white-space:nowrap}
+/* ===== 应用骨架：全宽贴边，左右 1px，无居中容器 ===== */
+.app{position:relative;z-index:1;width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;overflow:hidden}
+/* ===== 顶栏 ===== */
+.topbar{position:relative;z-index:40;display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);min-height:clamp(50px,2.6042vw,87.5px);padding:0 clamp(4px,0.2083vw,7px);background:var(--ab-glass);border-bottom:1px solid var(--ab-line);backdrop-filter:blur(6px)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--ab-accent) 0,var(--ab-accent) 18%,transparent 18%,transparent 100%)}
+.iconbtn{position:relative;width:clamp(40px,2.0833vw,70px);height:clamp(40px,2.0833vw,70px);display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:var(--ab-text);flex:none;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.iconbtn:hover{border-color:var(--ab-accent);color:var(--ab-accent-hi);background:var(--ab-accent-soft)}
+.iconbtn:active{transform:translateY(1px)}
+.brand{display:flex;align-items:center;gap:clamp(9px,0.4688vw,15.75px);margin-left:clamp(6px,0.3125vw,10.5px);min-width:0}
+.brand-mark{width:clamp(30px,1.5625vw,52.5px);height:clamp(30px,1.5625vw,52.5px);flex:none;color:var(--ab-accent-hi)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-size:clamp(15px,0.7812vw,26.25px);font-weight:700;white-space:nowrap}
+.brand-txt .micro{white-space:nowrap;font-size:clamp(12px,0.625vw,21px)}
+.top-status{margin-left:auto;display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);min-width:0;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);white-space:nowrap;overflow:hidden}
+.term-chip{display:inline-flex;align-items:center;height:clamp(24px,1.25vw,42px);padding:0 clamp(8px,0.4167vw,14px);border:1px solid var(--ab-line-hi);color:var(--ab-accent-hi);letter-spacing:.08em;flex:none}
+.st-item{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex:none}
+.live-dot{width:clamp(7px,0.3646vw,12.25px);height:clamp(7px,0.3646vw,12.25px);border-radius:var(--ak-radius-circle);background:var(--ab-green);box-shadow:0 0 0 3px color-mix(in srgb, var(--ab-green) 22%, transparent);flex:none;animation:breath 2.2s ease-in-out infinite}
+.live-dot.is-bad{background:var(--ab-red);box-shadow:0 0 0 3px color-mix(in srgb, var(--ab-red) 24%, transparent);animation-duration:.7s}
+@keyframes breath{0%,100%{opacity:1}50%{opacity:.4}}
+.top-right{margin-left:clamp(8px,0.4167vw,14px);display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex:none}
+.clock{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;color:var(--ab-text);white-space:nowrap;padding:0 clamp(4px,0.2083vw,7px)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(36px,1.875vw,63px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid var(--ab-line-hi);background:color-mix(in srgb, var(--ab-panel) 70%, transparent);color:var(--ab-text-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.tbtn:hover{border-color:var(--ab-accent-hi);color:var(--ab-accent-hi);background:var(--ab-accent-soft)}
+.tbtn:active{transform:translateY(1px)}
+.tbtn.is-on{border-color:var(--ab-accent);color:var(--ab-accent-hi);background:var(--ab-accent-soft)}
+.tbtn .sdot{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--ab-text-3);flex:none}
+.tbtn.is-on .sdot{background:var(--ab-accent-hi);box-shadow:0 0 6px var(--ab-accent)}
+.tbtn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.amb-btn{display:inline-flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);height:clamp(36px,1.875vw,63px);padding:0 clamp(10px,0.5208vw,17.5px);border:1px solid var(--ab-accent);background:var(--ab-accent-soft);color:var(--ab-accent-hi);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap}
+.amb-btn::before{content:"";width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--ab-accent-hi);flex:none}
+.amb-btn[aria-pressed="false"]{border-color:var(--ab-line-hi);color:var(--ab-text-2);background:transparent}
+.amb-btn[aria-pressed="false"]::before{background:var(--ab-text-3)}
+.amb-btn:hover{border-color:var(--ab-accent-hi)}
+.user-chip{display:inline-flex;align-items:center;gap:clamp(7px,0.3646vw,12.25px);height:clamp(36px,1.875vw,63px);padding:0 clamp(9px,0.4688vw,15.75px) 0 clamp(4px,0.2083vw,7px);border:1px solid var(--ab-line);background:transparent;color:var(--ab-text);font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap}
+.user-chip:hover{border-color:var(--ab-accent);background:var(--ab-accent-soft)}
+.avatar{width:clamp(26px,1.3542vw,45.5px);height:clamp(26px,1.3542vw,45.5px);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ak-radius-circle);background:var(--ab-accent);color:var(--ak-text-inverse);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;flex:none}
+/* ===== 标题带（压在背景图上，左侧加深保证对比度） ===== */
+.pagehead{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px) clamp(18px,0.9375vw,31.5px);flex-wrap:wrap;padding:clamp(10px,0.5208vw,17.5px) clamp(10px,0.5208vw,17.5px) clamp(9px,0.4688vw,15.75px);background:linear-gradient(90deg, rgba(11,20,20,.84) 0%, rgba(11,20,20,.66) 42%, rgba(11,20,20,.3) 100%);border-bottom:1px solid var(--ab-line)}
+.title-block{min-width:0}
+.title-line{display:flex;align-items:center;gap:clamp(10px,0.5208vw,17.5px);flex-wrap:wrap}
+.title-line h1{font-family:var(--ak-font-display);font-size:clamp(34px,1.7708vw,59.5px);font-weight:800;line-height:1.1;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.title-code{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.12em;color:var(--ab-accent-hi);padding:3px clamp(8px,0.4167vw,14px);border:1px solid var(--ab-accent);background:var(--ab-accent-soft);white-space:nowrap}
+.title-sub{margin-top:clamp(4px,0.2083vw,7px);display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--ab-text-2)}
+.title-sub i{width:1px;height:clamp(10px,0.5208vw,17.5px);background:var(--ab-line-hi);flex:none}
+.head-actions{display:flex;align-items:center;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap}
+.cmd-btn{display:inline-flex;align-items:center;justify-content:center;gap:clamp(7px,0.3646vw,12.25px);height:clamp(38px,1.9792vw,66.5px);padding:0 clamp(13px,0.6771vw,22.75px);border:1px solid var(--ab-line-hi);background:color-mix(in srgb, var(--ab-panel) 72%, transparent);color:var(--ab-text);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),transform var(--ak-dur-instant) var(--ak-ease-snap)}
+.cmd-btn:hover{border-color:var(--ab-accent-hi);color:var(--ab-accent-hi);background:var(--ab-accent-soft)}
+.cmd-btn:active{transform:translateY(1px)}
+.cmd-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ab-accent-hi)}
+.cmd-btn .ico{width:clamp(15px,0.7812vw,26.25px);height:clamp(15px,0.7812vw,26.25px)}
+.cmd-btn--primary{border-color:var(--ab-accent);background:var(--ab-accent);color:var(--ak-text-inverse);font-weight:700}
+.cmd-btn--primary:hover{border-color:var(--ab-accent-hi);background:color-mix(in srgb, var(--ak-accent) 76%, var(--ak-text-inverse));color:var(--ak-bg-page-dark)}
+.cmd-btn--sm{height:clamp(32px,1.6667vw,56px);padding:0 clamp(10px,0.5208vw,17.5px);font-size:clamp(12px,0.625vw,21px)}
+.cmd-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+/* ===== 读数带：单条连续仪表带（非卡片），4 段 + 刻度尺 ===== */
+.tape{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr auto;gap:0;margin:0 1px;border:1px solid var(--ab-line);border-top:0;background:var(--ab-glass);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.tape-seg{position:relative;min-width:0;padding:clamp(7px,0.3646vw,12.25px) clamp(12px,0.625vw,21px) clamp(8px,0.4167vw,14px);border-right:1px solid var(--ab-line);display:flex;flex-direction:column;justify-content:center}
+.tape-seg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent}
+.tape-seg--lead{background:linear-gradient(100deg, color-mix(in srgb, var(--ak-accent) 30%, var(--ab-panel)) 0%, color-mix(in srgb, var(--ab-panel) 70%, transparent) 78%)}
+.tape-seg--lead::before{background:var(--ab-accent-hi)}
+.tape-lbl{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px)}
+.tape-lbl b{font-size:clamp(12px,0.625vw,21px);font-weight:600;letter-spacing:.05em;color:var(--ab-text);white-space:nowrap}
+.tape-lbl .micro{font-size:clamp(12px,0.625vw,21px);white-space:nowrap}
+.tape-num{display:flex;align-items:baseline;gap:clamp(5px,0.2604vw,8.75px);line-height:1;margin-top:clamp(5px,0.2604vw,8.75px)}
+.tape-num b{font-family:var(--ak-font-mono);font-size:clamp(42px,2.1875vw,73.5px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ab-text)}
+.tape-seg--lead .tape-num b{color:var(--ab-accent-hi)}
+.tape-num small{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);font-weight:500}
+.tape-delta{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;margin-top:clamp(5px,0.2604vw,8.75px);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);min-height:clamp(15px,0.7812vw,26.25px)}
+.tape-delta b{font-family:var(--ak-font-mono);font-weight:700;color:var(--ab-green)}
+.tape-delta.is-down b{color:var(--ab-accent-hi)}
+.tape-seg.is-flash .tape-num b{animation:flash 360ms var(--ak-ease-out)}
+@keyframes flash{0%{opacity:.3}100%{opacity:1}}
+.tape-gauge{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);min-width:clamp(128px,6.6667vw,224px)}
+.tape-gauge-top{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--ab-text-3);text-transform:uppercase;white-space:nowrap}
+.tape-gauge-track{position:relative;height:clamp(10px,0.5208vw,17.5px);border:1px solid var(--ab-line-hi);background:color-mix(in srgb, var(--ab-deep) 70%, transparent)}
+.tape-gauge-track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,color-mix(in srgb, var(--ak-accent) 55%, transparent),var(--ab-accent-hi));transition:width 360ms var(--ak-ease-out)}
+.tape-gauge-track em{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ab-gold);transition:left 360ms var(--ak-ease-out)}
+.tape-gauge-ticks{display:flex;align-items:center;justify-content:space-between;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-3);letter-spacing:.04em}
+/* ===== 主区：三栏（左节点 / 中剖面 / 右日志），1px 缝隙，贴边 ===== */
+.console{display:grid;grid-template-columns:clamp(204px,15.5vw,552px) minmax(0,1fr) clamp(268px,21vw,760px);gap:1px;padding:1px;min-height:0;min-width:0}
+.col{display:flex;flex-direction:column;gap:1px;min-height:0;min-width:0}
+.panel{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--ab-glass);border:1px solid var(--ab-line);box-shadow:inset 0 1px 0 rgba(237,244,242,.05)}
+.panel::before,.panel::after{content:"";position:absolute;width:clamp(11px,0.5729vw,19.25px);height:clamp(11px,0.5729vw,19.25px);pointer-events:none;z-index:3}
+.panel::before{left:-1px;top:-1px;border-left:2px solid var(--ab-accent);border-top:2px solid var(--ab-accent)}
+.panel::after{right:-1px;bottom:-1px;border-right:2px solid var(--ab-accent);border-bottom:2px solid var(--ab-accent)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);min-height:clamp(38px,1.9792vw,66.5px);padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--ab-line);background:color-mix(in srgb, var(--ak-accent) 9%, transparent);flex:none;flex-wrap:wrap}
+.ph-t{display:flex;align-items:baseline;gap:clamp(8px,0.4167vw,14px);min-width:0;flex-wrap:wrap}
+.ph-t h2{font-size:clamp(13px,0.6771vw,22.75px);font-weight:700;letter-spacing:.06em;line-height:1.3;white-space:nowrap}
+.ph-t h2::before{content:"";display:inline-block;width:3px;height:clamp(11px,0.5729vw,19.25px);background:var(--ab-accent-hi);margin-right:clamp(6px,0.3125vw,10.5px);vertical-align:-1px}
+.ph-t .micro{font-size:clamp(12px,0.625vw,21px);white-space:nowrap}
+.ph-extra{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;min-width:0}
+.count{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);white-space:nowrap}
+.badge-n{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);padding:2px clamp(6px,0.3125vw,10.5px);border:1px solid var(--ab-orange);color:var(--ab-orange);background:color-mix(in srgb, var(--ab-orange) 12%, transparent);white-space:nowrap}
+.badge-n.is-clear{border-color:var(--ab-green);color:var(--ab-green);background:color-mix(in srgb, var(--ab-green) 12%, transparent)}
+.live-tag{display:inline-flex;align-items:center;gap:clamp(5px,0.2604vw,8.75px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);white-space:nowrap}
+.live-tag i{width:clamp(6px,0.3125vw,10.5px);height:clamp(6px,0.3125vw,10.5px);border-radius:var(--ak-radius-circle);background:var(--ab-green);animation:breath 2s ease-in-out infinite}
+.live-tag.is-bad{color:var(--ab-red)}
+.live-tag.is-bad i{background:var(--ab-red)}
+/* ===== 左栏：潜次切换 + 观测节点（单面板，避免叠放压盖） ===== */
+.panel--nodes{flex:1 1 0}
+.run-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:1px;border-bottom:1px solid var(--ab-line);flex:none;background:var(--ab-line)}
+.run-tab{display:flex;flex-direction:column;gap:1px;min-width:0;padding:clamp(6px,0.3125vw,10.5px) clamp(6px,0.3125vw,10.5px) clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px);border:0;border-left:2px solid transparent;background:var(--ab-panel);color:var(--ab-text-2);text-align:left;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.run-tab:hover{background:var(--ab-accent-soft);color:var(--ab-text)}
+.run-tab b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--ab-text);letter-spacing:.02em;white-space:nowrap}
+.run-tab span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-tab.is-active{background:color-mix(in srgb, var(--ak-accent) 24%, var(--ab-panel));border-left-color:var(--ab-accent-hi)}
+.run-tab.is-active b{color:var(--ab-accent-hi)}
+.run-tab.is-active span{color:var(--ab-text-2)}
+.node-filter{display:flex;flex-wrap:wrap;gap:3px;padding:clamp(6px,0.3125vw,10.5px) clamp(6px,0.3125vw,10.5px);border-bottom:1px solid var(--ab-line);flex:none}
+.node-filter button{height:clamp(26px,1.3542vw,45.5px);padding:0 clamp(7px,0.3646vw,12.25px);border:1px solid var(--ab-line);background:transparent;color:var(--ab-text-2);font-size:clamp(12px,0.625vw,21px);white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.node-filter button:hover{color:var(--ab-text);border-color:var(--ab-line-hi);background:var(--ab-accent-soft)}
+.node-filter button.is-active{background:var(--ab-accent);border-color:var(--ab-accent);color:var(--ak-text-inverse);font-weight:700}
+.node-list{flex:1 1 auto;min-height:0;overflow:auto;padding:clamp(4px,0.2083vw,7px);display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:var(--ab-line-hi) transparent}
+.node-list::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px);height:clamp(8px,0.4167vw,14px)}
+.node-list::-webkit-scrollbar-thumb{background:var(--ab-line-hi)}
+/* 可继续滚动时底部渐隐，提示下方还有内容，避免行被硬裁 */
+.node-list.scrollable,.log.scrollable,.tasks.scrollable,.alerts.scrollable{-webkit-mask-image:linear-gradient(to bottom,var(--ak-ink-1000) calc(100% - 18px),transparent);mask-image:linear-gradient(to bottom,var(--ak-ink-1000) calc(100% - 18px),transparent)}
+.node-item{display:block;width:100%;text-align:left;padding:clamp(5px,0.2604vw,8.75px) clamp(8px,0.4167vw,14px) clamp(6px,0.3125vw,10.5px) clamp(9px,0.4688vw,15.75px);border:1px solid transparent;border-left:2px solid transparent;background:color-mix(in srgb, var(--ab-panel) 52%, transparent);color:var(--ab-text-2);transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap)}
+.node-item:hover{background:var(--ab-accent-soft);border-color:var(--ab-line);border-left-color:var(--ab-line-hi)}
+.node-item.is-sel{background:color-mix(in srgb, var(--ak-accent) 22%, var(--ab-panel));border-color:var(--ab-accent);border-left-color:var(--ab-accent-hi)}
+.ni-top{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);min-width:0}
+.ni-type{display:inline-flex;align-items:center;justify-content:center;width:clamp(16px,0.8333vw,28px);height:clamp(16px,0.8333vw,28px);border:1px solid var(--ab-line-hi);color:var(--ab-accent-hi);flex:none}
+.ni-type svg{width:10px;height:10px;display:block}
+.ni-id{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--ab-text);letter-spacing:.02em;white-space:nowrap}
+.node-item.is-sel .ni-id{color:var(--ab-accent-hi)}
+.ni-status{margin-left:auto;font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-3);white-space:nowrap;flex:none}
+.ni-status.is-alert{color:var(--ab-orange)}
+.ni-status.is-active{color:var(--ab-green)}
+.ni-status.is-returning{color:var(--ab-accent-hi)}
+.ni-name{display:block;margin-top:2px;font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni-meta{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);margin-top:clamp(4px,0.2083vw,7px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2)}
+.ni-meta > span:first-child{width:clamp(54px,2.8125vw,94.5px);flex:none;white-space:nowrap}
+.ni-link{flex:1;height:3px;background:color-mix(in srgb, var(--ak-accent) 18%, transparent);position:relative;min-width:clamp(16px,0.8333vw,28px)}
+.ni-link i{position:absolute;left:0;top:0;bottom:0;background:var(--ab-accent-hi);display:block}
+.ni-link.is-mid i{background:var(--ab-gold)}
+.ni-link.is-low i{background:var(--ab-red)}
+.ni-meta em{font-style:normal;width:clamp(30px,1.5625vw,52.5px);text-align:right;flex:none;white-space:nowrap}
+.node-empty{padding:clamp(14px,0.7292vw,24.5px) clamp(12px,0.625vw,21px);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);display:flex;flex-direction:column;gap:clamp(8px,0.4167vw,14px);align-items:flex-start}
+.node-empty b{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(13px,0.6771vw,22.75px);color:var(--ab-text)}
+/* ===== 中央主可视化：潜航剖面 + 声呐扇区 ===== */
+.panel--viz{flex:1 1 0;overflow:hidden}
+.viz-tools{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ab-line-hi);background:color-mix(in srgb, var(--ab-deep) 60%, transparent);padding:1px;gap:1px}
+.seg button{height:clamp(26px,1.3542vw,45.5px);padding:0 clamp(9px,0.4688vw,15.75px);border:1px solid transparent;background:transparent;color:var(--ab-text-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.seg button:hover{color:var(--ab-text);background:var(--ab-accent-soft)}
+.seg button.is-active{background:var(--ab-accent);border-color:var(--ab-accent);color:var(--ak-text-inverse);font-weight:700}
+.viz-bar{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px);border-bottom:1px solid var(--ab-line);flex:none;background:color-mix(in srgb, var(--ab-deep) 46%, transparent)}
+.viz-hint{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;color:var(--ab-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.viz-zoom{display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px);flex:none}
+.zbtn{height:clamp(26px,1.3542vw,45.5px);min-width:clamp(28px,1.4583vw,49px);padding:0 clamp(6px,0.3125vw,10.5px);border:1px solid var(--ab-line-hi);background:transparent;color:var(--ab-text-2);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1;white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.zbtn:hover{border-color:var(--ab-accent-hi);color:var(--ab-accent-hi);background:var(--ab-accent-soft)}
+.zbtn:active{transform:translateY(1px)}
+.zbtn--wide{padding:0 clamp(8px,0.4167vw,14px);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em}
+.viz-stage{position:relative;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;background:var(--ab-deep);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.viz-stage.is-drag{cursor:grabbing}
+.viz-hud{position:absolute;left:clamp(8px,0.4167vw,14px);top:clamp(8px,0.4167vw,14px);z-index:2;display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;pointer-events:none;max-width:calc(100% - clamp(16px,0.8333vw,28px))}
+.viz-hud span{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.06em;padding:2px clamp(6px,0.3125vw,10.5px);border:1px solid var(--ab-line-hi);background:color-mix(in srgb, var(--ab-bg) 80%, transparent);color:var(--ab-text-2);white-space:nowrap}
+.viz-hud span.is-hi{color:var(--ab-accent-hi);border-color:var(--ab-accent)}
+.viz-svg{display:block;width:100%;height:100%;overflow:hidden;outline:none}
+.viz-svg:focus-visible{outline:2px solid var(--ab-accent-hi);outline-offset:-2px}
+.viz-svg text{font-family:var(--ak-font-mono);font-size:11px;fill:var(--ab-text-2);pointer-events:none}
+.viz-svg .tx-strong{fill:var(--ab-text);font-weight:700}
+.viz-svg .tx-hi{fill:var(--ab-accent-hi)}
+.viz-svg .tx-dim{fill:var(--ab-text-2);font-size:10px}
+.viz-svg .gridline{stroke:color-mix(in srgb, var(--ak-accent) 18%, transparent);stroke-width:1}
+.viz-svg .gridline--major{stroke:color-mix(in srgb, var(--ak-accent) 34%, transparent)}
+.viz-svg .axisframe{fill:none;stroke:var(--ab-line-hi);stroke-width:1}
+.viz-svg .band{fill:var(--ak-accent)}
+.viz-svg .seabed{fill:color-mix(in srgb, var(--ab-bg) 72%, var(--ab-panel));stroke:var(--ab-accent);stroke-width:1.4}
+.viz-svg .seabed-2{fill:none;stroke:color-mix(in srgb, var(--ab-accent) 40%, transparent);stroke-width:1;stroke-dasharray:4 5}
+.viz-svg .vent{fill:var(--ab-accent-hi);opacity:.8}
+.viz-svg .vent-plume{fill:none;stroke:var(--ab-accent-hi);stroke-width:1.2;stroke-dasharray:2 4;opacity:.65}
+.viz-svg .track-past{fill:none;stroke:var(--ab-accent-hi);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.viz-svg .track-glow{fill:none;stroke:var(--ak-accent);stroke-width:9;stroke-linejoin:round;stroke-linecap:round;opacity:.28}
+.viz-svg .track-plan{fill:none;stroke:var(--ab-text-2);stroke-width:1.6;stroke-dasharray:6 6;stroke-linejoin:round;stroke-linecap:round;opacity:.8}
+.viz-svg .track-dot{fill:var(--ab-deep);stroke:var(--ab-accent-hi);stroke-width:1.6}
+.viz-svg .now-ring{fill:none;stroke:var(--ab-accent-hi);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:nowPulse 1.8s var(--ak-ease-out) infinite}
+.viz-svg .now-ring--2{animation-delay:.9s}
+@keyframes nowPulse{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.viz-svg .now-core{fill:var(--ab-accent-hi);stroke:var(--ab-deep);stroke-width:2}
+.viz-svg .now-tag-bg{fill:color-mix(in srgb, var(--ab-bg) 86%, transparent);stroke:var(--ab-accent);stroke-width:1}
+.viz-svg .node{cursor:pointer;outline:none}
+.viz-svg .node-hit{fill:transparent;stroke:none;pointer-events:all}
+.viz-svg .node-shape{fill:var(--ab-deep);stroke:var(--ab-accent-hi);stroke-width:2;transition:fill var(--ak-dur-fast) var(--ak-ease-snap),stroke var(--ak-dur-fast) var(--ak-ease-snap)}
+.viz-svg .node--well .node-shape,.viz-svg .node--array .node-shape{fill:var(--ak-accent-strong);stroke:var(--ab-text)}
+.viz-svg .node--alert .node-shape{stroke:var(--ab-orange);fill:color-mix(in srgb, var(--ab-orange) 32%, var(--ab-deep))}
+.viz-svg .node--standby .node-shape{stroke:var(--ab-text-3);fill:var(--ab-deep)}
+.viz-svg .node--returning .node-shape{stroke:var(--ab-gold);fill:color-mix(in srgb, var(--ab-gold) 26%, var(--ab-deep))}
+.viz-svg .node:hover .node-shape{fill:var(--ab-accent-hi);stroke:var(--ab-text)}
+.viz-svg .node:focus-visible .node-shape{stroke:var(--ab-text);stroke-width:3}
+.viz-svg .node-ping{fill:none;stroke:var(--ab-accent-hi);stroke-width:1.4;opacity:0;pointer-events:none}
+.viz-svg .node-sel-ring{fill:none;stroke:var(--ab-text);stroke-width:1.6;stroke-dasharray:4 4;opacity:0;pointer-events:none}
+.viz-svg .node.is-sel .node-sel-ring{opacity:1;animation:selSpin 7s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes selSpin{to{transform:rotate(360deg)}}
+.viz-svg .node-lbl{font-size:11px;font-weight:600;fill:var(--ab-text);paint-order:stroke;stroke:color-mix(in srgb, var(--ab-bg) 90%, transparent);stroke-width:3.5;stroke-linejoin:round;pointer-events:none}
+.viz-svg .node.is-sel .node-lbl{fill:var(--ab-accent-hi)}
+.viz-svg .node.is-dim{opacity:.2}
+.viz-svg .node.is-dim .node-lbl{display:none}
+.viz-svg .node.is-dim:hover{opacity:.75}
+.viz-svg.is-compact text{font-size:21px}
+.viz-svg.is-compact .tx-dim{font-size:18px}
+.viz-svg.is-compact .node-lbl{font-size:19px;stroke-width:5}
+.viz-svg.is-compact .node-shape{stroke-width:3}
+.viz-svg.is-compact .now-tag-bg{stroke-width:1.6}
+.viz-svg.is-compact .node-hit{r:30px}
+.sonar-rot{transform-origin:0 0}
+.sonar-wedge{fill:url(#gSonar);stroke:none}
+.sonar-edge{stroke:var(--ab-accent-hi);stroke-width:1.4;opacity:.85}
+.sonar-ring{fill:none;stroke:var(--ab-accent-hi);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:sonarPing 3.2s var(--ak-ease-out) infinite}
+.sonar-ring--2{animation-delay:1.05s}
+.sonar-ring--3{animation-delay:2.1s}
+@keyframes sonarPing{0%{transform:scale(.08);opacity:.7}70%{opacity:.18}100%{transform:scale(1);opacity:0}}
+body.ambient-off .sonar-ring,body.ambient-off .now-ring{animation:none;opacity:0}
+/* 详情条 */
+.detail-strip{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px) clamp(12px,0.625vw,21px);flex-wrap:wrap;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--ab-line);background:color-mix(in srgb, var(--ab-panel) 78%, transparent);flex:none;min-height:clamp(50px,2.6042vw,87.5px)}
+.ds-id{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex:none}
+.ds-type{font-size:clamp(12px,0.625vw,21px);padding:2px clamp(5px,0.2604vw,8.75px);border:1px solid var(--ab-line-hi);color:var(--ab-text-2);white-space:nowrap}
+.ds-id b{font-family:var(--ak-font-mono);font-size:clamp(15px,0.7812vw,26.25px);color:var(--ab-accent-hi);letter-spacing:.02em}
+.ds-main{display:flex;flex-direction:column;min-width:clamp(120px,6.25vw,210px);flex:1 1 clamp(160px,8.3333vw,280px)}
+.ds-main b{font-size:clamp(12px,0.625vw,21px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-main span{font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-stats{display:flex;align-items:center;gap:clamp(4px,0.2083vw,7px) clamp(12px,0.625vw,21px);flex-wrap:wrap;font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);min-width:0}
+.ds-stats span{white-space:nowrap}
+.ds-stats b{font-family:var(--ak-font-mono);color:var(--ab-text);font-weight:700}
+/* ===== 右列：环境链路日志 / 采样任务 / 异常情报 ===== */
+.panel--log{flex:1.12 1 0}
+.panel--tasks{flex:.84 1 0}
+.panel--alerts{flex:1.06 1 0}
+.log{flex:1 1 auto;min-height:0;overflow:auto;padding:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px);display:flex;flex-direction:column;gap:0;scrollbar-width:thin;scrollbar-color:var(--ab-line-hi) transparent}
+.log::-webkit-scrollbar,.tasks::-webkit-scrollbar,.alerts::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px);height:clamp(8px,0.4167vw,14px)}
+.log::-webkit-scrollbar-thumb,.tasks::-webkit-scrollbar-thumb,.alerts::-webkit-scrollbar-thumb{background:var(--ab-line-hi)}
+.log-row{display:grid;grid-template-columns:clamp(56px,2.9167vw,98px) minmax(0,1fr);gap:clamp(8px,0.4167vw,14px);padding:clamp(5px,0.2604vw,8.75px) 0;border-bottom:1px dashed color-mix(in srgb, var(--ak-accent) 16%, transparent);font-size:clamp(12px,0.625vw,21px);line-height:1.5}
+.log-row time{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-3);padding-top:1px}
+.log-row p{color:var(--ab-text-2);min-width:0;overflow-wrap:anywhere}
+.log-row p b{font-family:var(--ak-font-mono);color:var(--ab-text);font-weight:700}
+.log-row.is-new{animation:logIn 420ms var(--ak-ease-out)}
+.log-row.is-warn p b{color:var(--ab-orange)}
+@keyframes logIn{0%{background:color-mix(in srgb, var(--ak-accent) 26%, transparent);transform:translateY(-4px);opacity:.4}100%{background:transparent;transform:none;opacity:1}}
+.state-box{flex:1 1 auto;min-height:0;overflow:auto;margin:clamp(6px,0.3125vw,10.5px);padding:clamp(10px,0.5208vw,17.5px);border:1px dashed var(--ab-line-hi);display:flex;flex-direction:column;gap:clamp(6px,0.3125vw,10.5px);align-items:flex-start;font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2)}
+.state-box b{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(13px,0.6771vw,22.75px);color:var(--ab-text)}
+.state-box.is-err{border-color:var(--ab-red);background:color-mix(in srgb, var(--ab-red) 10%, transparent)}
+.state-box.is-err b{color:var(--ab-red)}
+.state-box .ico{width:clamp(16px,0.8333vw,28px);height:clamp(16px,0.8333vw,28px)}
+.state-act{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap;margin-top:2px}
+.skel{flex:1 1 auto;min-height:0;overflow:hidden;padding:clamp(8px,0.4167vw,14px);display:flex;flex-direction:column;gap:clamp(8px,0.4167vw,14px)}
+.skel i{display:block;height:clamp(10px,0.5208vw,17.5px);background:linear-gradient(90deg,color-mix(in srgb, var(--ak-accent) 12%, transparent) 0%,color-mix(in srgb, var(--ak-accent) 32%, transparent) 50%,color-mix(in srgb, var(--ak-accent) 12%, transparent) 100%);background-size:200% 100%;animation:skel 1.1s linear infinite}
+.skel i:nth-child(2){width:82%}.skel i:nth-child(3){width:64%}.skel i:nth-child(4){width:74%}.skel i:nth-child(5){width:52%}
+@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.tasks{flex:1 1 auto;min-height:0;overflow:auto;padding:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px);display:flex;flex-direction:column;gap:clamp(6px,0.3125vw,10.5px);scrollbar-width:thin;scrollbar-color:var(--ab-line-hi) transparent}
+.task{padding:clamp(4px,0.2083vw,7px) 0 clamp(6px,0.3125vw,10.5px);border-bottom:1px dashed color-mix(in srgb, var(--ak-accent) 16%, transparent)}
+.task:last-child{border-bottom:0}
+.task-top{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,0.4167vw,14px)}
+.task-top b{font-size:clamp(12px,0.625vw,21px);font-weight:600;color:var(--ab-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-top em{font-style:normal;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);font-weight:700;color:var(--ab-accent-hi);flex:none}
+.task-meta{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,0.4167vw,14px);margin:3px 0 clamp(5px,0.2604vw,8.75px);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-3)}
+.task-meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-bar{height:clamp(5px,0.2604vw,8.75px);background:color-mix(in srgb, var(--ak-accent) 16%, transparent);position:relative;overflow:hidden}
+.task-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--ab-accent),var(--ab-accent-hi));display:block;transition:width 480ms var(--ak-ease-out)}
+.task.is-gold .task-bar i{background:linear-gradient(90deg,var(--ak-ochre-500),var(--ab-gold))}
+.task.is-gold .task-top em{color:var(--ab-gold)}
+.alerts{flex:1 1 auto;min-height:0;overflow:auto;padding:clamp(4px,0.2083vw,7px) clamp(6px,0.3125vw,10.5px);display:flex;flex-direction:column;gap:clamp(4px,0.2083vw,7px);scrollbar-width:thin;scrollbar-color:var(--ab-line-hi) transparent}
+.alert{display:grid;grid-template-columns:3px minmax(0,1fr) auto;gap:clamp(8px,0.4167vw,14px);align-items:start;padding:clamp(6px,0.3125vw,10.5px) clamp(6px,0.3125vw,10.5px) clamp(6px,0.3125vw,10.5px) 0;border:1px solid transparent;background:color-mix(in srgb, var(--ab-panel) 50%, transparent)}
+.alert:hover{border-color:var(--ab-line)}
+.alert-lv{width:3px;align-self:stretch;background:var(--ab-line-hi)}
+.alert--high .alert-lv{background:var(--ab-red)}
+.alert--mid .alert-lv{background:var(--ab-orange)}
+.alert--low .alert-lv{background:var(--ab-accent-hi)}
+.alert-txt{min-width:0}
+.alert-tit{display:flex;align-items:center;gap:clamp(6px,0.3125vw,10.5px);flex-wrap:wrap}
+.alert-tit button{padding:0;border:0;background:transparent;color:var(--ab-text);font-size:clamp(12px,0.625vw,21px);font-weight:600;text-align:left;white-space:normal}
+.alert-tit button:hover{color:var(--ab-accent-hi);text-decoration:underline}
+.alert-lvl{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);padding:1px clamp(4px,0.2083vw,7px);border:1px solid var(--ab-line-hi);color:var(--ab-text-2);white-space:nowrap}
+.alert--high .alert-lvl{border-color:var(--ab-red);color:var(--ab-red)}
+.alert--mid .alert-lvl{border-color:var(--ab-orange);color:var(--ab-orange)}
+.alert-desc{margin-top:2px;font-size:clamp(12px,0.625vw,21px);line-height:1.45;color:var(--ab-text-2);overflow-wrap:anywhere}
+.alert-time{margin-top:2px;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-3)}
+.alert-btn{align-self:center;height:clamp(30px,1.5625vw,52.5px);padding:0 clamp(9px,0.4688vw,15.75px);border:1px solid var(--ab-line-hi);background:transparent;color:var(--ab-text);font-size:clamp(12px,0.625vw,21px);white-space:nowrap;transition:background-color var(--ak-dur-fast) var(--ak-ease-snap),border-color var(--ak-dur-fast) var(--ak-ease-snap),color var(--ak-dur-fast) var(--ak-ease-snap)}
+.alert-btn:hover{border-color:var(--ab-accent-hi);color:var(--ab-accent-hi);background:var(--ab-accent-soft)}
+.alert-btn[disabled]{opacity:.5;cursor:default;border-color:var(--ab-line);color:var(--ab-text-3)}
+.alert.is-done{opacity:.55}
+.alert.is-done .alert-lv{background:var(--ab-line)}
+/* ===== 页脚 ===== */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,0.2083vw,7px) clamp(16px,0.8333vw,28px);flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px);border-top:1px solid var(--ab-line);background:var(--ab-glass);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);line-height:1.5;color:var(--ab-text-3)}
+.foot span:last-child{color:var(--ab-text-2);white-space:nowrap}
+/* ===== 抽屉 / 遮罩 / toast ===== */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(5,10,10,.66);backdrop-filter:blur(2px)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(clamp(420px,21.875vw,735px),94vw);display:flex;flex-direction:column;background:var(--ab-panel);border-left:1px solid var(--ab-accent);box-shadow:-18px 0 40px rgba(0,0,0,.5);transform:translateX(102%);transition:transform 280ms var(--ak-ease-mech);visibility:hidden}
+.drawer.is-open{transform:none;visibility:visible}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(10px,0.5208vw,17.5px);padding:clamp(10px,0.5208vw,17.5px) clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px) clamp(14px,0.7292vw,24.5px);border-bottom:1px solid var(--ab-line);background:color-mix(in srgb, var(--ak-accent) 12%, transparent);flex:none}
+.drawer-head h2{font-size:clamp(18px,0.9375vw,31.5px);font-weight:700;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.drawer-body{flex:1 1 auto;min-height:0;overflow:auto;padding:clamp(12px,0.625vw,21px) clamp(14px,0.7292vw,24.5px);display:flex;flex-direction:column;gap:clamp(10px,0.5208vw,17.5px);scrollbar-width:thin;scrollbar-color:var(--ab-line-hi) transparent}
+.drawer-body::-webkit-scrollbar{width:clamp(8px,0.4167vw,14px)}
+.drawer-body::-webkit-scrollbar-thumb{background:var(--ab-line-hi)}
+.dw-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ab-line);border:1px solid var(--ab-line)}
+.dw-cell{background:var(--ab-panel);padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px);min-width:0}
+.dw-cell span{display:block;font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.1em;color:var(--ab-text-3);text-transform:uppercase}
+.dw-cell b{display:block;font-family:var(--ak-font-mono);font-size:clamp(14px,0.7292vw,24.5px);font-weight:700;color:var(--ab-text);margin-top:2px;overflow-wrap:anywhere}
+.dw-cell b.is-hi{color:var(--ab-accent-hi)}
+.dw-cell b.is-warn{color:var(--ab-orange)}
+.dw-sec{border:1px solid var(--ab-line);padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px)}
+.dw-sec h3{font-size:clamp(12px,0.625vw,21px);font-family:var(--ak-font-mono);letter-spacing:.1em;color:var(--ab-text-3);text-transform:uppercase;font-weight:500;margin-bottom:clamp(6px,0.3125vw,10.5px)}
+.dw-sec p{font-size:clamp(12px,0.625vw,21px);color:var(--ab-text-2);line-height:1.6;overflow-wrap:anywhere}
+.dw-sensors{display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px)}
+.dw-sensors div{display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,0.3125vw,10.5px);font-size:clamp(12px,0.625vw,21px);padding:3px 0;border-bottom:1px dashed color-mix(in srgb, var(--ak-accent) 16%, transparent)}
+.dw-sensors span{color:var(--ab-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-sensors b{font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);color:var(--ab-green);font-weight:600;flex:none}
+.dw-sensors b.is-bad{color:var(--ab-orange)}
+.drawer-foot{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,0.4167vw,14px);flex-wrap:wrap;padding:clamp(8px,0.4167vw,14px) clamp(10px,0.5208vw,17.5px);border-top:1px solid var(--ab-line);flex:none}
+.toast{position:fixed;left:50%;bottom:clamp(16px,0.8333vw,28px);z-index:90;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:calc(100vw - clamp(24px,1.25vw,42px));padding:clamp(9px,0.4688vw,15.75px) clamp(14px,0.7292vw,24.5px);border:1px solid var(--ab-accent);background:color-mix(in srgb, var(--ab-panel) 96%, transparent);color:var(--ab-text);font-size:clamp(12px,0.625vw,21px);line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:opacity 180ms var(--ak-ease-snap),transform 180ms var(--ak-ease-snap)}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+/* ===== 响应式 ===== */
+@media (max-width:1180px){
+  .console{grid-template-columns:clamp(188px,19vw,230px) minmax(0,1fr) clamp(244px,25vw,296px)}
+  .viz-hint{display:none}
+  .tape-gauge{min-width:clamp(104px,5.4167vw,182px);padding:clamp(6px,0.3125vw,10.5px) clamp(8px,0.4167vw,14px)}
+}
+@media (max-width:980px){
+  .app{height:auto;min-height:100vh;overflow:visible;grid-template-rows:auto auto auto auto auto}
+  .console{grid-template-columns:minmax(0,1fr);padding:1px 1px clamp(4px,0.2083vw,7px)}
+  .col--left{order:2}
+  .panel--viz{order:1;flex:none}
+  .col--right{order:3}
+  .panel--nodes{flex:none}
+  .node-list{max-height:clamp(320px,16.6667vw,560px)}
+  .panel--log,.panel--tasks,.panel--alerts{flex:none}
+  .log,.tasks,.alerts{max-height:clamp(250px,13.0208vw,437.5px)}
+  .viz-stage{flex:none;height:auto;aspect-ratio:16/10}
+  .tape{grid-template-columns:1fr 1fr}
+  .tape-seg:nth-child(2){border-right:0}
+  .tape-seg:nth-child(1),.tape-seg:nth-child(2){border-bottom:1px solid var(--ab-line)}
+  .tape-gauge{grid-column:1 / -1;border-top:0}
+  .topbar{flex-wrap:wrap;padding:clamp(4px,0.2083vw,7px) clamp(4px,0.2083vw,7px);row-gap:2px}
+  .top-status{margin-left:0;order:5;flex:1 1 100%;padding:2px 2px clamp(4px,0.2083vw,7px);font-size:clamp(12px,0.625vw,21px);overflow:visible;flex-wrap:wrap;gap:clamp(4px,0.2083vw,7px) clamp(10px,0.5208vw,17.5px)}
+  .top-right{margin-left:auto;order:4}
+  .brand{margin-left:2px}
+  .brand-txt b{font-size:clamp(14px,0.7292vw,24.5px)}
+  .brand-txt .micro{display:none}
+  .pagehead{padding:clamp(10px,0.5208vw,17.5px) clamp(8px,0.4167vw,14px)}
+  .title-sub{font-size:clamp(12px,0.625vw,21px);gap:clamp(6px,0.3125vw,10.5px)}
+  .cmd-btn{height:clamp(44px,2.2917vw,77px)}
+  .tbtn,.amb-btn,.user-chip,.iconbtn{min-height:clamp(44px,2.2917vw,77px)}
+  .node-filter button{height:clamp(44px,2.2917vw,77px);padding:0 clamp(11px,0.5729vw,19.25px)}
+  .node-item{padding:clamp(9px,0.4688vw,15.75px) clamp(9px,0.4688vw,15.75px) clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px)}
+  .run-tab{padding:clamp(9px,0.4688vw,15.75px) clamp(8px,0.4167vw,14px) clamp(9px,0.4688vw,15.75px) clamp(9px,0.4688vw,15.75px)}
+  .seg button{height:clamp(44px,2.2917vw,77px);padding:0 clamp(12px,0.625vw,21px)}
+  .zbtn{height:clamp(44px,2.2917vw,77px);min-width:clamp(44px,2.2917vw,77px)}
+  .alert-btn{height:clamp(44px,2.2917vw,77px);padding:0 clamp(12px,0.625vw,21px)}
+  .alert-tit button{display:inline-flex;align-items:center;min-height:clamp(44px,2.2917vw,77px);padding:clamp(4px,0.2083vw,7px) 0}
+  .alert{padding:clamp(9px,0.4688vw,15.75px) clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px) 0}
+  .node-list,.log,.tasks,.alerts{padding-top:clamp(6px,0.3125vw,10.5px);padding-bottom:clamp(6px,0.3125vw,10.5px)}
+  .detail-strip{padding:clamp(9px,0.4688vw,15.75px) clamp(10px,0.5208vw,17.5px)}
+  .ds-stats{font-size:clamp(12px,0.625vw,21px)}
+  .foot{font-size:clamp(12px,0.625vw,21px)}
+}
+@media (max-width:720px){
+  .ak-bg__img{opacity:.32;object-position:center 36%}
+  .ak-bg__mask{background-image:linear-gradient(180deg,rgba(11,20,20,.74) 0%,rgba(11,20,20,.86) 40%,rgba(11,20,20,.94) 100%)}
+  .pagehead{background:linear-gradient(180deg,rgba(11,20,20,.72),rgba(11,20,20,.52))}
+  .boot-main{grid-template-columns:minmax(0,1fr)}
+  .boot-sonar{width:min(56vw,200px);order:-1}
+  .boot-tag{display:none}
+  .boot-bottom{grid-template-columns:minmax(0,1fr)}
+  .boot-actions{justify-content:space-between}
+  .boot-hint{display:none}
+  .boot-title{font-size:24px}
+  .boot-ruler{min-height:110px}
+}
+@media (max-width:520px){
+  .tape-seg{padding:clamp(7px,0.3646vw,12.25px) clamp(9px,0.4688vw,15.75px)}
+  .tape-lbl b{font-size:clamp(12px,0.625vw,21px)}
+  .tape-lbl .micro{display:none}
+  .tape-num b{font-size:clamp(28px,1.4583vw,49px)}
+  .user-chip span:last-child{display:none}
+  .user-chip{padding:0 clamp(4px,0.2083vw,7px)}
+  .brand-txt b{font-size:clamp(13px,0.6771vw,22.75px)}
+  .title-line h1{font-size:clamp(22px,1.1458vw,38.5px)}
+  .title-sub span:nth-child(3),.title-sub i:nth-of-type(2){display:none}
+  .head-actions{width:100%}
+  .head-actions .cmd-btn{flex:1}
+  .ph{padding:clamp(4px,0.2083vw,7px) clamp(8px,0.4167vw,14px)}
+  .viz-tools{gap:clamp(4px,0.2083vw,7px)}
+  .viz-stage{aspect-ratio:7/5}
+  .dw-grid{grid-template-columns:1fr}
+  .dw-sensors{grid-template-columns:1fr}
+  .drawer-foot .cmd-btn{flex:1}
+  .detail-strip{gap:clamp(6px,0.3125vw,10.5px) clamp(10px,0.5208vw,17.5px)}
+  .ds-main{flex-basis:100%;order:3}
+  .ds-stats{order:4;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .boot{display:none !important}
+  .amb-scan{display:none}
+  .now-ring,.sonar-ring{display:none}
+  .boot-sweep{transform:rotate(0deg)}
+}
+
+
+/* ===== P0 精修层 A：状态色语义 / 演示设置弹层 / 右栏信息顺序 / 数字等宽 ===== */
+:root{--ui-sel:var(--ak-gray-100);--ui-sel-2:var(--ak-blue-200);--ui-sel-soft:rgba(83,166,225,.15);--ui-ink-on-sel:var(--ak-ink-1000)}
+body{font-variant-numeric:tabular-nums}
+/* 演示设置：把「重播加载 / 氛围特效 / 设计说明」收进右上角弹层，不再与业务操作同级 */
+.demo-set{position:relative;display:inline-flex;align-items:center;flex:none}
+.demo-btn{display:inline-flex;align-items:center;gap:clamp(5px,.32vw,10px);height:clamp(30px,1.75vw,52px);padding:0 clamp(9px,.6vw,18px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(12px,0.625vw,21px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}
+.demo-btn::after{content:"\25BE";font-size:.86em;opacity:.7}
+.demo-btn:hover,.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100);background:var(--ui-sel-soft)}
+.demo-set.is-open .demo-btn{border-color:var(--ak-blue-200);color:var(--ak-gray-100)}
+.demo-pop{position:absolute;right:0;top:calc(100% + clamp(6px,.4vw,12px));z-index:90;display:none;flex-direction:column;gap:clamp(9px,.65vw,18px);width:clamp(260px,17vw,460px);padding:clamp(11px,.85vw,22px) clamp(12px,.95vw,24px);background:color-mix(in srgb,var(--ak-ink-900) 96%,transparent);border:1px solid var(--ak-border-inverse);border-top:2px solid var(--ak-blue-200);box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:left;white-space:normal}
+.demo-set.is-open .demo-pop{display:flex}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);color:var(--ak-gray-300)}
+.demo-row .demo-k{white-space:nowrap}
+.demo-row .demo-ctl{height:clamp(26px,1.55vw,46px)!important;min-width:0;padding:0 clamp(8px,.5vw,16px)!important;font-size:clamp(12px,0.625vw,21px)!important;white-space:nowrap;flex:none}
+.demo-note-t{padding-top:clamp(6px,.45vw,13px);border-top:1px solid var(--ak-border-inverse);font-family:var(--ak-font-mono);font-size:clamp(10px,.55vw,17px);letter-spacing:.12em;color:var(--ak-gray-400)}
+.demo-note{display:block;margin:0;font-family:var(--ak-font-sans);font-size:clamp(12px,0.625vw,21px);line-height:1.65;color:var(--ak-gray-400);text-align:left}
+/* 右栏：告警置顶 → 当前任务 → 日志（默认折叠，可展开） */
+.rc-flow{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;grid-template-columns:none!important;gap:1px!important}
+.rc-flow>.panel{flex:1 1 0!important;min-height:0!important}
+.rc-flow>.panel.rc-alerts{flex:0 1 auto!important;max-height:46%!important}
+.rc-flow>.panel.rc-log{flex:0 0 auto!important}
+.panel.rc-folded{flex:0 0 auto!important;height:auto!important;min-height:0!important}
+.panel.rc-folded>*:not(.panel-head):not(.ph):not(header){display:none!important}
+.rc-fold-btn{margin-left:auto;flex:none;height:clamp(22px,1.3vw,38px);padding:0 clamp(7px,.5vw,15px);border:1px solid var(--ak-border-inverse);background:transparent;color:var(--ak-gray-300);font-family:var(--ak-font-mono);font-size:clamp(10px,.56vw,18px);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.rc-fold-btn:hover,.rc-fold-btn:focus-visible{border-color:var(--ak-blue-200);color:var(--ak-gray-100);outline:none}
+
+/* 选中 / 当前查看 = 高亮中性 + 冰蓝描边（与琥珀预警、红色异常、阵营主色分开） */
+
+.run-tab.is-active{background:var(--ui-sel-soft)!important;border-left-color:var(--ui-sel-2)!important}
+.run-tab.is-active b{color:var(--ui-sel)!important}
+.node-filter button.is-active,.seg button.is-active{background:var(--ui-sel)!important;border-color:var(--ui-sel)!important;color:var(--ui-ink-on-sel)!important}
+.node-item.is-sel{background:var(--ui-sel-soft)!important;border-color:var(--ui-sel-2)!important;border-left-color:var(--ui-sel)!important}
+.node-item.is-sel .ni-id{color:var(--ui-sel)!important}
+.viz-svg .node.is-sel .node-lbl{fill:var(--ui-sel)!important}
+.viz-svg .node.is-sel .node-sel-ring{stroke:var(--ui-sel)!important}
+.viz-svg .node.is-sel .node-shape{stroke:var(--ui-sel)!important}
+
+
+
+/* ===== P1 精修层：背景图压暗降饱和 · 辅助文字下限 12px ===== */
+.ak-bg__img{filter:saturate(.72) brightness(.68)}
+
+
+/* ===== bg-visibility：蒙版减淡 + 面板/主舞台半透明玻璃，让实景背景透出） ===== */
+.ak-bg__img{opacity:.92!important;filter:saturate(.86) contrast(1.02)!important}
+.ak-bg__mask{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.10) 3px 4px),radial-gradient(120% 80% at 50% 28%,rgba(11,20,20,.10) 0%,rgba(11,20,20,.24) 55%,rgba(11,20,20,.46) 100%),linear-gradient(180deg,rgba(11,20,20,.18),rgba(11,20,20,.34))!important}
+
+.panel{background:color-mix(in srgb,var(--ab-glass) 84%,transparent)!important;backdrop-filter:blur(2px)}
+.viz-stage{background:color-mix(in srgb,var(--ab-deep) 58%,transparent)!important}
+
+
+
+/* 中央主舞台透景窗：潜航剖面面板降到 34% 不透明，实景从图表背后透出 */
+.panel--viz{background:color-mix(in srgb,var(--ab-glass) 34%,transparent)!important}
+.viz-stage{background:color-mix(in srgb,var(--ab-deep) 26%,transparent)!important}
+
+/* 阿戈尔：SVG 内整幅深色底矩形与海床填色改为半透明，让深海站实景透进剖面 */
+.viz-svg rect[fill="var(--ab-deep)"]{fill:rgba(11,26,26,.32)!important}
+.viz-svg .seabed{fill:color-mix(in srgb,var(--ab-bg) 62%,transparent)!important}
+</style>
+</head>
+<body class="ak-ui" data-ak-faction="aegir">
+<!-- 背景层：深海观测站场景（低对比环境层，z-index:0，不拦截交互） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../../assets/bg/阿戈尔/aegir-01-deepsea-station.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+<div class="amb-scan" aria-hidden="true"></div>
+
+<!-- ===== 加载层：深度标尺下潜 + 声呐圆盘扫描 ===== -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="阿戈尔声呐接入序列">
+  <div class="boot-frame">
+    <div class="boot-top">
+      <span class="boot-brand">AEGIR <i>//</i> DEEP-SEA OBSERVATORY</span>
+      <span class="boot-meta">SONAR LINK · TERMINAL AEG-07 · NORTH TRENCH</span>
+    </div>
+    <div class="boot-main">
+      <div class="boot-side">
+        <div class="boot-kicker"><i aria-hidden="true"></i> DIVE LINK // 潜航遥测接入</div>
+        <h2 class="boot-title">深海声呐 <b>接入中</b></h2>
+        <p class="boot-sub">声呐换能器预热 · 潜航器编队握手 · 深度标尺校准</p>
+        <div class="boot-dive">
+          <div class="boot-readout">
+            <em>探测深度 / DEPTH</em>
+            <div><b id="bootDepth">0</b><span>m</span></div>
+          </div>
+          <div class="boot-ruler" aria-hidden="true">
+            <div class="boot-ruler-track"><i class="boot-ruler-fill" id="bootFill"></i></div>
+            <div class="boot-ruler-marker" id="bootMarker"><i></i><span></span></div>
+            <div class="boot-ruler-scale" id="bootScale"></div>
+          </div>
+        </div>
+      </div>
+      <div class="boot-sonar">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="bootWedgeGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="var(--ab-accent-hi)" stop-opacity=".55"/>
+              <stop offset="1" stop-color="var(--ab-accent)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle class="boot-ring" cx="200" cy="200" r="52"/>
+          <circle class="boot-ring" cx="200" cy="200" r="100"/>
+          <circle class="boot-ring" cx="200" cy="200" r="148"/>
+          <circle class="boot-ring boot-ring--hi" cx="200" cy="200" r="190"/>
+          <line class="boot-cross" x1="200" y1="10" x2="200" y2="390"/>
+          <line class="boot-cross" x1="10" y1="200" x2="390" y2="200"/>
+          <line class="boot-cross" x1="66" y1="66" x2="334" y2="334"/>
+          <line class="boot-cross" x1="334" y1="66" x2="66" y2="334"/>
+          <g class="boot-sweep">
+            <path class="boot-wedge" d="M200 200 L200 10 A190 190 0 0 1 268 17 Z"/>
+            <line x1="200" y1="200" x2="200" y2="10" stroke="var(--ab-accent-hi)" stroke-width="1.6"/>
+          </g>
+          <circle class="boot-blip" cx="252" cy="140" r="4"/>
+          <circle class="boot-blip boot-blip--b" cx="128" cy="246" r="3.4"/>
+          <circle class="boot-blip boot-blip--c" cx="286" cy="268" r="3"/>
+          <circle class="boot-core" cx="200" cy="200" r="5"/>
+        </svg>
+        <span class="boot-tag boot-tag--tl">42 kHz // 主动声呐</span>
+        <span class="boot-tag boot-tag--br">量程 6,000 m</span>
+      </div>
+    </div>
+    <div class="boot-bottom">
+      <div class="boot-progress">
+        <div class="boot-bar" id="bootBarWrap" role="progressbar" aria-label="声呐接入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bootBar"></i></div>
+        <b id="bootPct">0%</b>
+      </div>
+      <ol class="boot-steps" id="bootSteps" aria-hidden="true"></ol>
+      <div class="boot-actions">
+        <span class="boot-hint">任意键 / ESC 跳过接入</span>
+        <button class="cmd-btn cmd-btn--primary cmd-btn--sm" type="button" id="btnBootSkip">跳过接入</button>
+      </div>
+    </div>
+  </div>
+</div>
+<noscript><style>.boot{display:none!important}</style></noscript>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v4m0 3v.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-sonar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 12 18 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-t-sub" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="currentColor"/></symbol>
+  <symbol id="i-t-buoy" viewBox="0 0 16 16"><path d="M8 2 14 13H2z" fill="currentColor"/></symbol>
+  <symbol id="i-t-well" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" fill="currentColor"/></symbol>
+  <symbol id="i-t-array" viewBox="0 0 16 16"><path d="M8 2 14 8 8 14 2 8z" fill="currentColor"/></symbol>
+</svg>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<div class="app">
+<header class="topbar">
+  <button class="iconbtn" type="button" aria-label="返回上一级观测台" data-toast="返回上一级观测台">
+    <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+  </button>
+  <button class="iconbtn" type="button" aria-label="返回观测台首页" data-toast="返回观测台首页">
+    <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+  </button>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <path d="M16 16 26 7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+    </svg>
+    <div class="brand-txt">
+      <b>阿戈尔深海观测台</b>
+      <span class="micro">AEGIR DEEP-SEA OBSERVATORY // TELEMETRY</span>
+    </div>
+  </div>
+  <div class="top-status" id="topStatus" aria-live="polite">
+    <span class="term-chip">AEG-07</span>
+    <span class="st-item"><i class="live-dot" id="linkDot" aria-hidden="true"></i><span id="linkText">声学链路稳定 · 海况 2 级</span></span>
+    <span class="st-item">上次同步 <span id="stSync">12:04</span></span>
+  </div>
+  <div class="top-right">
+    <span class="clock" id="clock" aria-label="当前时间">12:04:00</span>
+    <button class="amb-btn" type="button" id="btnAmbient" aria-pressed="true" title="开关背景场景与扫描线氛围">氛围 开</button>
+    <button class="tbtn" type="button" id="btnReplayBoot" title="重播声呐接入加载动画">重播加载</button>
+    <button class="user-chip" type="button" aria-label="当前值班员：观测员 07" data-toast="账号：观测员 07 · 值班中">
+      <span class="avatar" aria-hidden="true">07</span>
+      <span>观测员 07</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" style="display:contents">
+  <div class="pagehead">
+    <div class="title-block">
+      <div class="title-line">
+        <h1>潜航遥测总览</h1>
+        <span class="title-code">AEG-07 / 航次 12</span>
+      </div>
+      <div class="title-sub">
+        <span>SUBMERSIBLE TELEMETRY OVERVIEW</span><i aria-hidden="true"></i>
+        <span>北渊海沟 · 潮汐走廊</span><i aria-hidden="true"></i>
+        <span>2026-12-24</span><i aria-hidden="true"></i>
+        <span id="syncNote">数据同步于 12:04</span>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="cmd-btn" type="button" id="btnExport">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出航次日志
+      </button>
+      <button class="cmd-btn cmd-btn--primary" type="button" id="btnRefresh">
+        <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span id="btnRefreshTxt">刷新遥测</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="tape" aria-label="关键读数">
+    <div class="tape-seg tape-seg--lead" id="ro-0">
+      <div class="tape-lbl"><b>最大作业深度</b><span class="micro">MAX DEPTH</span></div>
+      <div class="tape-num"><b id="roDepth" aria-hidden="true">3,842</b><small>m</small><span class="sr-only" id="roDepthSr">3,842 米</span></div>
+      <div class="tape-delta" id="roDepthD"><b>▲ +126 m</b><span id="roDepthNote">较上一潜次 · 第 12 潜次</span></div>
+    </div>
+    <div class="tape-seg" id="ro-1">
+      <div class="tape-lbl"><b>在航潜航器</b><span class="micro">ACTIVE UNITS</span></div>
+      <div class="tape-num"><b id="roUnits" aria-hidden="true">6</b><small>艘</small><span class="sr-only">6 艘</span></div>
+      <div class="tape-delta"><b>编队 9 艘</b><span>2 艘检修 · 1 艘告警</span></div>
+    </div>
+    <div class="tape-seg" id="ro-2">
+      <div class="tape-lbl"><b>深层水温</b><span class="micro">WATER TEMP</span></div>
+      <div class="tape-num"><b id="roTemp" aria-hidden="true">2.4</b><small>℃</small><span class="sr-only" id="roTempSr">2.4 摄氏度</span></div>
+      <div class="tape-delta is-down" id="roTempD"><b>▼ -0.3 ℃</b><span>当前深度层实测</span></div>
+    </div>
+    <div class="tape-seg" id="ro-3">
+      <div class="tape-lbl"><b>声呐信噪比</b><span class="micro">SONAR SNR</span></div>
+      <div class="tape-num"><b id="roSnr" aria-hidden="true">31.6</b><small>dB</small><span class="sr-only" id="roSnrSr">31.6 分贝</span></div>
+      <div class="tape-delta" id="roSnrD"><b>▲ +2.1 dB</b><span>阈值 ≥ 24 dB</span></div>
+    </div>
+    <div class="tape-gauge" aria-hidden="true">
+      <div class="tape-gauge-top"><span>深度带</span><span id="gaugeTxt">3,842 m</span></div>
+      <div class="tape-gauge-track"><i id="gaugeFill"></i><em id="gaugeMark"></em></div>
+      <div class="tape-gauge-ticks"><span>0</span><span>2,250</span><span>4,500 m</span></div>
+    </div>
+  </section>
+
+  <div class="console">
+    <!-- 左栏：潜次切换 + 观测节点 -->
+    <aside class="col col--left" aria-label="潜次与观测节点">
+      <section class="panel panel--nodes" aria-labelledby="h-nodes">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-nodes">观测节点</h2><span class="micro">OBSERVATION NODES</span></div>
+          <span class="count" id="nodeCount">13 / 13</span>
+        </header>
+        <div class="run-tabs" id="runTabs" role="group" aria-label="切换潜次"></div>
+        <div class="node-filter" id="nodeFilter" role="group" aria-label="按类型筛选观测节点">
+          <button type="button" data-ntype="all" class="is-active" aria-pressed="true">全部</button>
+          <button type="button" data-ntype="sub" aria-pressed="false">潜航器</button>
+          <button type="button" data-ntype="buoy" aria-pressed="false">浮标</button>
+          <button type="button" data-ntype="well" aria-pressed="false">观测井</button>
+          <button type="button" data-ntype="array" aria-pressed="false">声学阵列</button>
+        </div>
+        <ul class="node-list" id="nodeList" aria-label="观测节点列表"></ul>
+        <div class="node-empty" id="nodeEmpty" hidden>
+          <b><svg class="ico" aria-hidden="true"><use href="#i-sonar"/></svg>当前筛选下没有观测节点</b>
+          <span>该类型在本海区暂无在线节点。请切换到“全部”，或在剖面中查看其他类型节点。</span>
+          <button class="cmd-btn cmd-btn--sm" type="button" id="btnNodeFilterReset">显示全部节点</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 中央主可视化：潜航剖面 + 声呐扇区 -->
+    <section class="panel panel--viz" aria-labelledby="h-viz">
+      <header class="ph">
+        <div class="ph-t"><h2 id="h-viz">潜航剖面</h2><span class="micro">DIVE PROFILE // SONAR SECTOR</span></div>
+        <div class="ph-extra viz-tools">
+          <div class="seg" id="runSeg" role="group" aria-label="切换潜次">
+            <button type="button" data-run="A-03" class="is-active" aria-pressed="true">A-03</button>
+            <button type="button" data-run="A-07" aria-pressed="false">A-07</button>
+            <button type="button" data-run="B-01" aria-pressed="false">B-01</button>
+          </div>
+          <button class="tbtn is-on" type="button" id="btnSonar" aria-pressed="true" title="开关旋转声呐扇区扫描"><i class="sdot" aria-hidden="true"></i>声呐扫描</button>
+        </div>
+      </header>
+      <div class="viz-bar">
+        <span class="viz-hint" id="vizHint">拖动平移剖面 · 滚轮缩放深度 · Shift+滚轮缩放断面 · 点击节点查看详情</span>
+        <div class="viz-zoom">
+          <button class="zbtn" type="button" id="btnZoomOut" aria-label="缩小深度视图" title="缩小深度视图">−</button>
+          <button class="zbtn" type="button" id="btnZoomIn" aria-label="放大深度视图" title="放大深度视图">+</button>
+          <button class="zbtn zbtn--wide" type="button" id="btnResetView" title="复位剖面视图">复位视图</button>
+        </div>
+      </div>
+      <div class="viz-stage" id="vizStage">
+        <div class="viz-hud" aria-hidden="true">
+          <span class="is-hi" id="hudRun">A-03 · 第 12 潜次</span>
+          <span id="hudPos">5.2 km / 3,842 m</span>
+        </div>
+        <svg class="viz-svg" id="vizSvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" tabindex="0" role="group" aria-label="北渊海沟潜航剖面：深度 0 至 4500 米，含潜航器轨迹、观测节点与声呐扫描扇区；方向键平移，加减键缩放，Tab 选择观测节点">
+          <defs>
+            <clipPath id="plotClip"><rect x="62" y="30" width="922" height="494"/></clipPath>
+            <radialGradient id="gSonar" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="250">
+              <stop offset="0" stop-color="var(--ab-accent-hi)" stop-opacity=".42"/>
+              <stop offset=".55" stop-color="var(--ab-accent)" stop-opacity=".2"/>
+              <stop offset="1" stop-color="var(--ab-accent)" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g id="lyrBg"></g>
+          <g id="lyrSonar" clip-path="url(#plotClip)"></g>
+          <g id="lyrNodes"></g>
+        </svg>
+      </div>
+      <div class="detail-strip" id="detailStrip" aria-live="polite"></div>
+    </section>
+
+    <!-- 右列：环境链路日志 / 采样任务 / 异常情报 -->
+    <aside class="col col--right" aria-label="环境链路、采样任务与异常情报">
+      <section class="panel panel--log" aria-labelledby="h-log">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-log">环境链路日志</h2><span class="micro">ENV LINK LOG</span></div>
+          <div class="ph-extra">
+            <span class="live-tag" id="logLive"><i aria-hidden="true"></i>实时</span>
+            <button class="tbtn" type="button" id="btnSimLink" title="模拟水下声学链路中断，检查错误态">模拟断链</button>
+          </div>
+        </header>
+        <ul class="log" id="logList" role="log" aria-live="off" aria-label="水温、盐度、压力回传日志"></ul>
+        <div class="skel" id="logSkel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="state-box is-err" id="logErr" role="alert" hidden>
+          <b><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>水下声学链路中断</b>
+          <span>未能取回环境链路遥测，最近一次有效回传为 12:04:18（错误码 AEG-503）。请检查换能器链路后重试读取。</span>
+          <div class="state-act"><button class="cmd-btn cmd-btn--primary cmd-btn--sm" type="button" id="btnLinkRetry">重试读取</button></div>
+        </div>
+      </section>
+      <section class="panel panel--tasks" aria-labelledby="h-tasks">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-tasks">采样任务</h2><span class="micro">SAMPLING TASKS</span></div>
+          <span class="count" id="taskCount">3 项 · 进行中</span>
+        </header>
+        <ul class="tasks" id="taskList"></ul>
+      </section>
+      <section class="panel panel--alerts" aria-labelledby="h-alerts">
+        <header class="ph">
+          <div class="ph-t"><h2 id="h-alerts">异常情报</h2><span class="micro">ANOMALY INTEL</span></div>
+          <span class="badge-n" id="alertCount">4 待处理</span>
+        </header>
+        <ul class="alerts" id="alertList"></ul>
+        <div class="state-box" id="alertEmpty" hidden>
+          <b><svg class="ico" aria-hidden="true"><use href="#i-sonar"/></svg>当前没有待处理异常</b>
+          <span>全部异常情报已派发工单。新的声学噪声或传感器漂移会在下一次回传时出现在这里。</span>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>配色依据阵营 PV 帧实测（非实机 UI）；动效时长为推断值；背景图：aegir-01-deepsea-station.png。本页为演示页面，机构、编号与数据均为演示内容。</span>
+    <span>AEGIR DEEP-SEA OBSERVATORY // TERMINAL AEG-07</span>
+  </footer>
+</main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <header class="drawer-head">
+    <div>
+      <span class="micro" id="drawerKicker">NODE DETAIL</span>
+      <h2 id="drawerTitle">节点详情</h2>
+    </div>
+    <button class="iconbtn" type="button" id="btnDrawerClose" aria-label="关闭节点详情">
+      <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </header>
+  <div class="drawer-body" id="drawerBody"></div>
+  <footer class="drawer-foot">
+    <button class="cmd-btn" type="button" id="btnDrawerLocate"><svg class="ico" aria-hidden="true"><use href="#i-locate"/></svg>在剖面中定位</button>
+    <button class="cmd-btn cmd-btn--primary" type="button" id="btnDrawerClose2">关闭</button>
+  </footer>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  var clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmtNum(v, dec) {
+    if (dec) return Number(v).toFixed(dec);
+    return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2400);
+  }
+
+  /* ================= 数据 ================= */
+  var TYPE_LABEL = { sub: '潜航器', buoy: '浮标', well: '观测井', array: '声学阵列' };
+  var TYPE_ICON = { sub: '#i-t-sub', buoy: '#i-t-buoy', well: '#i-t-well', array: '#i-t-array' };
+  var STATUS_LABEL = { active: '在航', returning: '返航', standby: '待机', alert: '告警' };
+  var NODES = [
+    { id: 'A-03', name: '「沧鳍」A-03 深潜器', model: 'QY-6000 载人深潜器', type: 'sub', km: 5.2, depth: 3842, link: 98, status: 'active', battery: 78, pressure: 38.6, temp: 2.4, ping: '12:04:18', area: '北渊海沟 · 东段', coord: 'N 41°12′ / E 148°36′', mission: '海沟东段热液区沉积物取样', note: '第 12 潜次，已完成 4 个取样站位，计划 13:20 开始上浮。', sensors: [['声呐阵列', '正常', 1], ['深度计', '正常', 1], ['温盐深仪', '正常', 1], ['推进器', '正常', 1]] },
+    { id: 'A-04', name: '「沧鳍」A-04 深潜器', model: 'QY-6000 载人深潜器', type: 'sub', km: 5.8, depth: 3790, link: 94, status: 'active', battery: 68, pressure: 38.1, temp: 2.6, ping: '12:04:11', area: '北渊海沟 · 中段', coord: 'N 41°08′ / E 148°22′', mission: '海沟中段断层摄像与地热测量', note: '第 9 潜次，沿断层线布设 2 台地热探针，预计 14:05 回收。', sensors: [['声呐阵列', '正常', 1], ['深度计', '正常', 1], ['温盐深仪', '漂移', 0], ['推进器', '正常', 1]] },
+    { id: 'A-05', name: '「沧鳍」A-05 深潜器', model: 'QY-6000 载人深潜器', type: 'sub', km: 4.6, depth: 3610, link: 91, status: 'active', battery: 64, pressure: 36.2, temp: 2.9, ping: '12:04:05', area: '北渊海沟 · 西段', coord: 'N 41°05′ / E 148°04′', mission: '西段冷水珊瑚群落影像记录', note: '第 7 潜次，冷水珊瑚带拍摄已完成 60%，光照条件良好。', sensors: [['声呐阵列', '正常', 1], ['深度计', '正常', 1], ['温盐深仪', '正常', 1], ['推进器', '正常', 1]] },
+    { id: 'A-07', name: '「鲛影」A-07 无人潜航器', model: 'JY-2000 无人潜航器', type: 'sub', km: 2.2, depth: 1240, link: 96, status: 'active', battery: 91, pressure: 12.4, temp: 6.8, ping: '12:04:16', area: '潮汐走廊 · 02 站', coord: 'N 40°52′ / E 148°48′', mission: '02 站断面巡航与浊度采样', note: '沿 02 站断面往返巡航，下一测点 02-B，剩余航程 4.2 km。', sensors: [['声呐阵列', '正常', 1], ['深度计', '正常', 1], ['浊度仪', '正常', 1], ['推进器', '正常', 1]] },
+    { id: 'A-09', name: '「鲛影」A-09 无人潜航器', model: 'JY-2000 无人潜航器', type: 'sub', km: 3.0, depth: 2080, link: 89, status: 'active', battery: 57, pressure: 20.8, temp: 4.1, ping: '12:03:58', area: '潮汐走廊 · 05 站', coord: 'N 40°47′ / E 148°39′', mission: '05 站海流剖面与声学多普勒测量', note: '海流剖面测量进行至第 3 层，流速 0.42 m/s，方向偏北。', sensors: [['声呐阵列', '正常', 1], ['深度计', '正常', 1], ['多普勒流速仪', '正常', 1], ['推进器', '正常', 1]] },
+    { id: 'B-01', name: '「沉钟」B-01 深海着陆器', model: 'LZ-4500 深海着陆器', type: 'sub', km: 6.3, depth: 4020, link: 88, status: 'active', battery: 74, pressure: 40.4, temp: 1.9, ping: '12:04:09', area: '北渊海沟 · 轴部', coord: 'N 41°10′ / E 148°30′', mission: '轴部热液喷口长期观测与沉积物捕获', note: '布放潜次已完成坐底，4 个沉积物捕获器开始计时，驻留周期 90 天。', sensors: [['水听器', '正常', 1], ['沉积物捕获器', '正常', 1], ['温盐深仪', '正常', 1], ['释放器', '正常', 1]] },
+    { id: 'A-02', name: '「沧鳍」A-02 深潜器', model: 'QY-6000 载人深潜器', type: 'sub', km: 1.6, depth: 860, link: 92, status: 'returning', battery: 42, pressure: 8.6, temp: 9.4, ping: '12:03:47', area: '珊瑚台地 · 南坡', coord: 'N 40°38′ / E 148°15′', mission: '南坡珊瑚礁生态样方复查', note: '已完成 6 个样方复查，正在上浮返航，预计 12:40 抵达母船。', sensors: [['声呐阵列', '正常', 1], ['深度计', '正常', 1], ['温盐深仪', '正常', 1], ['推进器', '正常', 1]] },
+    { id: 'A-06', name: '「沧鳍」A-06 深潜器', model: 'QY-6000 载人深潜器', type: 'sub', km: 0.6, depth: 0, link: 84, status: 'standby', battery: 22, pressure: 0.1, temp: 21.6, ping: '12:01:30', area: '珊瑚台地 · 北坡', coord: 'N 40°41′ / E 148°19′', mission: '待命 · 备用潜次', note: '甲板待命，推进器 2 号桨叶待检，预计 15:00 完成例行检查。', sensors: [['声呐阵列', '正常', 1], ['深度计', '正常', 1], ['温盐深仪', '正常', 1], ['推进器', '待检', 0]] },
+    { id: 'A-08', name: '「鲛影」A-08 无人潜航器', model: 'JY-2000 无人潜航器', type: 'sub', km: 7.9, depth: 2760, link: 61, status: 'alert', battery: 9, pressure: 27.6, temp: 3.2, ping: '12:03:52', area: '潮汐走廊 · 07 站', coord: 'N 40°44′ / E 148°55′', mission: '07 站海底地形补测', note: '电量低于 10%，声呐回波衰减 6 dB，已转入返航队列并降速上浮。', sensors: [['声呐阵列', '衰减', 0], ['深度计', '正常', 1], ['电池组', '低电量', 0], ['推进器', '正常', 1]] },
+    { id: 'N-11', name: '固定观测节点 N-11', model: 'FX-4000 海底观测站', type: 'well', km: 7.2, depth: 4020, link: 99, status: 'active', battery: 86, pressure: 40.2, temp: 1.9, ping: '12:04:02', area: '北渊海沟 · 轴部', coord: 'N 41°10′ / E 148°29′', mission: '轴部长期地震与水温连续观测', note: '连续观测第 412 天，数据每 15 分钟回传一次，最近 24 小时无缺测。', sensors: [['水听器', '正常', 1], ['地震计', '正常', 1], ['温盐深仪', '正常', 1], ['电池组', '正常', 1]] },
+    { id: 'BUOY-02', name: '潮汐走廊 02 号浮标', model: 'BY-12 海面浮标', type: 'buoy', km: 1.0, depth: 0, link: 76, status: 'active', battery: 100, pressure: 0.1, temp: 21.8, ping: '12:04:12', area: '潮汐走廊 · 入口', coord: 'N 40°49′ / E 148°51′', mission: '海面气象与潮位中继', note: '太阳能供电，回传间隔由 15 s 增至 28 s，已列入链路抖动观察。', sensors: [['气象站', '正常', 1], ['潮位计', '正常', 1], ['声学中继', '抖动', 0], ['太阳能板', '正常', 1]] },
+    { id: 'HYD-03', name: '声学阵列 HYD-03', model: 'HY-600 水听器阵列', type: 'array', km: 4.0, depth: 2600, link: 93, status: 'active', battery: 81, pressure: 26.2, temp: 3.4, ping: '12:04:08', area: '北渊海沟 · 西坡', coord: 'N 41°06′ / E 148°20′', mission: '西坡背景声学监测', note: '背景噪声 54 dB，接近基线水平，鲸类鸣叫事件 3 次 / 小时。', sensors: [['水听器阵元', '正常', 1], ['采集单元', '正常', 1], ['温盐深仪', '正常', 1], ['电池组', '正常', 1]] },
+    { id: 'HYD-07', name: '声学阵列 HYD-07', model: 'HY-600 水听器阵列', type: 'array', km: 8.8, depth: 3100, link: 64, status: 'active', battery: 69, pressure: 31.2, temp: 2.9, ping: '12:03:44', area: '北渊海沟 · 东坡', coord: 'N 41°11′ / E 148°44′', mission: '东坡背景声学监测', note: '背景噪声升至 68 dB（基线 54 dB），疑似 07 站海流扰动。', sensors: [['水听器阵元', '噪声升高', 0], ['采集单元', '正常', 1], ['温盐深仪', '正常', 1], ['电池组', '正常', 1]] }
+  ];
+  var SEABED = [[0, 280], [1.2, 780], [2.4, 1500], [3.4, 2600], [4.2, 3500], [5.0, 3980], [6.0, 4180], [6.8, 4310], [7.6, 4120], [8.6, 3550], [9.6, 2500], [10.8, 1300], [12, 700]];
+  var RUNS = {
+    'A-03': {
+      id: 'A-03', label: '第 12 潜次 · 沧鳍', short: '第 12 潜次', sub: '06:40 下潜 · 最大 3,842 m', tag: '在航',
+      max: 3842, temp: 2.4, snr: 31.6, deltaD: '▲ +126 m', noteD: '较上一潜次 · 第 12 潜次', deltaT: '▼ -0.3 ℃', deltaS: '▲ +2.1 dB',
+      now: 12,
+      track: [[0.9, 0], [1.0, 120], [1.1, 300], [1.25, 560], [1.5, 760], [1.9, 1080], [2.4, 1380], [2.9, 1720], [3.4, 2300], [3.9, 2950], [4.3, 3400], [4.7, 3650], [5.2, 3842], [5.6, 3820], [6.0, 3760], [6.4, 3690], [6.8, 3620], [7.2, 3540], [7.6, 3420]]
+    },
+    'A-07': {
+      id: 'A-07', label: '第 4 潜次 · 鲛影', short: '第 4 潜次', sub: '09:10 下潜 · 最大 1,260 m', tag: '在航',
+      max: 1260, temp: 6.8, snr: 27.4, deltaD: '▲ +40 m', noteD: '较上一潜次 · 02 站断面', deltaT: '▲ +0.4 ℃', deltaS: '▼ -1.2 dB',
+      now: 7,
+      track: [[0.8, 0], [1.0, 140], [1.2, 360], [1.4, 620], [1.6, 820], [1.8, 980], [2.0, 1120], [2.2, 1240], [2.5, 1260], [2.8, 1080], [3.1, 1250], [3.4, 1230], [3.7, 1260], [4.0, 1100], [4.3, 1240], [4.6, 1200], [4.9, 900], [5.1, 560], [5.3, 200], [5.4, 0]]
+    },
+    'B-01': {
+      id: 'B-01', label: '布放潜次 · 沉钟', short: '布放潜次', sub: '11:20 布放 · 最大 4,020 m', tag: '驻留',
+      max: 4020, temp: 1.9, snr: 33.2, deltaD: '▲ +198 m', noteD: '较 N-11 观测井 · 轴部站位', deltaT: '▼ -0.5 ℃', deltaS: '▲ +1.6 dB',
+      now: 8,
+      track: [[6.3, 0], [6.3, 300], [6.28, 900], [6.27, 1600], [6.26, 2300], [6.25, 3000], [6.24, 3600], [6.3, 3900], [6.3, 4020], [6.6, 4010], [6.9, 4000], [7.2, 4015], [7.5, 4020]]
+    }
+  };
+  var TASKS = [
+    { name: '热液区沉积物取样', meta: 'A-03 · 4 / 6 站位', pct: 67, state: '进行中', gold: false },
+    { name: '底层水样采集', meta: 'A-03 · 9 / 12 瓶', pct: 75, state: '进行中', gold: false },
+    { name: '声学断面测绘', meta: 'A-07 · 8.4 / 12 km', pct: 70, state: '进行中', gold: true }
+  ];
+  var ALERTS = [
+    { id: 'al-1', node: 'A-08', level: 'high', lv: '高', title: 'A-08 电量低于 10%', desc: '声呐回波衰减 6 dB，已转入返航队列并降速上浮。', time: '12:03:52', done: false },
+    { id: 'al-2', node: 'HYD-07', level: 'mid', lv: '中', title: '声学噪声升高', desc: 'HYD-07 背景噪声 68 dB（基线 54 dB），疑似 07 站海流扰动。', time: '12:01:20', done: false },
+    { id: 'al-3', node: 'A-04', level: 'mid', lv: '中', title: '传感器漂移', desc: 'A-04 温盐深仪电导率漂移 +0.12 mS/cm，建议返航后校准。', time: '11:52:40', done: false },
+    { id: 'al-4', node: 'BUOY-02', level: 'low', lv: '低', title: '链路抖动', desc: 'BUOY-02 回传间隔由 15 s 增至 28 s，已列入观察。', time: '11:48:05', done: false }
+  ];
+  var LOG_SEED = [
+    { ts: '12:04:18', node: 'A-03', depth: 3842, temp: '2.4', sal: '34.68', pres: '38.6' },
+    { ts: '12:04:12', node: 'BUOY-02', depth: 0, temp: '21.8', sal: '33.92', pres: '0.1' },
+    { ts: '12:04:11', node: 'A-04', depth: 3790, temp: '2.6', sal: '34.69', pres: '38.1' },
+    { ts: '12:04:09', node: 'B-01', depth: 4020, temp: '1.9', sal: '34.70', pres: '40.4' },
+    { ts: '12:04:02', node: 'N-11', depth: 4020, temp: '1.9', sal: '34.70', pres: '40.2' },
+    { ts: '12:03:58', node: 'A-09', depth: 2080, temp: '4.1', sal: '34.58', pres: '20.8' },
+    { ts: '12:03:52', node: 'A-08', depth: 2760, temp: '3.2', sal: '34.64', pres: '27.6' },
+    { ts: '12:03:44', node: 'HYD-07', depth: 3100, temp: '2.9', sal: '34.67', pres: '31.2' }
+  ];
+  var LOG_POOL = [
+    { node: 'A-03', depth: 3842, temp: '2.4', sal: '34.68', pres: '38.6', warn: false },
+    { node: 'A-07', depth: 1240, temp: '6.8', sal: '34.52', pres: '12.4', warn: false },
+    { node: 'A-05', depth: 3610, temp: '2.9', sal: '34.67', pres: '36.2', warn: false },
+    { node: 'HYD-03', depth: 2600, temp: '3.4', sal: '34.63', pres: '26.2', warn: false },
+    { node: 'A-08', depth: 2760, temp: '3.2', sal: '34.64', pres: '27.6', warn: true },
+    { node: 'B-01', depth: 4020, temp: '1.9', sal: '34.70', pres: '40.4', warn: false },
+    { node: 'N-11', depth: 4020, temp: '1.9', sal: '34.70', pres: '40.2', warn: false }
+  ];
+  var state = {
+    run: 'A-03', sel: 'A-03', ntype: 'all', sonar: true, link: 'ok', refreshing: false,
+    view: { km0: 0, kmSpan: 12, d0: 0, dSpan: 4500 },
+    logIdx: 0
+  };
+  var GEO = { L: 62, T: 30, PW: 922, PH: 494, W: 1000, H: 560 };
+  var sonarState = { ang: -24, el: null, ox: 0, oy: 0, pings: {}, on: true };
+
+  function nodeById(id) { for (var i = 0; i < NODES.length; i++) if (NODES[i].id === id) return NODES[i]; return NODES[0]; }
+  function updateScrollFade(el) {
+    if (!el) return;
+    var more = el.scrollHeight > el.clientHeight + 2 && (el.scrollTop + el.clientHeight) < el.scrollHeight - 2;
+    el.classList.toggle('scrollable', more);
+  }
+  function refreshFades() {
+    requestAnimationFrame(function () {
+      ['#nodeList', '#logList', '#taskList', '#alertList'].forEach(function (s) { updateScrollFade($(s)); });
+    });
+  }
+  function seabedAt(km) {
+    if (km <= SEABED[0][0]) return SEABED[0][1];
+    for (var i = 1; i < SEABED.length; i++) {
+      if (km <= SEABED[i][0]) {
+        var a = SEABED[i - 1], b = SEABED[i];
+        return a[1] + (km - a[0]) / (b[0] - a[0]) * (b[1] - a[1]);
+      }
+    }
+    return SEABED[SEABED.length - 1][1];
+  }
+  /* ================= 读数带 ================= */
+  function animateNum(el, target, dec, instant) {
+    if (!el) return;
+    el._tok = (el._tok || 0) + 1;
+    var token = el._tok;
+    if (instant || reduce.matches) { el.textContent = fmtNum(target, dec); return; }
+    var from = parseFloat(String(el.textContent).replace(/,/g, ''));
+    if (isNaN(from)) from = 0;
+    var start = null, dur = 460;
+    function step(ts) {
+      if (token !== el._tok) return;
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmtNum(from + (target - from) * e, dec);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function flashTape(id) {
+    var el = $(id);
+    if (!el || reduce.matches) return;
+    el.classList.remove('is-flash');
+    void el.offsetWidth;
+    el.classList.add('is-flash');
+  }
+  function renderReadouts(instant) {
+    var run = RUNS[state.run];
+    animateNum($('#roDepth'), run.max, 0, instant);
+    animateNum($('#roTemp'), run.temp, 1, instant);
+    animateNum($('#roSnr'), run.snr, 1, instant);
+    var srD = $('#roDepthSr'), srT = $('#roTempSr'), srS = $('#roSnrSr');
+    if (srD) srD.textContent = fmtNum(run.max, 0) + ' 米';
+    if (srT) srT.textContent = run.temp.toFixed(1) + ' 摄氏度';
+    if (srS) srS.textContent = run.snr.toFixed(1) + ' 分贝';
+    $('#roDepthD').innerHTML = '<b>' + run.deltaD + '</b><span>' + esc(run.noteD) + '</span>';
+    $('#roTempD').innerHTML = '<b>' + run.deltaT + '</b><span>当前深度层实测</span>';
+    $('#roSnrD').innerHTML = '<b>' + run.deltaS + '</b><span>阈值 ≥ 24 dB</span>';
+    var pct = clamp(run.max / 4500 * 100, 0, 100);
+    $('#gaugeFill').style.width = pct.toFixed(1) + '%';
+    $('#gaugeMark').style.left = pct.toFixed(1) + '%';
+    $('#gaugeTxt').textContent = fmtNum(run.max, 0) + ' m';
+    if (!instant) { flashTape('#ro-0'); flashTape('#ro-2'); flashTape('#ro-3'); }
+  }
+  /* ================= 潜次切换（左栏 3 个标签 + 标题栏分段按钮） ================= */
+  function renderRuns() {
+    var html = '';
+    ['A-03', 'A-07', 'B-01'].forEach(function (id) {
+      var r = RUNS[id], on = state.run === id;
+      html += '<button type="button" class="run-tab' + (on ? ' is-active' : '') + '" data-run="' + id + '" aria-pressed="' + on + '" title="' + esc(r.label + ' · ' + r.sub) + '">' +
+        '<b>' + id + '</b><span>' + esc(r.short) + '</span></button>';
+    });
+    $('#runTabs').innerHTML = html;
+    $$('#runSeg button').forEach(function (b) {
+      var on = b.getAttribute('data-run') === state.run;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  /* ================= 观测节点列表 ================= */
+  function linkClass(v) { return v < 70 ? ' is-low' : (v < 85 ? ' is-mid' : ''); }
+  function renderNodeList() {
+    var list = NODES.filter(function (n) { return state.ntype === 'all' || n.type === state.ntype; });
+    $('#nodeCount').textContent = list.length + ' / ' + NODES.length;
+    var empty = list.length === 0;
+    $('#nodeList').hidden = empty;
+    $('#nodeEmpty').hidden = !empty;
+    var html = '';
+    list.forEach(function (n) {
+      var on = n.id === state.sel;
+      html += '<li><button type="button" class="node-item' + (on ? ' is-sel' : '') + '" data-id="' + n.id + '" aria-pressed="' + on + '">' +
+        '<span class="ni-top"><span class="ni-type" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="' + TYPE_ICON[n.type] + '"/></svg></span>' +
+        '<b class="ni-id">' + n.id + '</b><span class="ni-status is-' + n.status + '">' + STATUS_LABEL[n.status] + '</span></span>' +
+        '<span class="ni-name">' + esc(n.name) + '</span>' +
+        '<span class="ni-meta"><span>' + fmtNum(n.depth, 0) + ' m</span><span class="ni-link' + linkClass(n.link) + '" aria-hidden="true"><i style="width:' + n.link + '%"></i></span><em>' + n.link + '%</em></span>' +
+        '</button></li>';
+    });
+    $('#nodeList').innerHTML = html;
+    refreshFades();
+  }
+  /* ================= 详情条 ================= */
+  function renderDetail() {
+    var n = nodeById(state.sel);
+    $('#detailStrip').innerHTML =
+      '<div class="ds-id"><span class="ds-type">' + TYPE_LABEL[n.type] + '</span><b>' + n.id + '</b></div>' +
+      '<div class="ds-main"><b>' + esc(n.name) + '</b><span>' + esc(n.area) + ' · ' + esc(n.coord) + '</span></div>' +
+      '<div class="ds-stats"><span>深度 <b>' + fmtNum(n.depth, 0) + ' m</b></span><span>链路 <b>' + n.link + '%</b></span><span>水温 <b>' + n.temp.toFixed(1) + ' ℃</b></span><span>回传 <b>' + n.ping + '</b></span></div>' +
+      '<button class="cmd-btn cmd-btn--sm" type="button" id="btnOpenDrawer"><svg class="ico" aria-hidden="true"><use href="#i-sonar"/></svg>展开详情</button>';
+  }
+  /* ================= 中央主可视化：潜航剖面 + 声呐扇区 ================= */
+  var vizRaf = 0;
+  function scheduleViz() {
+    if (vizRaf) return;
+    vizRaf = requestAnimationFrame(function () { vizRaf = 0; renderViz(); });
+  }
+  function renderViz() {
+    var svg = $('#vizSvg'), stage = $('#vizStage');
+    if (!svg || !stage) return;
+    var sw = stage.clientWidth || 800, sh = stage.clientHeight || 450;
+    var asp = sh > 0 ? sw / sh : 1.78;
+    var vbW = Math.max(GEO.W, GEO.H * asp);
+    svg.setAttribute('viewBox', ((GEO.W - vbW) / 2).toFixed(1) + ' 0 ' + vbW.toFixed(1) + ' ' + GEO.H);
+    var compact = sw < 640;
+    svg.classList.toggle('is-compact', compact);
+    var v = state.view, L = GEO.L, T = GEO.T, PW = GEO.PW, PH = GEO.PH, W = GEO.W, H = GEO.H;
+    var x = function (km) { return L + (km - v.km0) / v.kmSpan * PW; };
+    var y = function (d) { return T + (d - v.d0) / v.dSpan * PH; };
+    var run = RUNS[state.run];
+    var out = '', i, k, d;
+
+    out += '<rect x="-900" y="0" width="2800" height="' + H + '" fill="var(--ab-deep)"/>';
+    var bands = [[0, 200, .16, '透光层 0–200 m'], [200, 1000, .1, '中层 200–1000 m'], [1000, 4000, .055, '深层 1000–4000 m'], [4000, 4500, .11, '深渊层 4000–4500 m']];
+
+    var dStep = v.dSpan > 3000 ? (compact ? 1000 : 500) : (v.dSpan > 1800 ? (compact ? 500 : 250) : (v.dSpan > 900 ? (compact ? 250 : 100) : 50));
+    var kStep = v.kmSpan > 8 ? (compact ? 3 : 2) : (v.kmSpan > 4 ? (compact ? 2 : 1) : (v.kmSpan > 2 ? (compact ? 1 : 0.5) : (compact ? 0.5 : 0.25)));
+    var dStart = Math.ceil(v.d0 / dStep) * dStep;
+    var kStart = Math.ceil(v.km0 / kStep) * kStep;
+
+    out += '<g clip-path="url(#plotClip)">';
+    bands.forEach(function (b) {
+      var y1 = y(b[0]), y2 = y(b[1]);
+      if (y2 < T || y1 > T + PH) return;
+      out += '<rect class="band" x="' + L + '" y="' + y1.toFixed(1) + '" width="' + PW + '" height="' + Math.max(0, y2 - y1).toFixed(1) + '" fill-opacity="' + b[2] + '"/>';
+    });
+    for (d = dStart; d <= v.d0 + v.dSpan + 0.001; d += dStep) {
+      var gy = y(d);
+      out += '<line class="gridline' + (d % 1000 === 0 ? ' gridline--major' : '') + '" x1="' + L + '" x2="' + (L + PW) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/>';
+    }
+    for (k = kStart; k <= v.km0 + v.kmSpan + 0.001; k += kStep) {
+      var gx = x(k);
+      out += '<line class="gridline" x1="' + gx.toFixed(1) + '" x2="' + gx.toFixed(1) + '" y1="' + T + '" y2="' + (T + PH) + '"/>';
+    }
+    /* 海床剖面 */
+    var pts = [], pts2 = [];
+    for (i = 0; i <= 120; i++) {
+      var km = i / 10, sb = seabedAt(km);
+      pts.push(x(km).toFixed(1) + ',' + y(sb).toFixed(1));
+      pts2.push(x(km).toFixed(1) + ',' + y(Math.min(4500, sb + 90)).toFixed(1));
+    }
+    out += '<polygon class="seabed" points="' + x(0).toFixed(1) + ',' + (T + PH) + ' ' + pts.join(' ') + ' ' + x(12).toFixed(1) + ',' + (T + PH) + '"/>';
+    out += '<polyline class="seabed-2" points="' + pts2.join(' ') + '"/>';
+    /* 热液喷口 */
+    [[6.42, 1], [6.62, .82], [6.84, .68]].forEach(function (vt) {
+      var vx = x(vt[0]), vy = y(seabedAt(vt[0]));
+      if (vx < L - 20 || vx > L + PW + 20) return;
+      out += '<path class="vent" d="M' + (vx - 6 * vt[1]).toFixed(1) + ' ' + vy.toFixed(1) + ' L' + (vx + 6 * vt[1]).toFixed(1) + ' ' + vy.toFixed(1) + ' L' + vx.toFixed(1) + ' ' + (vy - 10 * vt[1]).toFixed(1) + ' Z"/>';
+      out += '<path class="vent-plume" d="M' + vx.toFixed(1) + ' ' + (vy - 12 * vt[1]).toFixed(1) + ' q -6 -12 0 -24 q 6 -12 0 -24"/>';
+    });
+    /* 潜航器轨迹：已执行实线 + 计划虚线 */
+    var past = run.track.slice(0, run.now + 1), plan = run.track.slice(run.now);
+    var pp = past.map(function (p) { return x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1); }).join(' ');
+    var pl = plan.map(function (p) { return x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1); }).join(' ');
+    out += '<polyline class="track-glow" points="' + pp + '"/>';
+    out += '<polyline class="track-plan" points="' + pl + '"/>';
+    out += '<polyline class="track-past" points="' + pp + '"/>';
+    past.forEach(function (p, idx) {
+      if (idx === run.now || idx % 2 === 1) return;
+      out += '<circle class="track-dot" cx="' + x(p[0]).toFixed(1) + '" cy="' + y(p[1]).toFixed(1) + '" r="2.6"/>';
+    });
+    /* 当前位置标记 + 标签（当前位置不在视野内时不绘制，避免标签被钳到边缘） */
+    var cur = run.track[run.now], mx = x(cur[0]), my = y(cur[1]);
+    var curVis = cur[0] >= v.km0 && cur[0] <= v.km0 + v.kmSpan && cur[1] >= v.d0 && cur[1] <= v.d0 + v.dSpan;
+    if (curVis) {
+      out += '<circle class="now-ring" cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="30"/>';
+      out += '<circle class="now-ring now-ring--2" cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="30"/>';
+      out += '<circle class="now-core" cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="6"/>';
+      var tagTxt = run.id + ' · ' + fmtNum(cur[1], 0) + ' m';
+      var tw = tagTxt.length * (compact ? 12.4 : 7.4) + 16, th = compact ? 28 : 20;
+      var tx = mx + 16, ty = my - 34;
+      if (tx + tw > L + PW - 6) tx = mx - 16 - tw;
+      tx = clamp(tx, L + 4, L + PW - tw - 4);
+      ty = clamp(ty, T + 4, T + PH - th - 4);
+      out += '<g><rect class="now-tag-bg" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" width="' + tw.toFixed(1) + '" height="' + th + '"/><text class="tx-strong" x="' + (tx + 8).toFixed(1) + '" y="' + (ty + (compact ? 21 : 14.5)).toFixed(1) + '">' + tagTxt + '</text></g>';
+    }
+    out += '</g>';
+
+    /* 坐标框与刻度文字（在裁切组之外，保证深度轴与断面轴可见） */
+    out += '<rect class="axisframe" x="' + L + '" y="' + T + '" width="' + PW + '" height="' + PH + '"/>';
+    if (!compact) {
+      out += '<text class="tx-dim" x="16" y="' + (T + PH) + '" transform="rotate(-90 16 ' + (T + PH) + ')" text-anchor="start">DEPTH / m</text>';
+    }
+    out += '<text class="tx-dim" x="' + (L + PW - 8) + '" y="' + (T + (compact ? 22 : 15)) + '" text-anchor="end">DIST / km</text>';
+    for (d = dStart; d <= v.d0 + v.dSpan + 0.001; d += dStep) {
+      out += '<text class="tx-dim" x="' + (L - 8) + '" y="' + (y(d) + 4).toFixed(1) + '" text-anchor="end">' + Math.round(d) + '</text>';
+    }
+    for (k = kStart; k <= v.km0 + v.kmSpan + 0.001; k += kStep) {
+      var kTxt = Math.abs(k - Math.round(k)) < 0.001 ? String(Math.round(k)) : k.toFixed(1);
+      out += '<text class="tx-dim" x="' + x(k).toFixed(1) + '" y="' + (T + PH + 19) + '" text-anchor="middle">' + kTxt + '</text>';
+    }
+    if (!compact) {
+      bands.forEach(function (b) {
+        var y1 = Math.max(T, y(b[0])), y2 = Math.min(T + PH, y(b[1]));
+        if (y2 - y1 < 44) return;
+        out += '<text class="tx-dim" x="' + (L + PW - 10) + '" y="' + ((y1 + y2) / 2 + 4).toFixed(1) + '" text-anchor="end">' + b[3] + '</text>';
+      });
+    }
+    $('#lyrBg').innerHTML = out;
+
+    /* 声呐扇区层 */
+    var R = compact ? 280 : 244, a = 0.38;
+    var wedge = 'M0 0 L' + (R * Math.cos(-a)).toFixed(1) + ' ' + (R * Math.sin(-a)).toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + (R * Math.cos(a)).toFixed(1) + ' ' + (R * Math.sin(a)).toFixed(1) + ' Z';
+    var lyrSonar = $('#lyrSonar');
+    if (curVis) {
+      lyrSonar.innerHTML = '<g transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ')">' +
+        '<circle class="sonar-ring" r="' + R + '"/><circle class="sonar-ring sonar-ring--2" r="' + R + '"/><circle class="sonar-ring sonar-ring--3" r="' + R + '"/>' +
+        '<g class="sonar-rot" id="sonarRot" transform="rotate(' + sonarState.ang.toFixed(1) + ')"><path class="sonar-wedge" d="' + wedge + '"/><line class="sonar-edge" x1="0" y1="0" x2="' + (R * Math.cos(a)).toFixed(1) + '" y2="' + (R * Math.sin(a)).toFixed(1) + '"/></g></g>';
+      lyrSonar.style.display = state.sonar ? '' : 'none';
+      sonarState.el = $('#sonarRot');
+    } else {
+      lyrSonar.innerHTML = '';
+      lyrSonar.style.display = 'none';
+      sonarState.el = null;
+    }
+    sonarState.ox = mx; sonarState.oy = my;
+
+    /* 观测节点层 */
+    var nh = '', pos = {}, rHit = compact ? 30 : 18, rPing = compact ? 50 : 30, rSel = compact ? 40 : 24, rSh = compact ? 11 : 6.5;
+    NODES.forEach(function (n) {
+      var nx = x(n.km), ny = Math.max(y(n.depth), T + 14);
+      if (nx < L - 12 || nx > L + PW + 12 || ny > T + PH + 12) return;
+      var sel = n.id === state.sel;
+      var dim = state.ntype !== 'all' && n.type !== state.ntype;
+      var cls = 'node node--' + n.type + ' node--' + n.status + (sel ? ' is-sel' : '') + (dim ? ' is-dim' : '');
+      var shape = '';
+      if (n.type === 'sub') shape = '<circle class="node-shape" cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="' + rSh + '"/>';
+      else if (n.type === 'buoy') shape = '<path class="node-shape" d="M' + nx.toFixed(1) + ' ' + (ny - rSh - 2).toFixed(1) + ' L' + (nx + rSh + 1.5).toFixed(1) + ' ' + (ny + rSh - 1).toFixed(1) + ' L' + (nx - rSh - 1.5).toFixed(1) + ' ' + (ny + rSh - 1).toFixed(1) + ' Z"/>';
+      else if (n.type === 'well') shape = '<rect class="node-shape" x="' + (nx - rSh).toFixed(1) + '" y="' + (ny - rSh).toFixed(1) + '" width="' + (rSh * 2).toFixed(1) + '" height="' + (rSh * 2).toFixed(1) + '"/>';
+      else shape = '<path class="node-shape" d="M' + nx.toFixed(1) + ' ' + (ny - rSh - 2).toFixed(1) + ' L' + (nx + rSh + 2).toFixed(1) + ' ' + ny.toFixed(1) + ' L' + nx.toFixed(1) + ' ' + (ny + rSh + 2).toFixed(1) + ' L' + (nx - rSh - 2).toFixed(1) + ' ' + ny.toFixed(1) + ' Z"/>';
+      var lbl = '';
+      if (sel && n.id !== run.id) {
+        var txt = n.id + ' · ' + fmtNum(n.depth, 0) + ' m';
+        var lw = txt.length * (compact ? 12 : 6.6);
+        var right = nx + 14 + lw < L + PW - 6;
+        var ly = ny - 12;
+        if (ly < T + 12) ly = ny + 22;
+        lbl = '<text class="node-lbl" x="' + (nx + (right ? 14 : -14)).toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + esc(txt) + '</text>';
+      }
+      nh += '<g class="' + cls + '" data-id="' + n.id + '" tabindex="0" role="button" aria-label="' + esc(TYPE_LABEL[n.type] + ' ' + n.id + '，' + n.name + '，深度 ' + fmtNum(n.depth, 0) + ' 米，链路 ' + n.link + '%') + '">' +
+        '<circle class="node-hit" cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="' + rHit + '"/>' +
+        '<circle class="node-ping" cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="' + rPing + '"/>' +
+        '<circle class="node-sel-ring" cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="' + rSel + '"/>' +
+        shape + lbl + '</g>';
+      pos[n.id] = [nx, ny];
+    });
+    $('#lyrNodes').innerHTML = nh;
+    sonarState.pos = pos;
+    var pmap = {};
+    $$('#lyrNodes .node').forEach(function (g) { pmap[g.getAttribute('data-id')] = g.querySelector('.node-ping'); });
+    sonarState.pings = pmap;
+    updateNodePings();
+
+    /* 顶部 HUD */
+    var hudRun = $('#hudRun'), hudPos = $('#hudPos');
+    if (hudRun) hudRun.textContent = run.id + ' · ' + run.short;
+    if (hudPos) hudPos.textContent = cur[0].toFixed(1) + ' km / ' + fmtNum(cur[1], 0) + ' m';
+  }
+  function updateNodePings() {
+    if (!state.sonar || reduce.matches || !sonarState.el) return;
+    var p = sonarState.pos || {}, ox = sonarState.ox, oy = sonarState.oy, ang = sonarState.ang;
+    for (var id in p) {
+      if (!Object.prototype.hasOwnProperty.call(p, id)) continue;
+      var el = sonarState.pings[id];
+      if (!el) continue;
+      if (id === state.sel) { el.style.opacity = ''; continue; }
+      var na = Math.atan2(p[id][1] - oy, p[id][0] - ox) * 180 / Math.PI;
+      var diff = ((na - ang + 540) % 360) - 180, ad = Math.abs(diff);
+      el.style.opacity = ad < 24 ? (1 - ad / 24 * 0.75).toFixed(2) : '0';
+    }
+  }
+  var sonarRaf = 0, sonarLast = 0;
+  function startSonar() {
+    if (sonarRaf) return;
+    function frame(ts) {
+      sonarRaf = requestAnimationFrame(frame);
+      if (!state.sonar || reduce.matches) { sonarLast = 0; return; }
+      if (!sonarLast) sonarLast = ts;
+      var dt = Math.min(80, ts - sonarLast);
+      sonarLast = ts;
+      sonarState.ang = (sonarState.ang + dt * 0.042) % 360;
+      if (sonarState.el) sonarState.el.setAttribute('transform', 'rotate(' + sonarState.ang.toFixed(1) + ')');
+      updateNodePings();
+    }
+    sonarRaf = requestAnimationFrame(frame);
+  }
+  /* ================= 右列：环境链路日志 ================= */
+  function logRowHtml(e, isNew) {
+    return '<li class="log-row' + (e.warn ? ' is-warn' : '') + (isNew ? ' is-new' : '') + '">' +
+      '<time>' + e.ts + '</time>' +
+      '<p><b>' + e.node + '</b> · ' + fmtNum(e.depth, 0) + ' m · 水温 <b>' + e.temp + ' ℃</b> · 盐度 <b>' + e.sal + ' PSU</b> · 压力 <b>' + e.pres + ' MPa</b></p></li>';
+  }
+  function renderLog() {
+    var html = '';
+    LOG_SEED.forEach(function (e) { html += logRowHtml(e, false); });
+    $('#logList').innerHTML = html;
+    refreshFades();
+  }
+  function appendLog() {
+    if (state.link !== 'ok') return;
+    var list = $('#logList');
+    if (!list) return;
+    var src = LOG_POOL[state.logIdx % LOG_POOL.length];
+    state.logIdx++;
+    var d = new Date();
+    var e = {
+      ts: pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()),
+      node: src.node,
+      depth: Math.round(src.depth + (Math.random() * 6 - 3)),
+      temp: (parseFloat(src.temp) + (Math.random() * 0.2 - 0.1)).toFixed(1),
+      sal: src.sal, pres: src.pres, warn: src.warn
+    };
+    list.insertAdjacentHTML('afterbegin', logRowHtml(e, true));
+    while (list.children.length > 24) list.removeChild(list.lastElementChild);
+    list.scrollTop = 0;
+    refreshFades();
+  }
+  function setLinkState(st) {
+    state.link = st;
+    var err = $('#logErr'), skel = $('#logSkel'), list = $('#logList'), live = $('#logLive');
+    err.hidden = st !== 'err';
+    skel.hidden = st !== 'load';
+    list.hidden = st !== 'ok';
+    live.classList.toggle('is-bad', st !== 'ok');
+    live.innerHTML = '<i aria-hidden="true"></i>' + (st === 'ok' ? '实时' : (st === 'load' ? '重连中' : '中断'));
+    $('#linkDot').classList.toggle('is-bad', st !== 'ok');
+    $('#linkText').textContent = st === 'ok' ? '声学链路稳定 · 海况 2 级' : (st === 'load' ? '声学链路重连中 · 换能器握手' : '声学链路中断 · 等待重试');
+    $('#btnSimLink').disabled = st !== 'ok';
+    refreshFades();
+  }
+  /* ================= 采样任务 / 异常情报 ================= */
+  function renderTasks() {
+    var html = '';
+    TASKS.forEach(function (t) {
+      html += '<li class="task' + (t.gold ? ' is-gold' : '') + '"><div class="task-top"><b>' + esc(t.name) + '</b><em>' + t.pct + '%</em></div>' +
+        '<div class="task-meta"><span>' + esc(t.meta) + '</span><span>' + esc(t.state) + '</span></div>' +
+        '<div class="task-bar" role="progressbar" aria-label="' + esc(t.name) + '进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + t.pct + '"><i style="width:0%"></i></div></li>';
+    });
+    $('#taskList').innerHTML = html;
+    requestAnimationFrame(function () {
+      $$('#taskList .task-bar i').forEach(function (el, i) { el.style.width = TASKS[i].pct + '%'; });
+      refreshFades();
+    });
+  }
+  function renderAlerts() {
+    var pending = ALERTS.filter(function (a) { return !a.done; }).length;
+    var badge = $('#alertCount');
+    badge.textContent = pending === 0 ? '全部已处理' : pending + ' 待处理';
+    badge.classList.toggle('is-clear', pending === 0);
+    $('#alertEmpty').hidden = pending !== 0;
+    var html = '';
+    ALERTS.forEach(function (a) {
+      html += '<li class="alert alert--' + a.level + (a.done ? ' is-done' : '') + '">' +
+        '<span class="alert-lv" aria-hidden="true"></span>' +
+        '<div class="alert-txt"><div class="alert-tit"><span class="alert-lvl">' + a.lv + '</span><button type="button" data-alert-node="' + a.node + '" title="在剖面中定位该节点">' + esc(a.title) + '</button></div>' +
+        '<p class="alert-desc">' + esc(a.desc) + '</p><div class="alert-time">' + a.time + ' · 关联 ' + a.node + '</div></div>' +
+        '<button class="alert-btn" type="button" data-alert="' + a.id + '"' + (a.done ? ' disabled' : '') + '>' + (a.done ? '已处理' : '处理') + '</button></li>';
+    });
+    $('#alertList').innerHTML = html;
+    refreshFades();
+  }
+  /* ================= 抽屉 ================= */
+  function drawerKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key !== 'Tab') return;
+    var d = $('#drawer');
+    var f = $$('button, [href], input, [tabindex]:not([tabindex="-1"])', d).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function openDrawer() {
+    var n = nodeById(state.sel);
+    $('#drawerTitle').textContent = n.id + ' · ' + n.name;
+    $('#drawerKicker').textContent = TYPE_LABEL[n.type] + ' // NODE DETAIL';
+    var sensors = '';
+    n.sensors.forEach(function (s) {
+      sensors += '<div><span>' + esc(s[0]) + '</span><b' + (s[2] ? '' : ' class="is-bad"') + '>' + esc(s[1]) + '</b></div>';
+    });
+    $('#drawerBody').innerHTML =
+      '<div class="dw-grid">' +
+        '<div class="dw-cell"><span>深度 DEPTH</span><b class="is-hi">' + fmtNum(n.depth, 0) + ' m</b></div>' +
+        '<div class="dw-cell"><span>链路 LINK</span><b class="' + (n.link < 70 ? 'is-warn' : 'is-hi') + '">' + n.link + '%</b></div>' +
+        '<div class="dw-cell"><span>舱压 PRESSURE</span><b>' + n.pressure.toFixed(1) + ' MPa</b></div>' +
+        '<div class="dw-cell"><span>水温 TEMP</span><b>' + n.temp.toFixed(1) + ' ℃</b></div>' +
+        '<div class="dw-cell"><span>电量 BATTERY</span><b class="' + (n.battery < 20 ? 'is-warn' : '') + '">' + n.battery + '%</b></div>' +
+        '<div class="dw-cell"><span>回传 PING</span><b>' + n.ping + '</b></div>' +
+        '<div class="dw-cell"><span>状态 STATUS</span><b>' + STATUS_LABEL[n.status] + '</b></div>' +
+        '<div class="dw-cell"><span>断面位置 POSITION</span><b>' + n.km.toFixed(1) + ' km</b></div>' +
+      '</div>' +
+      '<div class="dw-sec"><h3>型号 / 海区 / 坐标</h3><p>' + esc(n.model) + ' · ' + esc(n.area) + '<br>' + esc(n.coord) + '</p></div>' +
+      '<div class="dw-sec"><h3>当前任务</h3><p>' + esc(n.mission) + '</p></div>' +
+      '<div class="dw-sec"><h3>传感器状态</h3><div class="dw-sensors">' + sensors + '</div></div>' +
+      '<div class="dw-sec"><h3>备注</h3><p>' + esc(n.note) + '</p></div>';
+    var d = $('#drawer'), sc = $('#scrim');
+    d.hidden = false;
+    sc.hidden = false;
+    document.addEventListener('keydown', drawerKey);
+    requestAnimationFrame(function () {
+      d.classList.add('is-open');
+      $('#btnDrawerClose').focus();
+    });
+  }
+  function closeDrawer() {
+    var d = $('#drawer');
+    if (d.hidden) return;
+    d.classList.remove('is-open');
+    document.removeEventListener('keydown', drawerKey);
+    var done = function () { d.hidden = true; $('#scrim').hidden = true; };
+    if (reduce.matches) done(); else setTimeout(done, 290);
+    var back = $('#btnOpenDrawer') || $('#vizSvg');
+    if (back && back.focus) back.focus();
+  }
+  /* ================= 加载层：深度标尺下潜 + 声呐圆盘 ================= */
+  var BOOT_STEPS = ['换能器预热', '水声信道握手', '深度标尺校准', '潜航器编队接入'];
+  var bootState = { raf: 0, running: false, dur: 2500 };
+  function buildBoot() {
+    var st = '';
+    BOOT_STEPS.forEach(function (s, i) { st += '<li class="boot-step" data-i="' + i + '">' + s + '</li>'; });
+    $('#bootSteps').innerHTML = st;
+    var sc = '';
+    [0, 1000, 2000, 3000, 4000, 4500].forEach(function (v) { sc += '<span style="top:' + (v / 4500 * 100).toFixed(1) + '%">' + fmtNum(v, 0) + ' m</span>'; });
+    $('#bootScale').innerHTML = sc;
+  }
+  function setBootProgress(p) {
+    var depth = Math.round(4500 * (1 - Math.pow(1 - p, 1.6)));
+    $('#bootDepth').textContent = fmtNum(depth, 0);
+    $('#bootBar').style.width = (p * 100).toFixed(1) + '%';
+    $('#bootPct').textContent = Math.round(p * 100) + '%';
+    $('#bootBarWrap').setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    $('#bootFill').style.height = (p * 100).toFixed(1) + '%';
+    $('#bootMarker').style.top = (p * 100).toFixed(1) + '%';
+    var idx = Math.min(BOOT_STEPS.length - 1, Math.floor(p * BOOT_STEPS.length));
+    $$('#bootSteps .boot-step').forEach(function (el, i) {
+      el.classList.toggle('is-done', p >= 1 || i < idx);
+      el.classList.toggle('is-on', p < 1 && i === idx);
+    });
+  }
+  function bootKey(e) {
+    if (!bootState.running) return;
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      var b = $('#btnBootSkip');
+      if (b) b.focus();
+      return;
+    }
+    e.preventDefault();
+    finishBoot();
+  }
+  function finishBoot() {
+    if (!bootState.running) return;
+    bootState.running = false;
+    cancelAnimationFrame(bootState.raf);
+    document.removeEventListener('keydown', bootKey);
+    var boot = $('#boot');
+    boot.classList.add('is-out');
+    var hide = function () {
+      boot.hidden = true;
+      boot.classList.remove('is-out');
+      document.documentElement.style.overflow = '';
+    };
+    if (reduce.matches) hide(); else setTimeout(hide, 640);
+  }
+  function runBoot() {
+    var boot = $('#boot');
+    if (reduce.matches) { toast('已开启减少动效，加载动画已跳过'); return; }
+    boot.hidden = false;
+    boot.classList.remove('is-out');
+    document.documentElement.style.overflow = 'hidden';
+    bootState.running = true;
+    setBootProgress(0);
+    cancelAnimationFrame(bootState.raf);
+    var t0 = performance.now();
+    function step(ts) {
+      if (!bootState.running) return;
+      var p = Math.min(1, (ts - t0) / bootState.dur);
+      setBootProgress(p);
+      if (p < 1) bootState.raf = requestAnimationFrame(step);
+      else finishBoot();
+    }
+    bootState.raf = requestAnimationFrame(step);
+    document.addEventListener('keydown', bootKey);
+    setTimeout(function () { if (bootState.running) { var b = $('#btnBootSkip'); if (b) b.focus(); } }, 40);
+  }
+  /* ================= 交互：潜次 / 节点 / 视图 ================= */
+  function selectNode(id, announce) {
+    var found = false;
+    for (var i = 0; i < NODES.length; i++) if (NODES[i].id === id) { found = true; break; }
+    if (!found) return;
+    var inSvg = document.activeElement && document.activeElement.closest && document.activeElement.closest('#vizSvg');
+    state.sel = id;
+    renderNodeList();
+    renderDetail();
+    renderViz();
+    if (inSvg) { var g = $('#lyrNodes .node[data-id="' + id + '"]'); if (g) g.focus(); }
+    if (announce) { var n = nodeById(id); toast('已选中 ' + n.id + ' · ' + n.name + ' · 深度 ' + fmtNum(n.depth, 0) + ' m'); }
+  }
+  function switchRun(id) {
+    if (!RUNS[id] || state.run === id) return;
+    state.run = id;
+    state.sel = id;
+    state.view = { km0: 0, kmSpan: 12, d0: 0, dSpan: 4500 };
+    renderRuns();
+    renderNodeList();
+    renderReadouts(false);
+    renderDetail();
+    renderViz();
+    var run = RUNS[id];
+    toast('已切换潜次 ' + id + ' · ' + run.label + ' · 最大深度 ' + fmtNum(run.max, 0) + ' m');
+  }
+  function zoomDepth(f) {
+    var v = state.view, nd = clamp(v.dSpan * f, 600, 4500);
+    var cur = RUNS[state.run].track[RUNS[state.run].now];
+    var anchor = cur[1], py = (anchor - v.d0) / v.dSpan;
+    if (py < 0 || py > 1) { anchor = v.d0 + v.dSpan / 2; py = 0.5; }
+    v.d0 = clamp(anchor - py * nd, 0, 4500 - nd);
+    v.dSpan = nd;
+    scheduleViz();
+  }
+  function stagePoint(e) {
+    var svg = $('#vizSvg'), pt = svg.createSVGPoint(), m = svg.getScreenCTM();
+    pt.x = e.clientX; pt.y = e.clientY;
+    if (!m) return { x: 0, y: 0 };
+    var p = pt.matrixTransform(m.inverse());
+    return { x: p.x, y: p.y };
+  }
+  var drag = null;
+  function onWheel(e) {
+    e.preventDefault();
+    var p = stagePoint(e), v = state.view;
+    var factor = e.deltaY > 0 ? 1.18 : 1 / 1.18;
+    if (!e.shiftKey) {
+      var py = clamp((p.y - GEO.T) / GEO.PH, 0, 1);
+      var nd = clamp(v.dSpan * factor, 600, 4500);
+      var anchor = v.d0 + py * v.dSpan;
+      v.d0 = clamp(anchor - py * nd, 0, 4500 - nd);
+      v.dSpan = nd;
+    } else {
+      var px = clamp((p.x - GEO.L) / GEO.PW, 0, 1);
+      var nk = clamp(v.kmSpan * factor, 3, 12);
+      var ak = v.km0 + px * v.kmSpan;
+      v.km0 = clamp(ak - px * nk, 0, 12 - nk);
+      v.kmSpan = nk;
+    }
+    scheduleViz();
+  }
+  /* ================= 时钟 / 同步 ================= */
+  function clockTick() {
+    var d = new Date();
+    $('#clock').textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function markSync() {
+    var d = new Date();
+    var t = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    $('#stSync').textContent = t;
+    $('#syncNote').textContent = '数据同步于 ' + t;
+  }
+  /* ================= 绑定 ================= */
+  function bind() {
+    var stage = $('#vizStage'), svg = $('#vizSvg');
+
+    /* 顶栏 */
+    $('#btnReplayBoot').addEventListener('click', runBoot);
+    $('#btnAmbient').addEventListener('click', function () {
+      var on = this.getAttribute('aria-pressed') !== 'true';
+      this.setAttribute('aria-pressed', on ? 'true' : 'false');
+      this.textContent = on ? '氛围 开' : '氛围 关';
+      document.body.classList.toggle('ambient-off', !on);
+      toast(on ? '氛围动效已开启 · 背景场景与扫描线恢复' : '氛围动效已关闭 · 背景场景与扫描线已隐藏');
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-toast]') : null;
+      if (t) toast(t.getAttribute('data-toast'));
+    });
+
+    /* 标题行 */
+    $('#btnExport').addEventListener('click', function () { toast('航次日志已导出 · AEG-07_20261224.csv（演示数据）'); });
+    $('#btnRefresh').addEventListener('click', function () {
+      if (state.refreshing) return;
+      state.refreshing = true;
+      var btn = this, txt = $('#btnRefreshTxt');
+      btn.disabled = true;
+      txt.textContent = '刷新中…';
+      setTimeout(function () {
+        state.refreshing = false;
+        btn.disabled = false;
+        txt.textContent = '刷新遥测';
+        RUNS[state.run].snr = Math.round(clamp(RUNS[state.run].snr + (Math.random() * 0.8 - 0.4), 20, 40) * 10) / 10;
+        markSync();
+        renderReadouts(false);
+        appendLog();
+        toast('遥测已刷新 · 13 个观测节点在线 · 4 条异常待处理');
+      }, 900);
+    });
+
+    /* 左栏：潜次标签 / 节点列表 / 类型筛选 */
+    $('#runTabs').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.run-tab') : null;
+      if (b) switchRun(b.getAttribute('data-run'));
+    });
+    $('#nodeList').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.node-item') : null;
+      if (b) selectNode(b.getAttribute('data-id'), false);
+    });
+    $('#nodeFilter').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-ntype]') : null;
+      if (!b) return;
+      state.ntype = b.getAttribute('data-ntype');
+      $$('#nodeFilter button').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderNodeList();
+      renderViz();
+    });
+    $('#btnNodeFilterReset').addEventListener('click', function () {
+      state.ntype = 'all';
+      $$('#nodeFilter button').forEach(function (x) {
+        var on = x.getAttribute('data-ntype') === 'all';
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderNodeList();
+      renderViz();
+    });
+
+    /* 潜次分段按钮 */
+    $('#runSeg').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-run]') : null;
+      if (b) switchRun(b.getAttribute('data-run'));
+    });
+
+    /* 声呐 / 缩放 / 复位 */
+    $('#btnSonar').addEventListener('click', function () {
+      state.sonar = !state.sonar;
+      this.setAttribute('aria-pressed', state.sonar ? 'true' : 'false');
+      this.classList.toggle('is-on', state.sonar);
+      var ly = $('#lyrSonar');
+      if (ly) ly.style.display = state.sonar ? '' : 'none';
+      if (!state.sonar) {
+        for (var id in sonarState.pings) if (sonarState.pings[id]) sonarState.pings[id].style.opacity = '0';
+      } else {
+        updateNodePings();
+      }
+      $('#vizHint').textContent = state.sonar ? '拖动平移剖面 · 滚轮缩放深度 · Shift+滚轮缩放断面 · 点击节点查看详情' : '声呐扫描已暂停 · 拖动平移剖面 · 滚轮缩放深度';
+      toast(state.sonar ? '声呐扇区扫描已开启 · 42 kHz 主动模式' : '声呐扇区扫描已暂停');
+    });
+    $('#btnZoomIn').addEventListener('click', function () { zoomDepth(1 / 1.25); });
+    $('#btnZoomOut').addEventListener('click', function () { zoomDepth(1.25); });
+    $('#btnResetView').addEventListener('click', function () {
+      state.view = { km0: 0, kmSpan: 12, d0: 0, dSpan: 4500 };
+      renderViz();
+      toast('剖面视图已复位 · 深度 0–4,500 m · 断面 0–12 km');
+    });
+
+    /* 剖面交互：滚轮缩放 / 拖动平移 / 点击与键盘 */
+    stage.addEventListener('wheel', onWheel, { passive: false });
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest && e.target.closest('.node')) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, km0: state.view.km0, d0: state.view.d0 };
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      stage.classList.add('is-drag');
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var p0 = stagePoint({ clientX: drag.x, clientY: drag.y }), p1 = stagePoint(e);
+      var v = state.view;
+      v.km0 = clamp(drag.km0 - (p1.x - p0.x) / GEO.PW * v.kmSpan, 0, 12 - v.kmSpan);
+      v.d0 = clamp(drag.d0 - (p1.y - p0.y) / GEO.PH * v.dSpan, 0, 4500 - v.dSpan);
+      scheduleViz();
+    });
+    function endDrag() {
+      if (!drag) return;
+      drag = null;
+      stage.classList.remove('is-drag');
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    svg.addEventListener('click', function (e) {
+      var g = e.target.closest ? e.target.closest('.node') : null;
+      if (g) selectNode(g.getAttribute('data-id'), true);
+    });
+    svg.addEventListener('keydown', function (e) {
+      var g = e.target.closest ? e.target.closest('.node') : null;
+      if (g && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        selectNode(g.getAttribute('data-id'), true);
+        return;
+      }
+      if (g) return;
+      var v = state.view, step = 0.06;
+      if (e.key === 'ArrowLeft') { v.km0 = clamp(v.km0 - v.kmSpan * step, 0, 12 - v.kmSpan); e.preventDefault(); scheduleViz(); }
+      else if (e.key === 'ArrowRight') { v.km0 = clamp(v.km0 + v.kmSpan * step, 0, 12 - v.kmSpan); e.preventDefault(); scheduleViz(); }
+      else if (e.key === 'ArrowUp') { v.d0 = clamp(v.d0 - v.dSpan * step, 0, 4500 - v.dSpan); e.preventDefault(); scheduleViz(); }
+      else if (e.key === 'ArrowDown') { v.d0 = clamp(v.d0 + v.dSpan * step, 0, 4500 - v.dSpan); e.preventDefault(); scheduleViz(); }
+      else if (e.key === '+' || e.key === '=') { zoomDepth(1 / 1.2); e.preventDefault(); }
+      else if (e.key === '-') { zoomDepth(1.2); e.preventDefault(); }
+    });
+
+    /* 详情条 → 抽屉 */
+    $('#detailStrip').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('#btnOpenDrawer') : null;
+      if (b) openDrawer();
+    });
+    $('#btnDrawerClose').addEventListener('click', closeDrawer);
+    $('#btnDrawerClose2').addEventListener('click', closeDrawer);
+    $('#scrim').addEventListener('click', closeDrawer);
+    $('#btnDrawerLocate').addEventListener('click', function () {
+      var n = nodeById(state.sel), v = state.view;
+      v.kmSpan = Math.min(v.kmSpan, 6);
+      v.dSpan = Math.min(v.dSpan, 1800);
+      v.km0 = clamp(n.km - v.kmSpan / 2, 0, 12 - v.kmSpan);
+      v.d0 = clamp(n.depth - v.dSpan / 2, 0, 4500 - v.dSpan);
+      closeDrawer();
+      renderViz();
+      toast('已在剖面中定位 ' + n.id + ' · ' + n.km.toFixed(1) + ' km / ' + fmtNum(n.depth, 0) + ' m');
+    });
+
+    /* 环境链路：模拟断链 / 重试 / 空态 */
+    $('#btnSimLink').addEventListener('click', function () {
+      setLinkState('err');
+      toast('模拟断链：水下声学链路中断（AEG-503），可在日志面板重试读取');
+    });
+    $('#btnLinkRetry').addEventListener('click', function () {
+      setLinkState('load');
+      setTimeout(function () {
+        setLinkState('ok');
+        markSync();
+        appendLog();
+        toast('声学链路已恢复 · 环境遥测继续回传');
+      }, 900);
+    });
+
+    /* 异常情报：处理 / 定位 */
+    $('#alertList').addEventListener('click', function (e) {
+      var h = e.target.closest ? e.target.closest('[data-alert]') : null;
+      if (h) {
+        var a = null;
+        ALERTS.forEach(function (x) { if (x.id === h.getAttribute('data-alert')) a = x; });
+        if (a && !a.done) {
+          a.done = true;
+          renderAlerts();
+          var nb = $('#alertList .alert-btn:not([disabled])');
+          if (nb) nb.focus();
+          toast('已派发工单 · ' + a.title + '（关联 ' + a.node + '）');
+        }
+        return;
+      }
+      var n = e.target.closest ? e.target.closest('[data-alert-node]') : null;
+      if (n) selectNode(n.getAttribute('data-alert-node'), true);
+    });
+
+    /* 加载层跳过 */
+    $('#btnBootSkip').addEventListener('click', finishBoot);
+    $('#boot').addEventListener('click', function (e) {
+      if (e.target === this) finishBoot();
+    });
+
+    /* 滚动渐隐提示 */
+    ['#nodeList', '#logList', '#taskList', '#alertList'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.addEventListener('scroll', function () { updateScrollFade(el); }, { passive: true });
+    });
+
+    /* 尺寸变化重绘 */
+    window.addEventListener('resize', function () { scheduleViz(); refreshFades(); });
+    if (window.ResizeObserver) new ResizeObserver(scheduleViz).observe(stage);
+    if (reduce.addEventListener) reduce.addEventListener('change', scheduleViz);
+  }
+  /* ================= 启动 ================= */
+  buildBoot();
+  bind();
+  renderRuns();
+  renderNodeList();
+  renderDetail();
+  renderTasks();
+  renderAlerts();
+  renderLog();
+  renderReadouts(true);
+  renderViz();
+  startSonar();
+  clockTick();
+  setInterval(clockTick, 1000);
+  setInterval(appendLog, 4600);
+  var qs = window.location.search || '';
+  if (qs.indexOf('skipintro') >= 0 || reduce.matches) {
+    $('#boot').hidden = true;
+  } else {
+    runBoot();
+  }
+})();
+</script>
+
+<script id="ak-ui-p0">
+/* ===== P0 精修层 B：右栏重排 + 日志折叠 + 演示设置弹层（渐进增强，无依赖） ===== */
+(function () {
+  var CFG = { rc: ".col--right" };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function kids(el, sel) {
+    var out = [], i, c;
+    for (i = 0; i < el.children.length; i++) { c = el.children[i]; if (c.matches && c.matches(sel)) out.push(c); }
+    return out;
+  }
+
+  /* 1) 右栏：告警置顶 → 当前任务 → 日志（默认折叠） */
+  (function () {
+    var rc = CFG.rc ? $(CFG.rc) : null;
+    if (!rc) return;
+    var panels = kids(rc, ".panel");
+    if (panels.length < 2) return;
+    var alerts = [], logs = [], tasks = [];
+    panels.forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (/异常|告警/.test(title)) { alerts.push(p); p.classList.add("rc-alerts"); }
+      else if (/日志/.test(title)) { logs.push(p); p.classList.add("rc-log"); }
+      else { tasks.push(p); }
+    });
+    if (!alerts.length && !logs.length) return;
+    alerts.concat(tasks, logs).forEach(function (p) { rc.appendChild(p); });
+    rc.classList.add("rc-flow");
+    /* 日志默认折叠：右栏的 + 其他栏（如左栏底部）的日志面板一并处理 */
+    $$(".panel").forEach(function (p) {
+      var h = p.querySelector(":scope > .panel-head h2, :scope > .ph h2, :scope > header h2");
+      var title = h ? h.textContent.replace(/\s+/g, "") : "";
+      if (!/日志|签章校验/.test(title) || p.classList.contains("rc-folded")) return;
+      var head = p.querySelector(":scope > .panel-head, :scope > .ph, :scope > header");
+      if (!head) return;
+      p.classList.add("rc-folded");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rc-fold-btn"; btn.textContent = "展开日志";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var folded = p.classList.toggle("rc-folded");
+        btn.setAttribute("aria-expanded", String(!folded));
+        btn.textContent = folded ? "展开日志" : "收起日志";
+      });
+      head.appendChild(btn);
+    });
+  })();
+
+  /* 2) 演示设置弹层：氛围 / 重播加载 / 设计说明 */
+  (function () {
+    var replay = $("#btnReplayBoot");
+    var amb = $("#btnAmbient") || $("#btnAmb");
+    if (!replay && !amb) return;
+    var host = (replay || amb).parentElement;
+    var wrap = document.createElement("div"); wrap.className = "demo-set";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "demo-btn"; btn.textContent = "演示设置";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    var pop = document.createElement("div"); pop.className = "demo-pop"; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "演示设置");
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    host.insertBefore(wrap, replay || amb);
+    function addRow(k, el) {
+      var r = document.createElement("div"); r.className = "demo-row";
+      var s = document.createElement("span"); s.className = "demo-k"; s.textContent = k;
+      r.appendChild(s); if (el) { el.classList.add("demo-ctl"); r.appendChild(el); }
+      pop.appendChild(r);
+    }
+    if (amb) addRow("氛围特效", amb);
+    if (replay) addRow("开场序列", replay);
+    var note = null, spans = $$("span");
+    for (var i = 0; i < spans.length; i++) {
+      var par = spans[i].parentElement;
+      var pc = par ? (par.className || "") + " " + par.tagName : "";
+      if (/foot/i.test(pc) && /PV 帧实测|证据标注/.test(spans[i].textContent || "")) { note = spans[i]; break; }
+    }
+    if (note) {
+      note.classList.add("demo-note");
+      var t = document.createElement("div"); t.className = "demo-note-t"; t.textContent = "设计说明 / 证据标注";
+      pop.appendChild(t); pop.appendChild(note);
+    }
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伦蒂尼姆联合重工 · 企业档案 | LUHW ARCHIVE</title>
+<meta name="description" content="维多利亚重工企业档案：伦蒂尼姆联合重工（Londinium United Heavy Works）企业沿革、产品谱系、厂区与线路、技术参数。演示页面，非官方设定。">
+<style>
+/* ============================================================
+   维多利亚 · 伦蒂尼姆联合重工 · 企业档案（内容页 / reading-detail）
+   深色煤黑 + 黄铜 + 砖红；衬线展示字；单文件无外链
+   ============================================================ */
+
+/* ---------- Layer 1 / 2 tokens（取自 tokens.css + factions.css victoria） ---------- */
+:root{
+  --ak-ink-1000:#0B0B0D;--ak-ink-900:#131114;--ak-ink-800:#1D1E20;--ak-ink-700:#2D2C2F;
+  --ak-gray-600:#565961;--ak-gray-500:#7B818A;--ak-gray-400:#9599A1;--ak-gray-300:#C0C2C6;--ak-gray-200:#D8D8D6;
+  --ak-paper-100:#F3F3F2;--ak-paper-0:#FDFDFD;
+  --ak-gold-700:#6B5618;--ak-gold-600:#8D7322;--ak-gold-500:#B68B37;--ak-gold-400:#D8B443;
+  --ak-red-700:#6E241C;--ak-red-600:#9F3F35;--ak-red-500:#B3372E;--ak-red-400:#BA5752;
+  --ak-green-500:#4EAC72;
+  --ak-bg-page:#E9E4D8;--ak-bg-page-dark:#1A1815;
+  --ak-bg-panel:#F5F0E5;--ak-bg-panel-dark:#23211D;
+  --ak-bg-glass:rgba(26,24,21,.78);
+  --ak-text-primary:#221E19;--ak-text-secondary:#746B5E;
+  --ak-text-inverse:#F1ECE0;--ak-text-inverse-muted:#C2B9A8;
+  --ak-border-hairline:rgba(34,30,25,.16);--ak-border-inverse:rgba(241,236,224,.2);
+  --ak-accent:#A6803A;--ak-accent-strong:#826329;--ak-accent-deep:#634A1D;--ak-accent-soft:rgba(174,144,86,.18);
+  --ak-accent-contrast:#14110E;
+  --ak-radius-none:0px;--ak-radius-circle:50%;--ak-radius-pill:999px;
+  --ak-stroke-hairline:1px;--ak-stroke-bold:2px;
+  --ak-shadow-hard:0 2px 0 rgba(11,11,13,.18);--ak-shadow-float:0 8px 24px rgba(11,11,13,.28);
+  --ak-space-1:4px;--ak-space-2:8px;--ak-space-3:12px;--ak-space-4:16px;--ak-space-5:20px;--ak-space-6:24px;--ak-space-8:32px;--ak-space-10:40px;--ak-space-12:48px;
+  --ak-font-sans:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --ak-font-condensed:"Barlow Condensed","Oswald","DIN Condensed","Arial Narrow",sans-serif;
+  --ak-font-mono:"JetBrains Mono","IBM Plex Mono",Consolas,monospace;
+  --ak-font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --ak-font-display:var(--ak-font-serif);
+  --ak-text-micro:10px;--ak-text-caption:12px;--ak-text-body:14px;--ak-text-title:18px;--ak-text-heading:24px;--ak-text-display:40px;
+  --ak-track-micro:.14em;--ak-track-tight:-.01em;--ak-leading-tight:1.15;--ak-leading-body:1.55;
+  --ak-dur-instant:90ms;--ak-dur-fast:150ms;--ak-dur-base:220ms;--ak-dur-slow:320ms;
+  --ak-ease-snap:cubic-bezier(.2,0,0,1);--ak-ease-out:cubic-bezier(.16,1,.3,1);
+  --ak-ease-mech:cubic-bezier(.7,0,.2,1);--ak-ease-soft:cubic-bezier(.16,1,.3,1);
+  --ak-dur-mark:280ms;--ak-dur-mark-edge:300ms;--ak-dur-press:100ms;--ak-dur-mark-read:420ms;--ak-dur-mark-read-delay:420ms;
+  --ak-dur-reveal:500ms;--ak-dur-scramble:600ms;--ak-dur-toast-in:280ms;--ak-dur-toast-out:160ms;--ak-dur-toast-hold:2000ms;
+  --ak-dur-dialog-in:280ms;--ak-dur-dialog-out:180ms;--ak-dur-notice:280ms;--ak-dur-row:320ms;--ak-dur-row-step:38ms;
+
+  /* 页面语义 */
+  --bg:#1A1815;--bg-deep:#131114;--panel:#23211D;--panel-2:#2D2C2F;
+  --ink:#F1ECE0;--ink-2:#C2B9A8;--ink-3:#9599A1;
+  --brass:#A6803A;--brass-strong:#826329;--brass-deep:#634A1D;--brass-hi:#D8B443;
+  --brick:#B3372E;--brick-deep:#6E241C;--brick-hi:#BA5752;
+  --line:rgba(241,236,224,.2);--line-soft:rgba(241,236,224,.1);--line-strong:rgba(241,236,224,.34);
+  --nav-h:60px;--pad:clamp(16px,3vw,48px);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 18% 0%,rgba(166,128,58,.1),transparent 60%),
+    linear-gradient(90deg,rgba(241,236,224,.028) 1px,transparent 1px),
+    linear-gradient(rgba(241,236,224,.022) 1px,transparent 1px);
+  background-size:auto,64px 64px,64px 64px;background-attachment:fixed;
+  font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;letter-spacing:.01em;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brass-hi);outline-offset:3px}
+::selection{background:var(--brass);color:var(--ak-ink-1000)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mono{font-family:var(--ak-font-mono);letter-spacing:.1em}
+em{font-style:normal}
+svg{display:block}
+
+/* ---------- 可复用动效套件（内联自 assets/motion.css） ---------- */
+.ak-mk-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:.7em 1.4em;border:1px solid var(--ak-ink-800,#1D1E20);background:transparent;color:var(--ak-ink-800,#1D1E20);font-weight:700;letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer;
+  --mk:var(--ak-accent,#E27414);--mk-fg:var(--ak-paper-0,#FDFDFD);
+  transition:color 120ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),border-color 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),box-shadow 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),transform 100ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1));}
+.ak-mk-btn::before{content:"";position:absolute;z-index:-1;top:-3px;bottom:-3px;left:-12%;right:-24%;background:linear-gradient(90deg,var(--mk) calc(100% - 22px),color-mix(in srgb,var(--mk) 38%,transparent) 100%);transform:translateX(-118%) skewX(-14deg);transform-origin:left center;transition:transform var(--ak-dur-mark,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1));pointer-events:none;will-change:transform}
+.ak-mk-btn::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(var(--mk-fg),var(--mk-fg)) left / 3px 100% no-repeat;opacity:0;pointer-events:none}
+.ak-mk-btn:is(:hover,:focus-visible){color:var(--mk-fg);transition:color 120ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) 80ms,border-color 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),box-shadow 180ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)),transform var(--ak-dur-press,100ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-mk-btn:is(:hover,:focus-visible)::before{transform:translateX(0) skewX(-14deg);transition:transform var(--ak-dur-mark,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-mk-btn:hover:not([disabled])::after{animation:akEdge var(--ak-dur-mark-edge,300ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-mk-btn:active:not([disabled]){transform:translateY(1px) scale(.985)}
+.ak-mk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ak-mk-btn[disabled]::before{display:none}
+.ak-mk-btn--primary{--mk:var(--ak-paper-0,#FDFDFD);--mk-fg:var(--ak-ink-1000,#0B0B0D);background:var(--ak-accent,#E27414);border-color:var(--ak-accent,#E27414);color:var(--ak-ink-1000,#0B0B0D)}
+@keyframes akEdge{0%{transform:none;opacity:1}90%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes akDone{0%{transform:translateX(-118%) skewX(-14deg)}45%,60%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(118%) skewX(-14deg)}}
+.ak-mk{position:relative;z-index:0;color:var(--ak-ink-1000,#0B0B0D);font-style:normal}
+.ak-mk::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.12em;bottom:.08em;background:linear-gradient(90deg,var(--mk,var(--ak-accent,#E27414)) 0%,var(--mk,var(--ak-accent,#E27414)) calc(100% - 16px),color-mix(in srgb,var(--mk,var(--ak-accent,#E27414)) 58%,transparent) 100%);transform:skewX(-9deg) scaleX(1);transform-origin:left center;pointer-events:none;will-change:transform}
+.ak-mk--tight::before{top:.34em;bottom:.2em;left:-.1em;right:-.08em}
+.ak-mk.is-reading::before{animation:akMarkRead var(--ak-dur-mark-read,420ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) var(--ak-dur-mark-read-delay,420ms) both}
+@keyframes akMarkRead{from{transform:skewX(-9deg) scaleX(0)}to{transform:skewX(-9deg) scaleX(1)}}
+.ak-scramble{display:inline-block;min-width:var(--sc-ch,2ch);font-variant-numeric:tabular-nums;transition:color 200ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-scramble.is-scramble{color:var(--ak-accent,#E27414)}
+.ak-reveal-in{animation:akCircleIn var(--rv-d,500ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both;will-change:clip-path}
+@keyframes akCircleIn{from{clip-path:circle(0px at var(--rv-x,50%) var(--rv-y,50%))}to{clip-path:circle(var(--rv-r,150%) at var(--rv-x,50%) var(--rv-y,50%))}}
+.ak-toast{position:fixed;left:50%;bottom:28px;z-index:190;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--ink);color:var(--ak-ink-1000);font-weight:700;box-shadow:var(--ak-shadow-float);visibility:hidden;pointer-events:none;font-size:13px;letter-spacing:.04em}
+.ak-toast.is-show{visibility:visible;animation:akWipeIn var(--ak-dur-toast-in,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-toast.is-closing{animation:akWipeOut var(--ak-dur-toast-out,160ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+@keyframes akWipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes akWipeOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+.ak-dialog-scrim{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,11,13,.8)}
+.ak-dialog{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);box-shadow:8px 8px 0 var(--ak-ink-1000),0 32px 90px rgba(11,11,13,.45)}
+.ak-dialog-scrim.is-opening{animation:akFadeIn 200ms linear both}
+.ak-dialog-scrim.is-opening .ak-dialog{animation:akPower var(--ak-dur-dialog-in,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+.ak-dialog-scrim.is-closing{animation:akFadeOut 160ms linear both}
+.ak-dialog-scrim.is-closing .ak-dialog{animation:akShut var(--ak-dur-dialog-out,180ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+@keyframes akFadeIn{from{opacity:0}}
+@keyframes akFadeOut{to{opacity:0}}
+@keyframes akPower{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-6px)}}
+@keyframes akShut{to{opacity:0;clip-path:inset(0 0 100% 0)}}
+.ak-notice{display:flex;align-items:baseline;gap:6px;margin-top:6px;padding:6px 10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:13px;line-height:1.55}
+.ak-notice::before{content:"注意";flex:none;padding:0 .5em;background:var(--brass);color:var(--ak-ink-1000);font-size:.78em;font-weight:700;line-height:1.6}
+.ak-notice:not([hidden]){animation:akWipeIn var(--ak-dur-notice,280ms) var(--ak-ease-mech,cubic-bezier(.7,0,.2,1)) both}
+.ak-rows{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.ak-rows > *{position:relative;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.ak-rows > *::before{content:"";position:absolute;left:-9px;top:5px;bottom:5px;width:3px;background:var(--brass);transform:scaleY(0);transform-origin:top;transition:transform 200ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1))}
+.ak-rows > * > *{transition:transform 250ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1))}
+.ak-rows > *:hover::before{transform:none}
+.ak-rows > *:hover > *{transform:translateX(6px)}
+.ak-rows.is-stagger > *{animation:akCome var(--ak-dur-row,320ms) var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step,38ms))}
+@keyframes akCome{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 -2% 0 0)}}
+.ak-tab-expand{transition:background-color 180ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)),color 180ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)),border-color 180ms var(--ak-ease-snap,cubic-bezier(.16,1,.3,1)),transform 400ms var(--ak-ease-mech,cubic-bezier(.7,0,.2,1))}
+.ak-tab-expand:hover{transform:translateY(-2px)}
+
+/* ---------- 加载动画：齿轮咬合 · 压力表 · 光圈收束 ---------- */
+.boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,16px);padding:clamp(16px,2vw,36px) var(--pad);color:var(--ink);overflow:hidden;
+  background-color:var(--bg-deep);
+  background-image:radial-gradient(ellipse 60% 55% at 50% 42%,rgba(166,128,58,.14),transparent 64%),linear-gradient(90deg,rgba(241,236,224,.035) 1px,transparent 1px),linear-gradient(rgba(241,236,224,.03) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;
+  clip-path:circle(150% at 50% 50%);transition:clip-path 460ms var(--ak-ease-mech),opacity 300ms linear 120ms}
+.boot.is-done{clip-path:circle(0% at 50% 50%);opacity:.85}
+.boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.6vw,12px);letter-spacing:.16em;color:var(--ink-3);border-bottom:1px solid var(--line-soft);padding-bottom:10px;text-transform:uppercase}
+.boot-top b{color:var(--brass-hi);font-weight:600}
+.boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,88px);padding:clamp(8px,1.5vh,20px) 0}
+.boot-gear{flex:none;width:clamp(180px,26vw,360px);max-height:62vh}
+.boot-gear svg{width:100%;height:auto;overflow:visible}
+.boot-gear .g{transform-box:fill-box;transform-origin:center;animation:bootSpin 7s linear infinite}
+.boot-gear .g--rev{animation-direction:reverse;animation-duration:4.6s}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.boot-copy{min-width:0;max-width:clamp(300px,44vw,640px)}
+.boot-kicker{font-family:var(--ak-font-mono);font-size:clamp(10px,.66vw,13px);letter-spacing:.18em;color:var(--brass-hi)}
+.boot-title{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(34px,4.6vw,72px);line-height:1.08;margin-top:6px;letter-spacing:.04em;color:var(--ink)}
+.boot-title em{font-style:normal;color:var(--brass-hi)}
+.boot-sub{font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,12px);letter-spacing:.16em;color:var(--ink-3);margin-top:6px}
+.boot-stage{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin-top:clamp(16px,2.4vh,28px)}
+.boot-gauge{flex:none;width:clamp(120px,12vw,180px)}
+.boot-gauge svg{width:100%;height:auto;overflow:visible}
+.boot-steps{display:flex;flex-direction:column;gap:6px;font-family:var(--ak-font-mono);font-size:clamp(10px,.64vw,13px);letter-spacing:.1em;color:var(--ink-3);margin:0;padding:0;list-style:none}
+.boot-steps li{display:flex;align-items:center;gap:8px;transition:color 160ms linear}
+.boot-steps li::before{content:"";width:8px;height:8px;border:1px solid var(--line-strong);flex:none}
+.boot-steps li.is-on{color:var(--ink)}
+.boot-steps li.is-on::before{border-color:var(--brass-hi);background:rgba(166,128,58,.35)}
+.boot-steps li.is-done{color:var(--brass-hi)}
+.boot-steps li.is-done::before{background:var(--brass-hi);border-color:var(--brass-hi)}
+.boot-phase{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--ak-font-mono);font-size:clamp(11px,.7vw,14px);letter-spacing:.1em;color:var(--ink)}
+.boot-phase b{font-weight:600}
+.boot-bar{height:3px;background:rgba(241,236,224,.14);margin-top:10px;overflow:hidden}
+.boot-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--brass-hi));transform:scaleX(0);transform-origin:left}
+.boot-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,12px);letter-spacing:.12em;color:var(--ink-3);border-top:1px solid var(--line-soft);padding-top:10px}
+.boot-skip{min-height:40px;padding:0 14px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-size:12px;letter-spacing:.08em;transition:background-color 150ms linear,color 150ms linear}
+.boot-skip:hover{background:var(--brass);border-color:var(--brass);color:var(--ak-ink-1000)}
+.boot-pct{margin-left:auto;font-size:clamp(18px,1.8vw,32px);font-weight:700;color:var(--brass-hi);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ---------- 顶部滚动进度 + 顶栏 ---------- */
+.scroll-prog{position:fixed;left:0;top:0;z-index:70;width:100%;height:2px;background:var(--brass-hi);transform:scaleX(0);transform-origin:left;opacity:.9}
+.top{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);padding:0 var(--pad);background:rgba(26,24,21,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft);transition:background-color 220ms linear,border-color 220ms linear}
+.top.is-scrolled{background:rgba(26,24,21,.96);border-bottom-color:var(--line)}
+.tb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;border:1px solid transparent;background:transparent;color:var(--ink-2);font-size:12px;letter-spacing:.06em;transition:color 150ms linear,border-color 150ms linear,background-color 150ms linear,transform 100ms linear}
+.tb-btn:hover{color:var(--ink);border-color:var(--line)}
+.tb-btn:active{transform:translateY(1px)}
+.tb-btn svg{width:18px;height:18px;flex:none}
+.tb-sep{width:1px;height:24px;background:var(--line);flex:none}
+.top-brand{display:flex;flex-direction:column;line-height:1.2;min-width:0;margin-left:2px}
+.top-brand b{font-family:var(--ak-font-serif);font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.top-brand span{font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.18em;color:var(--ink-3);white-space:nowrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.top-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--ink-2);white-space:nowrap;padding:0 6px}
+.top-status i{width:7px;height:7px;border-radius:50%;background:var(--ak-green-500);flex:none}
+.top-export{min-height:40px;padding:0 14px;border:1px solid var(--brass);background:transparent;color:var(--brass-hi);font-size:12px;font-weight:700;letter-spacing:.08em;transition:background-color 150ms linear,color 150ms linear,transform 100ms linear}
+.top-export:hover{background:var(--brass);color:var(--ak-ink-1000)}
+.top-export:active{transform:translateY(1px)}
+
+/* ---------- 页面入场 ---------- */
+body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;animation-delay:calc(var(--i,0) * 38ms)}
+@keyframes akEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;max-width:1440px;margin:0 auto;padding:calc(var(--nav-h) + clamp(36px,6vw,84px)) var(--pad) clamp(32px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-ghost{position:absolute;right:clamp(8px,3vw,48px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(90px,13vw,220px);line-height:1;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(241,236,224,.07);pointer-events:none;user-select:none;z-index:0}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.18em;color:var(--brass-hi);text-transform:uppercase}
+.kicker::before{content:"";width:24px;height:2px;background:var(--brass);flex:none}
+.hero h1{margin-top:14px;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(44px,6.2vw,92px);line-height:1.06;letter-spacing:.03em;text-wrap:balance}
+.hero h1 .h1-en{display:block;font-family:var(--ak-font-mono);font-weight:600;font-size:clamp(11px,.95vw,16px);letter-spacing:.28em;color:var(--ink-3);margin-top:clamp(10px,1.2vw,18px);line-height:1.5}
+.hero h1 .h1-sub{display:block;font-family:var(--ak-font-serif);font-weight:600;font-size:clamp(16px,1.5vw,24px);letter-spacing:.12em;color:var(--ink-2);margin-top:8px}
+.hero-lead{margin-top:clamp(14px,1.6vw,24px);max-width:40em;color:var(--ink-2);font-size:clamp(14px,.92vw,16px);line-height:1.85}
+.hero-stats{margin-top:clamp(20px,2.4vw,36px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft)}
+.hero-stats>div{padding:clamp(10px,1vw,16px) clamp(8px,.8vw,14px);border-left:1px solid var(--line-soft);min-width:0}
+.hero-stats>div:first-child{border-left:0;padding-left:0}
+.hero-stats b{display:block;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(24px,2.4vw,38px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-stats span.lbl{display:block;margin-top:6px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap}
+.hero-emblem{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.hero-emblem svg{width:min(100%,380px);height:auto}
+.hero-emblem .em-mono{font-family:var(--ak-font-mono);font-size:16px;letter-spacing:.22em;fill:var(--brass-hi)}
+.hero-emblem .em-year{font-size:9px;fill:var(--ink-3);letter-spacing:.18em}
+.emblem-cap{display:flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;border-top:1px solid var(--line-soft);padding-top:10px;width:min(100%,380px)}
+.emblem-cap b{color:var(--brass-hi);font-weight:600}
+
+/* ---------- 主体：左目录 + 内容 ---------- */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1440px;margin:0 auto;padding:0 var(--pad) clamp(56px,7vw,96px)}
+.side{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start;display:flex;flex-direction:column;gap:20px}
+.side-title{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
+.side-nav{display:flex;flex-direction:column}
+.side-nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 0 6px 14px;border-left:2px solid transparent;color:var(--ink-3);font-size:14px;letter-spacing:.02em;transition:color 160ms linear,border-color 160ms linear,background-color 160ms linear}
+.side-nav a .no{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-3);flex:none;width:18px}
+.side-nav a:hover{color:var(--ink);border-left-color:var(--line-strong)}
+.side-nav a.is-active{color:var(--ink);border-left-color:var(--brass-hi);background:linear-gradient(90deg,rgba(166,128,58,.14),transparent);font-weight:700}
+.side-nav a.is-active .no{color:var(--brass-hi)}
+.side-card{border:1px solid var(--line-soft);background:var(--panel);padding:14px 14px 12px;position:relative}
+.side-card::before{content:"";position:absolute;left:0;top:0;width:22px;height:2px;background:var(--brass)}
+.side-card h3{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.14em;color:var(--brass-hi);font-weight:600;text-transform:uppercase}
+.side-card dl{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.side-card dl>div{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.5}
+.side-card dt{color:var(--ink-3);flex:none}
+.side-card dd{color:var(--ink-2);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.04em;text-align:right;word-break:break-all}
+.side-live{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);display:flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-2)}
+.side-live i{width:7px;height:7px;border-radius:50%;background:var(--ak-green-500);flex:none}
+
+.main{min-width:0}
+.sec{padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line-soft);scroll-margin-top:calc(var(--nav-h) + 20px)}
+.sec:first-child{border-top:0;padding-top:0}
+.sec-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:clamp(20px,2.6vw,34px)}
+.sec-no{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(44px,4.6vw,68px);line-height:.9;color:transparent;-webkit-text-stroke:1px var(--brass);flex:none}
+.sec-titles{min-width:0}
+.sec-titles .kicker{margin-bottom:4px}
+.sec-titles .kicker::before{display:none}
+.sec-titles h2{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(24px,2.6vw,36px);line-height:1.2;letter-spacing:.03em}
+.sec-lead{color:var(--ink-2);font-size:14px;line-height:1.8;max-width:62ch;margin:-6px 0 22px}
+
+/* 01 企业沿革 */
+.timeline{position:relative;margin:0;padding:0;list-style:none;border-left:1px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px 28px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-5px;top:10px;width:9px;height:9px;background:var(--bg);border:1px solid var(--brass);transform:rotate(45deg)}
+.timeline li.is-latest::before{background:var(--brass-hi);border-color:var(--brass-hi)}
+.timeline .yr{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(22px,2.2vw,30px);color:var(--brass-hi);letter-spacing:.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.timeline h3{font-family:var(--ak-font-serif);font-size:17px;font-weight:700;letter-spacing:.03em;margin-top:4px}
+.timeline p{color:var(--ink-2);font-size:14px;line-height:1.8;margin-top:4px;max-width:60ch}
+
+/* 02 产品谱系 */
+.prod-tools{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.search-form{display:flex;gap:8px;flex-wrap:wrap}
+.search-field{position:relative;flex:1 1 240px;min-width:0}
+.search-field>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3);pointer-events:none}
+.search-field input{width:100%;height:44px;padding:0 12px 0 40px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:14px;outline:none;transition:border-color 150ms linear,background-color 150ms linear}
+.search-field input::placeholder{color:var(--ink-3)}
+.search-field input:focus-visible{border-color:var(--brass-hi);outline:2px solid var(--brass-hi);outline-offset:2px}
+.search-field input[aria-invalid="true"]{border-color:var(--brass-hi)}
+.search-submit{height:44px;padding:0 24px;font-size:14px;letter-spacing:.08em;flex:none}
+.filter-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:13px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--brass);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--ak-ink-1000);font-weight:700}
+.chip .cnt{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.04em;opacity:.8}
+.seg{position:relative;display:inline-flex;width:min(100%,340px);border:1px solid var(--line);background:var(--panel);padding:3px;flex:none}
+.seg button{position:relative;z-index:1;flex:1 1 0;min-height:38px;border:0;background:transparent;color:var(--ink-2);font-size:13px;letter-spacing:.04em;transition:color 150ms linear;white-space:nowrap}
+.seg button[aria-pressed="true"]{color:var(--ak-ink-1000);font-weight:700}
+.seg-thumb{position:absolute;top:3px;left:3px;bottom:3px;width:calc((100% - 6px) / 4);background:var(--brass);transition:transform 220ms var(--ak-ease-snap);pointer-events:none}
+.seg[data-idx="1"] .seg-thumb{transform:translateX(100%)}
+.seg[data-idx="2"] .seg-thumb{transform:translateX(200%)}
+.seg[data-idx="3"] .seg-thumb{transform:translateX(300%)}
+.prod-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:2px}
+.prod-meta{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+.prod-meta b{color:var(--brass-hi);font-weight:700}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:12px;letter-spacing:.04em;transition:color 150ms linear,border-color 150ms linear,background-color 150ms linear,transform 100ms linear}
+.btn-ghost:hover{color:var(--ink);border-color:var(--brass)}
+.btn-ghost:active{transform:translateY(1px)}
+.prod-head{display:grid;grid-template-columns:118px minmax(0,1.5fr) 64px minmax(0,1.2fr) 48px 64px 16px;gap:12px;align-items:center;padding:0 12px 8px;border-bottom:1px solid var(--line);font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.prod-list{padding-left:12px;margin-left:-12px}
+.prod-list>li{padding:0}
+.prod-row{display:grid;grid-template-columns:118px minmax(0,1.5fr) 64px minmax(0,1.2fr) 48px 64px 16px;gap:12px;align-items:center;width:100%;min-height:56px;padding:10px 12px;background:transparent;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:background-color 150ms linear}
+.prod-row:hover{background:rgba(241,236,224,.045)}
+.p-model{font-family:var(--ak-font-mono);font-size:12px;letter-spacing:.06em;color:var(--brass-hi);white-space:nowrap}
+.p-name{font-size:14px;font-weight:600;letter-spacing:.02em;min-width:0}
+.p-cat,.p-year{font-size:12px;color:var(--ink-3)}
+.p-spec{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.02em;color:var(--ink-2);min-width:0}
+.p-year{font-family:var(--ak-font-mono);text-align:right}
+.p-status{display:inline-flex;align-items:center;gap:6px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.p-status i{width:7px;height:7px;flex:none;border-radius:50%}
+.p-status.is-active{color:var(--brass-hi)}
+.p-status.is-active i{background:var(--brass-hi)}
+.p-status.is-retired{color:var(--ink-3)}
+.p-status.is-retired i{background:var(--ink-3)}
+.p-status.is-sealed{color:var(--brick-hi)}
+.p-status.is-sealed i{background:var(--brick-hi)}
+.p-go{font-size:16px;color:var(--ink-3);text-align:right;line-height:1}
+.state{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 20px;border:1px dashed var(--line);color:var(--ink-2);font-size:14px;line-height:1.7}
+.state strong{color:var(--ink);font-family:var(--ak-font-serif);font-size:16px;font-weight:700}
+.state-loading{flex-direction:row;align-items:center;gap:12px;border-style:solid;border-color:var(--line-soft);font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3);padding:22px 16px}
+.load-bar{position:relative;width:110px;height:2px;background:rgba(241,236,224,.14);overflow:hidden;flex:none}
+.load-bar i{position:absolute;inset:0;background:var(--brass-hi);transform-origin:left;animation:loadScan 900ms linear infinite}
+@keyframes loadScan{0%{transform:translateX(-100%) scaleX(.4)}100%{transform:translateX(100%) scaleX(.4)}}
+
+/* 03 厂区与线路 */
+.rail-scroll{overflow-x:auto;border:1px solid var(--line-soft);background:var(--panel);padding:clamp(8px,1.2vw,16px);margin-bottom:16px}
+.rail-map{width:100%;min-width:560px;height:auto}
+.rail-map text{font-family:var(--ak-font-sans);fill:var(--ink)}
+.rail-map .rm-mono{font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.12em;fill:var(--ink-3)}
+.rail-map .rm-name{font-family:var(--ak-font-serif);font-size:13px;font-weight:700;fill:var(--ink)}
+.rail-map .rm-dist{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.06em;fill:var(--brass-hi)}
+.rail-hint{display:none;margin:-8px 0 12px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-3)}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.site{border:1px solid var(--line-soft);background:var(--panel);padding:18px 16px;position:relative;min-width:0}
+.site::before{content:"";position:absolute;left:0;top:0;width:20px;height:2px;background:var(--brass)}
+.site h3{font-family:var(--ak-font-serif);font-size:18px;font-weight:700;letter-spacing:.03em}
+.site .en{font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.14em;color:var(--ink-3);margin-top:4px;text-transform:uppercase}
+.site dl{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.site dl>div{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.5}
+.site dt{color:var(--ink-3);flex:none}
+.site dd{color:var(--ink-2);text-align:right}
+.site .p-status{margin-top:12px}
+
+/* 04 技术参数 */
+.tech-high{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:4px 0 20px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tech-high b{font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(56px,6vw,84px);line-height:.9;color:var(--brass-hi);font-variant-numeric:tabular-nums}
+.tech-high .u{font-family:var(--ak-font-mono);font-size:16px;letter-spacing:.08em;color:var(--ink-2);padding-bottom:8px}
+.tech-high .cap{margin-left:auto;padding-bottom:8px;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-align:right;line-height:1.7}
+.table-scroll{overflow-x:auto}
+.spec-table{width:100%;min-width:520px;border-collapse:collapse;font-size:14px}
+.spec-table th{font-family:var(--ak-font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.spec-table td{padding:12px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.spec-table td.num{font-family:var(--ak-font-mono);font-size:13px;letter-spacing:.03em;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.spec-table td.dim{color:var(--ink-2);font-size:13px}
+.spec-table tr:hover td{background:rgba(241,236,224,.03)}
+
+/* 05 档案备注 */
+.notes{border:1px solid var(--line-soft);background:var(--panel);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.notes>div{padding:14px 16px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);min-width:0}
+.notes>div:nth-child(2n){border-right:0}
+.notes dt{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.notes dd{margin:4px 0 0;font-size:14px;color:var(--ink);line-height:1.6;word-break:break-word}
+.notes-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.notes-btn{min-height:44px;padding:0 20px;font-size:13px;letter-spacing:.06em;border-color:var(--line-strong);color:var(--ink);--mk:var(--brass);--mk-fg:var(--ak-ink-1000)}
+.disclaimer{margin-top:18px;font-size:12px;line-height:1.7;color:var(--ink-3)}
+
+/* ---------- 弹窗 ---------- */
+.dlg{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 16px;border-bottom:1px solid var(--line)}
+.dlg-head .k{font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.12em;color:var(--brass-hi)}
+.dlg-head h3{font-family:var(--ak-font-serif);font-size:22px;font-weight:800;letter-spacing:.03em;margin-top:6px;line-height:1.3}
+.dlg-close{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink-2);transition:color 150ms linear,border-color 150ms linear}
+.dlg-close:hover{color:var(--ink);border-color:var(--brass)}
+.dlg-close svg{width:18px;height:18px}
+.dlg-body{padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-soft);border-left:1px solid var(--line-soft)}
+.kv>div{border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:10px 12px;min-width:0}
+.kv>div.wide{grid-column:1/-1}
+.kv dt{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.kv dd{margin:5px 0 0;font-size:14px;line-height:1.6;word-break:break-word}
+.kv dd.mono{font-family:var(--ak-font-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-2)}
+.dlg-error{flex-direction:column;align-items:stretch;gap:8px;margin-top:0}
+.dlg-error .err-tx{line-height:1.6}
+.dlg-error-act{display:flex;gap:8px;flex-wrap:wrap}
+.dlg-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 22px 18px;border-top:1px solid var(--line)}
+.dlg-foot .sp{margin-left:auto}
+.dlg-loading{display:inline-flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line-soft);padding:26px var(--pad) 34px}
+.foot-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.foot-in b{color:var(--brass-hi);font-weight:600}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1040px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-emblem{flex-direction:row;justify-content:flex-start;align-items:center;gap:20px}
+  .hero-emblem svg{width:min(46vw,260px)}
+  .emblem-cap{width:auto;flex-direction:column;align-items:flex-start;border-top:0;border-left:1px solid var(--line-soft);padding:0 0 0 14px}
+  .hero-ghost{font-size:clamp(70px,12vw,150px);opacity:.7}
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .side{position:static;flex-direction:row;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .side-title{display:none}
+  .side-nav{flex-direction:row;flex-wrap:wrap;gap:4px;flex:1 1 100%}
+  .side-nav a{border-left:0;border-bottom:2px solid transparent;padding:6px 10px;min-height:40px}
+  .side-nav a.is-active{border-bottom-color:var(--brass-hi);background:transparent}
+  .side-card{display:none}
+}
+@media (max-width:900px){
+  .sites{grid-template-columns:minmax(0,1fr)}
+  .prod-head{display:none}
+  .prod-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px}
+  .p-model{grid-column:1;grid-row:1}
+  .p-status{grid-column:2;grid-row:1;justify-self:end}
+  .p-name{grid-column:1/-1;grid-row:2}
+  .p-spec{grid-column:1;grid-row:3;font-size:12px}
+  .p-go{grid-column:2;grid-row:3;justify-self:end}
+  .p-cat,.p-year{display:none}
+  .rail-hint{display:block}
+  .notes{grid-template-columns:minmax(0,1fr)}
+  .notes>div{border-right:0}
+}
+@media (max-width:720px){
+  .top{padding:0 10px;gap:2px}
+  .tb-sep{display:none}
+  .top-brand{flex:1 1 0;min-width:0;margin-left:4px}
+  .top-brand b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .top-brand span{display:none}
+  .top-status{display:none}
+  .top-right{gap:2px;flex:none}
+  .tb-btn{padding:0 6px;min-width:40px}
+  #replayBoot span{display:none}
+  .top-export{min-height:40px;padding:0 10px;font-size:11px;letter-spacing:.04em}
+  .hero h1{font-size:clamp(38px,10vw,54px)}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats>div:nth-child(3){border-left:0;padding-left:0}
+  .hero-stats>div{padding:10px 8px}
+  .hero-stats>div:first-child{padding-left:0}
+  .hero-emblem{flex-direction:column;align-items:flex-start}
+  .hero-emblem svg{width:min(72vw,260px)}
+  .emblem-cap{border-left:0;border-top:1px solid var(--line-soft);padding:10px 0 0;width:100%}
+  .seg{width:100%}
+  .search-submit{flex:1 1 100%}
+  .filter-row{flex-direction:column;align-items:stretch}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .dlg-head,.dlg-body,.dlg-foot{padding-left:16px;padding-right:16px}
+  .chip{min-height:44px}
+  .btn-ghost{min-height:44px}
+  .seg button{min-height:42px}
+}
+
+/* ---------- 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .boot{display:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .enter-item{animation:none!important}
+  .load-bar i{transform:none;animation:none}
+}
+</style>
+<noscript><style>.boot{display:none!important}</style></noscript>
+</head>
+<body class="ak-ui ak-ui--dark" data-ak-faction="victoria" id="top">
+
+<!-- ================= 加载动画：齿轮咬合 · 压力表 · 光圈收束 ================= -->
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="档案加载">
+  <div class="boot-top">
+    <span><b>VICTORIA</b> // LONDINIUM UNITED HEAVY WORKS</span>
+    <span>ARCHIVE BOOT SEQUENCE // LUHW-ARCH-1826-07</span>
+  </div>
+  <div class="boot-main">
+    <div class="boot-gear" aria-hidden="true">
+      <svg viewBox="0 0 380 360" focusable="false">
+        <g class="g">
+          <circle cx="190" cy="190" r="104" fill="none" stroke="var(--brass)" stroke-width="18" stroke-dasharray="19 13.6" opacity=".92"/>
+          <circle cx="190" cy="190" r="88" fill="none" stroke="var(--brass-hi)" stroke-width="2"/>
+          <circle cx="190" cy="190" r="58" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <g stroke="var(--brass)" stroke-width="8" opacity=".85">
+            <line x1="190" y1="112" x2="190" y2="268"/>
+            <line x1="112" y1="190" x2="268" y2="190"/>
+            <line x1="135" y1="135" x2="245" y2="245"/>
+            <line x1="245" y1="135" x2="135" y2="245"/>
+          </g>
+          <circle cx="190" cy="190" r="26" fill="var(--bg-deep)" stroke="var(--brass-hi)" stroke-width="2"/>
+          <circle cx="190" cy="190" r="8" fill="var(--brass-hi)"/>
+        </g>
+        <g class="g g--rev">
+          <circle cx="63" cy="131" r="36" fill="none" stroke="var(--brass)" stroke-width="14" stroke-dasharray="13 10.9"/>
+          <circle cx="63" cy="131" r="24" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="63" y1="105" x2="63" y2="157" stroke="var(--brass)" stroke-width="4"/>
+          <circle cx="63" cy="131" r="8" fill="var(--brass)"/>
+        </g>
+        <g class="g g--rev">
+          <circle cx="317" cy="131" r="36" fill="none" stroke="var(--brass)" stroke-width="14" stroke-dasharray="13 10.9"/>
+          <circle cx="317" cy="131" r="24" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="317" y1="105" x2="317" y2="157" stroke="var(--brass)" stroke-width="4"/>
+          <circle cx="317" cy="131" r="8" fill="var(--brass)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <div class="boot-kicker">LHW ARCHIVE TERMINAL</div>
+      <div class="boot-title">伦蒂尼姆<em>联合重工</em></div>
+      <div class="boot-sub">LONDINIUM UNITED HEAVY WORKS · EST. 1826</div>
+      <div class="boot-stage">
+        <div class="boot-gauge" aria-hidden="true">
+          <svg viewBox="0 0 200 120" focusable="false">
+            <path d="M 28 100 A 72 72 0 1 1 172 100" fill="none" stroke="var(--line-strong)" stroke-width="2"/>
+            <path d="M 28 100 A 72 72 0 0 1 100 28" fill="none" stroke="var(--brass)" stroke-width="2" opacity=".7"/>
+            <g id="gaugeTicks"></g>
+            <line id="bootNeedle" x1="100" y1="100" x2="100" y2="42" stroke="var(--brick-hi)" stroke-width="3" stroke-linecap="butt"/>
+            <circle cx="100" cy="100" r="7" fill="var(--bg-deep)" stroke="var(--brass-hi)" stroke-width="2"/>
+            <text x="100" y="116" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.16em;fill:var(--ink-3)">PRESSURE</text>
+          </svg>
+        </div>
+        <div class="boot-info">
+          <ol class="boot-steps">
+            <li>点火预热</li>
+            <li>齿轮咬合</li>
+            <li>压力校验</li>
+            <li>档案装订</li>
+            <li>卷宗就绪</li>
+          </ol>
+          <div class="boot-phase"><b id="bootPhase">点火预热</b><span>LOADING</span></div>
+        </div>
+      </div>
+      <div class="boot-bar" id="bootBar" role="progressbar" aria-label="档案加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bootFill"></i></div>
+    </div>
+  </div>
+  <div class="boot-foot">
+    <span>点击任意处 / 任意键 / ESC 跳过</span>
+    <button class="boot-skip" id="bootSkip" type="button">跳过加载</button>
+    <span class="boot-pct" id="bootPct">0%</span>
+  </div>
+</div>
+
+<div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+
+<!-- ================= 顶栏 ================= -->
+<header class="top enter-item" id="topbar" style="--i:0">
+  <button class="tb-btn" id="topBack" type="button" aria-label="返回上一页">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="tb-btn" id="topHome" type="button" aria-label="回到档案顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 5v8l-8 5-8-5V8z"/><path d="M12 3v8m0 0l8-5m-8 5L4 8m8 3v10"/></svg>
+  </button>
+  <span class="tb-sep" aria-hidden="true"></span>
+  <div class="top-brand">
+    <b>伦蒂尼姆联合重工 · 企业档案</b>
+    <span>LUHW ARCHIVE // READING FILE</span>
+  </div>
+  <div class="top-right">
+    <span class="top-status"><i></i>档案库 在线</span>
+    <button class="tb-btn" id="replayBoot" type="button" aria-label="重播加载动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
+      <span>重播加载</span>
+    </button>
+    <button class="top-export" id="topExport" type="button">导出档案</button>
+  </div>
+</header>
+
+<!-- ================= 首屏 ================= -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-ghost" aria-hidden="true">HEAVY WORKS</div>
+  <div class="hero-copy">
+    <span class="kicker enter-item" style="--i:1">ARCHIVE // LUHW-ARCH-1826-07 // 公开卷</span>
+    <h1 id="heroTitle" class="enter-item" style="--i:2">
+      伦蒂尼姆<br><em class="ak-mk ak-mk--tight">联合重工</em>
+      <span class="h1-en">LONDINIUM UNITED HEAVY WORKS</span>
+      <span class="h1-sub">企业档案 · EST. 1826</span>
+    </h1>
+    <p class="hero-lead enter-item" style="--i:3">自 1826 年创立以来，伦蒂尼姆联合重工以蒸汽动力、铁路机车与重型传动装置为核心业务，为维多利亚的工业干线提供成套装备与全寿命维护。本卷收录企业沿革、产品谱系、厂区线路与主要技术参数。</p>
+    <div class="hero-stats enter-item" style="--i:4">
+      <div><b><span class="ak-scramble" data-final="1826">1826</span></b><span class="lbl">成立年份 / EST.</span></div>
+      <div><b><span class="ak-scramble" data-final="12">12</span></b><span class="lbl">在册型号 / MODELS</span></div>
+      <div><b><span class="ak-scramble" data-final="3">3</span></b><span class="lbl">在运厂区 / SITES</span></div>
+      <div><b><span class="ak-scramble" data-final="4,860">4,860</span></b><span class="lbl">在册员工 / STAFF</span></div>
+    </div>
+  </div>
+  <div class="hero-emblem enter-item" style="--i:3">
+    <svg viewBox="0 0 400 400" role="img" aria-label="伦蒂尼姆联合重工齿轮徽记：黄铜齿轮环、盾形纹章与 LUHW 字标">
+      <circle cx="200" cy="200" r="176" fill="none" stroke="var(--line-soft)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="168" fill="none" stroke="var(--brass)" stroke-width="18" stroke-dasharray="16 13.5" opacity=".82"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="var(--brass-hi)" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="138" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 6"/>
+      <g stroke="var(--line)" stroke-width="1">
+        <line x1="200" y1="56" x2="200" y2="86"/>
+        <line x1="344" y1="200" x2="314" y2="200"/>
+        <line x1="200" y1="344" x2="200" y2="314"/>
+        <line x1="56" y1="200" x2="86" y2="200"/>
+      </g>
+      <path d="M200 94 L278 126 V208 C278 258 243 290 200 308 C157 290 122 258 122 208 V126 Z" fill="var(--panel)" stroke="var(--brass-hi)" stroke-width="2"/>
+      <path d="M200 108 L266 135 V206 C266 250 236 278 200 294 C164 278 134 250 134 206 V135 Z" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <circle cx="200" cy="184" r="34" fill="none" stroke="var(--brass)" stroke-width="9" stroke-dasharray="8 5.8"/>
+      <circle cx="200" cy="184" r="24" fill="none" stroke="var(--brass-hi)" stroke-width="1.5"/>
+      <circle cx="200" cy="184" r="7" fill="var(--brass-hi)"/>
+      <text x="200" y="250" text-anchor="middle" class="em-mono">LUHW</text>
+      <text x="200" y="270" text-anchor="middle" class="em-mono em-year">EST. 1826</text>
+      <circle cx="40" cy="40" r="4" fill="none" stroke="var(--brass)"/>
+      <circle cx="360" cy="40" r="4" fill="none" stroke="var(--brass)"/>
+      <circle cx="40" cy="360" r="4" fill="none" stroke="var(--brass)"/>
+      <circle cx="360" cy="360" r="4" fill="none" stroke="var(--brass)"/>
+    </svg>
+    <div class="emblem-cap"><b>FIG. 01</b><span>企业齿轮徽记 · 1926 年制式</span></div>
+  </div>
+</section>
+
+<!-- ================= 主体 ================= -->
+<div class="layout">
+  <!-- 左侧目录 -->
+  <aside class="side enter-item" style="--i:5" aria-label="档案目录">
+    <div class="side-title">档案目录 / CONTENTS</div>
+    <nav class="side-nav">
+      <a href="#sec-history" class="is-active" aria-current="location"><span class="no">01</span>企业沿革</a>
+      <a href="#sec-products"><span class="no">02</span>产品谱系</a>
+      <a href="#sec-sites"><span class="no">03</span>厂区与线路</a>
+      <a href="#sec-specs"><span class="no">04</span>技术参数</a>
+      <a href="#sec-notes"><span class="no">05</span>档案备注</a>
+    </nav>
+    <div class="side-card">
+      <h3>卷宗信息 / FILE</h3>
+      <dl>
+        <div><dt>档案编号</dt><dd>LUHW-ARCH-1826-07</dd></div>
+        <div><dt>版本</dt><dd>R3</dd></div>
+        <div><dt>整理日期</dt><dd>2026-12-22</dd></div>
+        <div><dt>密级</dt><dd>公开</dd></div>
+      </dl>
+      <div class="side-live"><i></i>档案库在线 · 09:40 校验</div>
+    </div>
+  </aside>
+
+  <!-- 内容区 -->
+  <main class="main">
+    <!-- 01 企业沿革 -->
+    <section class="sec enter-item" id="sec-history" style="--i:6" aria-labelledby="h-history">
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">01</span>
+        <div class="sec-titles">
+          <span class="kicker">COMPANY HISTORY</span>
+          <h2 id="h-history">企业沿革</h2>
+        </div>
+      </header>
+      <p class="sec-lead">从泰晤士河北岸的第一铸造车间，到覆盖蒸汽动力、机车车辆、工业锅炉、齿轮传动与汽轮机的完整产品线，以下记录保留企业公开年表中的关键节点。</p>
+      <ol class="timeline">
+        <li>
+          <div class="yr">1826</div>
+          <h3>创立</h3>
+          <p>铸铜匠行会合并为「伦蒂尼姆联合重工」，在泰晤士河北岸设立第一铸造车间，生产矿井水泵与低压锅炉。</p>
+        </li>
+        <li>
+          <div class="yr">1851</div>
+          <h3>首台工业蒸汽机</h3>
+          <p>交付 120 kW 双缸卧式蒸汽机（LUHW-SE-04），用于第七铸造区驱动锻锤，开启整机装备业务。</p>
+        </li>
+        <li>
+          <div class="yr">1874</div>
+          <h3>泰晤士机车厂投产</h3>
+          <p>第一条干线机车生产线建成，「泰晤士 7 型」交付伦蒂尼姆—白崖线，牵引力 96 kN。</p>
+        </li>
+        <li>
+          <div class="yr">1902</div>
+          <h3>第七铸造区扩建</h3>
+          <p>新增铸钢、热处理与齿轮加工车间，形成蒸汽机、锅炉、传动三大产品线。</p>
+        </li>
+        <li>
+          <div class="yr">1938</div>
+          <h3>战时标准件</h3>
+          <p>齿轮箱与锅炉转入标准化批量生产，累计供应 1,200 台套，并建立统一零件编号体系。</p>
+        </li>
+        <li>
+          <div class="yr">1965</div>
+          <h3>汽轮机事业部成立</h3>
+          <p>首台 3.2 MW 轴流式余压涡轮并网，进入工业能源装备领域。</p>
+        </li>
+        <li>
+          <div class="yr">1998</div>
+          <h3>老厂区部分封存</h3>
+          <p>白崖试验场转为历史机车陈列与整机试验场，保留 18 公顷用地，部分早期卷宗转入封存。</p>
+        </li>
+        <li class="is-latest">
+          <div class="yr">2019</div>
+          <h3>高效动力改造</h3>
+          <p>凝汽式工业汽轮机与高压蒸汽动力单元投产，在产机型整机效率提升至 86%。</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 02 产品谱系 -->
+    <section class="sec enter-item" id="sec-products" style="--i:7" aria-labelledby="h-products">
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">02</span>
+        <div class="sec-titles">
+          <span class="kicker">PRODUCT LINEAGE</span>
+          <h2 id="h-products">产品谱系</h2>
+        </div>
+      </header>
+      <p class="sec-lead">在册 12 个型号，按类别与状态检索；点击任一行调阅公开档案字段。</p>
+
+      <div class="prod-tools">
+        <form class="search-form" id="searchForm" role="search" novalidate>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="searchInput" type="search" name="q" placeholder="输入型号或名称，如 LO-15" aria-label="检索产品型号或名称" autocomplete="off">
+          </div>
+          <button class="ak-mk-btn ak-mk-btn--primary search-submit" id="searchBtn" type="submit">检索档案</button>
+        </form>
+        <div class="ak-notice" id="searchNotice" role="alert" hidden>请输入型号或名称关键词后再检索。</div>
+
+        <div class="filter-row">
+          <div class="chips" role="group" aria-label="按类别筛选">
+            <button class="chip ak-tab-expand" type="button" data-cat="all" aria-pressed="true">全部 <span class="cnt">12</span></button>
+            <button class="chip ak-tab-expand" type="button" data-cat="蒸汽机" aria-pressed="false">蒸汽机 <span class="cnt">3</span></button>
+            <button class="chip ak-tab-expand" type="button" data-cat="机车" aria-pressed="false">机车 <span class="cnt">3</span></button>
+            <button class="chip ak-tab-expand" type="button" data-cat="锅炉" aria-pressed="false">锅炉 <span class="cnt">2</span></button>
+            <button class="chip ak-tab-expand" type="button" data-cat="齿轮箱" aria-pressed="false">齿轮箱 <span class="cnt">2</span></button>
+            <button class="chip ak-tab-expand" type="button" data-cat="涡轮" aria-pressed="false">涡轮 <span class="cnt">2</span></button>
+          </div>
+          <div class="seg" id="statusSeg" data-idx="0" role="group" aria-label="按状态筛选">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" data-status="all" aria-pressed="true">全部</button>
+            <button type="button" data-status="active" aria-pressed="false">在产</button>
+            <button type="button" data-status="retired" aria-pressed="false">退役</button>
+            <button type="button" data-status="sealed" aria-pressed="false">封存</button>
+          </div>
+        </div>
+
+        <div class="prod-meta-row">
+          <div class="prod-meta" id="prodMeta" aria-live="polite">共 <b>12</b> 个型号 · 在产 6 · 退役 3 · 封存 3</div>
+          <button class="btn-ghost" id="resetFilters" type="button">重置筛选</button>
+        </div>
+      </div>
+
+      <div class="state state-loading" id="stateLoading" role="status" hidden>
+        <span class="load-bar" aria-hidden="true"><i></i></span>
+        <span>正在检索档案库…</span>
+      </div>
+
+      <div class="prod-head" aria-hidden="true">
+        <span>型号</span><span>名称</span><span>类别</span><span>额定参数</span><span>年份</span><span>状态</span><span></span>
+      </div>
+      <ul class="ak-rows prod-list" id="prodList" aria-label="产品型号列表"></ul>
+
+      <div class="state" id="stateEmpty" hidden>
+        <strong>未找到匹配的型号</strong>
+        <span>请调整关键词或筛选条件后重试；也可以清除全部筛选查看 12 个在册型号。</span>
+        <button class="btn-ghost" id="clearEmpty" type="button">清除筛选</button>
+      </div>
+    </section>
+
+    <!-- 03 厂区与线路 -->
+    <section class="sec enter-item" id="sec-sites" style="--i:8" aria-labelledby="h-sites">
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">03</span>
+        <div class="sec-titles">
+          <span class="kicker">SITES &amp; LINES</span>
+          <h2 id="h-sites">厂区与线路</h2>
+        </div>
+      </header>
+      <p class="sec-lead">三处厂区沿泰晤士工业线布置，由专用线连接，承担整机总装、试验与历史陈列。</p>
+      <div class="rail-scroll">
+        <svg class="rail-map" viewBox="0 0 680 150" role="img" aria-label="泰晤士工业线线路示意：第七铸造区至泰晤士机车厂 14 公里，至白崖试验场 52 公里">
+          <text x="24" y="26" class="rm-mono">THAMES INDUSTRIAL LINE // 泰晤士工业线</text>
+          <line x1="70" y1="82" x2="620" y2="82" stroke="var(--line-strong)" stroke-width="14" stroke-dasharray="2 18" opacity=".45"/>
+          <line x1="70" y1="82" x2="620" y2="82" stroke="var(--brass)" stroke-width="2"/>
+          <g>
+            <rect x="115" y="77" width="10" height="10" fill="var(--brass-hi)" transform="rotate(45 120 82)"/>
+            <text x="120" y="58" text-anchor="middle" class="rm-name">第七铸造区</text>
+            <text x="120" y="112" text-anchor="middle" class="rm-mono">SITE 01 · 46 HA</text>
+          </g>
+          <g>
+            <rect x="375" y="77" width="10" height="10" fill="var(--brass-hi)" transform="rotate(45 380 82)"/>
+            <text x="380" y="58" text-anchor="middle" class="rm-name">泰晤士机车厂</text>
+            <text x="380" y="112" text-anchor="middle" class="rm-mono">SITE 02 · 31 HA</text>
+          </g>
+          <g>
+            <rect x="575" y="77" width="10" height="10" fill="var(--panel)" stroke="var(--brick-hi)" stroke-width="2" transform="rotate(45 580 82)"/>
+            <text x="580" y="58" text-anchor="middle" class="rm-name">白崖试验场</text>
+            <text x="580" y="112" text-anchor="middle" class="rm-mono">SITE 03 · 18 HA</text>
+          </g>
+          <text x="250" y="72" text-anchor="middle" class="rm-dist">14 km</text>
+          <text x="480" y="72" text-anchor="middle" class="rm-dist">52 km</text>
+        </svg>
+      </div>
+      <p class="rail-hint">左右滑动查看完整线路示意</p>
+      <div class="sites">
+        <article class="site">
+          <h3>第七铸造区</h3>
+          <div class="en">SEVENTH FOUNDRY DISTRICT</div>
+          <dl>
+            <div><dt>位置</dt><dd>伦蒂尼姆 · 泰晤士河北岸</dd></div>
+            <div><dt>占地</dt><dd>46 公顷</dd></div>
+            <div><dt>职能</dt><dd>蒸汽机 / 锅炉总装</dd></div>
+          </dl>
+          <span class="p-status is-active"><i></i>在运</span>
+        </article>
+        <article class="site">
+          <h3>泰晤士机车厂</h3>
+          <div class="en">THAMES LOCOMOTIVE WORKS</div>
+          <dl>
+            <div><dt>位置</dt><dd>伦蒂尼姆东港</dd></div>
+            <div><dt>占地</dt><dd>31 公顷</dd></div>
+            <div><dt>职能</dt><dd>机车总装 / 齿轮箱</dd></div>
+          </dl>
+          <span class="p-status is-active"><i></i>在运</span>
+        </article>
+        <article class="site">
+          <h3>白崖试验场</h3>
+          <div class="en">WHITE CLIFF TEST GROUND</div>
+          <dl>
+            <div><dt>位置</dt><dd>白崖海岸</dd></div>
+            <div><dt>占地</dt><dd>18 公顷</dd></div>
+            <div><dt>职能</dt><dd>整机试验 / 历史机车陈列</dd></div>
+          </dl>
+          <span class="p-status is-sealed"><i></i>部分封存</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 技术参数 -->
+    <section class="sec enter-item" id="sec-specs" style="--i:9" aria-labelledby="h-specs">
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">04</span>
+        <div class="sec-titles">
+          <span class="kicker">TECHNICAL DATA</span>
+          <h2 id="h-specs">技术参数</h2>
+        </div>
+      </header>
+      <div class="tech-high">
+        <b>12</b><span class="u">MW</span>
+        <span class="cap">在产机型最大单机功率<br>MAX SINGLE-UNIT OUTPUT</span>
+      </div>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <caption class="sr-only">伦蒂尼姆联合重工主要技术参数表</caption>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">数值</th><th scope="col">单位</th><th scope="col">适用类别</th><th scope="col">备注</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>最大单机功率</td><td class="num">12</td><td class="num">MW</td><td class="dim">涡轮</td><td class="dim">LUHW-TB-05 凝汽式工业汽轮机</td></tr>
+            <tr><td>最大牵引力</td><td class="num">480</td><td class="num">kN</td><td class="dim">机车</td><td class="dim">LUHW-LO-19 北境重载机车</td></tr>
+            <tr><td>最高工作压力</td><td class="num">3.8</td><td class="num">MPa</td><td class="dim">锅炉</td><td class="dim">LUHW-BO-11 双锅筒工业锅炉</td></tr>
+            <tr><td>最大传动扭矩</td><td class="num">18</td><td class="num">kN·m</td><td class="dim">齿轮箱</td><td class="dim">LUHW-GB-06 行星齿轮减速箱</td></tr>
+            <tr><td>最高额定转速</td><td class="num">6,500</td><td class="num">r/min</td><td class="dim">涡轮</td><td class="dim">在产凝汽式汽轮机</td></tr>
+            <tr><td>齿轮精度等级</td><td class="num">ISO 6</td><td class="num">—</td><td class="dim">齿轮箱</td><td class="dim">在产行星齿轮箱</td></tr>
+            <tr><td>整机效率</td><td class="num">86</td><td class="num">%</td><td class="dim">全系</td><td class="dim">在产机型，2019 年改造后</td></tr>
+            <tr><td>设计寿命</td><td class="num">30</td><td class="num">年</td><td class="dim">全系</td><td class="dim">按额定工况累计运行</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05 档案备注 -->
+    <section class="sec enter-item" id="sec-notes" style="--i:10" aria-labelledby="h-notes">
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">05</span>
+        <div class="sec-titles">
+          <span class="kicker">ARCHIVE NOTES</span>
+          <h2 id="h-notes">档案备注</h2>
+        </div>
+      </header>
+      <dl class="notes">
+        <div><dt>档案编号 / FILE ID</dt><dd>LUHW-ARCH-1826-07</dd></div>
+        <div><dt>版本 / VERSION</dt><dd>R3</dd></div>
+        <div><dt>整理日期 / COMPILED</dt><dd>2026-12-22</dd></div>
+        <div><dt>密级 / CLASSIFICATION</dt><dd>公开</dd></div>
+        <div><dt>档案来源 / SOURCE</dt><dd>企业公开展览目录与产品样本汇编</dd></div>
+        <div><dt>引用格式 / CITATION</dt><dd>LUHW-ARCH-1826-07 / R3</dd></div>
+      </dl>
+      <div class="notes-actions">
+        <button class="btn-ghost" id="notesExport" type="button">导出档案</button>
+        <button class="ak-mk-btn notes-btn" id="applyAccess" type="button">申请查阅完整卷宗</button>
+      </div>
+      <p class="disclaimer">演示页面，非官方设定；企业与数据为虚构演示用途。封存卷宗仅提供公开字段，完整图纸需档案室授权。</p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span><b>LONDINIUM UNITED HEAVY WORKS</b> · ARCHIVE</span>
+    <span>© 2026 伦蒂尼姆联合重工档案室（演示）</span>
+  </div>
+</footer>
+
+<!-- ================= 产品档案弹窗 ================= -->
+<div class="ak-dialog-scrim" id="dlg" hidden>
+  <div class="ak-dialog dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgDesc">
+    <div class="dlg-head">
+      <div>
+        <div class="k" id="dlgKicker">LUHW-XX-XX // 在产</div>
+        <h3 id="dlgTitle">型号档案</h3>
+      </div>
+      <button class="dlg-close" id="dlgClose" type="button" aria-label="关闭档案弹窗">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <p class="sr-only" id="dlgDesc">该对话框展示所选产品型号的公开档案字段。</p>
+      <dl class="kv">
+        <div><dt>型号 / MODEL</dt><dd id="dModel">—</dd></div>
+        <div><dt>名称 / NAME</dt><dd id="dName">—</dd></div>
+        <div><dt>类别 / CATEGORY</dt><dd id="dCat">—</dd></div>
+        <div><dt>状态 / STATUS</dt><dd><span class="p-status" id="dStatus">—</span></dd></div>
+        <div><dt>出厂年份 / YEAR</dt><dd id="dYear">—</dd></div>
+        <div><dt>额定参数 / RATING</dt><dd id="dSpec" class="mono">—</dd></div>
+        <div class="wide"><dt>应用场景 / APPLICATION</dt><dd id="dUse">—</dd></div>
+        <div class="wide"><dt>档案备注 / NOTE</dt><dd id="dNote">—</dd></div>
+      </dl>
+      <div class="ak-notice" id="dlgSealed" hidden>该卷宗处于封存状态，仅提供公开字段。</div>
+      <div class="ak-notice dlg-error" id="dlgError" role="alert" hidden>
+        <div class="err-tx">调取失败：封存卷宗需档案室授权（错误码 ARCH-403）。</div>
+        <div class="dlg-error-act">
+          <button class="btn-ghost" id="dlgRetry" type="button">重试</button>
+          <button class="btn-ghost" id="dlgAuth" type="button">申请授权</button>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn-ghost" id="dlgExport" type="button">导出摘要</button>
+      <button class="btn-ghost" id="dlgFetch" type="button" hidden>调取完整档案</button>
+      <button class="btn-ghost sp" id="dlgCloseFoot" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="ak-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- 可复用动效套件（内联自 assets/motion.js，暴露 window.AKMotion） ---------- */
+(function (global) {
+  'use strict';
+  var reduce = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function randGlyph(ch) {
+    if (/\d/.test(ch)) return String(Math.floor(Math.random() * 10));
+    if (/[A-Za-z]/.test(ch)) return String.fromCharCode((ch < 'a' ? 65 : 97) + Math.floor(Math.random() * 26));
+    return ch;
+  }
+  function scramble(el, final, opts) {
+    opts = opts || {};
+    var ms = opts.ms == null ? 600 : opts.ms;
+    var delay = opts.delay || 0;
+    var cls = opts.cls === undefined ? 'is-scramble' : opts.cls;
+    var token = (el._akScr = (el._akScr || 0) + 1);
+    if (cls) el.classList.remove(cls);
+    if (reduce.matches) { el.textContent = final; return; }
+    var len = final.length, startAt = null;
+    el.setAttribute('aria-label', final);
+    if (cls) el.classList.add(cls);
+    function finish() {
+      el.textContent = final;
+      el.removeAttribute('aria-label');
+      if (cls) el.classList.remove(cls);
+      el._akScr = token + 1;
+    }
+    function frame(ts) {
+      if (el._akScr !== token) return;
+      if (startAt === null) startAt = ts + delay;
+      var t = ts < startAt ? 0 : Math.min(1, (ts - startAt) / ms);
+      var locked = Math.floor(t * len);
+      var out = final.slice(0, locked);
+      for (var i = locked; i < len; i++) out += randGlyph(final.charAt(i));
+      if (out !== el.textContent) el.textContent = out;
+      if (t < 1) { requestAnimationFrame(frame); return; }
+      finish();
+    }
+    requestAnimationFrame(frame);
+    setTimeout(function () { if (el._akScr === token) finish(); }, delay + ms + 120);
+  }
+  function scrambleAll(root, opts) {
+    opts = opts || {};
+    root = root || document;
+    var els = Array.prototype.slice.call(root.querySelectorAll(opts.selector || '[data-final]'));
+    var gap = els.length > 1 ? Math.min(40, 180 / (els.length - 1)) : 0;
+    els.forEach(function (el, i) {
+      var f = el.getAttribute('data-final');
+      if (f == null) f = el.textContent.trim();
+      el.style.setProperty('--sc-ch', f.length + 'ch');
+      if (!reduce.matches) el.textContent = f.split('').map(randGlyph).join('');
+      scramble(el, f, { ms: opts.ms == null ? 600 : opts.ms, delay: i * gap, cls: opts.cls });
+    });
+  }
+  function reveal(els, origin, opts) {
+    opts = opts || {};
+    if (!els) return;
+    if (!els.length) els = [els];
+    if (reduce.matches) return;
+    var dur = opts.duration || 500;
+    Array.prototype.forEach.call(els, function (el) {
+      if (!el) return;
+      var rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var ox = origin && origin.x != null ? origin.x : rect.left;
+      var oy = origin && origin.y != null ? origin.y : rect.top;
+      var cx = clamp(ox, rect.left, rect.right) - rect.left;
+      var cy = clamp(oy, rect.top, rect.bottom) - rect.top;
+      var rad = Math.max(
+        Math.hypot(cx, cy), Math.hypot(rect.width - cx, cy),
+        Math.hypot(cx, rect.height - cy), Math.hypot(rect.width - cx, rect.height - cy)
+      );
+      el.style.setProperty('--rv-x', cx.toFixed(1) + 'px');
+      el.style.setProperty('--rv-y', cy.toFixed(1) + 'px');
+      el.style.setProperty('--rv-r', Math.ceil(rad + 6) + 'px');
+      el.style.setProperty('--rv-d', dur + 'ms');
+      el.classList.remove('ak-reveal-in');
+      void el.offsetWidth;
+      el.classList.add('ak-reveal-in');
+      var clean = function () { el.classList.remove('ak-reveal-in'); el.removeEventListener('animationend', clean); };
+      el.addEventListener('animationend', clean);
+      setTimeout(clean, dur + 80);
+    });
+  }
+  function toast(el, opts) {
+    if (!el) return;
+    opts = opts || {};
+    var hold = opts.hold == null ? 2000 : opts.hold;
+    clearTimeout(el._akToastIn); clearTimeout(el._akToastOut);
+    el.classList.remove('is-show', 'is-closing');
+    void el.offsetWidth;
+    el.classList.add('is-show');
+    el._akToastIn = setTimeout(function () {
+      el.classList.add('is-closing');
+      el._akToastOut = setTimeout(function () { el.classList.remove('is-show', 'is-closing'); }, 160);
+    }, hold);
+  }
+  function openDialog(scrim) {
+    if (!scrim) return;
+    clearTimeout(scrim._akDialogTimer);
+    scrim.classList.remove('is-closing');
+    scrim.hidden = false;
+    if (reduce.matches) return;
+    scrim.classList.remove('is-opening');
+    void scrim.offsetWidth;
+    scrim.classList.add('is-opening');
+    scrim._akDialogTimer = setTimeout(function () { scrim.classList.remove('is-opening'); }, 300);
+  }
+  function closeDialog(scrim, done) {
+    if (!scrim || scrim.hidden || scrim.classList.contains('is-closing')) return;
+    clearTimeout(scrim._akDialogTimer);
+    scrim.classList.remove('is-opening');
+    var restore = function () {
+      scrim.hidden = true;
+      scrim.classList.remove('is-closing');
+      if (typeof done === 'function') done();
+    };
+    if (reduce.matches) { restore(); return; }
+    scrim.classList.add('is-closing');
+    scrim._akDialogTimer = setTimeout(restore, 190);
+  }
+  function markReading(root, selector) {
+    root = root || document;
+    var els = root.querySelectorAll(selector || '.ak-mk');
+    Array.prototype.forEach.call(els, function (el) {
+      el.classList.remove('is-reading');
+      void el.offsetWidth;
+      el.classList.add('is-reading');
+    });
+  }
+  global.AKMotion = { reduce: reduce, scramble: scramble, scrambleAll: scrambleAll, reveal: reveal, toast: toast, openDialog: openDialog, closeDialog: closeDialog, markReading: markReading };
+})(window);
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function isReduce() { return !!(reduceMQ && reduceMQ.matches); }
+
+  /* ---------------- 数据（虚构演示） ---------------- */
+  var PRODUCTS = [
+    { id: 'LUHW-SE-21', name: '高压蒸汽动力单元', cat: '蒸汽机', status: 'active', year: 2021, spec: '2,400 kW · 3,000 r/min', use: '区域供热站 · 工业驱动', note: '在产主力机型，配套第七铸造区总装线。' },
+    { id: 'LUHW-LO-19', name: '北境重载机车', cat: '机车', status: 'active', year: 2024, spec: '480 kN · 120 km/h', use: '北境货运干线', note: '在产，双机重联牵引 6,000 吨编组。' },
+    { id: 'LUHW-TB-05', name: '凝汽式工业汽轮机', cat: '涡轮', status: 'active', year: 2019, spec: '12 MW · 6,500 r/min', use: '工业余热发电', note: '在产，整机效率 86%。' },
+    { id: 'LUHW-BO-11', name: '双锅筒工业锅炉', cat: '锅炉', status: 'active', year: 2018, spec: '3.8 MPa · 28 t/h', use: '第七铸造区热电联供', note: '在产，配全套烟气余热回收。' },
+    { id: 'LUHW-GB-06', name: '行星齿轮减速箱', cat: '齿轮箱', status: 'active', year: 2012, spec: '1:12.5 · 18 kN·m', use: '机车牵引与涡轮传动', note: '在产，齿轮精度 ISO 6 级。' },
+    { id: 'LUHW-LO-15', name: '雾都 15 型调车机车', cat: '机车', status: 'active', year: 2016, spec: '210 kN · 40 km/h', use: '泰晤士机车厂港区调车', note: '在产，适配 1,435 mm 标准轨距。' },
+    { id: 'LUHW-SE-04', name: '双缸卧式蒸汽机', cat: '蒸汽机', status: 'retired', year: 1851, spec: '120 kW · 110 r/min', use: '第七铸造区 1 号车间（锻锤驱动）', note: '已退役，现存于伦蒂尼姆工业博物馆。' },
+    { id: 'LUHW-LO-07', name: '泰晤士 7 型干线机车', cat: '机车', status: 'retired', year: 1874, spec: '96 kN · 88 km/h', use: '伦蒂尼姆—白崖线', note: '首台干线机车，1998 年转入白崖试验场陈列。' },
+    { id: 'LUHW-BO-03', name: '兰开夏卧式锅炉', cat: '锅炉', status: 'retired', year: 1862, spec: '0.8 MPa · 4.2 t/h', use: '第一铸造车间供汽', note: '退役，仅保留铭牌与压力表。' },
+    { id: 'LUHW-SE-12', name: '三胀式船用蒸汽机', cat: '蒸汽机', status: 'sealed', year: 1908, spec: '1,850 kW · 95 r/min', use: '泰晤士河拖轮动力', note: '封存卷宗，完整图纸需档案室授权。' },
+    { id: 'LUHW-GB-02', name: '铸钢正齿轮组', cat: '齿轮箱', status: 'sealed', year: 1889, spec: '模数 12 · 4.6 kN·m', use: '蒸汽机主传动', note: '封存卷宗，完整图纸需档案室授权。' },
+    { id: 'LUHW-TB-01', name: '轴流式余压涡轮', cat: '涡轮', status: 'sealed', year: 1954, spec: '3.2 MW · 4,800 r/min', use: '白崖试验场并网试验', note: '封存卷宗，完整图纸需档案室授权。' }
+  ];
+  var STATUS_LABEL = { active: '在产', retired: '退役', sealed: '封存' };
+
+  /* ---------------- 档案加载动画（齿轮咬合 · 压力表 · 光圈收束） ---------------- */
+  var BOOT_MS = 1550;
+  var STEPS = [
+    { t: 0, label: '点火预热' },
+    { t: 0.18, label: '齿轮咬合' },
+    { t: 0.42, label: '压力校验' },
+    { t: 0.68, label: '档案装订' },
+    { t: 0.88, label: '卷宗就绪' }
+  ];
+  var boot = $('#boot'), bootFill = $('#bootFill'), bootPct = $('#bootPct'), bootPhase = $('#bootPhase');
+  var bootNeedle = $('#bootNeedle'), bootBar = $('#bootBar'), bootSteps = $$('.boot-steps li');
+  var bootRaf = null, bootStart = 0, bootDone = false, bootTimer = null;
+
+  function buildGaugeTicks() {
+    var g = $('#gaugeTicks');
+    if (!g) return;
+    for (var i = 0; i <= 8; i++) {
+      var a = (180 + i * 22.5) * Math.PI / 180;
+      var r1 = i % 2 === 0 ? 58 : 63, r2 = 72;
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', (100 + Math.cos(a) * r1).toFixed(1));
+      line.setAttribute('y1', (100 + Math.sin(a) * r1).toFixed(1));
+      line.setAttribute('x2', (100 + Math.cos(a) * r2).toFixed(1));
+      line.setAttribute('y2', (100 + Math.sin(a) * r2).toFixed(1));
+      line.setAttribute('stroke', 'var(--brass)');
+      line.setAttribute('stroke-width', i % 2 === 0 ? '2' : '1');
+      line.setAttribute('opacity', i % 2 === 0 ? '.9' : '.55');
+      g.appendChild(line);
+    }
+  }
+
+  function setBoot(p) {
+    p = Math.max(0, Math.min(1, p));
+    if (bootFill) bootFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (bootPct) bootPct.textContent = Math.round(p * 100) + '%';
+    if (bootBar) bootBar.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    if (bootNeedle) bootNeedle.setAttribute('transform', 'rotate(' + (-90 + p * 180).toFixed(1) + ' 100 100)');
+    var cur = 0;
+    for (var i = 0; i < STEPS.length; i++) { if (p >= STEPS[i].t) cur = i; }
+    if (bootPhase) bootPhase.textContent = STEPS[cur].label;
+    bootSteps.forEach(function (li, idx) {
+      li.classList.toggle('is-on', idx === cur && p < 1);
+      li.classList.toggle('is-done', idx < cur || p >= 1);
+    });
+  }
+
+  function afterBoot() {
+    document.body.classList.add('is-enter');
+    if (window.AKMotion) {
+      window.AKMotion.scrambleAll($('.hero-stats'), { selector: '.ak-scramble' });
+      window.AKMotion.markReading(document, '.hero h1 .ak-mk');
+    }
+    setTimeout(function () { document.body.classList.remove('is-enter'); }, 1000);
+  }
+
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    if (bootRaf) { cancelAnimationFrame(bootRaf); bootRaf = null; }
+    clearTimeout(bootTimer);
+    setBoot(1);
+    function hideBoot() {
+      boot.hidden = true;
+      boot.classList.remove('is-done');
+      afterBoot();
+    }
+    if (isReduce()) { hideBoot(); return; }
+    boot.classList.add('is-done');
+    bootTimer = setTimeout(hideBoot, 460);
+  }
+
+  function startBoot() {
+    if (isReduce()) { boot.hidden = true; afterBoot(); bootDone = true; return; }
+    bootDone = false;
+    boot.hidden = false;
+    boot.classList.remove('is-done');
+    setBoot(0);
+    bootStart = 0;
+    if (bootRaf) { cancelAnimationFrame(bootRaf); bootRaf = null; }
+    function frame(ts) {
+      if (bootDone) return;
+      if (!bootStart) bootStart = ts;
+      var t = Math.min(1, (ts - bootStart) / BOOT_MS);
+      setBoot(1 - Math.pow(1 - t, 1.5));
+      if (t < 1) { bootRaf = requestAnimationFrame(frame); }
+      else { finishBoot(); }
+    }
+    bootRaf = requestAnimationFrame(frame);
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function () { if (!bootDone) finishBoot(); }, BOOT_MS + 260);
+  }
+
+  boot.addEventListener('click', function () { if (!bootDone) finishBoot(); });
+  $('#bootSkip').addEventListener('click', function (e) { e.stopPropagation(); if (!bootDone) finishBoot(); });
+  document.addEventListener('keydown', function (e) {
+    if (!bootDone && !boot.hidden) { e.preventDefault(); finishBoot(); }
+  });
+  $('#replayBoot').addEventListener('click', startBoot);
+  if (reduceMQ && reduceMQ.addEventListener) {
+    reduceMQ.addEventListener('change', function () { if (reduceMQ.matches && !bootDone) finishBoot(); });
+  }
+
+  /* ---------------- 提示条 ---------------- */
+  var toastEl = $('#toast');
+  function showToast(msg) {
+    if (!window.AKMotion) return;
+    toastEl.textContent = msg;
+    window.AKMotion.toast(toastEl, { hold: 2000 });
+  }
+
+  /* ---------------- 产品检索与筛选 ---------------- */
+  var state = { q: '', cat: 'all', status: 'all' };
+  var listEl = $('#prodList'), emptyEl = $('#stateEmpty'), loadingEl = $('#stateLoading');
+  var metaEl = $('#prodMeta'), noticeEl = $('#searchNotice'), searchInput = $('#searchInput'), searchForm = $('#searchForm');
+  var seg = $('#statusSeg');
+  var renderTimer = null, inputTimer = null;
+
+  function matches(p) {
+    if (state.cat !== 'all' && p.cat !== state.cat) return false;
+    if (state.status !== 'all' && p.status !== state.status) return false;
+    if (state.q) {
+      var q = state.q.toLowerCase();
+      if ((p.id + ' ' + p.name + ' ' + p.cat).toLowerCase().indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function rowHTML(p, i) {
+    return '<li style="--i:' + i + '">' +
+      '<button class="prod-row" type="button" data-id="' + p.id + '" aria-haspopup="dialog">' +
+        '<span class="p-model">' + p.id + '</span>' +
+        '<span class="p-name">' + p.name + '</span>' +
+        '<span class="p-cat">' + p.cat + '</span>' +
+        '<span class="p-spec">' + p.spec + '</span>' +
+        '<span class="p-year">' + p.year + '</span>' +
+        '<span class="p-status is-' + p.status + '"><i></i>' + STATUS_LABEL[p.status] + '</span>' +
+        '<span class="p-go" aria-hidden="true">›</span>' +
+      '</button></li>';
+  }
+
+  function doRender(origin) {
+    loadingEl.hidden = true;
+    var rows = PRODUCTS.filter(matches);
+    var c = { active: 0, retired: 0, sealed: 0 };
+    rows.forEach(function (p) { c[p.status]++; });
+    metaEl.innerHTML = '共 <b>' + rows.length + '</b> 个型号 · 在产 ' + c.active + ' · 退役 ' + c.retired + ' · 封存 ' + c.sealed;
+    if (!rows.length) {
+      listEl.hidden = true;
+      listEl.innerHTML = '';
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+    listEl.innerHTML = rows.map(rowHTML).join('');
+    listEl.hidden = false;
+    listEl.classList.remove('is-stagger');
+    void listEl.offsetWidth;
+    listEl.classList.add('is-stagger');
+    setTimeout(function () { listEl.classList.remove('is-stagger'); }, 900);
+    if (origin && window.AKMotion) window.AKMotion.reveal([listEl], origin);
+    $$('.prod-row', listEl).forEach(function (btn) {
+      btn.addEventListener('click', function () { openDetail(btn.getAttribute('data-id'), btn); });
+    });
+  }
+
+  function renderProducts(opts) {
+    opts = opts || {};
+    clearTimeout(renderTimer);
+    if (opts.loading && !isReduce()) {
+      loadingEl.hidden = false;
+      emptyEl.hidden = true;
+      listEl.hidden = true;
+      renderTimer = setTimeout(function () { doRender(opts.origin); }, 320);
+    } else {
+      doRender(opts.origin);
+    }
+  }
+
+  function originOf(e, el) {
+    if (e && e.clientX && e.clientY) return { x: e.clientX, y: e.clientY };
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  searchForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = searchInput.value.trim();
+    if (!v) {
+      noticeEl.hidden = true;
+      void noticeEl.offsetWidth;
+      noticeEl.hidden = false;
+      searchInput.setAttribute('aria-invalid', 'true');
+      searchInput.focus();
+      return;
+    }
+    noticeEl.hidden = true;
+    searchInput.removeAttribute('aria-invalid');
+    state.q = v;
+    renderProducts({ loading: true, origin: originOf(null, $('#searchBtn')) });
+  });
+
+  searchInput.addEventListener('input', function () {
+    if (searchInput.value.trim()) {
+      noticeEl.hidden = true;
+      searchInput.removeAttribute('aria-invalid');
+    }
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(function () {
+      state.q = searchInput.value.trim();
+      renderProducts({ loading: false });
+    }, 180);
+  });
+
+  $$('.chip[data-cat]').forEach(function (chip) {
+    chip.addEventListener('click', function (e) {
+      state.cat = chip.getAttribute('data-cat');
+      $$('.chip[data-cat]').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      renderProducts({ loading: true, origin: originOf(e, chip) });
+    });
+  });
+
+  $$('button[data-status]', seg).forEach(function (btn, idx) {
+    btn.addEventListener('click', function (e) {
+      state.status = btn.getAttribute('data-status');
+      $$('button[data-status]', seg).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      seg.setAttribute('data-idx', String(idx));
+      renderProducts({ loading: true, origin: originOf(e, btn) });
+    });
+  });
+
+  function resetFilters() {
+    state = { q: '', cat: 'all', status: 'all' };
+    searchInput.value = '';
+    searchInput.removeAttribute('aria-invalid');
+    noticeEl.hidden = true;
+    $$('.chip[data-cat]').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
+    $$('button[data-status]', seg).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-status') === 'all' ? 'true' : 'false'); });
+    seg.setAttribute('data-idx', '0');
+    renderProducts({ loading: true });
+  }
+  $('#resetFilters').addEventListener('click', resetFilters);
+  $('#clearEmpty').addEventListener('click', resetFilters);
+
+  /* ---------------- 产品档案弹窗 ---------------- */
+  var scrim = $('#dlg'), lastFocus = null, activeProduct = null, fetchTimer = null;
+
+  function openDetail(id, trigger) {
+    var p = PRODUCTS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    activeProduct = p;
+    lastFocus = trigger || document.activeElement;
+    $('#dModel').textContent = p.id;
+    $('#dName').textContent = p.name;
+    $('#dCat').textContent = p.cat;
+    $('#dStatus').textContent = STATUS_LABEL[p.status];
+    $('#dStatus').className = 'p-status is-' + p.status;
+    $('#dYear').textContent = p.year + ' 年';
+    $('#dSpec').textContent = p.spec;
+    $('#dUse').textContent = p.use;
+    $('#dNote').textContent = p.note;
+    $('#dlgTitle').textContent = p.name;
+    $('#dlgKicker').textContent = p.id + ' // ' + STATUS_LABEL[p.status];
+    var sealed = p.status === 'sealed';
+    $('#dlgSealed').hidden = !sealed;
+    $('#dlgFetch').hidden = !sealed;
+    $('#dlgFetch').disabled = false;
+    $('#dlgFetch').textContent = '调取完整档案';
+    $('#dlgError').hidden = true;
+    $('#dlgAuth').disabled = false;
+    $('#dlgAuth').textContent = '申请授权';
+    clearTimeout(fetchTimer);
+    window.AKMotion.openDialog(scrim);
+    setTimeout(function () { $('#dlgClose').focus(); }, 0);
+  }
+
+  function closeDetail() {
+    clearTimeout(fetchTimer);
+    window.AKMotion.closeDialog(scrim, function () {
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    });
+  }
+
+  function runFetch() {
+    var btn = $('#dlgFetch'), err = $('#dlgError');
+    err.hidden = true;
+    btn.disabled = true;
+    btn.textContent = '调取中…';
+    clearTimeout(fetchTimer);
+    fetchTimer = setTimeout(function () {
+      btn.disabled = false;
+      btn.textContent = '调取完整档案';
+      err.hidden = true;
+      void err.offsetWidth;
+      err.hidden = false;
+    }, 520);
+  }
+
+  $('#dlgClose').addEventListener('click', closeDetail);
+  $('#dlgCloseFoot').addEventListener('click', closeDetail);
+  $('#dlgFetch').addEventListener('click', runFetch);
+  $('#dlgRetry').addEventListener('click', runFetch);
+  $('#dlgAuth').addEventListener('click', function () {
+    this.disabled = true;
+    this.textContent = '已申请';
+    showToast('授权申请已记录，受理编号 AUTH-20261222-0417');
+  });
+  $('#dlgExport').addEventListener('click', function () {
+    if (activeProduct) showToast('已导出 ' + activeProduct.id + ' 摘要（演示）');
+  });
+  scrim.addEventListener('click', function (e) { if (e.target === scrim) closeDetail(); });
+  document.addEventListener('keydown', function (e) {
+    if (scrim.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeDetail(); return; }
+    if (e.key === 'Tab') {
+      var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', scrim).filter(function (el) {
+        return !el.disabled && !el.hidden && el.offsetParent !== null;
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------------- 顶栏与页内操作 ---------------- */
+  $('#topExport').addEventListener('click', function () { showToast('已导出企业档案摘要（演示）'); });
+  $('#notesExport').addEventListener('click', function () { showToast('已导出企业档案摘要（演示）'); });
+  $('#applyAccess').addEventListener('click', function () { showToast('查阅申请已记录，受理编号 AUTH-20261222-0417'); });
+  $('#topHome').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: isReduce() ? 'auto' : 'smooth' }); });
+  $('#topBack').addEventListener('click', function () {
+    if (window.history.length > 1) window.history.back();
+    else window.scrollTo({ top: 0, behavior: isReduce() ? 'auto' : 'smooth' });
+  });
+
+  /* ---------------- 滚动进度、顶栏与目录联动 ---------------- */
+  var topbar = $('#topbar'), prog = $('#scrollProg');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    prog.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    topbar.classList.toggle('is-scrolled', h.scrollTop > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var links = $$('.side-nav a');
+    var linkMap = {};
+    links.forEach(function (a) { linkMap[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        var a = linkMap[en.target.id];
+        if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'location'); }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+    $$('.sec[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  buildGaugeTicks();
+  renderProducts();
+  if (isReduce()) {
+    boot.hidden = true;
+    bootDone = true;
+    afterBoot();
+  } else {
+    startBoot();
+  }
+})();
+</script>
+</body>
+</html>
