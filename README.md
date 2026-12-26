@@ -105,10 +105,10 @@ arknights-ui-style/
 
 ```bash
 # TRAE
-git clone <repo-url> ~/.trae-cn/skills/arknights-ui-style
+git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.trae-cn/skills/arknights-ui-style
 
 # Claude Code
-git clone <repo-url> ~/.claude/skills/arknights-ui-style
+git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.claude/skills/arknights-ui-style
 ```
 
 ### 使用流程
@@ -248,10 +248,10 @@ Drop the whole folder into your agent's skills directory (works with any client 
 
 ```bash
 # TRAE
-git clone <repo-url> ~/.trae-cn/skills/arknights-ui-style
+git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.trae-cn/skills/arknights-ui-style
 
 # Claude Code
-git clone <repo-url> ~/.claude/skills/arknights-ui-style
+git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.claude/skills/arknights-ui-style
 ```
 
 ### How it works
