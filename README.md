@@ -12,6 +12,7 @@
 ![Backgrounds](https://img.shields.io/badge/backgrounds-58-22c8e6)
 ![Examples](https://img.shields.io/badge/examples-50-4eac72)
 ![Game assets](https://img.shields.io/badge/game%20assets-none-black)
+![Built with Trae](https://img.shields.io/badge/built%20with-Trae-2f6fed)
 
 ---
 
@@ -22,6 +23,8 @@
 给 AI Agent 用的 UI 设计 / 开发 Skill：按**行业**路由到《明日方舟》阵营皮肤，用 token 驱动的 CSS 输出**灰阶工业底 + 医疗青蓝功能色 + 直角几何 + 中英双层排版 + 高信息密度**的完整可运行界面（官网首页、档案详情页、产品落地页、控制台 / 数据看板、画廊展演等）。
 
 Skill 内含：主规范 `SKILL.md`、16 篇细则文档（`references/00–15`）、三层 token 与 23 个阵营皮肤、`.ak-*` 组件库、48 枚线性图标、动效套件、8 个成品模板页、50 页示例页、58 张背景图素材库，以及 3 个可执行的校验脚本。
+
+> 本 Skill 使用 [Trae](https://www.trae.ai/) 制作（AI 辅助设计与开发）。
 
 ### 特性
 
@@ -169,11 +172,14 @@ An AI-agent UI design & development skill that recreates the **Arknights** facti
 
 The skill ships a main spec (`SKILL.md`), 16 reference documents (`references/00–15`), three-layer tokens with 23 faction skins, an `.ak-*` component library, 48 line icons, a motion kit, 8 production-ready templates, 50 demo pages, a 58-image background library, and 3 runnable audit scripts.
 
+> Built with [Trae](https://www.trae.ai/) (AI-assisted design and development).
+
 ### Highlights
 
 - **Industry → faction routing**: healthcare/biotech → Rhine Lab, logistics/back-office → Rhodes Island, delivery/e-commerce → Penguin Logistics, tech/finance → Columbia, security/defense → Blacksteel, heavy industry → Victoria, and more — 23 factions with industry profiles, glossaries and evidence labels.
 - **Confirm before building**: Step 0 industry routing → 9 intake questions (page type / style strength / core content / viewport / primary action / brand constraints / states & data / deliverables / background) → a "design agreement confirmation table" → build only after the user confirms.
-- **Faction art direction**: 23 faction skins derived from measured in-game UI / PV frame palettes (base, paper, ink, accent, display type), paired with an 80/12/5 color ratio, square geometry, bilingual typography and high information density; a full-text archive of 23 faction art-direction essays ships in `references/15-faction-art-notes.md`.`n- **Complete design assets**: three-layer tokens (`assets/tokens.css`) + 23 faction skins (`assets/factions.css`) + `.ak-*` component library + 48 SVG icons + `window.AKMotion` motion kit.
+- **Faction art direction**: 23 faction skins derived from measured in-game UI / PV frame palettes (base, paper, ink, accent, display type), paired with an 80/12/5 color ratio, square geometry, bilingual typography and high information density; a full-text archive of 23 faction art-direction essays ships in `references/15-faction-art-notes.md`.
+- **Complete design assets**: three-layer tokens (`assets/tokens.css`) + 23 faction skins (`assets/factions.css`) + `.ak-*` component library + 48 SVG icons + `window.AKMotion` motion kit.
 - **8 finished templates**: console / narrative homepage / museum / archive / product landing page / corporate dossier — all single-file runnable with original illustrations.
 - **Backgrounds, three options**: none (default) / pick from the built-in library / generate a new one. The library contains 58 original 16:9 AI scene images across 10 factions.
 - **Two-pass verification loop**: style lint + fluid console conversion & headless-browser audit + mistake log re-check.
