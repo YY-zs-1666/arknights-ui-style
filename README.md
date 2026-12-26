@@ -151,6 +151,8 @@ python scripts/fluid_audit.py out.html --widths 1920,1440,2560,3840
 
 ### 版权与素材说明
 
+- 作者：[@YY-zs-1666](https://github.com/YY-zs-1666) · 项目地址：https://github.com/YY-zs-1666/arknights-ui-style
+
 - 本仓库**不包含**《明日方舟》游戏官方素材（立绘、截图、图标、贴图、字体、音频），所有图标、插画与界面均为原创重画。
 - `assets/bg/` 背景图、`assets/templates/` 内的产品示意图均为 AI 原创场景 / 插画，不含游戏角色、Logo 与水印。
 - 模板不引用任何外部图片、字体或音频；音乐为内置 WebAudio 环境音合成，本地自行放置的音频文件（`*.mp3` 等）已被 `.gitignore` 排除。
@@ -293,6 +295,8 @@ python scripts/fluid_audit.py out.html --widths 1920,1440,2560,3840
 Checks: `border-radius` may only be `0 / 50% / var(--ak-radius-pill)`; hex colors must come from `tokens.css` / `factions.css`; fonts must use `var(--ak-font-*)` or approved stacks; no emoji in visible text. See `eval/rubric.md` for the scoring rubric.
 
 ### License & disclaimer
+
+- Author: [@YY-zs-1666](https://github.com/YY-zs-1666) · Repository: https://github.com/YY-zs-1666/arknights-ui-style
 
 - This repository contains **no official Arknights game assets** (illustrations, screenshots, icons, textures, fonts or audio); all icons, illustrations and interfaces are original redraws.
 - All background images in `assets/bg/` and product illustrations in `assets/templates/` are original AI-generated scenes/artwork with no game characters, logos or watermarks.
