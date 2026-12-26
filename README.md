@@ -106,6 +106,8 @@ arknights-ui-style/
 
 把整个目录放进 Agent 的 skills 目录即可（任何支持 `SKILL.md` 规范的客户端均可，如 TRAE、Claude Code）：
 
+> `~/.trae-cn/skills/` 为 TRAE 中国版的用户技能目录；其他客户端请放到对应的 skills 目录。
+
 ```bash
 # TRAE
 git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.trae-cn/skills/arknights-ui-style
@@ -252,6 +254,8 @@ arknights-ui-style/
 ### Installation
 
 Drop the whole folder into your agent's skills directory (works with any client that follows the `SKILL.md` convention, e.g. TRAE, Claude Code):
+
+> `~/.trae-cn/skills/` is the user-level skills directory of TRAE China; other clients should use their own skills directories.
 
 ```bash
 # TRAE
