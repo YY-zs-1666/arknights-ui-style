@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>伊比利亚海事档案馆 · 循灯而行，按图索海</title>
 <meta name="description" content="伊比利亚海事档案馆官网首页：馆藏检索、专题展陈、开放灯塔与阅览室调阅预约。演示页面，非官方设定。">
+<link rel="preload" as="image" href="../bg/伊比利亚/iberia-01-old-harbor.webp">
 <style>
 /* ============================================================
    伊比利亚 · 海事档案馆 · 官网首页（showcase-home · 浅色）
@@ -71,6 +72,13 @@ body{
   background-size:auto,72px 72px,72px 72px;
   font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased;
 }
+/* ---------- 背景图层（B 模式 · 已有背景图：iberia-01-old-harbor.png） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-color:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(100deg,rgba(240,233,218,.975) 0%,rgba(240,233,218,.955) 42%,rgba(240,233,218,.76) 62%,rgba(240,233,218,.4) 84%,rgba(240,233,218,.18) 100%)}
+.ak-page{position:relative;z-index:1}
+@media (max-width:980px){.ak-bg__mask{background:linear-gradient(180deg,rgba(240,233,218,.975) 0%,rgba(240,233,218,.96) 58%,rgba(240,233,218,.84) 100%)}}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
 button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
 button{cursor:pointer}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
@@ -193,27 +201,25 @@ svg{display:block}
 }
 </style>
 <style>
-/* ============ 加载动画：罗盘定向 · 航线绘出 · 海图右卷（独立变体） ============ */
+/* ============ 加载动画：浮标引航 · 船位进港 · 闸门对合（独立变体） ============ */
 .boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;padding:clamp(16px,2vw,32px) var(--pad);color:var(--ink);overflow:hidden;background-color:var(--bg);
   background-image:radial-gradient(ellipse 62% 52% at 50% 44%,rgba(59,99,135,.1),transparent 66%),linear-gradient(90deg,rgba(36,33,28,.045) 1px,transparent 1px),linear-gradient(rgba(36,33,28,.04) 1px,transparent 1px);
   background-size:auto,48px 48px,48px 48px}
 .boot-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:clamp(9px,.6vw,12px);letter-spacing:.16em;color:var(--ink-3);border-bottom:1px solid var(--line-soft);padding-bottom:10px;text-transform:uppercase}
 .boot-top b{color:var(--acc-strong);font-weight:600}
 .boot-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,84px);padding:clamp(8px,1.5vh,18px) 0}
-.boot-chart{flex:none;width:clamp(200px,28vw,360px);max-height:58vh}
-.boot-chart svg{width:100%;height:auto;overflow:visible}
-.boot-rose{transform-box:view-box;transform-origin:50% 50%;animation:bootSpin 7s linear infinite}
-@keyframes bootSpin{to{transform:rotate(360deg)}}
-.boot-wp{fill:var(--panel);stroke:var(--acc);stroke-width:2;transition:fill 200ms linear,stroke 200ms linear}
-.boot-wp.is-lit{fill:var(--brass-hi);stroke:var(--brass-deep)}
-.boot-ship{fill:var(--acc-strong)}
+.boot-harbor{flex:none;width:clamp(200px,27vw,350px);max-height:58vh}
+.boot-harbor svg{width:100%;height:auto;overflow:visible}
+.boot-buoy{fill:var(--panel);stroke:var(--acc);stroke-width:2;transition:fill 200ms linear,stroke 200ms linear}
+.boot-buoy.is-lit{fill:var(--brass-hi);stroke:var(--brass-deep)}
+.boot-boat{fill:var(--acc-strong)}
 .boot-copy{min-width:0;max-width:clamp(300px,42vw,580px)}
 .boot-kicker{font-family:var(--ak-font-mono);font-size:clamp(10px,.66vw,13px);letter-spacing:.18em;color:var(--acc-strong)}
 .boot-title{font-family:var(--ak-font-display);font-weight:800;font-size:clamp(28px,3.8vw,56px);line-height:1.1;margin-top:6px;letter-spacing:.04em;white-space:nowrap}
 .boot-title em{color:var(--acc-strong)}
 .boot-en{font-family:var(--ak-font-condensed);font-size:clamp(10px,.8vw,13px);letter-spacing:.24em;color:var(--ink-2);margin-top:8px}
 .boot-readout{display:flex;align-items:baseline;gap:10px;margin-top:clamp(14px,2.4vh,28px);padding-bottom:clamp(8px,1.4vh,14px);border-bottom:1px solid var(--line-soft)}
-.boot-readout b{font-family:var(--ak-font-display);font-size:clamp(40px,5vw,72px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.boot-readout b{font-family:var(--ak-font-display);font-size:clamp(40px,5vw,72px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;min-width:4.4ch;text-align:right}
 .boot-readout span{font-family:var(--ak-font-mono);font-size:clamp(11px,.8vw,14px);color:var(--ink-2);letter-spacing:.08em}
 .boot-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(8px,1.4vh,14px);font-size:13px;color:var(--ink-2)}
 .boot-meta b{font-family:var(--ak-font-mono);font-weight:600;color:var(--acc-strong);font-size:15px}
@@ -222,9 +228,9 @@ svg{display:block}
 .boot-note{margin-top:12px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
 .boot-skip{position:absolute;bottom:clamp(20px,3vh,36px);right:var(--pad);z-index:2;min-height:36px;padding:0 16px;background:transparent;border:1px solid var(--line);color:var(--ink-2);font-size:12px;letter-spacing:.08em}
 .boot-skip:hover{border-color:var(--acc);color:var(--acc-strong)}
-.boot.is-exit{animation:bootRollAway 420ms var(--ak-ease-mech) forwards}
-@keyframes bootRollAway{to{clip-path:inset(0 0 0 100%);opacity:.55}}
-@media (max-width:860px){.boot-main{flex-direction:column;gap:14px}.boot-chart{width:min(46vw,220px)}.boot-readout b{font-size:clamp(32px,9vw,48px)}}
+.boot.is-exit{clip-path:inset(0);animation:bootGateClose 420ms var(--ak-ease-mech) forwards}
+@keyframes bootGateClose{to{clip-path:inset(0 50% 0 50%);opacity:.5}}
+@media (max-width:860px){.boot-main{flex-direction:column;gap:14px}.boot-harbor{width:min(46vw,220px)}.boot-readout b{font-size:clamp(32px,9vw,48px)}}
 
 /* ============ 入场与滚动揭示 ============ */
 .js .reveal{opacity:0;transform:translateY(8px);transition:opacity var(--ak-dur-slow) var(--ak-ease-out),transform var(--ak-dur-slow) var(--ak-ease-out)}
@@ -239,14 +245,14 @@ body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-d
 .hero-waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(100px,13vw,200px);color:var(--acc-strong);opacity:.09;pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(24px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(40px,5.4vw,78px);line-height:1.12;margin:18px 0 22px;letter-spacing:.02em}
-.hero-lead{max-width:34em;font-size:clamp(15px,1.15vw,17px);color:var(--ink-2);line-height:1.78}
+.hero-lead{max-width:34em;font-size:clamp(15px,1.15vw,17px);color:var(--ak-ink-500);line-height:1.78}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hero-stat{padding:16px 16px 14px 0;position:relative}
 .hero-stat + .hero-stat{padding-left:16px;border-left:1px solid var(--line)}
 .hero-stat b{display:block;font-family:var(--ak-font-display);font-size:clamp(22px,2.1vw,32px);font-weight:800;line-height:1.1}
 .hero-stat b i{font-style:normal;font-size:.5em;font-weight:600;color:var(--acc-strong);margin-left:3px}
-.hero-stat > span{display:block;margin-top:4px;font-size:12px;color:var(--ink-2)}
+.hero-stat > span{display:block;margin-top:4px;font-size:12px;color:var(--ak-ink-500)}
 .hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(320px,42vw,540px)}
 .hero-visual > svg{width:100%;max-width:560px;height:auto;overflow:visible}
 .hv-plate{fill:color-mix(in srgb,var(--panel) 82%,var(--bg));stroke:var(--ink);stroke-width:1.2}
@@ -260,7 +266,7 @@ body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-d
 @media (max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-visual{order:-1;min-height:0}.hero-visual > svg{max-width:400px}.hero-vertical{display:none}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stat:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}.hero-stat:nth-child(4){border-top:1px solid var(--line)}}
 
 /* ============ 区块骨架 ============ */
-.section{position:relative;padding:clamp(64px,7.5vw,112px) 0}
+.section{position:relative;padding:clamp(64px,7.5vw,112px) 0;background:var(--bg)}
 .section--alt{background:color-mix(in srgb,var(--bg) 70%,var(--panel))}
 .section--alt::before,.section--alt::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line)}
 .section--alt::before{top:0}.section--alt::after{bottom:0}
@@ -470,55 +476,66 @@ body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-d
 <a class="sr-only" href="#main">跳到主要内容</a>
 <noscript><style>.boot{display:none!important}.js .reveal{opacity:1!important;transform:none!important}</style></noscript>
 
-<!-- ============ 加载动画：罗盘定向 · 航线绘出 · 海图右卷（独立变体） ============ -->
-<div class="boot" id="boot" aria-label="海图载入中">
+<!-- ============ 背景图层（B 模式 · 已有背景图：iberia-01-old-harbor.png） ============ -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../bg/伊比利亚/iberia-01-old-harbor.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
+
+<!-- ============ 加载动画：浮标引航 · 船位进港 · 闸门对合（独立变体） ============ -->
+<div class="boot" id="boot" aria-label="进港航道载入中">
   <button class="boot-skip" id="bootSkip" type="button">跳过载入</button>
   <div class="boot-top" aria-hidden="true">
-    <span>IBERIA MARITIME ARCHIVE · CHART SHEET 01</span>
-    <span><b>FAROS BAY — CABO COVA</b> · 1:50,000 · 1847</span>
+    <span>IBERIA MARITIME ARCHIVE · HARBOR APPROACH 01</span>
+    <span><b>SAN MARTIN HARBOUR</b> · 2.4 NMI · 引航航道</span>
   </div>
   <div class="boot-main">
-    <div class="boot-chart" aria-hidden="true">
+    <div class="boot-harbor" aria-hidden="true">
       <svg viewBox="0 0 420 420" role="presentation">
         <rect x="18" y="18" width="384" height="384" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
-        <rect x="28" y="28" width="364" height="364" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 6" opacity=".8"/>
-        <g stroke="var(--line)" stroke-width="1">
-          <path d="M70 28V392M140 28V392M210 28V392M280 28V392M350 28V392" opacity=".5"/>
-          <path d="M28 90H392M28 160H392M28 230H392M28 300H392M28 370H392" opacity=".5"/>
+        <!-- 港池与泊位 -->
+        <path d="M40 40 H380 V118 H306 V88 H114 V118 H40 Z" fill="color-mix(in srgb,var(--panel) 72%,var(--bg))" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M114 88 V118 M306 88 V118 M160 88 H260" stroke="var(--ink)" stroke-width="1" opacity=".45"/>
+        <text x="210" y="68" text-anchor="middle" style="font-family:var(--ak-font-serif);font-size:13px;letter-spacing:.3em;font-weight:700" fill="var(--ink)">圣马丁港池</text>
+        <text x="210" y="106" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:9px;letter-spacing:.14em" fill="var(--ink-2)">BERTH A-01 / A-02</text>
+        <!-- 航道边界 -->
+        <g stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="2 6" opacity=".8">
+          <path d="M144 132 V392 M276 132 V392"/>
         </g>
-        <g class="boot-rose">
-          <circle cx="210" cy="210" r="122" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 6"/>
-          <circle cx="210" cy="210" r="104" fill="none" stroke="var(--acc)" stroke-width="1" opacity=".55"/>
-          <path d="M210 88v18M210 314v18M88 210h18M314 210h18M124 124l13 13M283 283l13 13M124 296l13-13M283 137l13-13" stroke="var(--brass)" stroke-width="1"/>
+        <!-- 航道浮标 6 枚（左 3 右 3） -->
+        <path class="boot-buoy" data-buoy="0" d="M144 352 l8 8 -8 8 -8 -8 z"/>
+        <path class="boot-buoy" data-buoy="1" d="M276 328 l8 8 -8 8 -8 -8 z"/>
+        <path class="boot-buoy" data-buoy="2" d="M144 300 l8 8 -8 8 -8 -8 z"/>
+        <path class="boot-buoy" data-buoy="3" d="M276 268 l8 8 -8 8 -8 -8 z"/>
+        <path class="boot-buoy" data-buoy="4" d="M144 236 l8 8 -8 8 -8 -8 z"/>
+        <path class="boot-buoy" data-buoy="5" d="M276 196 l8 8 -8 8 -8 -8 z"/>
+        <!-- 航道中线与已驶航迹 -->
+        <path d="M210 396 V130" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 7" opacity=".55"/>
+        <path id="bootLane" d="M210 396 V130" fill="none" stroke="var(--acc-strong)" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- 引航船 -->
+        <g id="bootBoat" class="boot-boat">
+          <path d="M0 -16 C8 -9 11 1 8 12 L-8 12 C-11 1 -8 -9 0 -16 Z"/>
+          <path d="M0 -6 V7" stroke="var(--panel)" stroke-width="1.4" fill="none"/>
+          <circle cx="0" cy="9" r="2" fill="var(--panel)"/>
         </g>
-        <polygon points="210,138 220,190 272,162 234,200 282,210 234,220 272,258 220,230 210,282 200,230 148,258 186,220 138,210 186,200 148,162 200,190" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.4"/>
-        <polygon points="210,138 220,190 272,162 234,200 282,210 210,210" fill="var(--acc-soft)" stroke="none"/>
-        <circle cx="210" cy="210" r="3.5" fill="var(--brass-deep)"/>
-        <path d="M62 344 C118 312 132 268 184 252 S262 220 274 164 S322 118 356 96" id="bootRoute" fill="none" stroke="var(--acc-strong)" stroke-width="2.4" stroke-linecap="round"/>
-        <circle class="boot-wp" data-wp="0" cx="62" cy="344" r="5"/>
-        <circle class="boot-wp" data-wp="1" cx="184" cy="252" r="5"/>
-        <circle class="boot-wp" data-wp="2" cx="274" cy="164" r="5"/>
-        <circle class="boot-wp" data-wp="3" cx="356" cy="96" r="5"/>
-        <g id="bootShip" class="boot-ship">
-          <path d="M-11 3 H11 L6 9 H-6 Z"/>
-          <path d="M0 3 V-13 L9 -2 Z"/>
-        </g>
-        <text x="210" y="76" text-anchor="middle" style="font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.3em" fill="var(--acc-strong)">N</text>
-        <text x="34" y="382" style="font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.16em" fill="var(--ink-2)">FAROS BAY · 240 NMI</text>
+        <text x="34" y="382" style="font-family:var(--ak-font-condensed);font-size:10px;letter-spacing:.16em" fill="var(--ink-2)">APPROACH · 2.4 NMI</text>
+        <text x="40" y="40" style="font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.2em" fill="var(--acc-strong)">N</text>
+        <path d="M44 52 V66 M39 60 L44 66 L49 60" fill="none" stroke="var(--acc-strong)" stroke-width="1.2"/>
       </svg>
     </div>
     <div class="boot-copy">
       <div class="boot-kicker">IBERIA MARITIME ARCHIVE</div>
       <div class="boot-title">伊比利亚<em>海事档案馆</em></div>
-      <div class="boot-en">CHART SHEET 01 · FAROS BAY — CABO COVA</div>
-      <div class="boot-readout"><b id="bootMiles">0</b><span>/ 240 海里</span></div>
-      <div class="boot-meta"><span id="bootPhase">校准海图底本</span><b id="bootPct">0%</b></div>
+      <div class="boot-en">HARBOR APPROACH 01 · SAN MARTIN HARBOUR</div>
+      <div class="boot-readout"><b id="bootBuoys">0 / 6</b><span>浮标已点亮</span></div>
+      <div class="boot-meta"><span id="bootPhase">校核进港潮位</span><b id="bootPct">0%</b></div>
       <div class="boot-bar" id="bootBarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="载入进度"><i id="bootBar"></i></div>
       <div class="boot-note" aria-hidden="true">点击任意处或按 Esc 跳过</div>
     </div>
   </div>
 </div>
 
+<div class="ak-page">
 <!-- ============ SVG sprite ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -958,10 +975,11 @@ body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-d
     </div>
     <div class="footer-bottom">
       <span>© 2026 伊比利亚海事档案馆 · 界面演示</span>
-      <span class="mono">配色：伊比利亚 PV 帧实测（羊皮纸白 · 石板蓝 · 黄铜）｜动效时长为推断值</span>
+      <span class="mono">配色：伊比利亚 PV 帧实测（非实机 UI）｜动效时长为推断值｜背景图：旧港场景（iberia-01-old-harbor.png）</span>
     </div>
   </div>
 </footer>
+</div>
 
 <!-- ============ 提示条与档案著录弹窗 ============ -->
 <div class="ak-toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
@@ -1120,14 +1138,14 @@ body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-d
     AKMotion.scrambleAll($('.hero-stats'), { selector: '.stat-num' });
   }
 
-  /* ---------- 加载动画：罗盘定向 · 航线绘出 · 海图右卷 ---------- */
+  /* ---------- 加载动画：浮标引航 · 船位进港 · 闸门对合 ---------- */
   var boot = $('#boot'), bootBar = $('#bootBar'), bootPct = $('#bootPct'), bootPhase = $('#bootPhase');
-  var bootMiles = $('#bootMiles'), bootRoute = $('#bootRoute'), bootShip = $('#bootShip');
-  var bootWps = $$('.boot-wp');
-  var PHASES = [[0, '校准海图底本'], [0.28, '定位罗盘方位'], [0.55, '绘出主航线'], [0.82, '卷宗启封']];
-  var WP_AT = [0.05, 0.34, 0.62, 0.9];
-  var BOOT_MS = 1500, bootRaf = 0, bootStart = 0, bootDone = false, bootTimer = 0, routeLen = 0;
-  if (bootRoute && bootRoute.getTotalLength) { try { routeLen = bootRoute.getTotalLength(); } catch (e) { routeLen = 0; } }
+  var bootBuoys = $('#bootBuoys'), bootLane = $('#bootLane'), bootBoat = $('#bootBoat');
+  var bootBuoyEls = $$('.boot-buoy');
+  var PHASES = [[0, '校核进港潮位'], [0.22, '点亮航道浮标'], [0.52, '引导引航船进港'], [0.8, '确认泊位']];
+  var BUOY_AT = [0.06, 0.18, 0.32, 0.44, 0.6, 0.74];
+  var BOOT_MS = 1500, bootRaf = 0, bootStart = 0, bootDone = false, bootTimer = 0, laneLen = 0;
+  if (bootLane && bootLane.getTotalLength) { try { laneLen = bootLane.getTotalLength(); } catch (e) { laneLen = 0; } }
 
   function paintBoot(p){
     p = Math.max(0, Math.min(1, p));
@@ -1135,14 +1153,15 @@ body.is-ready .intro{animation:introIn 300ms var(--ak-ease-out) both;animation-d
     var pct = Math.round(p * 100);
     bootPct.textContent = pct + '%';
     $('#bootBarTrack').setAttribute('aria-valuenow', String(pct));
-    bootMiles.textContent = String(Math.round(p * 240));
+    var lit = 0;
+    bootBuoyEls.forEach(function(b, i){ var on = p >= BUOY_AT[i]; b.classList.toggle('is-lit', on); if (on) lit++; });
+    bootBuoys.textContent = lit + ' / ' + bootBuoyEls.length;
     for (var i = 0; i < PHASES.length; i++) { if (p >= PHASES[i][0]) bootPhase.textContent = PHASES[i][1]; }
-    bootWps.forEach(function(w, i){ w.classList.toggle('is-lit', p >= WP_AT[i]); });
-    if (routeLen) {
-      bootRoute.style.strokeDasharray = routeLen.toFixed(1);
-      bootRoute.style.strokeDashoffset = (routeLen * (1 - p)).toFixed(1);
-      var pt = bootRoute.getPointAtLength(routeLen * p);
-      bootShip.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
+    if (laneLen) {
+      bootLane.style.strokeDasharray = laneLen.toFixed(1);
+      bootLane.style.strokeDashoffset = (laneLen * (1 - p)).toFixed(1);
+      var pt = bootLane.getPointAtLength(laneLen * p);
+      bootBoat.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
     }
   }
   function bootFrame(now){

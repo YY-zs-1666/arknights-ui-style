@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>仓储总览 · WAREHOUSE 07 · PRTS 终端</title>
+<link rel="preload" as="image" href="../bg/罗德岛/rhodes-command-center.webp">
 <style>
 /* ===== Arknights UI Style · tokens (inlined from assets/tokens.css) ===== */
 :root{
@@ -87,12 +88,10 @@ body{
     linear-gradient(rgba(11,15,18,0.34), rgba(11,15,18,0.52)),
     linear-gradient(rgba(142,163,173,0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(142,163,173,0.035) 1px, transparent 1px),
-    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,0.12) 3px 4px),
-    url("rhodes-warehouse-bg.jpg");
-  background-size:100% 100%, 28px 28px, 28px 28px, 100% 4px, cover;
-  background-position:0 0, 0 0, 0 0, 0 0, center center;
-  background-repeat:repeat, repeat, repeat, repeat, no-repeat;
-  background-attachment:fixed, fixed, fixed, fixed, fixed;
+    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,0.12) 3px 4px);
+  background-size:100% 100%, 28px 28px, 28px 28px, 100% 4px;
+  background-position:0 0, 0 0, 0 0, 0 0;
+  background-repeat:repeat, repeat, repeat, repeat;
 }
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -186,7 +185,7 @@ h1,h2,h3,p{margin:0}
 .zone-name span{display:block;font-size:clamp(9px, .52vw, 18px);font-weight:400;color:var(--prts-text-2);margin-top:1px}
 .zone-count{font-size:clamp(10px, .6vw, 20px);font-family:var(--ak-font-mono);color:var(--prts-text-2);white-space:nowrap}
 .zone-btn.is-active .zone-count{color:var(--prts-orange-hi)}
-.bar{position:relative;height:clamp(3px, .22vw, 6px);background:rgba(142,163,173,0.16);margin-top:clamp(5px, .35vw, 12px);overflow:hidden}
+.bar{position:relative;display:block;height:clamp(3px, .22vw, 6px);background:rgba(142,163,173,0.16);margin-top:clamp(5px, .35vw, 12px);overflow:hidden}
 .bar > i{display:block;height:100%;background:var(--prts-orange)}
 .zone-btn.is-active .bar > i{background:var(--prts-orange-hi)}
 .side-info{font-size:clamp(11px, .66vw, 22px);color:var(--prts-text-2);display:grid;gap:clamp(4px, .28vw, 10px)}
@@ -202,7 +201,7 @@ h1,h2,h3,p{margin:0}
 .stack--right .panel:last-child .panel-body{justify-content:flex-start}
 .panel{position:relative;background:var(--prts-panel);border:1px solid var(--prts-frame);clip-path:polygon(var(--prts-cut) 0,100% 0,100% calc(100% - var(--prts-cut)),calc(100% - var(--prts-cut)) 100%,0 100%,0 var(--prts-cut));min-width:0;display:flex;flex-direction:column;transition:border-color var(--ak-dur-fast) var(--ak-ease-snap)}
 .panel:hover{border-color:var(--prts-frame-hi)}
-.panel--glass{background:color-mix(in srgb, var(--ak-prts-bg-800) 36%, transparent);background-image:linear-gradient(rgba(142,163,173,.09) 1px, transparent 1px),linear-gradient(90deg, rgba(142,163,173,.09) 1px, transparent 1px);background-size:clamp(26px, 2.1vw, 52px) clamp(26px, 2.1vw, 52px)}
+.panel--glass{background:color-mix(in srgb, var(--ak-prts-bg-800) 22%, transparent);background-image:linear-gradient(rgba(142,163,173,.09) 1px, transparent 1px),linear-gradient(90deg, rgba(142,163,173,.09) 1px, transparent 1px);background-size:clamp(26px, 2.1vw, 52px) clamp(26px, 2.1vw, 52px)}
 .panel--glass .panel-body{position:relative}
 .blueprint-tag{position:absolute;font-family:var(--ak-font-mono);font-size:clamp(8px,.44vw,15px);letter-spacing:.14em;color:var(--prts-text-2);opacity:.22;pointer-events:none;user-select:none;white-space:nowrap;z-index:0}
 .blueprint-tag.bt-a{left:clamp(16px,1.1vw,40px);top:clamp(4px,.35vw,12px)}
@@ -427,8 +426,21 @@ td .cell-code{font-family:var(--ak-font-mono);font-size:clamp(11px, .62vw, 22px)
 .toast .ico{width:clamp(14px, .8vw, 26px);height:clamp(14px, .8vw, 26px);color:var(--prts-green)}
 /* ===== ambience off ===== */
 body.ambient-off::before{display:none}
-body.ambient-off{background-image:linear-gradient(rgba(11,15,18,0.36), rgba(11,15,18,0.54)), url("rhodes-warehouse-bg.jpg");background-size:100% 100%, cover;background-position:0 0, center center;background-repeat:repeat, no-repeat;background-attachment:fixed, fixed}
 body.ambient-off .task .bar > i::after{box-shadow:none;opacity:0.6}
+/* ===== 场景环境底图（B 模式 · ../bg/罗德岛/rhodes-command-center.webp；仅「库位占用」半透面板透出场景） ===== */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-color:var(--ak-prts-bg-900)}
+.ak-bg__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.9}
+.ak-bg__mask{position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.12) 3px 4px),
+    linear-gradient(180deg,rgba(11,15,18,.56) 0%,rgba(11,15,18,.64) 40%,rgba(11,15,18,.72) 100%)}
+.evidence{margin-top:clamp(6px,.5vw,12px);font-family:var(--ak-font-mono);font-size:clamp(8px,.46vw,14px);letter-spacing:.06em;color:var(--prts-text-2);line-height:1.5}
+body.ambient-off .ak-bg__img{display:none}
+body.ambient-off .ak-bg__mask{background-image:none;background-color:var(--ak-prts-bg-900)}
+@media (max-width:720px){
+  .ak-bg__img{opacity:.3;object-position:center 34%}
+  .ak-bg__mask{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.12) 3px 4px),linear-gradient(180deg,rgba(11,15,18,.86) 0%,rgba(11,15,18,.88) 50%,rgba(11,15,18,.9) 100%)}
+}
 /* ===== responsive ===== */
 /* ===== PRTS rack-scan loading overlay (independent from Rhine Lab boot) ===== */
 .boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:clamp(12px,1.1vw,26px);padding:clamp(18px,1.8vw,46px) clamp(20px,2.2vw,56px);color:var(--prts-text);background-color:var(--ak-prts-bg-900);background-image:radial-gradient(1200px 600px at 78% 18%, rgba(242,162,58,0.10), transparent 62%),radial-gradient(900px 500px at 12% 86%, rgba(120,212,141,0.08), transparent 60%),linear-gradient(180deg, var(--ak-prts-bg-900), var(--ak-prts-bg-800));overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path 380ms var(--ak-ease-snap),opacity 180ms linear 250ms}
@@ -570,7 +582,12 @@ body.ambient-off .st-dot,body.ambient-off .boot-dot{animation:none}
 </style>
 </head>
 
-<body data-ak-faction="rhodes-island">
+<body class="ak-ui" data-ak-faction="rhodes-island">
+<!-- 场景环境底图：整页低对比（z-index:0，不拦截指针，不遮挡加载 / 抽屉 / 弹窗 / 顶栏） -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../bg/罗德岛/rhodes-command-center.webp" alt="" decoding="async">
+  <div class="ak-bg__mask"></div>
+</div>
 <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="PRTS 仓储库位扫描序列">
   <div class="boot-top">
     <span class="boot-brand">RHODES ISLAND <i>//</i> PRTS TERMINAL</span>
@@ -598,7 +615,7 @@ body.ambient-off .st-dot,body.ambient-off .boot-dot{animation:none}
   </div>
 </div>
 <noscript><style>.boot{display:none!important}</style></noscript>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
@@ -846,6 +863,7 @@ body.ambient-off .st-dot,body.ambient-off .boot-dot{animation:none}
       </div>
     </div>
   </div>
+  <p class="evidence">证据标注：配色与组件依据罗德岛实机 UI 截图实测（实机 UI 实测）；动效时长为推断值；页面数据为演示数据。</p>
 </main>
 
 <div class="drawer-scrim" id="drawerScrim"></div>

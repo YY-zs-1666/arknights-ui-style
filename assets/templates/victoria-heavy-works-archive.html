@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>伦蒂尼姆联合重工 · 企业档案 | LUHW ARCHIVE</title>
 <meta name="description" content="维多利亚重工企业档案：伦蒂尼姆联合重工（Londinium United Heavy Works）企业沿革、产品谱系、厂区与线路、技术参数。演示页面，非官方设定。">
+<link rel="preload" as="image" href="../bg/维多利亚/victoria-04-academy-library.webp">
 <style>
 /* ============================================================
    维多利亚 · 伦蒂尼姆联合重工 · 企业档案（内容页 / reading-detail）
@@ -62,10 +63,18 @@ body{
     radial-gradient(ellipse 70% 45% at 18% 0%,rgba(166,128,58,.1),transparent 60%),
     linear-gradient(90deg,rgba(241,236,224,.028) 1px,transparent 1px),
     linear-gradient(rgba(241,236,224,.022) 1px,transparent 1px);
-  background-size:auto,64px 64px,64px 64px;background-attachment:fixed;
+  background-size:auto,64px 64px,64px 64px;
   font-family:var(--ak-font-sans);font-size:15px;line-height:1.65;letter-spacing:.01em;overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
+/* ---------- 背景图层：学院藏书室（整页低对比环境底图 · 深色遮罩配反白字） ---------- */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+.ak-bg__mask{position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(26,24,21,.12) 0%,rgba(26,24,21,.42) 22%,rgba(26,24,21,.84) 46%,rgba(26,24,21,.92) 74%,rgba(26,24,21,.95) 100%),
+    linear-gradient(90deg,rgba(26,24,21,.95) 0%,rgba(26,24,21,.92) 38%,rgba(26,24,21,.55) 68%,rgba(26,24,21,.12) 100%)}
+.ak-page{position:relative;z-index:1}
 button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
 button{cursor:pointer}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
@@ -194,7 +203,7 @@ body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;anima
 @keyframes akEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- 首屏 ---------- */
-.hero{position:relative;max-width:1440px;margin:0 auto;padding:calc(var(--nav-h) + clamp(36px,6vw,84px)) var(--pad) clamp(32px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:calc(var(--nav-h) + clamp(36px,6vw,84px)) var(--pad) clamp(32px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hero-ghost{position:absolute;right:clamp(8px,3vw,48px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(90px,13vw,220px);line-height:1;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(241,236,224,.07);pointer-events:none;user-select:none;z-index:0}
 .hero-copy{position:relative;z-index:1;min-width:0}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.18em;color:var(--brass-hi);text-transform:uppercase}
@@ -216,7 +225,7 @@ body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;anima
 .emblem-cap b{color:var(--brass-hi);font-weight:600}
 
 /* ---------- 主体：左目录 + 内容 ---------- */
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1440px;margin:0 auto;padding:0 var(--pad) clamp(56px,7vw,96px)}
+.layout{position:relative;z-index:1;display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1440px;margin:0 auto;padding:0 var(--pad) clamp(56px,7vw,96px)}
 .side{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start;display:flex;flex-direction:column;gap:20px}
 .side-title{font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
 .side-nav{display:flex;flex-direction:column}
@@ -376,7 +385,7 @@ body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;anima
 .dlg-loading{display:inline-flex;align-items:center;gap:8px;font-family:var(--ak-font-mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
 
 /* ---------- 页脚 ---------- */
-.foot{border-top:1px solid var(--line-soft);padding:26px var(--pad) 34px}
+.foot{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding:26px var(--pad) 34px}
 .foot-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--ak-font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
 .foot-in b{color:var(--brass-hi);font-weight:600}
 
@@ -438,6 +447,12 @@ body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;anima
   .seg button{min-height:42px}
 }
 
+/* ---------- 窄屏背景减弱 ---------- */
+@media (max-width:720px){
+  .ak-bg__img{opacity:.28}
+  .ak-bg__mask{background:linear-gradient(180deg,rgba(26,24,21,.9) 0%,rgba(26,24,21,.94) 40%,rgba(26,24,21,.97) 100%)}
+}
+
 /* ---------- 减少动态效果 ---------- */
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -450,6 +465,12 @@ body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;anima
 <noscript><style>.boot{display:none!important}</style></noscript>
 </head>
 <body class="ak-ui ak-ui--dark" data-ak-faction="victoria" id="top">
+
+<!-- ================= 背景图：学院藏书室（整页低对比环境底图 · z-index:0） ================= -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../bg/维多利亚/victoria-04-academy-library.webp" alt="" fetchpriority="high">
+  <div class="ak-bg__mask"></div>
+</div>
 
 <!-- ================= 加载动画：齿轮咬合 · 压力表 · 光圈收束 ================= -->
 <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="档案加载">
@@ -1089,10 +1110,11 @@ body.is-enter .enter-item{animation:akEnter 280ms var(--ak-ease-soft) both;anima
   function buildGaugeTicks() {
     var g = $('#gaugeTicks');
     if (!g) return;
+    var svgNS = g.namespaceURI;
     for (var i = 0; i <= 8; i++) {
       var a = (180 + i * 22.5) * Math.PI / 180;
       var r1 = i % 2 === 0 ? 58 : 63, r2 = 72;
-      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      var line = document.createElementNS(svgNS, 'line');
       line.setAttribute('x1', (100 + Math.cos(a) * r1).toFixed(1));
       line.setAttribute('y1', (100 + Math.sin(a) * r1).toFixed(1));
       line.setAttribute('x2', (100 + Math.cos(a) * r2).toFixed(1));

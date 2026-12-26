@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="../bg/谢拉格/kjerag-02-mountain-railway.webp">
 <title>霜脊 KJ-04 · 极地遥测观测站 | 雪线仪器 · 谢拉格高寒观测</title>
 <meta name="description" content="雪线仪器 · 谢拉格高寒观测：霜脊 KJ-04 极地遥测观测站——-52 °C 冷启动、±2.5 cm 定位精度、180 天续航、卫星遥测链路与 2–8 °C 冷链样本舱。">
 <style>
@@ -190,7 +191,7 @@ em{font-style:normal;color:var(--accent)}
 .stage-tag--c{left:7%;bottom:17%}
 .stage-stamp{position:absolute;right:clamp(6px,.6vw,14px);bottom:clamp(28px,3vw,52px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 7px;border:2px solid var(--accent-strong);color:var(--accent-strong);font-family:var(--ak-font-serif);font-weight:800;font-size:clamp(10px,.72vw,16px);line-height:1.15;letter-spacing:.1em;writing-mode:vertical-rl;background:rgba(250,248,243,.6);pointer-events:none}
 /* ================= 通用分区 ================= */
-.sec{position:relative;padding:clamp(56px,7.4vw,128px) 0;scroll-margin-top:var(--nav-h)}
+.sec{position:relative;padding:clamp(56px,7.4vw,128px) 0;scroll-margin-top:var(--nav-h);background-color:var(--bg)}
 .hero{scroll-margin-top:var(--nav-h)}
 .sec-head{margin-bottom:clamp(24px,3vw,56px)}
 .sec-head .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ak-font-mono);font-size:clamp(9px,.58vw,14px);letter-spacing:.18em;color:var(--accent-strong);text-transform:uppercase}
@@ -438,6 +439,15 @@ body.is-solo .foot{display:none!important}
 .ak-rows.is-stagger>*{animation:akCome var(--ak-dur-row,320ms) var(--ak-ease-snap) both;animation-delay:calc(var(--i,0) * var(--ak-dur-row-step,38ms))}
 @keyframes akCome{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 -2% 0 0)}}
 
+/* ================= 背景层：山地铁路（首屏环境图 · 浅色遮罩配深字 · z-index:0 · 不拦截交互） ================= */
+.ak-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.ak-bg__img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.ak-bg__mask{position:absolute;inset:0;background:linear-gradient(94deg,rgba(239,236,230,.97) 0%,rgba(239,236,230,.94) 44%,rgba(239,236,230,.66) 68%,rgba(239,236,230,.3) 100%)}
+main,.foot{position:relative;z-index:1}
+/* 产品设定图压成实底图版：右侧上下留出可见场景，图上小字不压在照片上 */
+.hero-stage{align-self:center;height:clamp(300px,50vh,540px);min-height:0;overflow:hidden;background:var(--paper);border:1px solid var(--line-2);box-shadow:var(--ak-shadow-hard)}
+@media (max-width:720px){.ak-bg__img{display:none}.ak-bg__mask{background:var(--bg)}}
+
 /* ================= 响应式 ================= */
 @media (max-width:1100px){
   .top-nav{display:none}
@@ -492,7 +502,13 @@ body.is-solo .foot{display:none!important}
 }
 </style>
 </head>
-<body data-ak-faction="kjerag">
+<body class="ak-ui" data-ak-faction="kjerag">
+
+<!-- ================= 背景层：山地铁路（首屏环境图 · z-index:0 · 装饰性，不拦截交互） ================= -->
+<div class="ak-bg" aria-hidden="true">
+  <img class="ak-bg__img" src="../bg/谢拉格/kjerag-02-mountain-railway.webp" alt="" decoding="async" fetchpriority="high">
+  <div class="ak-bg__mask"></div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
