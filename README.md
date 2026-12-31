@@ -22,7 +22,7 @@
 
 给 AI Agent 用的 UI 设计 / 开发 Skill：按**行业**路由到《明日方舟》阵营皮肤，用 token 驱动的 CSS 输出**灰阶工业底 + 医疗青蓝功能色 + 直角几何 + 中英双层排版 + 高信息密度**的完整可运行界面（官网首页、档案详情页、产品落地页、控制台 / 数据看板、画廊展演等）。
 
-Skill 内含：主规范 `SKILL.md`、16 篇细则文档（`references/00–15`）、三层 token 与 23 个阵营皮肤、`.ak-*` 组件库、48 枚线性图标、动效套件、8 个成品模板页、50 页示例页、58 张背景图素材库，以及 3 个可执行的校验脚本。
+Skill 内含：主规范 `SKILL.md`、17 篇细则文档（`references/00–16`）、三层 token 与 23 个阵营皮肤、`.ak-*` 组件库、48 枚线性图标、动效套件、8 个成品模板页、50 页示例页、58 张背景图素材库，以及 3 个可执行的校验脚本。
 
 > 本 Skill 使用 [Trae](https://www.trae.ai/) 制作（AI 辅助设计与开发）。
 >
@@ -31,11 +31,11 @@ Skill 内含：主规范 `SKILL.md`、16 篇细则文档（`references/00–15`�
 ### 特性
 
 - **行业 → 阵营路由**：医疗/生物科技 → 莱茵生命，仓储物流/后台终端 → 罗德岛，快递/电商 → 企鹅物流，科技/金融 → 哥伦比亚，安保/军工 → 黑钢国际，重工/制造 → 维多利亚……共 23 个阵营，附行业画像、术语表与证据标注规范。
-- **先确认后动工**：第 0 步行业路由 → 9 项激活提问（页面类型 / 风格强度 / 核心内容 / 视口 / 主操作 / 品牌禁区 / 状态与数据 / 交付物 / 背景图）→「设计约定确认表」→ 用户确认后才开始制作。
+- **先确认后动工**：第 0 步行业路由 → 固定 9 项激活提问（页面类型 / 风格强度 / 核心内容 / 视口 / 主操作 / 品牌禁区 / 状态与数据 / 交付物 / 背景图）+ 每次根据客户背景动态生成的至少 10 个追问（不计入固定 9 项）→「设计约定确认表」→ 用户确认后才开始制作。
 - **阵营美术路线**：依据《明日方舟》各阵营「特别映像」PV 抽帧与实机 UI 实测配色定义皮肤 token（底色、纸色、墨色、强调色、展示字体），配合 80/12/5 配色、直角几何、中英双层排版与高信息密度；23 篇阵营美术设计语言全文档案随仓库提供（`references/15-faction-art-notes.md`）。
 - **完整设计资产**：三层 token（`assets/tokens.css`）+ 23 阵营皮肤（`assets/factions.css`）+ `.ak-*` 组件库 + 48 枚 SVG 图标 + `window.AKMotion` 动效套件。
 - **8 个成品模板**：控制台 / 叙事官网 / 博物馆 / 档案馆 / 产品落地页 / 企业档案，单文件可运行，含原创示意图。
-- **背景图三选一**：不要背景图（默认）/ 使用已有素材库 / 生成新图，内置 10 个阵营 58 张 16:9 原创 AI 场景图。
+- **背景图三选一**：使用已有素材库（默认，默认画面必有背景图）/ 生成新图 / 不要背景图，内置 10 个阵营 58 张 16:9 原创 AI 场景图。
 - **两遍校验闭环**：风格 lint + 控制台流体适配转换与无头浏览器验收 + 错题本复检。
 
 ### 效果预览
@@ -69,8 +69,8 @@ Skill 内含：主规范 `SKILL.md`、16 篇细则文档（`references/00–15`�
 
 ```text
 arknights-ui-style/
-├─ SKILL.md                  主规范：第 0 步行业路由 → 9 项激活提问 → 确认表 → 工作流 9 步
-├─ references/               细则文档（00–15，共 16 篇）
+├─ SKILL.md                  主规范：第 0 步行业路由 → 固定 9 项 + 客户背景 ≥10 问 → 确认表 → 工作流 9 步
+├─ references/               细则文档（00–16，共 17 篇）
 │  ├─ 00-industry-routing.md     行业 → 阵营路由、23 阵营画像、术语表、证据标注
 │  ├─ 01-tokens.md               实测配色与三层 token
 │  ├─ 02-components.md           组件规格与状态矩阵
@@ -79,12 +79,13 @@ arknights-ui-style/
 │  ├─ 05-typography-voice.md     中英双层排版与文案语气
 │  ├─ 06-motion.md               动效与加载动画规范
 │  ├─ 07-do-dont.md / 08-quality-checklist.md / 09-slop-audit.md
-│  ├─ 10-intake-questions.md     9 项激活提问与确认表
+│  ├─ 10-intake-questions.md     固定 9 项 + 客户背景 ≥10 问与确认表
 │  ├─ 11-templates.md            行业模板登记表与复现配方（含「控制台类型总纲」）
 │  ├─ 12-mistake-log.md          错题本（30 条规则 + 60 秒速查）
 │  ├─ 13-background-images.md    背景图规范（三选一）
 │  ├─ 14-fluid-console.md        控制台流体适配（1K / 2K / 4K 统一缩放、两挡验收）
-│  └─ 15-faction-art-notes.md    23 个阵营美术设计语言档案（全文，约 180 KB）
+│  ├─ 15-faction-art-notes.md    23 个阵营美术设计语言档案（全文，约 180 KB）
+│  └─ 16-cross-industry-ui-notes.md  跨行业 UI 模式与动效参考（外部案例清洗版）
 ├─ assets/
 │  ├─ tokens.css / factions.css      三层 token 与 23 个阵营皮肤
 │  ├─ motion.css / motion.js         可复用动效套件（window.AKMotion）
@@ -121,7 +122,7 @@ git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.claude/skills/
 ### 使用流程
 
 1. **第 0 步 · 行业路由**：说明界面用在什么行业 → 自动路由到阵营（医疗 → 莱茵生命，仓储物流 → 罗德岛，重工 → 维多利亚……）
-2. **9 项激活提问**（顺序固定，见 `references/10-intake-questions.md`）：页面类型 → 风格（强度 A/B/C + 阵营 + 明暗）→ 核心内容 → 视口 → 主操作 → 品牌禁区 → 状态与数据 → 交付物 → 背景图
+2. **固定 9 项激活提问 + 客户背景 ≥10 问**（见 `references/10-intake-questions.md`）：先问固定 9 项（页面类型 → 风格（强度 A/B/C + 阵营 + 明暗）→ 核心内容 → 视口 → 主操作 → 品牌禁区 → 状态与数据 → 交付物 → 背景图），并每次根据客户背景动态追问至少 10 个问题（不计入固定 9 项，即使要求默认也必须问）
 3. **设计约定确认表**：整理全部选择发给用户，确认后才开始制作
 4. **制作 → 第一遍校验**：`style_lint.py` 0 issue + 质量清单 + 背景图检查（控制台另跑 `fluid_audit.py`）
 5. **第二遍复检**：对照 `references/12-mistake-log.md` 逐条核对并重跑第一遍检测
@@ -131,8 +132,8 @@ git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.claude/skills/
 
 | 选项 | 行为 |
 |---|---|
-| **A 不要背景图**（默认） | 纯色 / 纸感 / 几何纹理；页面不得出现任何图片背景 |
-| **B 使用已有背景图** | 从素材库 `assets/bg/<阵营中文名>/` 选图（可指定文件，或按页面主题推荐）；也可指定你自己的素材库目录 |
+| **A 不要背景图**（仅明确选择时） | 纯色 / 纸感 / 几何纹理；页面不得出现任何图片背景 |
+| **B 使用已有背景图**（默认） | 从素材库 `assets/bg/<阵营中文名>/` 按阵营与页面主题选图（可指定文件，或按页面主题推荐；素材库无合适图时按 C 生成）；也可指定你自己的素材库目录 |
 | **C 生成新背景图** | 按阵营与页面主题生成（行业场景 + 阵营主色 + 留白 + 无文字/水印/UI/人物，16:9），保存回 `assets/bg/<阵营中文名>/<key>-NN-<slug>.webp`，下次可复用 |
 
 素材库现状：10 个阵营共 58 张 16:9 webp（约 5.1MB）——阿戈尔 / 拉特兰 / 莱塔尼亚 / 维多利亚 / 乌萨斯 / 谢拉格 / 伊比利亚 / 罗德岛各 5 张，大炎 7 张，莱茵生命 11 张；命名 `<key>-NN-<slug>.webp`（如 `aegir-01-deepsea-station.webp`、`rhodes-02-logistics-bay.webp`），均无文字与水印。
@@ -173,7 +174,7 @@ python scripts/fluid_audit.py out.html --widths 1920,1440,2560,3840
 
 An AI-agent UI design & development skill that recreates the **Arknights** faction visual language in runnable HTML/CSS. It routes by **industry** to a faction skin and generates interfaces driven by design tokens: **industrial grayscale base + medical cyan-blue accent + square geometry + bilingual (CN/EN) typography + high information density**. Page types cover homepages, archive/detail pages, product landing pages, consoles/dashboards and galleries.
 
-The skill ships a main spec (`SKILL.md`), 16 reference documents (`references/00–15`), three-layer tokens with 23 faction skins, an `.ak-*` component library, 48 line icons, a motion kit, 8 production-ready templates, 50 demo pages, a 58-image background library, and 3 runnable audit scripts.
+The skill ships a main spec (`SKILL.md`), 17 reference documents (`references/00–16`), three-layer tokens with 23 faction skins, an `.ak-*` component library, 48 line icons, a motion kit, 8 production-ready templates, 50 demo pages, a 58-image background library, and 3 runnable audit scripts.
 
 > Built with [Trae](https://www.trae.ai/) (AI-assisted design and development).
 >
@@ -182,11 +183,11 @@ The skill ships a main spec (`SKILL.md`), 16 reference documents (`references/00
 ### Highlights
 
 - **Industry → faction routing**: healthcare/biotech → Rhine Lab, logistics/back-office → Rhodes Island, delivery/e-commerce → Penguin Logistics, tech/finance → Columbia, security/defense → Blacksteel, heavy industry → Victoria, and more — 23 factions with industry profiles, glossaries and evidence labels.
-- **Confirm before building**: Step 0 industry routing → 9 intake questions (page type / style strength / core content / viewport / primary action / brand constraints / states & data / deliverables / background) → a "design agreement confirmation table" → build only after the user confirms.
+- **Confirm before building**: Step 0 industry routing → 9 fixed intake questions (page type / style strength / core content / viewport / primary action / brand constraints / states & data / deliverables / background) + at least 10 tailored client-background questions asked every time (not counted in the fixed 9) → a "design agreement confirmation table" → build only after the user confirms.
 - **Faction art direction**: 23 faction skins derived from color sampling of Arknights "Special Video" (特别映像) PV frames and in-game UI screenshots (base, paper, ink, accent, display type), paired with an 80/12/5 color ratio, square geometry, bilingual typography and high information density; a full-text archive of 23 faction art-direction essays ships in `references/15-faction-art-notes.md`.
 - **Complete design assets**: three-layer tokens (`assets/tokens.css`) + 23 faction skins (`assets/factions.css`) + `.ak-*` component library + 48 SVG icons + `window.AKMotion` motion kit.
 - **8 finished templates**: console / narrative homepage / museum / archive / product landing page / corporate dossier — all single-file runnable with original illustrations.
-- **Backgrounds, three options**: none (default) / pick from the built-in library / generate a new one. The library contains 58 original 16:9 AI scene images across 10 factions.
+- **Backgrounds, three options**: pick from the built-in library (default) / generate a new one / none (only if explicitly chosen). The library contains 58 original 16:9 AI scene images across 10 factions.
 - **Two-pass verification loop**: style lint + fluid console conversion & headless-browser audit + mistake log re-check.
 
 ### Preview
@@ -220,8 +221,8 @@ The skill ships a main spec (`SKILL.md`), 16 reference documents (`references/00
 
 ```text
 arknights-ui-style/
-├─ SKILL.md                  Main spec: Step 0 industry routing → 9 intake questions → confirmation table → 9-step workflow
-├─ references/               16 reference docs (00–15)
+├─ SKILL.md                  Main spec: Step 0 industry routing → 9 fixed + ≥10 client-background questions → confirmation table → 9-step workflow
+├─ references/               17 reference docs (00–16)
 │  ├─ 00-industry-routing.md     Industry → faction routing, 23 profiles, glossary, evidence labels
 │  ├─ 01-tokens.md               Measured palettes and three-layer tokens
 │  ├─ 02-components.md           Component specs and state matrix
@@ -230,12 +231,13 @@ arknights-ui-style/
 │  ├─ 05-typography-voice.md     Bilingual typography and copy tone
 │  ├─ 06-motion.md               Motion and loading-animation guidelines
 │  ├─ 07-do-dont.md / 08-quality-checklist.md / 09-slop-audit.md
-│  ├─ 10-intake-questions.md     The 9 intake questions and confirmation table
+│  ├─ 10-intake-questions.md     9 fixed questions + ≥10 client-background questions and confirmation table
 │  ├─ 11-templates.md            Template registry and reproduction recipes (incl. console master spec)
 │  ├─ 12-mistake-log.md          Mistake log (30 rules + 60-second pre-delivery check)
 │  ├─ 13-background-images.md    Background rules (three options)
 │  ├─ 14-fluid-console.md        Fluid console scaling for 1K / 2K / 4K and two-tier acceptance
-│  └─ 15-faction-art-notes.md    23 faction art-direction essays (full text, ~180 KB)
+│  ├─ 15-faction-art-notes.md    23 faction art-direction essays (full text, ~180 KB)
+│  └─ 16-cross-industry-ui-notes.md  Cross-industry UI patterns & motion notes (cleaned external digest)
 ├─ assets/
 │  ├─ tokens.css / factions.css  Three-layer tokens and 23 faction skins
 │  ├─ motion.css / motion.js     Reusable motion kit (window.AKMotion)
@@ -272,7 +274,7 @@ git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.claude/skills/
 ### How it works
 
 1. **Step 0 · Industry routing**: describe the industry → routed to a faction (healthcare → Rhine Lab, logistics → Rhodes Island, heavy industry → Victoria…)
-2. **9 intake questions** (fixed order, see `references/10-intake-questions.md`): page type → style (strength A/B/C + faction + light/dark) → core content → viewport → primary action → brand constraints → states & data → deliverables → background
+2. **9 fixed intake questions + ≥10 client-background questions** (see `references/10-intake-questions.md`): page type → style (strength A/B/C + faction + light/dark) → core content → viewport → primary action → brand constraints → states & data → deliverables → background; plus at least 10 dynamically tailored client-background questions every call (not counted in the fixed 9, mandatory even when the user asks for defaults)
 3. **Design agreement confirmation table**: all choices summarized for the user; building starts only after explicit confirmation
 4. **Build → first pass**: `style_lint.py` 0 issues + quality checklist + background check (consoles also run `fluid_audit.py`)
 5. **Second pass**: walk through `references/12-mistake-log.md` item by item and re-run the first-pass audits
@@ -282,8 +284,8 @@ git clone https://github.com/YY-zs-1666/arknights-ui-style.git ~/.claude/skills/
 
 | Option | Behavior |
 |---|---|
-| **A No background** (default) | Solid color / paper feel / geometric texture only; no image background allowed |
-| **B Use an existing background** | Pick from `assets/bg/<faction Chinese name>/` (specify a file or let it recommend by page theme); a custom local library path is also accepted |
+| **A No background** (only if explicitly chosen) | Solid color / paper feel / geometric texture only; no image background allowed |
+| **B Use an existing background** (default) | Pick from `assets/bg/<faction Chinese name>/` by faction & page theme (specify a file or let it recommend; if the library has no suitable image, fall back to C); a custom local library path is also accepted |
 | **C Generate a new background** | Generate from the faction & page theme (industry scene + faction color + negative space + no text/watermark/UI/people, 16:9), saved back to `assets/bg/<faction Chinese name>/<key>-NN-<slug>.webp` for reuse |
 
 Current library: 58 16:9 webp images (~5.1 MB) across 10 factions — Aegir / Laterano / Leithanien / Victoria / Ursus / Kjerag / Iberia / Rhodes Island have 5 each, Yan has 7, Rhine Lab has 11; named `<key>-NN-<slug>.webp` (e.g. `aegir-01-deepsea-station.webp`, `rhodes-02-logistics-bay.webp`), all free of text and watermarks.
