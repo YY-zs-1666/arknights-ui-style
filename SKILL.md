@@ -94,6 +94,7 @@ description: Recreate UI in Arknights faction styles with token-driven CSS. Use 
 ## 五条铁律
 
 1. **直角系统**：`border-radius` 只能是 `0`、`50%`（道具圆底板/头像）、`var(--ak-radius-pill)`（角标/计数胶囊）。需要变化用 `clip-path` 切角，不用圆角。
+   - 例外：**移动端手机屏与 App 组件（`.ak-phone` 作用域）** 启用「移动端视觉层」：去描边、圆角阶梯（卡片/面板 16px、控件 12px、胶囊 999px、底栏 24px、手机框 30px）、柔投影、6 种底栏变体，见 `references/17-mobile-app-layouts.md` 第 4 节与 `arknights-components.css` 的 Mobile App Visual Layer 段；网页 / 桌面 / 控制台 / 大屏不适用。
 2. **80 / 12 / 5 配色**：中性灰/纸白/墨黑 ≥ 80%，强调色 ≈ 12%，信号色（红/金/绿/橙/紫）≤ 5%。
 3. **强调色只给状态**：`--ak-accent` 只用于选中态、主按钮、进度条、可操作提示；不做装饰大色块。
 4. **中英双层**：中文粗标题 + 10px 宽字距全大写英文微标签；40px+ 大标题/大读数与 10–12px 注释形成字号跨度。
@@ -128,6 +129,8 @@ description: Recreate UI in Arknights faction styles with token-driven CSS. Use 
 ## 输出约定
 
 - 单文件 HTML 或独立 CSS；相对引用 `assets/tokens.css`、`assets/factions.css`、`assets/components/arknights-components.css`，或把 token 变量内联复制进 `<style>`。
+- 需要标准控件时优先复用 `assets/components/arknights-components.css` 的 `.ak-*` 类与 `references/02-components.md` 的结构规格，不要另造类名或重复实现；数据展示 / 反馈叠加 / 布局导航等扩展组件可直接拷贝 `assets/components/showcase.html` 中对应结构。
+- 移动 App / App 式信息流 / 商品详情 / 预约 / 对话 / 数据仪表骨架：用 `.ak-*` 移动组件 + `arknights-components.css` 的「Mobile App Visual Layer（`.ak-phone` 作用域）」：去描边、圆角阶梯、柔投影、图标底栏（6 种变体），按 `references/17-mobile-app-layouts.md` 的组件清单、布局模式（L1–L7）与第 4 节选型；完整 33 屏示例见 `assets/components/mobile-screens.html`；**参考图的渐变、毛玻璃、粉彩、3D 插画仍禁止带入**。
 - 不引用外链图片/字体；字体用 token 里的系统/开源近似栈。
 - 背景图：默认 B 使用已有背景图（默认必须有背景图；仅当用户在提问第 9 项明确选 A 时才不加），按 `references/13-background-images.md` 执行——素材库在 skill 内 `assets/bg/<阵营中文名>/`（用户可指定自己的素材库目录覆盖），选中的图复制到输出 HTML 同目录（或 `assets/`）后用本地相对路径引用（不写绝对路径、不 base64 内联大图）；图上叠遮罩保证文字可读，不改阵营主色与 80/12/5 配色；交付说明写明背景图模式与来源。
 - 文案用目标行业术语 + 英文微标签；英文微标签是中文标题的直译，不用风格词；本 skill 内部术语（眉标、圆底板、切角、token 名）不进界面；冷静克制的终端语气，不用 emoji 和营销感叹号。
@@ -143,7 +146,8 @@ description: Recreate UI in Arknights faction styles with token-driven CSS. Use 
 |---|---|
 | `references/00-industry-routing.md` | **行业→阵营路由协议、23 阵营行业画像、皮肤套用方法、行业术语表、证据标注规范** |
 | `references/01-tokens.md` | 实测配色、三层 token、字号、间距、纹理、面积配比 |
-| `references/02-components.md` | 12 类组件规格 + 状态矩阵 + 新部件推导 6 步 |
+| `references/02-components.md` | 12 类基础组件 + 21 项扩展组件（数据展示 / 反馈叠加 / 布局导航）规格 + 状态矩阵 + 新部件推导 6 步 |
+| `references/17-mobile-app-layouts.md` | **移动 App 组件与布局（移动端视觉层）**：从 33 张参考图只提取组件类型与布局；六类组件清单与类名映射、七种布局模式 L1–L7、第 4 节移动端视觉层（去描边 + 圆角阶梯 + 柔投影 + 图标底栏 6 变体）、状态与触控尺度、禁止带入的参考风格 |
 | `references/03-layout.md` | 页面类型三分 + 0.1 节细分类型登记表（官网首页展示页 `showcase-home` / 落地页 `showcase-landing` / 后端管理后台 `admin-console` 已落地）、三段式骨架、主界面卡片矩阵、内容区模式、响应式、第 8 节主卡 + 辅助浮卡叙事布局 |
 | `references/04-iconography.md` | 几何母题、图标画法、色彩编码、15 类图标、SVG 模板 |
 | `references/05-typography-voice.md` | 字体层级、中英标签表、档案式排版、文案语气、术语隔离 |
@@ -169,10 +173,11 @@ description: Recreate UI in Arknights faction styles with token-driven CSS. Use 
 | `assets/templates/ursus-steel-chronicle-archive.html` | **乌萨斯北境钢铁纪年档案模板**（乌萨斯 `ursus` 阵营 · 政务宣传/国企/国防/黑白档案纪录片，浅色炭黑 + 钢灰 + 警示红 + 粗黑无衬线；单文件无外链、无 WebGL；内容页 / 档案详情 `reading-detail`：顶栏 + 档案封面（胶片盘五角星徽记 SVG + 4 项乱码读数）+ 左目录 sticky + 档案概况著录表与横向沿革 + 影像目录（检索 / 类别 / 公开状态分段 / 列表逐行亮起 / 圆形扩散 / 详情弹窗 / 限制公开错误重试 / 空态）+ 深色检片台 6 画格 SVG 切换 + 技术参数表与公开状态卡 + 政务公开说明与调阅申请表单回执；独立「胶片走带 · 逐格检片 · 上下片门闭合」加载动画；完整应用 `AKMotion` 动效套件；测试参数 `?skipintro` / `?solo=<分区id>` / `?bootstill`） |
 | `assets/tokens.css` | 罗德岛基础三层 token + `--ak-prts-*` PRTS 工业终端调色板（直接引用或复制） |
 | `assets/factions.css` | 23 个阵营的 `[data-ak-faction]` 语义 token 覆盖块 |
-| `assets/components/arknights-components.css` | `.ak-*` 参考组件实现 |
+| `assets/components/arknights-components.css` | `.ak-*` 组件库实现（基础组件 + KPI/表格/图表/时间线/Toast/骨架/抽屉/侧栏/步骤条等扩展组件，以及 `.ak-phone` / `.ak-product` / `.ak-mediacard` / `.ak-deck` / `.ak-chat` / `.ak-datestrip` / `.ak-timeslots` / `.ak-stepper` / `.ak-search` / `.ak-banner` / `.ak-heat` / `.ak-wave` / `.ak-fab` / `.ak-stickybar` 等移动组件；末尾 Mobile App Visual Layer 段：`.ak-phone` 作用域的去描边、圆角阶梯、柔投影与 `.ak-tabbar--pill/--orbit/--flush/--dark/--dock/--dot` 六种底栏变体） |
 | `assets/motion.css` | **可复用动效套件样式**：`.ak-mk-btn` 马克笔按钮、`.ak-mk` 标题阅读高亮、`.ak-scramble`、`.ak-reveal-in` 圆形扩散、`.ak-toast`、`.ak-dialog`、`.ak-notice`、`.ak-rows` 悬停/逐行亮起、`.ak-tab-expand`，含 reduced-motion |
 | `assets/motion.js` | **可复用动效脚本 `window.AKMotion`**：`scramble / scrambleAll / reveal / toast / openDialog / closeDialog / markReading`（含 rAF 兜底与 reduced-motion 直通） |
-| `assets/components/showcase.html` | 组件总览页，可对照渲染效果 |
+| `assets/components/showcase.html` | 组件总览页（含扩展组件 + 移动 App 方舟化组件三个手机画框），可直接复制 HTML 结构与对照渲染效果 |
+| `assets/components/mobile-screens.html` | **33 屏移动 App 组件画廊（v1.3 定稿）**：每张参考图对应一屏，逐屏套用 9 个阵营皮肤、`assets/bg/` 实景纹理与移动端视觉层；含 6 种图标底栏变体（按屏分配），可直接复制任一屏结构 |
 | `assets/icons/` | 48 枚内置常用 UI 图标（SVG + sprite + `preview.html` + `icons.css`） |
 | `examples/` | **50 页示例成品**（5 种页面类型 × 10 个阵营，`examples/index.html` 为矩阵索引）：`01-官网首页/` `02-档案详情页/` `03-产品落地页/` `04-控制台/` `05-画廊展演/`，每类按 `<阵营 key>.html` 命名；**仅作骨架、信息密度与视觉手法参考**，不照抄文案与数据；控制台 10 页已做流体适配 |
 

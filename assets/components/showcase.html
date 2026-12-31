@@ -293,6 +293,675 @@
         <div class="mock-archive__field"><span>FIELD NOTES / 02</span><span class="ak-num">IMAGE INDEX 01</span></div>
       </div>
     </div>
+
+
+  <!-- ============ Extended: Data display ============ -->
+
+  <!-- KPI 卡 -->
+  <div class="sec">
+    <h2 class="sec__title">KPI 指标卡 <small>KPI / Stat Cards</small></h2>
+    <div class="ak-grid ak-grid--4">
+      <div class="ak-kpi">
+        <div class="ak-kpi__head">
+          <span class="ak-kpi__label">今日入库</span>
+          <span class="ak-kpi__en">Inbound</span>
+        </div>
+        <div class="ak-kpi__value">1,284<span class="ak-kpi__unit">件</span></div>
+        <span class="ak-kpi__delta ak-kpi__delta--up">▲ 12.4%</span>
+        <span class="ak-kpi__foot">较昨日同期</span>
+      </div>
+      <div class="ak-kpi ak-kpi--success">
+        <div class="ak-kpi__head">
+          <span class="ak-kpi__label">库存周转</span>
+          <span class="ak-kpi__en">Turnover</span>
+        </div>
+        <div class="ak-kpi__value">87.2<span class="ak-kpi__unit">%</span></div>
+        <span class="ak-kpi__delta ak-kpi__delta--up">▲ 3.1%</span>
+        <span class="ak-kpi__foot">近 7 日滚动</span>
+      </div>
+      <div class="ak-kpi ak-kpi--warning">
+        <div class="ak-kpi__head">
+          <span class="ak-kpi__label">待处理告警</span>
+          <span class="ak-kpi__en">Alerts</span>
+        </div>
+        <div class="ak-kpi__value">06<span class="ak-kpi__unit">条</span></div>
+        <span class="ak-kpi__delta ak-kpi__delta--down">▼ 2 条</span>
+        <span class="ak-kpi__foot">其中 2 条需人工确认</span>
+      </div>
+      <div class="ak-kpi ak-kpi--dark">
+        <div class="ak-kpi__head">
+          <span class="ak-kpi__label">库位占用</span>
+          <span class="ak-kpi__en">Occupancy</span>
+        </div>
+        <div class="ak-kpi__value">74.6<span class="ak-kpi__unit">%</span></div>
+        <span class="ak-kpi__delta ak-kpi__delta--flat">— 0.0%</span>
+        <span class="ak-kpi__foot">共 2,048 个库位</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 数据表格 -->
+  <div class="sec">
+    <h2 class="sec__title">数据表格 · 键值列表 <small>Data Table / Description List</small></h2>
+    <div class="ak-grid ak-grid--2" style="align-items: start">
+      <div class="ak-table-wrap">
+        <table class="ak-table">
+          <thead>
+            <tr>
+              <th>库位编号</th>
+              <th>物料</th>
+              <th>状态</th>
+              <th class="is-num">数量</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ak-num">A-01-07</td>
+              <td>聚酸酯组</td>
+              <td><span class="ak-chip ak-chip--success">正常</span></td>
+              <td class="is-num">1,096</td>
+            </tr>
+            <tr class="is-selected">
+              <td class="ak-num">A-01-08</td>
+              <td>高级作战记录</td>
+              <td><span class="ak-chip ak-chip--warning">待检</span></td>
+              <td class="is-num">7</td>
+            </tr>
+            <tr>
+              <td class="ak-num">B-03-12</td>
+              <td>至纯源石</td>
+              <td><span class="ak-chip ak-chip--danger">缺货</span></td>
+              <td class="is-num">0</td>
+            </tr>
+            <tr>
+              <td class="ak-num">B-03-13</td>
+              <td>合成玉</td>
+              <td><span class="ak-chip ak-chip--neutral">冻结</span></td>
+              <td class="is-num">441</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <dl class="ak-desc">
+          <div class="ak-desc__row"><dt>Archive No.</dt><dd>RL-2026-0031</dd></div>
+          <div class="ak-desc__row"><dt>负责人</dt><dd>生态科 · 03 组</dd></div>
+          <div class="ak-desc__row"><dt>采样日期</dt><dd class="ak-num">2026-12-31</dd></div>
+          <div class="ak-desc__row"><dt>状态</dt><dd><span class="ak-chip">已归档</span></dd></div>
+        </dl>
+        <div class="ak-table-wrap ak-table-wrap--dark">
+          <table class="ak-table ak-table--compact">
+            <thead>
+              <tr><th>终端</th><th>在线</th><th class="is-num">负载</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>PRTS-01</td><td><span class="ak-chip ak-chip--success">ONLINE</span></td><td class="is-num">42%</td></tr>
+              <tr><td>PRTS-02</td><td><span class="ak-chip ak-chip--warning">SYNC</span></td><td class="is-num">78%</td></tr>
+              <tr><td>PRTS-03</td><td><span class="ak-chip ak-chip--danger">OFFLINE</span></td><td class="is-num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图表与时间线 -->
+  <div class="sec">
+    <h2 class="sec__title">柱状图 · 环形进度 · 时间线 <small>Bars / Ring / Timeline</small></h2>
+    <div class="ak-grid ak-grid--2" style="align-items: start">
+      <div class="ak-panel">
+        <div class="ak-panel__head"><span>近 7 日吞吐</span><span class="ak-micro" style="color: var(--ak-text-inverse-muted)">Throughput</span></div>
+        <div class="ak-panel__body stack">
+          <div class="ak-bars" role="img" aria-label="近 7 日吞吐柱状图">
+            <div class="ak-bars__col"><span class="ak-bars__fill" style="height: 42%"></span><span class="ak-bars__label">一</span></div>
+            <div class="ak-bars__col"><span class="ak-bars__fill" style="height: 64%"></span><span class="ak-bars__label">二</span></div>
+            <div class="ak-bars__col"><span class="ak-bars__fill ak-bars__fill--success" style="height: 88%"></span><span class="ak-bars__label">三</span></div>
+            <div class="ak-bars__col"><span class="ak-bars__fill" style="height: 55%"></span><span class="ak-bars__label">四</span></div>
+            <div class="ak-bars__col"><span class="ak-bars__fill ak-bars__fill--warning" style="height: 73%"></span><span class="ak-bars__label">五</span></div>
+            <div class="ak-bars__col"><span class="ak-bars__fill ak-bars__fill--danger" style="height: 31%"></span><span class="ak-bars__label">六</span></div>
+            <div class="ak-bars__col"><span class="ak-bars__fill ak-bars__fill--muted" style="height: 18%"></span><span class="ak-bars__label">日</span></div>
+          </div>
+          <div class="row-flex">
+            <div style="text-align: center"><div class="ak-ring" style="--ak-ring-value: 74"><span class="ak-ring__value">74%</span></div><div class="ak-ring__label">库位占用</div></div>
+            <div style="text-align: center"><div class="ak-ring ak-ring--success" style="--ak-ring-value: 92"><span class="ak-ring__value">92%</span></div><div class="ak-ring__label">准时率</div></div>
+            <div style="text-align: center"><div class="ak-ring ak-ring--warning" style="--ak-ring-value: 46"><span class="ak-ring__value">46%</span></div><div class="ak-ring__label">拣选进度</div></div>
+            <div style="text-align: center"><div class="ak-ring ak-ring--danger ak-ring--dark" style="--ak-ring-value: 18"><span class="ak-ring__value" style="color: var(--ak-text-inverse)">18%</span></div><div class="ak-ring__label">异常率</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ak-panel">
+        <div class="ak-panel__head"><span>作业流水</span><span class="ak-micro" style="color: var(--ak-text-inverse-muted)">Activity Log</span></div>
+        <div class="ak-panel__body">
+          <ol class="ak-timeline">
+            <li class="ak-timeline__item ak-timeline__item--done">
+              <span class="ak-timeline__marker"></span>
+              <div>
+                <div class="ak-timeline__time">09:12</div>
+                <div class="ak-timeline__title">完成入库验收</div>
+                <div class="ak-timeline__desc">批次 #A-01-08 共 128 件，质检通过</div>
+              </div>
+            </li>
+            <li class="ak-timeline__item ak-timeline__item--active">
+              <span class="ak-timeline__marker"></span>
+              <div>
+                <div class="ak-timeline__time">09:40</div>
+                <div class="ak-timeline__title">正在分配库位</div>
+                <div class="ak-timeline__desc">等待系统给出最优库位建议</div>
+              </div>
+            </li>
+            <li class="ak-timeline__item">
+              <span class="ak-timeline__marker"></span>
+              <div>
+                <div class="ak-timeline__time">— —</div>
+                <div class="ak-timeline__title">出库复核</div>
+                <div class="ak-timeline__desc">待前置步骤完成</div>
+              </div>
+            </li>
+            <li class="ak-timeline__item ak-timeline__item--danger">
+              <span class="ak-timeline__marker"></span>
+              <div>
+                <div class="ak-timeline__time">10:05</div>
+                <div class="ak-timeline__title">异常：B-03-12 缺货</div>
+                <div class="ak-timeline__desc">需人工确认补货或改派</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Extended: Feedback & overlay ============ -->
+
+  <!-- 提示条 / Toast / 空状态 -->
+  <div class="sec">
+    <h2 class="sec__title">提示条 · Toast · 空状态 <small>Alert / Toast / Empty</small></h2>
+    <div class="ak-grid ak-grid--2" style="align-items: start">
+      <div class="stack">
+        <div class="ak-alert">
+          <span class="ak-alert__icon">i</span>
+          <div class="ak-alert__body"><div class="ak-alert__title">系统将在 02:00 进行例行维护</div>维护期间入库任务将暂停，请提前保存草稿。</div>
+        </div>
+        <div class="ak-alert ak-alert--success">
+          <span class="ak-alert__icon">✓</span>
+          <div class="ak-alert__body"><div class="ak-alert__title">库位分配完成</div>已为 128 件物料生成 6 条上架任务。</div>
+        </div>
+        <div class="ak-alert ak-alert--warning">
+          <span class="ak-alert__icon">!</span>
+          <div class="ak-alert__body"><div class="ak-alert__title">2 个库位接近容量上限</div>建议优先安排 B 区出库。</div>
+        </div>
+        <div class="ak-alert ak-alert--danger">
+          <span class="ak-alert__icon">×</span>
+          <div class="ak-alert__body"><div class="ak-alert__title">同步失败</div>PRTS-03 终端离线，最近 12 条记录未同步。</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="ak-toast-stack">
+          <div class="ak-toast">
+            <span class="ak-toast__icon">i</span>
+            <div class="ak-toast__body"><div class="ak-toast__title">已复制库位编号</div><div class="ak-toast__desc">A-01-07</div></div>
+            <button class="ak-toast__close" aria-label="关闭">×</button>
+          </div>
+          <div class="ak-toast ak-toast--success">
+            <span class="ak-toast__icon">✓</span>
+            <div class="ak-toast__body"><div class="ak-toast__title">保存成功</div><div class="ak-toast__desc">任务单 #2026-0031 已提交</div></div>
+            <button class="ak-toast__close" aria-label="关闭">×</button>
+          </div>
+          <div class="ak-toast ak-toast--warning">
+            <span class="ak-toast__icon">!</span>
+            <div class="ak-toast__body"><div class="ak-toast__title">库存不足</div><div class="ak-toast__desc">仅剩 3 件，未达到最低补货量</div></div>
+            <button class="ak-toast__close" aria-label="关闭">×</button>
+          </div>
+          <div class="ak-toast ak-toast--danger">
+            <span class="ak-toast__icon">×</span>
+            <div class="ak-toast__body"><div class="ak-toast__title">提交失败</div><div class="ak-toast__desc">网络超时，请重试</div></div>
+            <button class="ak-toast__close" aria-label="关闭">×</button>
+          </div>
+        </div>
+        <div class="ak-panel ak-panel--flat">
+          <div class="ak-empty">
+            <span class="ak-empty__icon">∅</span>
+            <div class="ak-empty__title">暂无作业记录</div>
+            <div class="ak-empty__desc">当前筛选条件下没有匹配的入库或出库任务，可尝试调整时间范围。</div>
+            <div class="ak-empty__action"><button class="ak-btn ak-btn--light ak-btn--sm">清除筛选</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 骨架屏 / 加载 / Tooltip / Drawer -->
+  <div class="sec">
+    <h2 class="sec__title">骨架屏 · 加载 · Tooltip · 抽屉 <small>Skeleton / Spinner / Tooltip / Drawer</small></h2>
+    <div class="ak-grid ak-grid--2" style="align-items: start">
+      <div class="stack">
+        <div class="ak-panel ak-panel--flat">
+          <div class="ak-panel__body stack">
+            <div class="row-flex">
+              <span class="ak-skeleton ak-skeleton--circle"></span>
+              <div class="ak-skeleton-group" style="flex: 1">
+                <span class="ak-skeleton ak-skeleton--title"></span>
+                <span class="ak-skeleton"></span>
+                <span class="ak-skeleton ak-skeleton--sm"></span>
+              </div>
+            </div>
+            <span class="ak-skeleton ak-skeleton--block"></span>
+            <div class="row-flex">
+              <span class="ak-spinner"></span>
+              <span class="ak-spinner ak-spinner--sm"></span>
+              <span class="ak-spinner ak-spinner--lg"></span>
+              <button class="ak-btn ak-btn--primary is-loading">提交中</button>
+              <button class="ak-btn ak-btn--light is-loading">加载中</button>
+            </div>
+            <div class="ak-progress ak-progress--indeterminate"><span class="ak-progress__bar"></span></div>
+          </div>
+        </div>
+        <div class="row-flex">
+          <span class="ak-tooltip" data-ak-tip="复制库位编号">
+            <button class="ak-btn ak-btn--light ak-btn--sm">悬停查看提示（上）</button>
+          </span>
+          <span class="ak-tooltip ak-tooltip--bottom" data-ak-tip="导出当前筛选结果">
+            <button class="ak-btn ak-btn--ghost ak-btn--sm">悬停查看提示（下）</button>
+          </span>
+        </div>
+      </div>
+      <div class="ak-drawer" style="min-height: 340px">
+        <div class="ak-drawer__panel">
+          <div class="ak-drawer__head">
+            <span>库位详情 · A-01-08</span>
+            <span class="ak-micro" style="color: var(--ak-text-inverse-muted)">Drawer</span>
+          </div>
+          <div class="ak-drawer__body stack">
+            <dl class="ak-desc">
+              <div class="ak-desc__row"><dt>物料</dt><dd>高级作战记录</dd></div>
+              <div class="ak-desc__row"><dt>批次</dt><dd class="ak-num">#2026-0031</dd></div>
+              <div class="ak-desc__row"><dt>数量</dt><dd class="ak-num">7</dd></div>
+              <div class="ak-desc__row"><dt>状态</dt><dd><span class="ak-chip ak-chip--warning">待检</span></dd></div>
+            </dl>
+            <div class="ak-alert ak-alert--warning">
+              <span class="ak-alert__icon">!</span>
+              <div class="ak-alert__body">该批次尚未完成质检，确认前请核对实物。</div>
+            </div>
+          </div>
+          <div class="ak-drawer__foot">
+            <button class="ak-btn ak-btn--light ak-btn--sm">取消</button>
+            <button class="ak-btn ak-btn--primary ak-btn--sm">确认放行</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Extended: Layout & navigation ============ -->
+
+  <!-- 应用外壳 + 侧边栏 -->
+  <div class="sec">
+    <h2 class="sec__title">应用外壳 · 侧边栏 · 面包屑 · 步骤条 <small>Shell / Sidebar / Breadcrumb / Steps</small></h2>
+    <div class="ak-shell">
+      <aside class="ak-sidebar">
+        <div class="ak-sidebar__brand">
+          <span class="ak-sidebar__logo">R</span>
+          <span class="ak-sidebar__meta"><b>罗德岛仓储</b><span>PRTS Terminal</span></span>
+        </div>
+        <nav class="ak-nav">
+          <span class="ak-nav__group">Workspace</span>
+          <button class="ak-nav__item is-active"><span class="ak-nav__icon">01</span>总览</button>
+          <button class="ak-nav__item"><span class="ak-nav__icon">02</span>入库管理<span class="ak-badge ak-nav__badge">4</span></button>
+          <button class="ak-nav__item"><span class="ak-nav__icon">03</span>出库管理</button>
+          <button class="ak-nav__item"><span class="ak-nav__icon">04</span>库位示意</button>
+          <span class="ak-nav__group">System</span>
+          <button class="ak-nav__item"><span class="ak-nav__icon">05</span>设备状态</button>
+          <button class="ak-nav__item" disabled><span class="ak-nav__icon">06</span>权限管理</button>
+        </nav>
+        <div class="ak-sidebar__foot">v2.6.0 · LAST SYNC 09:42</div>
+      </aside>
+      <div class="ak-shell__main stack">
+        <nav class="ak-breadcrumb" aria-label="面包屑">
+          <button class="ak-breadcrumb__item">工作台</button>
+          <span class="ak-breadcrumb__sep">/</span>
+          <button class="ak-breadcrumb__item">入库管理</button>
+          <span class="ak-breadcrumb__sep">/</span>
+          <span class="ak-breadcrumb__item" aria-current="page">批次 #2026-0031</span>
+        </nav>
+        <ol class="ak-steps">
+          <li class="ak-step ak-step--done"><span class="ak-step__idx">1</span><span class="ak-step__label">创建批次</span><span class="ak-step__line"></span></li>
+          <li class="ak-step ak-step--done"><span class="ak-step__idx">2</span><span class="ak-step__label">到货验收</span><span class="ak-step__line"></span></li>
+          <li class="ak-step ak-step--active"><span class="ak-step__idx">3</span><span class="ak-step__label">库位分配</span><span class="ak-step__line"></span></li>
+          <li class="ak-step"><span class="ak-step__idx">4</span><span class="ak-step__label">上架确认</span><span class="ak-step__line"></span></li>
+          <li class="ak-step"><span class="ak-step__idx">5</span><span class="ak-step__label">归档</span></li>
+        </ol>
+        <div class="ak-grid ak-grid--3">
+          <div class="ak-kpi">
+            <div class="ak-kpi__head"><span class="ak-kpi__label">当前批次</span><span class="ak-kpi__en">Batch</span></div>
+            <div class="ak-kpi__value">#0031</div>
+            <span class="ak-kpi__delta ak-kpi__delta--flat">进行中</span>
+          </div>
+          <div class="ak-card ak-card--light">
+            <span class="ak-micro">Quick Action</span>
+            <h3 class="ak-card__title" style="font-size: 20px">开始上架</h3>
+            <p style="margin: var(--ak-space-2) 0 var(--ak-space-3); font-size: var(--ak-text-caption); color: var(--ak-text-secondary)">已生成 6 条上架任务，等待分配执行人。</p>
+            <button class="ak-btn ak-btn--primary ak-btn--sm">立即分配</button>
+          </div>
+          <div class="ak-panel">
+            <div class="ak-panel__head"><span>最近活动</span><span class="ak-micro" style="color: var(--ak-text-inverse-muted)">Activity</span></div>
+            <div class="ak-panel__body">
+              <div class="ak-row is-selected">
+                <span class="ak-row__icon">01</span>
+                <div class="ak-row__main">
+                  <div class="ak-row__title">入库验收完成</div>
+                  <div class="ak-row__sub">09:12 · 128 件</div>
+                </div>
+              </div>
+              <div class="ak-row">
+                <span class="ak-row__icon">02</span>
+                <div class="ak-row__main">
+                  <div class="ak-row__title">库位建议已生成</div>
+                  <div class="ak-row__sub">09:40 · 6 条</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 移动端底部 Tab + 页脚 + 表单状态 -->
+  <div class="sec">
+    <h2 class="sec__title">底部 Tab · 页脚 · 表单状态 <small>Tabbar / Footer / Form States</small></h2>
+    <div class="ak-grid ak-grid--2" style="align-items: start">
+      <div class="stack">
+        <div class="ak-panel ak-panel--flat" style="overflow: hidden">
+          <div class="ak-panel__body stack">
+            <div class="ak-field">
+              <label class="ak-field__label" for="ak-demo-name">干员名称<small>Operator</small></label>
+              <input id="ak-demo-name" class="ak-input ak-input--error" type="text" value="阿米娅" aria-invalid="true">
+              <span class="ak-field__error">该名称已存在，请更换编号。</span>
+            </div>
+            <div class="ak-field">
+              <label class="ak-field__label" for="ak-demo-type">物资类型<small>Category</small></label>
+              <select id="ak-demo-type" class="ak-input ak-select">
+                <option>医疗耗材</option>
+                <option>作战记录</option>
+                <option>源石制品</option>
+              </select>
+              <span class="ak-field__hint">将决定默认存储温区与效期规则。</span>
+            </div>
+            <div class="ak-field">
+              <label class="ak-field__label" for="ak-demo-note">备注</label>
+              <textarea id="ak-demo-note" class="ak-textarea" placeholder="补充说明（选填）"></textarea>
+            </div>
+            <div class="ak-field">
+              <label class="ak-field__label" for="ak-demo-off">禁用状态</label>
+              <input id="ak-demo-off" class="ak-input" type="text" value="由系统自动生成" disabled>
+            </div>
+            <div class="row-flex">
+              <span class="ak-tabs" style="height: auto; border-bottom: 0">
+                <button class="ak-tab is-active">全部<span class="ak-tabs__count">12</span></button>
+                <button class="ak-tab">待检<span class="ak-tabs__count">3</span></button>
+                <button class="ak-tab">异常</button>
+              </span>
+            </div>
+          </div>
+        </div>
+        <footer class="ak-footer">
+          <span class="ak-footer__brand">Rhodes Island · Logistics</span>
+          <span class="ak-footer__links">
+            <a href="#">使用条款</a>
+            <a href="#">数据来源</a>
+            <span class="ak-footer__link">支持中心</span>
+          </span>
+          <span class="ak-num">© 2026 PRTS</span>
+        </footer>
+      </div>
+      <div style="max-width: 390px; width: 100%; border: 1px solid var(--ak-border-hairline); background: var(--ak-bg-page)">
+        <div class="ak-panel ak-panel--flat">
+          <div class="ak-panel__head"><span>移动端示例</span><span class="ak-micro" style="color: var(--ak-text-inverse-muted)">390px</span></div>
+          <div class="ak-panel__body stack">
+            <div class="ak-row">
+              <span class="ak-row__icon">01</span>
+              <div class="ak-row__main"><div class="ak-row__title">库存盘点</div><div class="ak-row__sub">今日待办 4 项</div></div>
+              <div class="ak-row__meta"><span class="ak-badge">4</span></div>
+            </div>
+            <div class="ak-row">
+              <span class="ak-row__icon">02</span>
+              <div class="ak-row__main"><div class="ak-row__title">异常上报</div><div class="ak-row__sub">2 条待处理</div></div>
+              <div class="ak-row__meta"><span class="ak-badge ak-badge--warning">2</span></div>
+            </div>
+          </div>
+        </div>
+        <nav class="ak-tabbar" aria-label="底部导航">
+          <button class="ak-tabbar__item is-active"><span class="ak-tabbar__icon">01</span><span>总览</span></button>
+          <button class="ak-tabbar__item"><span class="ak-tabbar__icon">02</span><span>入库</span></button>
+          <button class="ak-tabbar__item"><span class="ak-tabbar__icon">03</span><span>出库</span></button>
+          <button class="ak-tabbar__item"><span class="ak-tabbar__icon">04</span><span>我的</span></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ Mobile App Patterns — Arknights square adaptation ============ -->
+
+  <div class="sec">
+    <h2 class="sec__title">移动 App 组件 · 方舟化 <small>Mobile App Patterns / Square Adaptation</small></h2>
+    <div class="row-flex" style="align-items: flex-start; gap: 28px">
+
+      <!-- Phone 1 · 商城首页 -->
+      <div class="ak-phone">
+        <div class="ak-phone__body ak-phone__body--flush" style="padding-bottom: 0">
+          <header class="ak-appbar">
+            <button class="ak-iconbtn" aria-label="返回" style="width:36px;height:36px">‹</button>
+            <span class="ak-appbar__title">补给站<small>Logistics Depot</small></span>
+            <button class="ak-iconbtn" aria-label="收藏" style="width:36px;height:36px">♡</button>
+          </header>
+          <div class="stack" style="padding: 0 var(--ak-space-4) var(--ak-space-4); gap: var(--ak-space-3)">
+            <h3 class="ak-bigtitle">今日补给<small>Daily Supply · 12.31</small></h3>
+            <div class="ak-search">
+              <span class="ak-micro">⌕</span>
+              <input class="ak-search__input" type="search" placeholder="搜索物资编号 / 名称" aria-label="搜索物资">
+              <button class="ak-search__btn" aria-label="执行搜索">→</button>
+            </div>
+            <div class="ak-chips">
+              <button class="ak-chip ak-chip--filter is-active">全部</button>
+              <button class="ak-chip ak-chip--filter">医疗耗材</button>
+              <button class="ak-chip ak-chip--filter">作战记录</button>
+              <button class="ak-chip ak-chip--filter">源石制品</button>
+            </div>
+            <div class="ak-banner">
+              <div>
+                <div class="ak-banner__label">◆ 本月配额 · 明日 04:00 刷新</div>
+                <div class="ak-banner__value">1,500 <small>pts</small></div>
+              </div>
+              <span class="ak-banner__mark">RH</span>
+            </div>
+            <div class="ak-products">
+              <article class="ak-product">
+                <div class="ak-product__media"><span class="ak-product__badge">R6</span>M</div>
+                <div class="ak-product__title">聚酸酯组</div>
+                <div class="ak-product__meta">医疗 · 合成原料</div>
+                <div class="ak-product__foot">
+                  <span class="ak-product__price">800</span>
+                  <button class="ak-product__add" aria-label="加入兑换">+</button>
+                </div>
+              </article>
+              <article class="ak-product">
+                <div class="ak-product__media"><span class="ak-product__badge">R5</span>E</div>
+                <div class="ak-product__title">高级作战记录</div>
+                <div class="ak-product__meta">训练 · 经验素材</div>
+                <div class="ak-product__foot">
+                  <span class="ak-product__price">420 <del>520</del></span>
+                  <button class="ak-product__add" aria-label="加入兑换">+</button>
+                </div>
+              </article>
+              <article class="ak-product">
+                <div class="ak-product__media"><span class="ak-product__badge">NEW</span>V</div>
+                <div class="ak-product__title">寻访凭证</div>
+                <div class="ak-product__meta">限时 · 剩余 7 天</div>
+                <div class="ak-product__foot">
+                  <span class="ak-product__price">600</span>
+                  <button class="ak-product__add" aria-label="加入兑换">+</button>
+                </div>
+              </article>
+              <article class="ak-product">
+                <div class="ak-product__media"><span class="ak-product__badge">R3</span>L</div>
+                <div class="ak-product__title">合成玉</div>
+                <div class="ak-product__meta">通用 · 兑换货币</div>
+                <div class="ak-product__foot">
+                  <span class="ak-product__price">1,200</span>
+                  <button class="ak-product__add" aria-label="加入兑换">+</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <nav class="ak-tabbar" aria-label="底部导航">
+          <button class="ak-tabbar__item is-active"><span class="ak-tabbar__icon">01</span><span>首页</span></button>
+          <button class="ak-tabbar__item"><span class="ak-tabbar__icon">02</span><span>分类</span></button>
+          <button class="ak-tabbar__item"><span class="ak-tabbar__icon">03</span><span>兑换</span></button>
+          <button class="ak-tabbar__item"><span class="ak-tabbar__icon">04</span><span>我的</span></button>
+        </nav>
+        <button class="ak-fab ak-fab--float" aria-label="兑换" style="bottom: calc(56px + var(--ak-space-3))">+</button>
+      </div>
+
+      <!-- Phone 2 · 商品详情 -->
+      <div class="ak-phone">
+        <div class="ak-phone__body">
+          <header class="ak-appbar" style="padding-left: 0; padding-right: 0">
+            <button class="ak-iconbtn" aria-label="返回" style="width:36px;height:36px">‹</button>
+            <span class="ak-appbar__title">物资详情<small>Item Detail</small></span>
+            <button class="ak-iconbtn" aria-label="分享" style="width:36px;height:36px">↗</button>
+          </header>
+          <div>
+            <h3 class="ak-bigtitle" style="font-size: 26px">聚酸酯组<small>Polyester Pack · 医疗原料</small></h3>
+          </div>
+          <div class="ak-mediacard" style="min-height: 200px">
+            <span class="ak-chip ak-chip--filter ak-chip--filter ak-mediacard__chip" style="background: rgba(253,253,253,.12); color: var(--ak-text-inverse); border-color: var(--ak-border-inverse)">R6 · 稀有</span>
+            <div class="ak-mediacard__copy">
+              <div class="ak-mediacard__eyebrow">Field Note / 003</div>
+              <div class="ak-mediacard__title">稳定的聚合结构，适合长期储存。</div>
+              <div class="ak-mediacard__desc">常温保存，避免与强氧化剂混放；批次编号印于内包装封口处。</div>
+            </div>
+          </div>
+          <div class="ak-panel ak-panel--flat">
+            <div class="ak-panel__body">
+              <dl class="ak-desc">
+                <div class="ak-desc__row"><dt>库存</dt><dd class="ak-num">1,096 组</dd></div>
+                <div class="ak-desc__row"><dt>批次</dt><dd class="ak-num">#2026-0031</dd></div>
+                <div class="ak-desc__row"><dt>来源</dt><dd>龙门 · 第三合成厂</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div>
+            <div class="ak-field__label" style="margin-bottom: var(--ak-space-2)">包装规格 <small>Pack Size</small></div>
+            <div class="ak-sizes">
+              <button class="ak-size">1 组</button>
+              <button class="ak-size">5 组</button>
+              <button class="ak-size is-active">10 组</button>
+              <button class="ak-size" disabled>50 组</button>
+            </div>
+          </div>
+          <div class="row-flex" style="justify-content: space-between">
+            <div>
+              <div class="ak-micro">UNIT PRICE</div>
+              <div class="ak-num" style="font-size: 26px; font-weight: 800">800</div>
+            </div>
+            <div class="ak-stepper" role="group" aria-label="数量">
+              <button class="ak-stepper__btn" aria-label="减少">−</button>
+              <span class="ak-stepper__value">1</span>
+              <button class="ak-stepper__btn" aria-label="增加">+</button>
+            </div>
+          </div>
+          <div class="ak-stickybar" style="margin: 0 calc(var(--ak-space-4) * -1) calc(var(--ak-space-5) * -1)">
+            <div class="ak-stickybar__price"><span>合计</span><b>800 pts</b></div>
+            <button class="ak-btn ak-btn--primary" style="flex: 1">确认兑换</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone 3 · 助手 + 预约 -->
+      <div class="ak-phone">
+        <div class="ak-phone__body">
+          <header class="ak-appbar" style="padding-left: 0; padding-right: 0">
+            <button class="ak-iconbtn" aria-label="返回" style="width:36px;height:36px">‹</button>
+            <span class="ak-appbar__title">PRTS 助理<small>Assistant · Online</small></span>
+            <button class="ak-iconbtn" aria-label="更多" style="width:36px;height:36px">≡</button>
+          </header>
+          <div class="ak-chat">
+            <div class="ak-bubble">检测到本周 3 项排班冲突，是否按优先级重新排序？<div class="ak-bubble__time">09:41</div></div>
+            <div class="ak-bubble ak-bubble--me">按医疗科优先级重排，保留夜班。<div class="ak-bubble__time">09:42</div></div>
+            <div class="ak-bubble">已重排 2 项，1 项需人工确认。<div class="ak-bubble__time">09:42</div></div>
+          </div>
+          <div class="ak-chatbar">
+            <input class="ak-chatbar__input" type="text" placeholder="输入指令或问题" aria-label="输入消息">
+            <button class="ak-chatbar__send" aria-label="发送">↑</button>
+          </div>
+          <div class="row-flex" style="justify-content: space-between">
+            <div class="ak-avatars"><span>陈</span><span>李</span><span>王</span><span>周</span><span class="is-more">+4</span></div>
+            <span class="ak-chip ak-chip--info">当班 4 人</span>
+          </div>
+          <div>
+            <div class="ak-field__label" style="margin-bottom: var(--ak-space-2)">选择日期 <small>Date</small></div>
+            <div class="ak-datestrip">
+              <button class="ak-datepill">一<b>10</b></button>
+              <button class="ak-datepill">二<b>11</b></button>
+              <button class="ak-datepill is-active">三<b>12</b></button>
+              <button class="ak-datepill">四<b>13</b></button>
+              <button class="ak-datepill">五<b>14</b></button>
+            </div>
+          </div>
+          <div>
+            <div class="ak-field__label" style="margin-bottom: var(--ak-space-2)">可选时段 <small>Time Slot</small></div>
+            <div class="ak-timeslots">
+              <button class="ak-slot">09:00</button>
+              <button class="ak-slot">09:30</button>
+              <button class="ak-slot is-active">10:00</button>
+              <button class="ak-slot">10:30</button>
+              <button class="ak-slot" disabled>11:00</button>
+              <button class="ak-slot">11:30</button>
+            </div>
+          </div>
+          <div class="ak-wave">
+            <button class="ak-wave__play" aria-label="播放语音">▶</button>
+            <div class="ak-wave__bars" aria-hidden="true">
+              <i style="height:30%" class="is-played"></i><i style="height:64%" class="is-played"></i><i style="height:44%" class="is-played"></i>
+              <i style="height:80%" class="is-played"></i><i style="height:36%"></i><i style="height:56%"></i>
+              <i style="height:92%"></i><i style="height:48%"></i><i style="height:68%"></i><i style="height:28%"></i>
+              <i style="height:74%"></i><i style="height:42%"></i>
+            </div>
+            <span class="ak-wave__time">00:42</span>
+          </div>
+          <div class="ak-panel ak-panel--flat">
+            <div class="ak-panel__body stack">
+              <div class="row-flex" style="justify-content: space-between">
+                <span class="ak-micro">Attendance · 30 Days</span>
+                <span class="ak-num" style="font-weight: 700">63 ▲ 12</span>
+              </div>
+              <div class="ak-heat" aria-hidden="true">
+                <i></i><i class="is-on"></i><i></i><i class="is-on"></i><i></i><i></i><i class="is-on"></i><i class="is-hi"></i><i></i><i class="is-on"></i><i></i><i class="is-on"></i><i></i><i class="is-hi"></i>
+                <i class="is-on"></i><i></i><i class="is-on"></i><i class="is-hi"></i><i></i><i class="is-on"></i><i></i><i></i><i class="is-on"></i><i class="is-hi"></i><i></i><i class="is-on"></i><i class="is-on"></i><i></i>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="ak-field__label" style="margin-bottom: var(--ak-space-2)">待确认事项 <small>Pending</small></div>
+            <div class="ak-deck">
+              <div class="ak-deck__card ak-deck__card--back2"></div>
+              <div class="ak-deck__card ak-deck__card--back1"></div>
+              <div class="ak-deck__card">
+                <div>
+                  <div class="ak-deck__title">夜班排程冲突 · 03 项</div>
+                  <div class="ak-deck__meta">03 / Schedule · 需人工确认</div>
+                </div>
+                <button class="ak-deck__add" aria-label="展开">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
   </div>
 
 </div>

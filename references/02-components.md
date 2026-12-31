@@ -1,5 +1,7 @@
 # 02 · 组件规格与状态矩阵
 
+> 移动 App 组件与布局模式（L1–L7、商品卡 / 详情 / 预约 / 对话 / 数据仪表）见 `references/17-mobile-app-layouts.md`，移动端（`.ak-phone` 作用域）使用 `arknights-components.css` 的 Mobile App Visual Layer（去描边、圆角阶梯、柔投影、6 种底栏变体），其余场景仍按本文方舟直角体系。
+
 > 所有组件使用 `assets/tokens.css` 的 Layer 2/3 token；可直接复用 `assets/components/arknights-components.css` 的 `.ak-*` 类。
 
 ## 0. 通用硬规则
@@ -290,3 +292,142 @@
 - 视口钳制：用 `getBoundingClientRect()` 减去当前偏移得到自然位置，将偏移限制在视口内（四周 8px）。
 - 双击卡片（非按钮 / 输入控件处）复位 `--dx/--dy` 为 0。
 - 跳过 `touch` 指针（保留页面滚动）与卡片内可交互控件（按钮 / 链接 / 输入 / 下拉 / 标签）；卡片角落放低对比 `⠿ DRAG` 提示；卡片元素设 `transition: none` 保证拖动跟手。
+
+---
+
+# 13–25 · 扩展组件（数据展示 / 反馈与叠加层 / 布局与导航）
+
+> 以下组件与前述 12 类同源：`.ak-*` 前缀、0 圆角、1px 发丝线、硬投影、只消费 Layer 2/3 token；实现在 `assets/components/arknights-components.css`，可复制 HTML 结构见 `assets/components/showcase.html` 末尾「Extended」各节。
+
+## 13. KPI 指标卡 `.ak-kpi`
+
+| 项 | 规格 |
+|---|---|
+| 结构 | `.ak-kpi` > `.ak-kpi__head`（`.ak-kpi__label` + `.ak-kpi__en`）/ `.ak-kpi__value`（数值 + `.ak-kpi__unit`）/ `.ak-kpi__delta` / `.ak-kpi__foot` |
+| 底与边 | `--ak-bg-panel` + 1px hairline + 左侧 2px 信号条（默认 `--ak-accent`） |
+| 变体 | `--success` / `--warning` / `--danger` 改左侧信号条；`--dark` 深色面板 |
+| 数值 | 等宽字体、32px 800、`tabular-nums`，禁止滚动数字假动画 |
+| 涨跌 | `.ak-kpi__delta--up`（绿）/ `--down`（红）/ `--flat`（灰） |
+| 状态 | 数值超长时保持单行，单位次要；无 loading 时用 `.ak-skeleton` 占位 |
+
+## 14. 数据表格 `.ak-table`
+
+- 外层 `.ak-table-wrap`（可横向滚动 + 1px 边框）；深色用 `.ak-table-wrap--dark`。
+- `thead th`：墨黑底白字、窄体大写微标签、高 36px；`tbody td`：高 44px、底部发丝线。
+- 行状态：hover 淡青底；`.is-selected` 淡青底 + 左侧 2px 青蓝内描边。
+- 数值列加 `.is-num`（右对齐 + 等宽数字）；紧凑用 `.ak-table--compact`。
+- 空数据不渲染空表格，改用 `.ak-empty`。
+
+## 15. 键值列表 `.ak-desc`
+
+- `dl` 结构：每行 `.ak-desc__row`（`dt` 窄体大写英文/字段名 + `dd` 值），上下 1px 发丝线。
+- 用于档案著录、详情抽屉、参数说明；字段值含状态时嵌 `.ak-chip`。
+
+## 16. 柱状图 `.ak-bars`
+
+- `.ak-bars` 容器（高 140px，底部基线）> `.ak-bars__col` > `.ak-bars__fill`（内联 `style="height: N%"`）+ `.ak-bars__label`。
+- 语义色：默认青蓝，`--success` / `--warning` / `--danger` / `--muted`；深色容器加 `.ak-bars--dark`。
+- 必须有 `role="img"` 与 `aria-label` 说明数据含义；数据来自真实业务数值。
+
+## 17. 环形进度 `.ak-ring`
+
+- 通过内联 `--ak-ring-value: 0–100` 驱动 `conic-gradient`；中心 `.ak-ring__value`，下方 `.ak-ring__label`。
+- 变体：`--success` / `--warning` / `--danger` 换环色；`--dark` 用于深色底。
+- 尺寸固定 96px，单页不超过 4 个；无数据时显示 `—`。
+
+## 18. 时间线 `.ak-timeline`
+
+- `ol` 结构，每项 `.ak-timeline__item` > `.ak-timeline__marker` + 内容区（`.ak-timeline__time` / `__title` / `__desc`）。
+- 状态：默认灰环、`.ak-timeline__item--done`（绿实心）、`--active`（青蓝环 + 3px 光晕）、`--danger`（红环）。
+- 竖向连接线由 `::before` 生成，最后一项自动隐藏。
+
+## 19. 状态标签 `.ak-chip`
+
+- 高 22px、0 圆角、`--ak-text-caption` 600；默认青蓝淡底。
+- 语义变体：`--neutral` / `--success` / `--warning` / `--danger`；`--outline` 改描边样式。
+- 与 `.ak-badge` 分工：`.ak-chip` 用于状态文字，`.ak-badge` 用于计数/角标。
+
+## 20. 提示条 `.ak-alert`
+
+- 结构：`.ak-alert` > `.ak-alert__icon`（18×18 实心方块字符）+ `.ak-alert__body`（`.ak-alert__title` + 正文）。
+- 变体：默认信息，`--success` / `--warning` / `--danger` 同时改左侧 2px 边与图标底色。
+- 用于页内常驻提示；一次性反馈用 `.ak-toast`。
+
+## 21. Toast `.ak-toast`
+
+- 深色底（`--ak-ink-800`）+ 左侧 3px 语义色边 + 浮层阴影；结构含 `.ak-toast__icon` / `__body`（标题 + 描述）/ `.ak-toast__close`。
+- 变体：`--success` / `--warning` / `--danger`；多条用 `.ak-toast-stack` 纵向堆叠、右对齐。
+- 时长与出入场复用 `assets/motion.css` 的 toast token（`--ak-dur-toast-*`）。
+
+## 22. 空状态 `.ak-empty`
+
+- 结构：`.ak-empty__icon`（56×56 虚框字符）/ `__title` / `__desc`（≤34ch 完整一句话）/ `__action`（可选按钮）。
+- 文案必须说明「为什么空 + 下一步能做什么」，不得只写「暂无数据」。
+
+## 23. 骨架屏 / 加载 `.ak-skeleton` · `.ak-spinner`
+
+- `.ak-skeleton` 基础条，修饰：`--sm`（10px 短条）、`--title`（22px 标题条）、`--block`（96px 区块）、`--circle`（44px 圆）；深色加 `--dark`。
+- 组合多个用 `.ak-skeleton-group`；扫光动画 1.2s，`prefers-reduced-motion` 下停用。
+- 按钮加载态：`.ak-btn.is-loading`（文字透明 + 旋转指示器 + 禁点击）。
+- 进度条不确定态：`.ak-progress--indeterminate`；独立指示器用 `.ak-spinner`（`--sm` / `--lg`）。
+
+## 24. Tooltip `.ak-tooltip`
+
+- 用 `data-ak-tip="文案"` 提供内容，`:hover` / `:focus-visible` 显示；默认在上方，`.ak-tooltip--bottom` 改到下方。
+- 仅用于补充说明，不得承载唯一关键信息；移动端不建议依赖。
+
+## 25. 抽屉 `.ak-drawer`
+
+- 结构：`.ak-drawer`（遮罩 `--ak-bg-scrim`）> `.ak-drawer__panel`（右侧 420px，`.ak-drawer--left` 改左侧）> `__head`（墨黑标题栏）/ `__body`（可滚动）/ `__foot`（按钮右对齐）。
+- 用于详情、表单、二次确认；关闭需支持 Esc 与点击遮罩。
+
+## 26. 应用外壳与侧边栏 `.ak-shell` · `.ak-sidebar`
+
+- `.ak-shell`：232px 侧栏 + 自适应主区；`.ak-sidebar` 墨黑底白字，含 `.ak-sidebar__brand`（`.ak-sidebar__logo` + `__meta`）/ `.ak-nav` / `.ak-sidebar__foot`。
+- 导航项 `.ak-nav__item`：高 40px，hover 提亮到 `--ak-ink-700`，`.is-active` 加左侧 2px 青蓝内描边 + 加粗；可嵌 `.ak-nav__icon` 与 `.ak-nav__badge`；组标题 `.ak-nav__group`。
+- ≤640px 侧栏隐藏，改用 `.ak-tabbar`。
+
+## 27. 响应式栅格 `.ak-grid`
+
+- `.ak-grid` 基础网格 + `--2` / `--3` / `--4` / `--auto`（`auto-fit minmax(220px,1fr)`）。
+- 断点：≤900px 四列/三列降两列；≤640px 全部降单列。
+
+## 28. 面包屑 `.ak-breadcrumb`
+
+- `.ak-breadcrumb__item`（按钮或链接）+ `.ak-breadcrumb__sep`；当前页加 `aria-current="page"`（加粗、不可点）。
+
+## 29. 步骤条 `.ak-steps`
+
+- `ol` 结构，每项 `.ak-step` > `.ak-step__idx`（24px 方框序号）+ `.ak-step__label` + `.ak-step__line`。
+- 状态：默认灰、`--done`（绿实心）、`--active`（青蓝实心 + 加粗）、`--danger`（红实心）。
+- ≤640px 自动隐藏文字标签只留序号与连接线。
+
+## 30. 移动端底部 Tab `.ak-tabbar`
+
+- 高 56px、墨黑底；每项 `.ak-tabbar__item`（图标字符 + 文案），`.is-active` 顶部 2px 青蓝内描边加粗。
+- 仅用于移动端外壳，桌面对应 `.ak-sidebar`。
+
+## 31. 页脚 `.ak-footer`
+
+- 墨黑底 + 顶部反色发丝线；含 `.ak-footer__brand`（窄体大写）、`.ak-footer__links`、版权/编号走等宽字体。
+
+## 32. 表单包装与补充控件 `.ak-field` · `.ak-textarea` · `.ak-select`
+
+- `.ak-field` 纵向组合 `.ak-field__label`（可带 `<small>` 英文微标签）/ 控件 / `.ak-field__hint` 或 `.ak-field__error`；错误态输入框加 `.ak-input--error` 且 `aria-invalid="true"`。
+- `.ak-select` 叠加在 `.ak-input` 上，去掉原生箭头改用 CSS 双三角。
+- `.ak-textarea` 最小高 88px、可纵向拉伸；`.ak-input:disabled` / `.ak-textarea:disabled` 统一灰底禁用。
+
+## 33. 既有组件状态补充
+
+| 组件 | 新增状态 / 变体 |
+|---|---|
+| `.ak-btn` | `.is-loading` 加载态（文字透明 + 旋转指示器） |
+| `.ak-tabs` | `.ak-tabs__count` 页签计数小红点 |
+| `.ak-row` | `.is-selected` 选中（淡青底 + 左侧 2px 青蓝内描边），深色行同样适配 |
+| `.ak-card` | `.ak-card--light` 浅色卡片（纸白底 + 墨字 + 硬阴影，hover 青蓝边） |
+| `.ak-panel` | `.ak-panel--flat` 去除硬投影 |
+| `.ak-progress` | `.ak-progress--indeterminate` 不确定进度条 |
+| 分隔 | `.ak-divider` / `.ak-divider--inverse` |
+
+> 新增组件遵循「2 个真实页面用到才进入组件库」原则；展示页仅作可视化与结构对照，禁止在成品中引入展示页专用样式。
+

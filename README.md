@@ -22,7 +22,7 @@
 
 给 AI Agent 用的 UI 设计 / 开发 Skill：按**行业**路由到《明日方舟》阵营皮肤，用 token 驱动的 CSS 输出**灰阶工业底 + 医疗青蓝功能色 + 直角几何 + 中英双层排版 + 高信息密度**的完整可运行界面（官网首页、档案详情页、产品落地页、控制台 / 数据看板、画廊展演等）。
 
-Skill 内含：主规范 `SKILL.md`、17 篇细则文档（`references/00–16`）、三层 token 与 23 个阵营皮肤、`.ak-*` 组件库、48 枚线性图标、动效套件、8 个成品模板页、50 页示例页、58 张背景图素材库，以及 3 个可执行的校验脚本。
+Skill 内含：主规范 `SKILL.md`、18 篇细则文档（`references/00–17`）、三层 token 与 23 个阵营皮肤、`.ak-*` 组件库、48 枚线性图标、动效套件、8 个成品模板页、50 页示例页、58 张背景图素材库，以及 3 个可执行的校验脚本。
 
 > 本 Skill 使用 [Trae](https://www.trae.ai/) 制作（AI 辅助设计与开发）。
 >
@@ -70,7 +70,7 @@ Skill 内含：主规范 `SKILL.md`、17 篇细则文档（`references/00–16`�
 ```text
 arknights-ui-style/
 ├─ SKILL.md                  主规范：第 0 步行业路由 → 固定 9 项 + 客户背景 ≥10 问 → 确认表 → 工作流 9 步
-├─ references/               细则文档（00–16，共 17 篇）
+├─ references/               细则文档（00–17，共 18 篇）
 │  ├─ 00-industry-routing.md     行业 → 阵营路由、23 阵营画像、术语表、证据标注
 │  ├─ 01-tokens.md               实测配色与三层 token
 │  ├─ 02-components.md           组件规格与状态矩阵
@@ -85,11 +85,12 @@ arknights-ui-style/
 │  ├─ 13-background-images.md    背景图规范（三选一）
 │  ├─ 14-fluid-console.md        控制台流体适配（1K / 2K / 4K 统一缩放、两挡验收）
 │  ├─ 15-faction-art-notes.md    23 个阵营美术设计语言档案（全文，约 180 KB）
-│  └─ 16-cross-industry-ui-notes.md  跨行业 UI 模式与动效参考（外部案例清洗版）
+│  ├─ 16-cross-industry-ui-notes.md  跨行业 UI 模式与动效参考（外部案例清洗版）
+│  └─ 17-mobile-app-layouts.md  移动 App 组件与布局 · 移动端视觉层（33 张参考图结构 + 6 种底栏变体）
 ├─ assets/
 │  ├─ tokens.css / factions.css      三层 token 与 23 个阵营皮肤
 │  ├─ motion.css / motion.js         可复用动效套件（window.AKMotion）
-│  ├─ components/                    组件库 CSS 与总览页
+│  ├─ components/                    组件库 CSS（.ak-* + 移动端视觉层）、总览页与 33 屏移动组件画廊
 │  ├─ icons/                         48 枚 24×24 线性图标（SVG + sprite + 预览页）
 │  ├─ templates/                     8 个行业模板（含原创示意图）
 │  └─ bg/                            背景图素材库（按阵营中文名分目录，58 张 webp）
@@ -174,7 +175,7 @@ python scripts/fluid_audit.py out.html --widths 1920,1440,2560,3840
 
 An AI-agent UI design & development skill that recreates the **Arknights** faction visual language in runnable HTML/CSS. It routes by **industry** to a faction skin and generates interfaces driven by design tokens: **industrial grayscale base + medical cyan-blue accent + square geometry + bilingual (CN/EN) typography + high information density**. Page types cover homepages, archive/detail pages, product landing pages, consoles/dashboards and galleries.
 
-The skill ships a main spec (`SKILL.md`), 17 reference documents (`references/00–16`), three-layer tokens with 23 faction skins, an `.ak-*` component library, 48 line icons, a motion kit, 8 production-ready templates, 50 demo pages, a 58-image background library, and 3 runnable audit scripts.
+The skill ships a main spec (`SKILL.md`), 18 reference documents (`references/00–17`), three-layer tokens with 23 faction skins, an `.ak-*` component library, 48 line icons, a motion kit, 8 production-ready templates, 50 demo pages, a 58-image background library, and 3 runnable audit scripts.
 
 > Built with [Trae](https://www.trae.ai/) (AI-assisted design and development).
 >
@@ -222,7 +223,7 @@ The skill ships a main spec (`SKILL.md`), 17 reference documents (`references/00
 ```text
 arknights-ui-style/
 ├─ SKILL.md                  Main spec: Step 0 industry routing → 9 fixed + ≥10 client-background questions → confirmation table → 9-step workflow
-├─ references/               17 reference docs (00–16)
+├─ references/               18 reference docs (00–17)
 │  ├─ 00-industry-routing.md     Industry → faction routing, 23 profiles, glossary, evidence labels
 │  ├─ 01-tokens.md               Measured palettes and three-layer tokens
 │  ├─ 02-components.md           Component specs and state matrix
@@ -237,11 +238,12 @@ arknights-ui-style/
 │  ├─ 13-background-images.md    Background rules (three options)
 │  ├─ 14-fluid-console.md        Fluid console scaling for 1K / 2K / 4K and two-tier acceptance
 │  ├─ 15-faction-art-notes.md    23 faction art-direction essays (full text, ~180 KB)
-│  └─ 16-cross-industry-ui-notes.md  Cross-industry UI patterns & motion notes (cleaned external digest)
+│  ├─ 16-cross-industry-ui-notes.md  Cross-industry UI patterns & motion notes (cleaned external digest)
+│  └─ 17-mobile-app-layouts.md  Mobile app components & layouts · mobile visual layer (33 reference structures + 6 tab-bar variants)
 ├─ assets/
 │  ├─ tokens.css / factions.css  Three-layer tokens and 23 faction skins
 │  ├─ motion.css / motion.js     Reusable motion kit (window.AKMotion)
-│  ├─ components/                Component CSS and showcase page
+│  ├─ components/                Component CSS (.ak-* + mobile visual layer), showcase page and 33-screen mobile gallery
 │  ├─ icons/                     48 24×24 line icons (SVG + sprite + preview)
 │  ├─ templates/                 8 industry templates (with original illustrations)
 │  └─ bg/                        Background library (per-faction folders, 58 webp files)
